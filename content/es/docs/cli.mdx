@@ -4,11 +4,11 @@ description: "Referencia de todos los subcomandos de yamlresume: new, build, val
 ---
 
 YAMLResume proporciona una herramienta CLI para ayudarte a gestionar tu
-currículum. Puedes seguir la [guía de instalación](/docs/installation) para
+currículum. Puedes seguir la [guía de instalación](/es/docs/installation) para
 instalarla.
 
 <Callout title="CLI de YAMLResume en docker">
-Ten en cuenta que tenemos una [imagen de docker](/docs/installation#docker-users)
+Ten en cuenta que tenemos una [imagen de docker](/es/docs/installation#usuarios-de-docker)
 para ti, que tiene el CLI de `yamlresume` instalado con todas las
 dependencias necesarias.
 
@@ -52,7 +52,7 @@ Options:
   -h, --help                     display help for command
 
 Commands:
-  ai                             AI-powered resume generation
+  ai                             AI-powered resume commands
   build [options] <resume-path>  build a resume to Docx, HTML, Markdown,
                                  LaTeX/PDF or Typst/PDF
   dev [options] <resume-path>    build a resume on file changes (watch mode)
@@ -71,6 +71,31 @@ Mostrar versión del CLI de YAMLResume:
 $ yamlresume -V
 0.18.0
 ```
+
+## AI
+
+Genera un nuevo currículum o traduce uno existente con un LLM:
+
+```console
+$ yamlresume ai --help
+Usage: yamlresume ai [options] [command]
+
+AI-powered resume commands
+
+Options:
+  -h, --help                            display help for command
+
+Commands:
+  generate [options] <filename>         generate a new resume with AI
+  translate [options] <input> <output>  translate a resume from one locale
+                                        language to another with AI
+  help [command]                        display help for command
+```
+
+Consulta la [descripción general de IA](/es/docs/ai), la [guía de
+generación](/es/docs/ai/generate) y la [guía de
+traducción](/es/docs/ai/translate) para la configuración del proveedor y las
+opciones de los comandos.
 
 ## New
 
@@ -276,11 +301,10 @@ $ yamlresume build --timeout 60 my-resume.yml
 
 ## Dev
 
-Construir un currículum de YAML a PDF en cambios de archivo. Acepta las mismas
-opciones que [`build`](#build) sin embargo reconstruirá automáticamente el
-currículum cuando el archivo YAML cambie (es decir, modo vigilancia). Esto sería
-muy conveniente para que puedas previsualizar los cambios de tu currículum en
-tiempo real.
+Vigila un currículum YAML y reconstruye todos los layouts configurados cada vez
+que el archivo cambia. Esto es conveniente para previsualizar los cambios en
+tiempo real. `dev` admite las opciones de PDF, validación y directorio de
+salida de [`build`](#build).
 
 ```console
 $ yamlresume dev --help
@@ -289,17 +313,18 @@ Usage: yamlresume dev [options] <resume-path>
 build a resume on file changes (watch mode)
 
 Arguments:
-  resume-path    the resume file path
+  resume-path         the resume file path
 
 Options:
-  --no-pdf       only generate TeX file without PDF
-  --no-validate  skip resume schema validation
-  -h, --help     display help for command
+  --no-pdf            only generate TeX file without PDF
+  --no-validate       skip resume schema validation
+  -o, --output <dir>  output directory for generated files
+  -h, --help          display help for command
 ```
 
 ## Validate
 
-Validar un currículum contra el [esquema](/docs/compiler/schema) de YAMLResume.
+Validar un currículum contra el [esquema](/es/docs/compiler/schema) de YAMLResume.
 
 ```console
 $ yamlresume validate --help
@@ -318,6 +343,7 @@ Por ejemplo, para el siguiente currículum:
 
 ```yml lineNumbers
 # yaml-language-server: $schema=https://yamlresume.dev/schema.json
+
 ---
 content:
   basics:
@@ -433,7 +459,7 @@ specification](https://www.iso.org/iso-639-language-code). Puedes especificar el
 código de idioma en `locale.language` para cambiar el idioma de tu
 currículum. Cambiar el idioma de tu currículum traducirá automáticamente todos
 los términos fijos. Puedes verificar más detalles en nuestra sección [content ->
-multi languages](/docs/locale).
+multi languages](/es/docs/locale).
 
 ```console
 $ yamlresume languages list

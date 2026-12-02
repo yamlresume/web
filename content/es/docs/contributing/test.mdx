@@ -13,34 +13,39 @@ los aspectos de la aplicación están funcionando como se espera.
 Puedes ejecutar pruebas unitarias usando el siguiente comando:
 
 ```bash
-# ejecutar pruebas para el paquete yamlresume/cli
+# run tests for selected packages
 pnpm cli test
-
-# ejecutar pruebas para el paquete yamlresume/core
 pnpm core test
+pnpm node test
+pnpm playground test
 
-# ejecutar pruebas para todos los paquetes
+# run tests for all packages
 pnpm test
 ```
+
+Los mismos atajos raíz están disponibles para `ai`, `samples`,
+`create-yamlresume` y `json2yamlresume`. También puedes apuntar a cualquier
+paquete con pnpm directamente, por ejemplo `pnpm --filter @yamlresume/node test`.
 
 Si estás trabajando en una nueva característica, puedes ejecutar pruebas en
 cambios de archivo:
 
 ```bash
-# vigilar y probar cambios en el paquete yamlresume/cli
+# watch and test for changes in yamlresume/cli package
 pnpm cli test:watch
 
-# vigilar y probar cambios en el paquete yamlresume/core
+# watch and test for changes in yamlresume/core package
 pnpm core test:watch
 
-# vigilar y probar cambios en todos los paquetes
+# watch and test for changes in all packages
 pnpm test:watch
 ```
 
 <Callout>
-  No olvides [construir](./contributing/cli#yamlresumecore-build) el paquete
-  `yamlresume/core` si estás trabajando en una característica CLI que depende
-  del paquete `yamlresume/core`.
+  La CLI es una capa fina sobre `@yamlresume/node`, que a su vez usa
+  `@yamlresume/core`, `@yamlresume/samples` y `@yamlresume/ai`. Si cambias una de
+  esas dependencias, constrúyela antes de probar la CLI, o ejecuta
+  `pnpm build:watch` desde la raíz del repositorio.
 </Callout>
 
 ## Cobertura de Pruebas
@@ -51,12 +56,12 @@ calidad de código y prevenir regresiones. Puedes verificar el informe de
 cobertura de pruebas ejecutando:
 
 ```bash
-# verificar cobertura de pruebas para el paquete yamlresume/cli
+# check test coverage for yamlresume/cli package
 pnpm cli test:cov
 
-# verificar cobertura de pruebas para el paquete yamlresume/core
+# check test coverage for yamlresume/core package
 pnpm core test:cov
 
-# verificar cobertura de pruebas para todos los paquetes
+# check test coverage for all packages
 pnpm test:cov
 ```
