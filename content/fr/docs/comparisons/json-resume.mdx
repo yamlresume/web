@@ -58,7 +58,9 @@ ils se comparent :
 | **Support Docker**                      | [Image Docker officielle](/fr/docs/contributing/docker) avec LaTeX, Typst et YAMLResume préinstallés                                 | Aucun                                                           |
 | **GitHub Action**                       | [GitHub Action officielle](https://github.com/yamlresume/action) pour CI/CD                                                          | Aucune                                                          |
 | **Homebrew**                            | [Formule Homebrew](https://formulae.brew.sh/formula/yamlresume) pour une installation facile sur macOS et Linux                      | Aucun                                                           |
-| **Playground Web**                      | [Playground](/fr/playground) interactif basé sur le web                                                                              | Aucun                                                           |
+| **Playground Web**                      | [Playground](/fr/playground) web interactif et conscient du schéma                                                                       | Aucun                                                           |
+| **Intégration IA**                      | [Génération](/fr/docs/ai/generate) et [traduction](/fr/docs/ai/translate) intégrées via CLI et APIs                                      | Aucune                                                          |
+| **API Node.js**                         | [`@yamlresume/node`](/fr/docs/ecosystem/node) pour lire, valider, compiler, surveiller, générer et traduire des fichiers                 | Aucune                                                          |
 
 ## Principales différences expliquées
 
@@ -309,7 +311,7 @@ pages.
 #### Personnalisation typographique
 
 YAMLResume fournit des
-[contrôles typographiques sémantiques](/fr/docs/layouts/latex#typography) qui
+[contrôles typographiques sémantiques](/fr/docs/layouts/latex#typographie) qui
 correspondent à des implémentations spécifiques au moteur :
 
 - **Famille de police** : Spécifiez une liste priorisée de noms de polices (par
@@ -405,16 +407,16 @@ YAMLResume utilise automatiquement la ponctuation adaptée à la locale dans les
 CV générés. Les différentes langues ont des règles de ponctuation distinctes qui
 vont au-delà de la simple traduction :
 
-- **Langues CJK** ([chinois](/fr/docs/locale/chinese#punctuations),
-  [japonais](/fr/docs/locale/japanese#punctuations)) : Utilisent des signes de
+- **Langues CJK** ([chinois](/fr/docs/locale/chinese#ponctuation),
+  [japonais](/fr/docs/locale/japanese#ponctuation)) : Utilisent des signes de
   ponctuation pleine chasse (`、` pour la virgule, `：` pour les deux-points)
   pour correspondre à la largeur des caractères
-- **[Français](/fr/docs/locale/french#punctuations)** : Ajoute des espaces
+- **[Français](/fr/docs/locale/french#ponctuation)** : Ajoute des espaces
   insécables avant la ponctuation haute (`:` `!` `?`) et utilise les guillemets
   (`« »`) pour les citations
-- **[Allemand](/fr/docs/locale/german#punctuations)** : Utilise les guillemets
+- **[Allemand](/fr/docs/locale/german#ponctuation)** : Utilise les guillemets
   bas-haut (`„“`) ou les guillemets pointant vers l'intérieur (`»«`)
-- **[Espagnol](/fr/docs/locale/spanish#punctuations)** : Prend en charge les
+- **[Espagnol](/fr/docs/locale/spanish#ponctuation)** : Prend en charge les
   signes de ponctuation inversés (`¿` `¡`)
 
 Les modèles de CV sélectionnent automatiquement le style de ponctuation correct
@@ -492,6 +494,13 @@ YAMLResume fournit des fonctionnalités DX modernes que JSON Resume n'a pas :
   leurs codes de locale
 - **`yamlresume templates list`** : Liste tous les modèles disponibles pour
   chaque moteur
+- **`yamlresume ai generate`** : Génère un CV validé pour un poste et une
+  langue locale
+- **`yamlresume ai translate`** : Traduit un CV tout en préservant sa
+  structure YAMLResume
+- **[`@yamlresume/node`](/fr/docs/ecosystem/node)** : Réutilise la lecture de
+  fichiers, la validation, la compilation, la surveillance et les flux de
+  travail IA depuis des applications Node.js
 
 YAMLResume traite votre CV comme du code. Le [compilateur](/fr/docs/compiler)
 intégré analyse votre YAML, le valide contre un schéma Zod complet, transforme
@@ -546,8 +555,8 @@ formule Homebrew et doit être installé via npm.
 
 YAMLResume fournit une
 [GitHub Action officielle](https://github.com/yamlresume/action) pour les
-pipelines CI/CD. Vous pouvez automatiquement compiler et valider les PDF de CV à
-chaque push :
+pipelines CI/CD. Vous pouvez automatiquement compiler et committer les PDF de
+CV à chaque push :
 
 ```yaml
 - uses: yamlresume/action@v0.18.0

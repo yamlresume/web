@@ -4,10 +4,10 @@ description: "Référence de toutes les sous-commandes de yamlresume : new, buil
 ---
 
 YAMLResume fournit un outil CLI pour vous aider à gérer votre CV. Vous pouvez suivre
-le [guide d'installation](/docs/installation) pour l'installer.
+le [guide d'installation](/fr/docs/installation) pour l'installer.
 
 <Callout title="YAMLResume CLI dans docker">
-Veuillez noter que nous avons une [image docker](/docs/installation#docker-users)
+Veuillez noter que nous avons une [image docker](/fr/docs/installation#utilisateurs-docker)
 pour vous, qui a le CLI `yamlresume` installé avec toutes les dépendances
 nécessaires.
 
@@ -50,7 +50,7 @@ Options:
   -h, --help                     display help for command
 
 Commands:
-  ai                             AI-powered resume generation
+  ai                             AI-powered resume commands
   build [options] <resume-path>  build a resume to Docx, HTML, Markdown,
                                  LaTeX/PDF or Typst/PDF
   dev [options] <resume-path>    build a resume on file changes (watch mode)
@@ -69,6 +69,31 @@ Afficher la version du CLI YAMLResume :
 $ yamlresume -V
 0.18.0
 ```
+
+## AI
+
+Générez un nouveau CV ou traduisez-en un existant avec un LLM :
+
+```console
+$ yamlresume ai --help
+Usage: yamlresume ai [options] [command]
+
+AI-powered resume commands
+
+Options:
+  -h, --help                            display help for command
+
+Commands:
+  generate [options] <filename>         generate a new resume with AI
+  translate [options] <input> <output>  translate a resume from one locale
+                                        language to another with AI
+  help [command]                        display help for command
+```
+
+Consultez la [vue d'ensemble de l'IA](/fr/docs/ai), le [guide de
+génération](/fr/docs/ai/generate) et le [guide de
+traduction](/fr/docs/ai/translate) pour la configuration des fournisseurs et
+les options des commandes.
 
 ## New
 
@@ -273,10 +298,10 @@ $ yamlresume build --timeout 60 my-resume.yml
 
 ## Dev
 
-Construire un CV de YAML vers PDF lors des changements de fichier. Il accepte
-les mêmes options que [`build`](#construire) mais il reconstruira automatiquement
-le CV quand le fichier YAML est modifié (mode surveillance). Ceci sera très
-pratique pour prévisualiser vos changements de CV en temps réel.
+Surveillez un CV YAML et reconstruisez toutes les mises en page configurées à
+chaque modification du fichier. C'est très pratique pour prévisualiser vos
+modifications en temps réel. `dev` prend en charge les options de PDF, de
+validation et de répertoire de sortie de [`build`](#build).
 
 ```console
 $ yamlresume dev --help
@@ -285,17 +310,18 @@ Usage: yamlresume dev [options] <resume-path>
 build a resume on file changes (watch mode)
 
 Arguments:
-  resume-path    the resume file path
+  resume-path         the resume file path
 
 Options:
-  --no-pdf       only generate TeX file without PDF
-  --no-validate  skip resume schema validation
-  -h, --help     display help for command
+  --no-pdf            only generate TeX file without PDF
+  --no-validate       skip resume schema validation
+  -o, --output <dir>  output directory for generated files
+  -h, --help          display help for command
 ```
 
 ## Validate
 
-Valider un CV contre le [schéma](/docs/compiler/schema) YAMLResume.
+Valider un CV contre le [schéma](/fr/docs/compiler/schema) YAMLResume.
 
 ```console
 $ yamlresume validate --help
@@ -429,7 +455,7 @@ Lister toutes les langues disponibles. Le code de langue suit la spécification
 le code de langue dans `locale.language` afin de changer la langue de
 votre CV. Changer la langue de votre CV traduira automatiquement tous les termes
 fixes. Vous pouvez vérifier plus de détails dans notre section [contenu ->
-multi langues](/docs/locale).
+multi langues](/fr/docs/locale).
 
 ```console
 $ yamlresume languages list

@@ -23,6 +23,18 @@ Options:
   -b, --base-url <url>  AI provider base URL
   -r, --retry <count>   maximum retries when validation fails (default: 2)
   -h, --help            display help for command
+
+Environment variables:
+
+  Required (one API key for the selected cloud provider):
+    DEEPSEEK_API_KEY          DeepSeek API key
+    OPENAI_API_KEY            OpenAI API key
+    MOONSHOT_API_KEY          Kimi (Moonshot AI) API key
+
+  Optional:
+    OLLAMA_HOST               Ollama host for local models
+    YAMLRESUME_AI_MODEL       model override (overridden by --model)
+    YAMLRESUME_AI_BASE_URL    API base URL override (overridden by --base-url)
 ```
 
 ## Exemple
@@ -46,10 +58,21 @@ Les langues source et cible doivent faire partie des [langues régionales prises
 en charge](/fr/docs/locale) : `de`, `en`, `es`, `fr`, `id`, `it`, `ja`, `nl`,
 `no`, `pt-br`, `zh-hans`, `zh-hant-hk` ou `zh-hant-tw`.
 
-Vous pouvez choisir le modèle et l'URL de base avec `--model` et `--base-url`,
-ou avec les variables `YAMLRESUME_AI_MODEL` et `YAMLRESUME_AI_BASE_URL`.
-Consultez [Générer](./generate) pour les fournisseurs pris en charge et leurs
-variables d'environnement.
+Vous pouvez également remplacer le modèle et l'URL de base avec les options CLI :
+
+```console
+$ yamlresume ai translate \
+    --to fr \
+    --model gpt-5 \
+    --base-url https://custom.openai.endpoint/v1 \
+    resume.en.yml \
+    resume.fr.yml
+```
+
+Vous pouvez aussi utiliser les variables d'environnement `YAMLRESUME_AI_MODEL`
+et `YAMLRESUME_AI_BASE_URL`. Consultez [Générer : Fournisseurs pris en
+charge](./generate#fournisseurs-pris-en-charge) pour connaître les fournisseurs
+disponibles et leurs modèles par défaut.
 
 ### `--retry`
 
@@ -81,6 +104,8 @@ structure du document source. Elle :
   champs de localisation.
 - Conserve en anglais les valeurs d'énumération du schéma, comme le diplôme, le
   niveau de langue, la langue, le niveau de compétence, le réseau et le pays.
+- Préserve les résumés multi-paragraphes comme des scalaires de bloc littéraux
+  YAML.
 - N'ajoute ni ne supprime de sections, d'éléments ou de champs.
 
 Le résultat est analysé et validé avant d'être écrit sur le disque.
@@ -101,3 +126,8 @@ const yaml = await translateResume(sourceYaml, "en", "zh-hans", {
   model,
 });
 ```
+
+Lorsque vous travaillez avec des fichiers dans Node.js,
+[`@yamlresume/node`](/fr/docs/ecosystem/node) expose `translateResumeFile`, qui
+lit la langue source depuis `locale.language` et écrit la traduction validée
+dans un nouveau fichier.
