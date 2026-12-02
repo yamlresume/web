@@ -1,5 +1,6 @@
 ---
 title: YAMLResume 與 RenderCV 的比較
+description: "YAMLResume 與 RenderCV 並排比較：輸入格式、排版引擎、輸出格式、顏色控制與可擴展性。"
 ---
 
 [RenderCV](https://rendercv.com) 是另一個受歡迎的 YAML 履歷產生器，由
@@ -44,9 +45,9 @@ YAMLResume 與 RenderCV 擁有相同的核心哲學——**履歷即程式碼**�
 | **日期格式**        | 語系特定的慣用格式（地址順序、標點符號、月份名稱）                                                                                                     | 可透過 `locale` 欄位設定（月份縮寫、目前字串）                                                    |
 | **地址格式**        | 語系感知的重新排序（例如中文、德文、英文之間的差異）                                                                                                   | 自由格式文字                                                                                      |
 | **富文字支援**      | 在 `summary` 欄位中使用精選的 [Markdown 富文字語法](/zh-tw/docs/content/rich-text)                                                                     | 所有文字欄位都支援 Markdown + Typst 數學/指令                                                     |
-| **字型自訂**        | [字型家族、字型大小、行距](/zh-tw/docs/layouts/latex#typography) 等                                                                                    | 字型家族、字型大小、行距、粗體、小型大寫等                                                        |
+| **字型自訂**        | [字型家族、字型大小、行距](/zh-tw/docs/layouts/latex#排版) 等                                                                                    | 字型家族、字型大小、行距、粗體、小型大寫等                                                        |
 | **顏色自訂**        | [強調色預設或任意十六進位顏色](/zh-tw/docs/layouts/latex#強調色)，支援 LaTeX、HTML 與 DOCX（v0.17 起），以及 Typst（v0.18 起）                        | 對每個元素（姓名、連結、章節標題等）進行完整的 RGB 顏色控制                                       |
-| **版面自訂**        | [頁面邊距、頁碼、紙張大小](/zh-tw/docs/layouts/latex#page) 等                                                                                          | 頁面邊距、紙張大小、頁首對齊、照片位置、頁尾等                                                    |
+| **版面自訂**        | [頁面邊距、頁碼、紙張大小](/zh-tw/docs/layouts/latex#頁面) 等                                                                                          | 頁面邊距、紙張大小、頁首對齊、照片位置、頁尾等                                                    |
 | **章節自訂**        | [別名](/zh-tw/docs/layouts/sections/aliases)與[重新排序](/zh-tw/docs/layouts/sections/reorder)                                                         | 任意章節標題；每個章節一種條目類型                                                                |
 | **條目類型**        | 每個章節採用固定的結構（work、education、projects 等）                                                                                                 | 9 種可重複使用的條目類型（ExperienceEntry、EducationEntry、BulletEntry 等）                       |
 | **模板/主題**       | 多個官方 [LaTeX](/zh-tw/docs/layouts/latex/templates)、[Typst](/zh-tw/docs/layouts/typst) 與 [HTML](/zh-tw/docs/layouts/html/templates) 模板       | 9 個內建主題，支援完整的模板覆寫                                                                  |
@@ -56,7 +57,8 @@ YAMLResume 與 RenderCV 擁有相同的核心哲學——**履歷即程式碼**�
 | **GitHub Action**   | 用於 CI/CD 的[官方 GitHub Action](https://github.com/yamlresume/action)                                                                                | 無（社群解決方案存在）                                                                            |
 | **Homebrew**        | 可在 macOS 與 Linux 上輕鬆安裝的 [Homebrew formula](https://formulae.brew.sh/formula/yamlresume)                                                       | 無（僅支援 pip install）                                                                          |
 | **線上 Playground** | 互動式網頁 [playground](/zh-tw/playground)                                                                                                             | rendercv.com 上的 Web 應用程式                                                                    |
-| **AI 整合**         | 無                                                                                                                                                     | 官方的 [AI agent skill](https://docs.rendercv.com/user_guide/how_to/use_the_ai_agent_skill)       |
+| **AI 整合**         | 透過 CLI 與 API 內建[產生](/zh-tw/docs/ai/generate)和[翻譯](/zh-tw/docs/ai/translate)                                                                | 官方的 [AI agent skill](https://docs.rendercv.com/user_guide/how_to/use_the_ai_agent_skill)       |
+| **Node.js API**     | [`@yamlresume/node`](/zh-tw/docs/ecosystem/node)，用於讀取、驗證、建置、監看、產生與翻譯檔案                                                            | 無                                                                                        |
 | **確定性輸出**      | 是                                                                                                                                                     | 是（相同輸入可產生位元組完全相同的輸出）                                                          |
 
 ## 主要差異說明
@@ -166,8 +168,8 @@ RenderCV 的 YAML 輸入還包含一些 YAMLResume 目前尚未具備的功能�
 
 YAMLResume 在所有包含 `summary` 欄位的章節中，支
 援[有限的一組 Markdown 語法](/zh-tw/docs/content/rich-text) （粗體、斜體、連結、
-清單與段落）。這是刻意限制的，以確保在 LaTeX、Typst、HTML 與 Markdown 引擎之間呈現一
-致。
+清單與段落）。這是刻意限制的，以確保在 LaTeX、Typst、HTML、DOCX 與 Markdown
+五種引擎之間呈現一致。
 
 RenderCV 在**所有**文字欄位中都支援基本 Markdown（粗體、斜體、連結、行內程式
 碼），包括亮點與摘要。亮點也支援巢狀子項目。此外，RenderCV 支援 Typst 數學語法
@@ -256,8 +258,8 @@ RenderCV 提供比 YAMLResume 更細微的視覺控制：
 - **模板**：使用帶有 `NAME`、`COMPANY`、`DATE` 等佔位符的 Jinja2 模板，覆寫每種
   條目類型的渲染方式
 
-YAMLResume 的 LaTeX 引擎提供[頁面自訂](/zh-tw/docs/layouts/latex#page)（紙張大
-小、邊距、頁碼）與[排版控制](/zh-tw/docs/layouts/latex#typography)（字型家族、字
+YAMLResume 的 LaTeX 引擎提供[頁面自訂](/zh-tw/docs/layouts/latex#頁面)（紙張大
+小、邊距、頁碼）與[排版控制](/zh-tw/docs/layouts/latex#排版)（字型家族、字
 型大小、行距），並提供[強調色](/zh-tw/docs/layouts/latex#強調色)自訂——從九種預
 設或任意 `#RRGGBB` 十六進位顏色中為每份履歷選取一個強調色，由 LaTeX、Typst、
 HTML 與 DOCX 引擎統一套用。但它刻意不公開每個元素的顏色或細微的間距控制。這是刻意設計
@@ -287,7 +289,7 @@ YAMLResume 開箱即用地支援 11 種語言、13 個區域代碼
 [Norwegian](/zh-tw/docs/locale/norwegian)、[Dutch](/zh-tw/docs/locale/dutch)、
 [Japanese](/zh-tw/docs/locale/japanese)、[German](/zh-tw/docs/locale/german)、
 [Indonesian](/zh-tw/docs/locale/indonesian)、[Italian](/zh-tw/docs/locale/italian)、
-[Brazilian Portuguese](/zh-tw/docs/locale/portuguese) 等），內建翻譯包括章節標
+[Brazilian Portuguese](/zh-tw/docs/locale/brazilian-portuguese) 等），內建翻譯包括章節標
 題、國家名稱、學位、技能等級、語言流利度等級、慣用的地址與日期格式、語系適當的標
 點符號，以及 LaTeX babel 設定。
 
@@ -349,6 +351,10 @@ YAMLResume 提供：
 - **`yamlresume validate`**：無需建置即可檢查您的履歷
 - **`yamlresume languages list`**：列出所有支援的語言
 - **`yamlresume templates list`**：列出每個引擎所有可用的模板
+- **`yamlresume ai generate`**：根據職位與區域語言產生通過驗證的履歷
+- **`yamlresume ai translate`**：在保留 YAMLResume 結構的前提下翻譯履歷
+- **[`@yamlresume/node`](/zh-tw/docs/ecosystem/node)**：在 Node.js 應用程式中
+  重用檔案讀取、驗證、建置、監看與 AI 工作流程
 
 RenderCV 提供：
 

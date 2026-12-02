@@ -1,5 +1,6 @@
 ---
 title: 新語言
+description: 新增履歷語言的分步指南：從註冊地區語言到設定排版規則。
 ---
 
 import { Step, Steps } from "fumadocs-ui/components/steps";
@@ -32,39 +33,39 @@ YAMLResume 設計為從底層支援[多語言](/zh-tw/docs/locale)，允許用�
 **檢查清單：**
 
 - [ ] 將您的語言添加到 `LOCALE_LANGUAGE_OPTIONS`。
-- [ ] [構建並測試新的 CLI](/zh-tw/docs/contributing/cli#yamlresumecli-build)，使用 `pnpm cli dev languages list`，確保您的語言出現在列表中。
+- [ ] [建置並測試新的 CLI](/zh-tw/docs/contributing/cli#在本機執行-cli)，使用 `pnpm cli dev languages list`，確保您的語言出現在列表中。
 
 </Step>
 
 <Step>
-## 添加翻譯
+## 新增翻譯
 
-為 YAMLResume 中使用的所有相關[選項](https://github.com/yamlresume/yamlresume/blob/main/packages/core/src/translations/options.ts)、[標點符號和術語](https://github.com/yamlresume/yamlresume/blob/main/packages/core/src/translations/template.ts)提供翻譯。這確保用戶可以使用準確標籤、選項、術語翻譯和章節名稱生成新語言的履歷。以下是添加挪威語翻譯的參考 [PR](https://github.com/yamlresume/yamlresume/pull/44)。
+為 YAMLResume 中使用的所有相關[選項](https://github.com/yamlresume/yamlresume/blob/main/packages/core/src/translations/options.ts)、[標點符號和術語](https://github.com/yamlresume/yamlresume/blob/main/packages/core/src/translations/template.ts)提供翻譯。這確保使用者可以產生具有準確標籤、選項、術語翻譯和章節名稱的新語言履歷。以下是新增挪威語翻譯的參考 [PR](https://github.com/yamlresume/yamlresume/pull/44)。
 
 **檢查清單：**
 
-- [ ] [為[國家名稱](https://github.com/yamlresume/yamlresume/blob/main/packages/core/src/models/country.ts)添加翻譯
-- [ ] 為 `degrees`、`fluency`、`languages`、`sections` 和 `skills` 添加選項翻譯
-- [ ] 為 `comma`、`colon` 和 `separator` 添加標點符號翻譯
-- [ ] 為 `courses`、`keywords` 和 `score` 添加術語翻譯
+- [ ] 為[國家名稱](https://github.com/yamlresume/yamlresume/blob/main/packages/core/src/models/country.ts)新增翻譯
+- [ ] 為 `degrees`、`fluency`、`languages`、`sections` 和 `skills` 新增選項翻譯
+- [ ] 為 `comma`、`colon` 和 `separator` 新增標點符號翻譯
+- [ ] 為 `courses`、`keywords` 和 `score` 新增術語翻譯
 
 </Step>
 
 <Step>
-## 更新 Babel 配置
+## 更新 Babel 設定
 
 YAMLResume 使用 LaTeX 與 Typst 產生 PDF。為了獲得最佳排版效果，需要為 LaTeX 設定適當的 [babel 套件設定](https://latex3.github.io/babel/)；Typst 會直接沿用上述翻譯，無需額外設定。以下是挪威語的參考[提交](https://github.com/yamlresume/yamlresume/commit/b72a4441ad2542873f449bc35a265e7208eafbe7)。
 
 **檢查清單：**
 
-- [ ] [更新 [latex/base.ts](https://github.com/yamlresume/yamlresume/blob/main/packages/core/src/renderer/latex/base.ts) 中的 `renderBabelConfig()` 函數，為您的語言包含 babel 包。
+- [ ] 更新 [latex/base.ts](https://github.com/yamlresume/yamlresume/blob/main/packages/core/src/renderer/latex/base.ts) 中的 `renderBabelConfig()` 函式，為您的語言加入 babel 套件。
 
 </Step>
 
 <Step>
 ## 使用新語言測試
 
-[構建](/zh-tw/docs/contributing/cli#yamlresumecore-build) `yamlresume/core` 和 `yamlresume/cli` 包，然後：
+[建置](/zh-tw/docs/contributing/cli#安裝與建置) `yamlresume/core` 和 `yamlresume/cli` 套件，然後：
 
 - [ ] 創建新履歷 `pnpm cli dev new my-resume.yml`
 - [ ] 將 `locale.language` 設置為您剛添加的新語言

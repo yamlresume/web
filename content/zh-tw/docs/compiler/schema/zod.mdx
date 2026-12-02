@@ -1,5 +1,6 @@
 ---
 title: Zod Schema
+description: "YAMLResume 驗證背後的 Zod 模式：欄位類型、約束及相應的錯誤訊息。"
 ---
 
 YAMLResume 採用 [zod](https://zod.dev) 在執行時驗證履歷資料。
@@ -45,8 +46,8 @@ YAMLResume 採用 [zod](https://zod.dev) 在執行時驗證履歷資料。
 | ---------- | -------- | -------- | ------------------------------------- |
 | `awarder`  | `string` | ✅       | 2-128 個字元                      |
 | `title`    | `string` | ✅       | 2-128 個字元                      |
-| `date?`    | `string` | ⬜       | 參見[日期模式](#date-schema)       |
-| `summary?` | `string` | ⬜       | 參見[摘要模式](#summary-schema) |
+| `date?`    | `string` | ⬜       | 參見[日期模式](#日期模式)       |
+| `summary?` | `string` | ⬜       | 參見[摘要模式](#摘要模式) |
 
 #### BasicsItemSchema
 
@@ -55,11 +56,11 @@ YAMLResume 採用 [zod](https://zod.dev) 在執行時驗證履歷資料。
 | 屬性        | 類型     | 必需 | 驗證規則                      |
 | ----------- | -------- | -------- | ------------------------------------- |
 | `name`      | `string` | ✅       | 2-128 個字元                      |
-| `email?`    | `string` | ⬜       | 參見[電子郵件模式](#email-schema)     |
+| `email?`    | `string` | ⬜       | 參見[電子郵件模式](#電子郵件模式)     |
 | `headline?` | `string` | ⬜       | 2-128 個字元                      |
-| `phone?`    | `string` | ⬜       | 參見[電話模式](#phone-schema)     |
-| `summary?`  | `string` | ⬜       | 參見[摘要模式](#summary-schema) |
-| `url?`      | `string` | ⬜       | 參見[URL 模式](#url-schema)         |
+| `phone?`    | `string` | ⬜       | 參見[電話模式](#電話模式)     |
+| `summary?`  | `string` | ⬜       | 參見[摘要模式](#摘要模式) |
+| `url?`      | `string` | ⬜       | 參見[URL 模式](#url-模式)         |
 
 #### CertificateItemSchema
 
@@ -69,8 +70,8 @@ YAMLResume 採用 [zod](https://zod.dev) 在執行時驗證履歷資料。
 | -------- | -------- | -------- | ------------------------------- |
 | `issuer` | `string` | ✅       | 2-128 個字元                |
 | `name`   | `string` | ✅       | 2-128 個字元                |
-| `date?`  | `string` | ⬜       | 參見[日期模式](#date-schema) |
-| `url?`   | `string` | ⬜       | 參見[URL 模式](#url-schema)   |
+| `date?`  | `string` | ⬜       | 參見[日期模式](#日期模式) |
+| `url?`   | `string` | ⬜       | 參見[URL 模式](#url-模式)   |
 
 #### EducationItemSchema
 
@@ -79,14 +80,14 @@ YAMLResume 採用 [zod](https://zod.dev) 在執行時驗證履歷資料。
 | 屬性          | 類型                | 必需 | 驗證規則                                  |
 | ------------- | ------------------- | -------- | ------------------------------------------------- |
 | `area`        | `string`            | ✅       | 2-64 個字元                                   |
-| `degree`      | [`Degree`](#degree) | ✅       | 必須來自預定義的[學位選項](#degree) |
+| `degree`      | [`Degree`](#學位) | ✅       | 必須來自預定義的[學位選項](#學位) |
 | `institution` | `string`            | ✅       | 2-128 個字元                                  |
-| `startDate`   | `string`            | ✅       | 參見[日期模式](#date-schema)                   |
+| `startDate`   | `string`            | ✅       | 參見[日期模式](#日期模式)                   |
 | `courses?`    | `string[]`          | ⬜       | 每個專案 2-128 個字元                        |
-| `endDate?`    | `string`            | ⬜       | 參見[日期模式](#date-schema)                   |
-| `summary?`    | `string`            | ⬜       | 參見[摘要模式](#summary-schema)             |
+| `endDate?`    | `string`            | ⬜       | 參見[日期模式](#日期模式)                   |
+| `summary?`    | `string`            | ⬜       | 參見[摘要模式](#摘要模式)             |
 | `score?`      | `string`            | ⬜       | 2-32 個字元                                   |
-| `url?`        | `string`            | ⬜       | 參見[URL 模式](#url-schema)                     |
+| `url?`        | `string`            | ⬜       | 參見[URL 模式](#url-模式)                     |
 
 #### InterestItemSchema
 
@@ -95,7 +96,7 @@ YAMLResume 採用 [zod](https://zod.dev) 在執行時驗證履歷資料。
 | 屬性        | 類型       | 必需 | 驗證規則                        |
 | ----------- | ---------- | -------- | --------------------------------------- |
 | `name`      | `string`   | ✅       | 2-128 個字元                        |
-| `keywords?` | `string[]` | ⬜       | 參見[關鍵詞模式](#keywords-schema) |
+| `keywords?` | `string[]` | ⬜       | 參見[關鍵詞模式](#關鍵詞模式) |
 
 #### LanguageItemSchema
 
@@ -103,8 +104,8 @@ YAMLResume 採用 [zod](https://zod.dev) 在執行時驗證履歷資料。
 
 | 屬性        | 類型                    | 必需 | 驗證規則                                      |
 | ----------- | ----------------------- | -------- | ----------------------------------------------------- |
-| `fluency`   | [`Fluency`](#fluency)   | ✅       | 必須來自預定義的[熟練程度選項](#fluency)   |
-| `language`  | [`Language`](#language) | ✅       | 必須來自預定義的[語言選項](#language) |
+| `fluency`   | [`Fluency`](#熟練程度)   | ✅       | 必須來自預定義的[熟練程度選項](#熟練程度)   |
+| `language`  | [`Language`](#語言) | ✅       | 必須來自預定義的[語言選項](#語言) |
 | `keywords?` | `string[]`              | ⬜       | 每個專案 1-32 個字元                             |
 
 #### LocationItemSchema
@@ -115,7 +116,7 @@ YAMLResume 採用 [zod](https://zod.dev) 在執行時驗證履歷資料。
 | ------------- | --------------------- | -------- | --------------------------------------------------- |
 | `city`        | `string`              | ✅       | 2-128 個字元                                    |
 | `address?`    | `string`              | ⬜       | 2-128 個字元                                    |
-| `country?`    | [`Country`](#country) | ⬜       | 必須來自預定義的[國家選項](#country) |
+| `country?`    | [`Country`](#國家) | ⬜       | 必須來自預定義的[國家選項](#國家) |
 | `postalCode?` | `string`              | ⬜       | 2-128 個字元                                    |
 | `region?`     | `string`              | ⬜       | 2-128 個字元                                    |
 
@@ -125,7 +126,7 @@ YAMLResume 採用 [zod](https://zod.dev) 在執行時驗證履歷資料。
 
 | 屬性       | 類型                  | 必需 | 驗證規則                                    |
 | ---------- | --------------------- | -------- | --------------------------------------------------- |
-| `network`  | [`Network`](#network) | ✅       | 必須來自預定義的[網路選項](#network) |
+| `network`  | [`Network`](#網路) | ✅       | 必須來自預定義的[網路選項](#網路) |
 | `username` | `string`              | ✅       | 2-128 個字元                                    |
 | `url?`     | `string`              | ⬜       | 有效 URL，最多 256 個字元                            |
 
@@ -136,10 +137,10 @@ YAMLResume 採用 [zod](https://zod.dev) 在執行時驗證履歷資料。
 | 屬性           | 類型       | 必需 | 驗證規則                      |
 | -------------- | ---------- | -------- | ------------------------------------- |
 | `name`         | `string`   | ✅       | 2-128 個字元                      |
-| `startDate`    | `string`   | ✅       | 參見[日期模式](#date-schema)       |
-| `summary`      | `string`   | ✅       | 參見[摘要模式](#summary-schema) |
+| `startDate`    | `string`   | ✅       | 參見[日期模式](#日期模式)       |
+| `summary`      | `string`   | ✅       | 參見[摘要模式](#摘要模式) |
 | `description?` | `string`   | ⬜       | 4-128 個字元                      |
-| `endDate?`     | `string`   | ⬜       | 參見[日期模式](#date-schema)       |
+| `endDate?`     | `string`   | ⬜       | 參見[日期模式](#日期模式)       |
 | `keywords?`    | `string[]` | ⬜       | 每個專案 1-32 個字元             |
 | `url?`         | `string`   | ⬜       | 有效 URL，最多 256 個字元              |
 
@@ -151,8 +152,8 @@ YAMLResume 採用 [zod](https://zod.dev) 在執行時驗證履歷資料。
 | -------------- | -------- | -------- | ------------------------------------- |
 | `name`         | `string` | ✅       | 2-128 個字元                      |
 | `publisher`    | `string` | ✅       | 2-128 個字元                      |
-| `releaseDate?` | `string` | ⬜       | 參見[日期模式](#date-schema)       |
-| `summary?`     | `string` | ⬜       | 參見[摘要模式](#summary-schema) |
+| `releaseDate?` | `string` | ⬜       | 參見[日期模式](#日期模式)       |
+| `summary?`     | `string` | ⬜       | 參見[摘要模式](#摘要模式) |
 | `url?`         | `string` | ⬜       | 有效 URL，最多 256 個字元              |
 
 #### ReferenceItemSchema
@@ -162,8 +163,8 @@ YAMLResume 採用 [zod](https://zod.dev) 在執行時驗證履歷資料。
 | 屬性            | 類型     | 必需 | 驗證規則                      |
 | --------------- | -------- | -------- | ------------------------------------- |
 | `name`          | `string` | ✅       | 2-128 個字元                      |
-| `summary`       | `string` | ✅       | 參見[摘要模式](#summary-schema) |
-| `email?`        | `string` | ⬜       | 參見[電子郵件模式](#email-schema)     |
+| `summary`       | `string` | ✅       | 參見[摘要模式](#摘要模式) |
+| `email?`        | `string` | ⬜       | 參見[電子郵件模式](#電子郵件模式)     |
 | `phone?`        | `string` | ⬜       | 有效電話格式                    |
 | `relationship?` | `string` | ⬜       | 2-128 個字元                      |
 
@@ -173,7 +174,7 @@ YAMLResume 採用 [zod](https://zod.dev) 在執行時驗證履歷資料。
 
 | 屬性        | 類型              | 必需 | 驗證規則                                |
 | ----------- | ----------------- | -------- | ----------------------------------------------- |
-| `level`     | [`Level`](#level) | ✅       | 必須來自預定義的[級別選項](#level) |
+| `level`     | [`Level`](#級別) | ✅       | 必須來自預定義的[級別選項](#級別) |
 | `name`      | `string`          | ✅       | 2-128 個字元                                |
 | `keywords?` | `string[]`        | ⬜       | 每個專案 1-32 個字元                       |
 
@@ -185,9 +186,9 @@ YAMLResume 採用 [zod](https://zod.dev) 在執行時驗證履歷資料。
 | -------------- | -------- | -------- | ------------------------------------- |
 | `organization` | `string` | ✅       | 2-128 個字元                      |
 | `position`     | `string` | ✅       | 2-128 個字元                      |
-| `startDate`    | `string` | ✅       | 參見[日期模式](#date-schema)       |
-| `summary`      | `string` | ✅       | 參見[摘要模式](#summary-schema) |
-| `endDate?`     | `string` | ⬜       | 參見[日期模式](#date-schema)       |
+| `startDate`    | `string` | ✅       | 參見[日期模式](#日期模式)       |
+| `summary`      | `string` | ✅       | 參見[摘要模式](#摘要模式) |
+| `endDate?`     | `string` | ⬜       | 參見[日期模式](#日期模式)       |
 | `url?`         | `string` | ⬜       | 有效 URL，最多 256 個字元              |
 
 #### WorkItemSchema
@@ -198,9 +199,9 @@ YAMLResume 採用 [zod](https://zod.dev) 在執行時驗證履歷資料。
 | ----------- | ---------- | -------- | ------------------------------------- |
 | `name`      | `string`   | ✅       | 2-128 個字元                      |
 | `position`  | `string`   | ✅       | 2-128 個字元                      |
-| `startDate` | `string`   | ✅       | 參見[日期模式](#date-schema)       |
-| `summary`   | `string`   | ✅       | 參見[摘要模式](#summary-schema) |
-| `endDate?`  | `string`   | ⬜       | 參見[日期模式](#date-schema)       |
+| `startDate` | `string`   | ✅       | 參見[日期模式](#日期模式)       |
+| `summary`   | `string`   | ✅       | 參見[摘要模式](#摘要模式) |
+| `endDate?`  | `string`   | ⬜       | 參見[日期模式](#日期模式)       |
 | `keywords?` | `string[]` | ⬜       | 每個專案 1-32 個字元             |
 | `url?`      | `string`   | ⬜       | 有效 URL，最多 256 個字元              |
 
@@ -210,7 +211,7 @@ YAMLResume 採用 [zod](https://zod.dev) 在執行時驗證履歷資料。
 
 | 屬性        | 類型                                | 必需 | 驗證規則                                                    |
 | ----------- | ----------------------------------- | -------- | ------------------------------------------------------------------- |
-| `language?` | [`LocaleLanguage`](#localelanguage) | ⬜       | 必須來自預定義的[區域語言選項](#locale-language) |
+| `language?` | [`LocaleLanguage`](#localelanguage) | ⬜       | 必須來自預定義的[區域語言選項](#localelanguage) |
 
 ### LayoutsSchema
 
@@ -228,10 +229,10 @@ YAMLResume 採用 [zod](https://zod.dev) 在執行時驗證履歷資料。
 
 | 屬性      | 類型     | 必需 | 驗證規則                              |
 | --------- | -------- | -------- | --------------------------------------------- |
-| `top?`    | `string` | ⬜       | 參見[頁邊距大小模式](#margin-size-schema) |
-| `bottom?` | `string` | ⬜       | 參見[頁邊距大小模式](#margin-size-schema) |
-| `left?`   | `string` | ⬜       | 參見[頁邊距大小模式](#margin-size-schema) |
-| `right?`  | `string` | ⬜       | 參見[頁邊距大小模式](#margin-size-schema) |
+| `top?`    | `string` | ⬜       | 參見[頁邊距大小模式](#頁邊距大小模式) |
+| `bottom?` | `string` | ⬜       | 參見[頁邊距大小模式](#頁邊距大小模式) |
+| `left?`   | `string` | ⬜       | 參見[頁邊距大小模式](#頁邊距大小模式) |
+| `right?`  | `string` | ⬜       | 參見[頁邊距大小模式](#頁邊距大小模式) |
 
 ##### SectionsSchema
 
@@ -534,7 +535,7 @@ YAMLResume 採用 [zod](https://zod.dev) 在執行時驗證履歷資料。
 - 必須是預定義的國家選項之一
 - 示例：`United States`、`China`、`United Kingdom`、`Germany`
 
-###學位
+### 學位
 
 所有可能學位的聯合類型。
 
@@ -598,15 +599,6 @@ YAMLResume 採用 [zod](https://zod.dev) 在執行時驗證履歷資料。
   - `purple` - `#8054CC`
   - `red` - `#F23333`
 
-### LatexTemplate
-
-所有可能模板選項的聯合類型。
-
-**驗證規則：**
-
-- 必須是以下之一：`jake`、`moderncv-banking`、`moderncv-casual`、`moderncv-classic`
-- 另請參閱：[模板](/zh-tw/docs/layouts/latex/templates)
-
 ### DocxFontSize
 
 所有可能 DOCX 字體大小選項的聯合類型。
@@ -653,6 +645,32 @@ YAMLResume 採用 [zod](https://zod.dev) 在執行時驗證履歷資料。
 - 必須是以下之一：`calm`、`kami`、`vscode`
 - 另請參閱：[模板](/zh-tw/docs/layouts/html/templates)
 
+### LatexTemplate
+
+所有可能 LaTeX 模板選項的聯合類型。
+
+**驗證規則：**
+
+- 必須是以下之一：`jake`、`moderncv-banking`、`moderncv-casual`、`moderncv-classic`
+- 另請參閱：[模板](/zh-tw/docs/layouts/latex/templates)
+
+### PaperSize
+
+所有可能的 LaTeX 紙張大小選項的聯合類型。
+
+**驗證規則：**
+
+- 必須是以下之一：`a4`、`letter`
+
+### LatexFontSize
+
+所有可能 LaTeX 字體大小選項的聯合類型。
+
+**驗證規則：**
+
+- 必須是以下之一：`10pt`、`11pt`、`12pt`
+- `10pt` 是預設字體大小
+
 ### TypstFontSize
 
 所有可能的 Typst 字體大小選項的聯合類型。
@@ -680,16 +698,6 @@ YAMLResume 採用 [zod](https://zod.dev) 在執行時驗證履歷資料。
 - 必須是以下之一：`jake`
 - 另請參閱：[模板](/zh-tw/docs/layouts/typst/templates)
 
-### LocaleLanguage
-
-所有可能區域語言的聯合類型。
-
-**驗證規則：**
-
-- 必須是以下之一：`de`、`en`、`es`、`fr`、`id`、`it`、`ja`、`nl`、`no`、
-  `pt-br`、`zh-hans`、`zh-hant-hk`、`zh-hant-tw`
-- 另請參閱：[多語言](/zh-tw/docs/locale)
-
 ### LatexFontspecNumbers
 
 所有可能 latex fontspec 數字選項的聯合類型。
@@ -698,17 +706,8 @@ YAMLResume 採用 [zod](https://zod.dev) 在執行時驗證履歷資料。
 
 - 必須是以下之一：
   - `Auto` - 允許根據選定的 `LocaleLanguage` 自動確定樣式（預設）
-  - `Lining` - 標準襯線數字（CJK 語言的預設值）
+  - `Lining` - 標準齊線數字（CJK 語言的預設值）
   - `OldStyle` - 不同高度的舊式數字（拉丁語言的預設值）
-
-### LatexFontSize
-
-所有可能字體大小選項的聯合類型。
-
-**驗證規則：**
-
-- 必須是以下之一：`10pt`、`11pt`、`12pt`
-- `10pt` 是預設字體大小
 
 ### LineSpacing
 
@@ -723,10 +722,12 @@ YAMLResume 採用 [zod](https://zod.dev) 在執行時驗證履歷資料。
   - `relaxed` - 行之間更多呼吸空間
   - `loose` - 非常寬鬆的佈局
 
-### PaperSize
+### LocaleLanguage
 
-所有可能的 LaTeX 紙張大小選項的聯合類型。
+所有可能區域語言的聯合類型。
 
 **驗證規則：**
 
-- 必須是以下之一：`a4`、`letter`
+- 必須是以下之一：`de`、`en`、`es`、`fr`、`id`、`it`、`ja`、`nl`、`no`、
+  `pt-br`、`zh-hans`、`zh-hant-hk`、`zh-hant-tw`
+- 另請參閱：[多語言](/zh-tw/docs/locale)

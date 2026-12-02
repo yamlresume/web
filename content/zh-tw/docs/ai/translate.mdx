@@ -1,8 +1,10 @@
 ---
 title: 翻譯
+description: "`yamlresume ai translate` 指令可將現有履歷翻譯成另一種語言，同時保留其結構。"
 ---
 
-`yamlresume ai translate` 指令可將現有履歷從目前的區域語言翻譯成另一種支援的語言，同時保留 YAMLResume 結構。
+`yamlresume ai translate` 指令可將現有履歷從目前的區域語言翻譯成另一種支援的
+語言，同時保留 YAMLResume 結構。
 
 ```console
 $ yamlresume ai translate --help
@@ -20,11 +22,23 @@ Options:
   -b, --base-url <url>  AI provider base URL
   -r, --retry <count>   maximum retries when validation fails (default: 2)
   -h, --help            display help for command
+
+Environment variables:
+
+  Required (one API key for the selected cloud provider):
+    DEEPSEEK_API_KEY          DeepSeek API key
+    OPENAI_API_KEY            OpenAI API key
+    MOONSHOT_API_KEY          Kimi (Moonshot AI) API key
+
+  Optional:
+    OLLAMA_HOST               Ollama host for local models
+    YAMLRESUME_AI_MODEL       model override (overridden by --model)
+    YAMLRESUME_AI_BASE_URL    API base URL override (overridden by --base-url)
 ```
 
 ## 範例
 
-設定服務提供者的 API 金鑰，然後將履歷翻譯成簡體中文：
+設定供應商的 API 金鑰，然後將履歷翻譯成簡體中文：
 
 ```console
 $ export OPENAI_API_KEY=sk-...
@@ -34,15 +48,34 @@ $ yamlresume ai translate \
     resume.zh-hans.yml
 ```
 
-來源語言會從輸入履歷的 `locale.language` 欄位讀取。指令會將此欄位更新為目標語言，並將翻譯結果寫入輸出路徑。指令不會覆寫現有的輸出檔案。
+來源語言會從輸入履歷的 `locale.language` 欄位讀取。指令會將此欄位更新為目標
+語言，並將翻譯結果寫入輸出路徑。指令不會覆寫現有的輸出檔案。
 
-來源語言與目標語言必須是[支援的區域語言](/zh-tw/docs/locale)：`de`、`en`、`es`、`fr`、`id`、`it`、`ja`、`nl`、`no`、`pt-br`、`zh-hans`、`zh-hant-hk` 或 `zh-hant-tw`。
+來源語言和目標語言必須是[支援的區域語言](/zh-tw/docs/locale)：`de`、`en`、
+`es`、`fr`、`id`、`it`、`ja`、`nl`、`no`、`pt-br`、`zh-hans`、`zh-hant-hk`
+或 `zh-hant-tw`。
 
-你可以透過 `--model` 和 `--base-url` 指定模型與基礎 URL，也可以使用 `YAMLRESUME_AI_MODEL` 和 `YAMLRESUME_AI_BASE_URL` 環境變數。支援的服務提供者及其環境變數請參閱 [Generate](./generate)。
+透過 CLI 標誌覆蓋模型和基礎 URL：
+
+```console
+$ yamlresume ai translate \
+    --to fr \
+    --model gpt-5 \
+    --base-url https://custom.openai.endpoint/v1 \
+    resume.en.yml \
+    resume.fr.yml
+```
+
+你也可以使用 `YAMLRESUME_AI_MODEL` 和 `YAMLRESUME_AI_BASE_URL` 環境變數。
+可用的供應商及其預設模型請參閱[產生：支援的提供者](./generate#支援的提供者)。
 
 ### `--retry`
 
-每次嘗試後，翻譯結果都會根據 [YAMLResume schema](/zh-tw/docs/compiler/schema) 進行驗證。若驗證失敗，錯誤會回傳給模型並重新翻譯。預設最多重試 2 次。
+每次嘗試後，翻譯結果都會根據 [YAMLResume
+Schema](/zh-tw/docs/compiler/schema) 進行驗證。如果驗證失敗，錯誤會回饋給
+模型並重新翻譯。預設最多重試 2 次。
+
+使用 `-r, --retry` 並傳入非負整數即可修改重試上限：
 
 ```console
 $ yamlresume ai translate \
@@ -52,23 +85,26 @@ $ yamlresume ai translate \
     resume.ja.yml
 ```
 
-使用 `--retry 0` 可停用重試，在第一次驗證失敗時直接結束。
+使用 `--retry 0` 可在首次驗證失敗時直接結束，不再重試。
 
 ## 翻譯範圍
 
 此指令會翻譯自然語言內容，同時保留來源文件的結構。具體包括：
 
-- 保留 YAML 鍵、清單與章節順序、註解及 `layouts` 區塊。
+- 保留 YAML 鍵、清單順序、章節順序、註解以及 `layouts` 區塊。
 - 將 `locale.language` 更新為目標語言。
-- 不修改 URL、電子郵件、電話號碼、日期及地址欄位。
-- 學位、語言熟練度、語言、技能等級、社群網路及國家等 schema 列舉值維持英文，以確保驗證通過。
+- 不修改 URL、電子郵件、電話號碼、日期和位置欄位。
+- 學位、語言熟練度、語言、技能等級、社群網路和國家等 Schema 列舉值保持
+  英文，以確保驗證通過。
+- 將多段摘要保留為 YAML 字面量區塊純量。
 - 不新增或刪除章節、項目或欄位。
 
-結果會在寫入磁碟前進行解析與驗證。
+結果會在寫入磁碟前進行解析和驗證。
 
-## 程式 API
+## 程式化 API
 
-[`@yamlresume/ai`](https://www.npmjs.com/package/@yamlresume/ai) 套件也提供底層翻譯 API：
+[`@yamlresume/ai`](https://www.npmjs.com/package/@yamlresume/ai) 套件也提供
+底層翻譯 API：
 
 ```ts
 import { translateResume } from "@yamlresume/ai";
@@ -81,3 +117,7 @@ const yaml = await translateResume(sourceYaml, "en", "zh-hans", {
   model,
 });
 ```
+
+在 Node.js 中處理檔案時，[`@yamlresume/node`](/zh-tw/docs/ecosystem/node)
+提供 `translateResumeFile`，它會從 `locale.language` 讀取來源語言，並將通過
+驗證的譯文寫入新檔案。
