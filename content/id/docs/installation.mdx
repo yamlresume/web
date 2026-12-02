@@ -8,13 +8,13 @@ import { Tab, Tabs } from "fumadocs-ui/components/tabs";
 YAMLResume didistribusikan sebagai CLI Node.js dan sekumpulan paket yang dapat
 digunakan kembali. Untuk output sumber DOCX, HTML, Markdown, LaTeX, dan Typst,
 Anda hanya membutuhkan Node.js dan CLI `yamlresume`. Output PDF juga
-membutuhkan [mesin typesetting](#typesetting-engine) yang sesuai, dan
+membutuhkan [mesin typesetting](#mesin-typesetting) yang sesuai, dan
 menginstal font yang direkomendasikan akan menyempurnakan tipografi akhir.
 
 Singkatnya, instalasi CLI lokal membutuhkan:
 
 - Node.js 22 atau yang lebih baru
-- [paket yamlresume](https://www.npmjs.com/package/yamlresume)
+- [paket CLI `yamlresume`](https://www.npmjs.com/package/yamlresume)
 - [opsional] XeTeX atau Tectonic untuk output LaTeX/PDF
 - [opsional] Typst 0.13.0 atau yang lebih baru untuk output Typst/PDF
 - [opsional] font yang direkomendasikan untuk output PDF yang optimal
@@ -26,11 +26,11 @@ terinstal, gunakan image Docker resmi di bawah ini.
 
 Jika Anda pengguna docker, Anda beruntung, kami memiliki [image docker](https://hub.docker.com/r/yamlresume/yamlresume) untuk Anda. Image ini memiliki semuanya sudah dikemas, termasuk:
 
-- [Node.js](/docs/installation#nodejs)
-- [yamlresume CLI](/docs/installation#yamlresume)
-- [XeTeX](/docs/installation#xetex)
+- [Node.js](/id/docs/installation#nodejs)
+- [yamlresume CLI](/id/docs/installation#yamlresume-cli)
+- [XeTeX](/id/docs/installation#xetex)
 - [Typst](/id/docs/installation#typst)
-- [beberapa font yang direkomendasikan](/docs/installation#font)
+- [beberapa font yang direkomendasikan](/id/docs/installation#font)
 
 Anda dapat membuat resume baru secara instan dengan perintah berikut:
 
@@ -44,7 +44,7 @@ Perintah ini akan membuat resume baru bernama `my-resume.yml` di direktori Anda 
 1. `docker run ... yamlresume/yamlresume` - menjalankan container baru dari image `yamlresume/yamlresume`, jika image ini tidak ada di mesin lokal Anda, itu akan menariknya dari [Docker Hub](https://hub.docker.com/r/yamlresume/yamlresume).
 2. `--rm` - secara otomatis menghapus container saat keluar
 3. `-v $(pwd):/home/yamlresume` - mount direktori saat ini (`$(pwd)`) ke container di `/home/yamlresume`, memungkinkan container mengakses file lokal
-4. `new my-resume.yml` - menjalankan sub-command [new](/docs/cli#new) dari yamlresume CLI untuk membuat resume baru dengan nama file `my-resume.yml`
+4. `new my-resume.yml` - menjalankan sub-command [new](/id/docs/cli#new) dari yamlresume CLI untuk membuat resume baru dengan nama file `my-resume.yml`
 
 </Callout>
 
@@ -212,13 +212,14 @@ Options:
   -h, --help                     display help for command
 
 Commands:
-  ai                             AI-powered resume generation
+  ai                             AI-powered resume commands
   build [options] <resume-path>  build a resume to Docx, HTML, Markdown,
                                  LaTeX/PDF or Typst/PDF
   dev [options] <resume-path>    build a resume on file changes (watch mode)
   doctor                         check environment for YAMLResume dependencies
   languages                      i18n and l10n support
-  new [filename]                 create a new resume
+  new [options] [filename]       create a new resume
+  samples                        manage sample resumes
   templates                      manage resume templates
   validate <resume-path>         validate a resume against the YAMLResume schema
   help [command]                 display help for command
@@ -243,6 +244,24 @@ bun exec yamlresume help
 ```
 
 </Tabs>
+
+### Node.js Library
+
+Jika Anda mengintegrasikan YAMLResume ke dalam aplikasi Node.js daripada
+menggunakan baris perintah, instal paket runtime secara lokal:
+
+```console
+$ npm install @yamlresume/node
+```
+
+`@yamlresume/node` menyediakan API berorientasi file untuk membaca, memvalidasi,
+membangun, memantau, menghasilkan, dan menerjemahkan resume. Paket ini
+menggunakan implementasi runtime yang sama dengan CLI. Lihat
+[panduan ekosistem `@yamlresume/node`](/id/docs/ecosystem/node) untuk
+penyiapan, contoh, dan tautan ke referensi API lengkap.
+
+Untuk API AI tingkat model yang beroperasi pada string daripada file, instal
+[`@yamlresume/ai`](https://www.npmjs.com/package/@yamlresume/ai).
 
 ### Mesin Typesetting
 
@@ -384,7 +403,7 @@ Compiled with FreeType2 version 2.11.1; using 2.11.1
 Compiled with Graphite2 version 1.3.14; using 1.3.14
 Compiled with HarfBuzz version 3.4.0; using 3.4.0
 Compiled with libpng version 1.6.37; using 1.6.37
-pplib version v2.05 less toxic i hope
+Compiled with pplib version v2.05 less toxic i hope
 Using Mac OS X Core Text and Cocoa frameworks
 ```
 
@@ -396,13 +415,14 @@ Distribusi TeX Live lengkap biasanya membutuhkan ruang disk beberapa GB, sementa
 
 Tectonic menyediakan [panduan instalasi resmi](https://tectonic-typesetting.github.io/en-US/install.html), tetapi ini akan menempatkan tectonic di direktori tempat Anda menjalankan perintah instalasi, `yamlresume` membutuhkan perintah `tectonic` global di `$PATH` Anda, jadi Anda perlu mencari tahu itu dengan beberapa hacks shell sendiri.
 
-Jika Anda pengguna macOS, Anda ber karena Homebrew menyediakan paket prebuilt:
+Jika Anda pengguna macOS, Anda beruntung karena Homebrew menyediakan paket
+prebuilt:
 
 ```sh
 brew install tectonic
 ```
 
-Berdasarkan pengalaman saya, tectonic masih memiliki beberapa masalah kompatibilitas minor dengan XeTeX resmi, jadi jika Anda tidak介意 dengan waktu unduh lama dari distribusi TeX Live lengkap, XeTeX masih menjadi pilihan yang direkomendasikan di sini.
+Berdasarkan pengalaman saya, tectonic masih memiliki beberapa masalah kompatibilitas minor dengan XeTeX resmi, jadi jika Anda tidak keberatan dengan waktu unduh yang lama dari distribusi TeX Live lengkap, XeTeX masih menjadi pilihan yang direkomendasikan di sini.
 
 ### Font
 

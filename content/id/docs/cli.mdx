@@ -3,10 +3,10 @@ title: CLI
 description: "Referensi seluruh subperintah yamlresume: new, build, validate, templates list, languages list, samples list, dan lainnya."
 ---
 
-YAMLResume menyediakan alat CLI untuk membantu Anda mengelola resume. Anda dapat mengikuti [panduan instalasi](/docs/installation) untuk menginstalnya.
+YAMLResume menyediakan alat CLI untuk membantu Anda mengelola resume. Anda dapat mengikuti [panduan instalasi](/id/docs/installation) untuk menginstalnya.
 
 <Callout title="YAMLResume CLI di docker">
-Perhatikan bahwa kami memiliki [image docker](/docs/installation#docker-users) untuk Anda, yang memiliki `yamlresume` CLI terinstal dengan semua dependensi yang diperlukan.
+Perhatikan bahwa kami memiliki [image docker](/id/docs/installation#pengguna-docker) untuk Anda, yang memiliki `yamlresume` CLI terinstal dengan semua dependensi yang diperlukan.
 
 Untuk setiap sub-command dalam panduan ini, Anda dapat menjalankannya di docker dengan menambahkan sub-command setelah `yamlresume/yamlresume`.
 
@@ -46,7 +46,7 @@ Options:
   -h, --help                     display help for command
 
 Commands:
-  ai                             AI-powered resume generation
+  ai                             AI-powered resume commands
   build [options] <resume-path>  build a resume to Docx, HTML, Markdown,
                                  LaTeX/PDF or Typst/PDF
   dev [options] <resume-path>    build a resume on file changes (watch mode)
@@ -65,6 +65,30 @@ Tampilkan versi YAMLResume CLI:
 $ yamlresume -V
 0.18.0
 ```
+
+## AI
+
+Hasilkan resume baru atau terjemahkan resume yang sudah ada dengan LLM:
+
+```console
+$ yamlresume ai --help
+Usage: yamlresume ai [options] [command]
+
+AI-powered resume commands
+
+Options:
+  -h, --help                            display help for command
+
+Commands:
+  generate [options] <filename>         generate a new resume with AI
+  translate [options] <input> <output>  translate a resume from one locale
+                                        language to another with AI
+  help [command]                        display help for command
+```
+
+Lihat [Ikhtisar AI](/id/docs/ai), [panduan generasi](/id/docs/ai/generate), dan
+[panduan terjemahan](/id/docs/ai/translate) untuk penyiapan penyedia dan opsi
+perintah.
 
 ## New
 
@@ -267,7 +291,10 @@ $ yamlresume build --timeout 60 my-resume.yml
 
 ## Dev
 
-Build resume dari YAML ke PDF saat file berubah. Ini menerima opsi yang sama dengan [`build`](#build) namun akan secara otomatis membangun ulang resume saat file YAML diubah (alias, watch mode). Ini akan sangat nyaman bagi Anda untuk mempratinjau perubahan resume Anda secara real time.
+Pantau resume YAML dan bangun ulang semua tata letak yang dikonfigurasi setiap
+kali file berubah. Ini sangat nyaman untuk mempratinjau pengeditan secara real
+time. `dev` mendukung opsi PDF, validasi, dan direktori output dari
+[`build`](#build).
 
 ```console
 $ yamlresume dev --help
@@ -276,17 +303,18 @@ Usage: yamlresume dev [options] <resume-path>
 build a resume on file changes (watch mode)
 
 Arguments:
-  resume-path    the resume file path
+  resume-path         the resume file path
 
 Options:
-  --no-pdf       only generate TeX file without PDF
-  --no-validate  skip resume schema validation
-  -h, --help     display help for command
+  --no-pdf            only generate TeX file without PDF
+  --no-validate       skip resume schema validation
+  -o, --output <dir>  output directory for generated files
+  -h, --help          display help for command
 ```
 
 ## Validate
 
-Validasi resume terhadap [schema](/docs/compiler/schema) YAMLResume.
+Validasi resume terhadap [schema](/id/docs/compiler/schema) YAMLResume.
 
 ```console
 $ yamlresume validate --help
@@ -410,7 +438,7 @@ Ini sangat membantu saat menyiapkan YAMLResume di mesin baru atau memecahkan mas
 
 ## Languages
 
-Daftar semua bahasa yang tersedia. Kode bahasa mengikuti spec dalam [spesifikasi ISO 639](https://www.iso.org/iso-639-language-code). Anda dapat menentukan kode bahasa di `locale.language` untuk mengubah bahasa resume Anda. Mengubah bahasa resume Anda akan secara otomatis menerjemahkan semua istilah tetap. Anda dapat melihat lebih detail di bagian [content -> multi languages](/docs/locale) kami.
+Daftar semua bahasa yang tersedia. Kode bahasa mengikuti spec dalam [spesifikasi ISO 639](https://www.iso.org/iso-639-language-code). Anda dapat menentukan kode bahasa di `locale.language` untuk mengubah bahasa resume Anda. Mengubah bahasa resume Anda akan secara otomatis menerjemahkan semua istilah tetap. Anda dapat melihat lebih detail di bagian [content -> multi languages](/id/docs/locale) kami.
 
 ```console
 $ yamlresume languages list

@@ -13,34 +13,40 @@ diharapkan.
 Anda dapat menjalankan tes unit menggunakan perintah berikut:
 
 ```bash
-# jalankan tes untuk paket yamlresume/cli
+# run tests for selected packages
 pnpm cli test
-
-# jalankan tes untuk paket yamlresume/core
 pnpm core test
+pnpm node test
+pnpm playground test
 
-# jalankan tes untuk semua paket
+# run tests for all packages
 pnpm test
 ```
+
+Shortcut root yang sama juga tersedia untuk `ai`, `samples`,
+`create-yamlresume`, dan `json2yamlresume`. Anda juga dapat menargetkan paket
+mana pun secara langsung dengan pnpm, misalnya `pnpm --filter @yamlresume/node
+test`.
 
 Jika Anda bekerja pada fitur baru, Anda dapat menjalankan tes pada perubahan
 file:
 
 ```bash
-# pantau dan tes untuk perubahan di paket yamlresume/cli
+# watch and test for changes in yamlresume/cli package
 pnpm cli test:watch
 
-# pantau dan tes untuk perubahan di paket yamlresume/core
+# watch and test for changes in yamlresume/core package
 pnpm core test:watch
 
-# pantau dan tes untuk perubahan di semua paket
+# watch and test for changes in all packages
 pnpm test:watch
 ```
 
 <Callout>
-  Jangan lupa untuk [membangun](./contributing/cli#yamlresumecore-build)
-  paket `yamlresume/core` jika Anda sedang bekerja pada fitur CLI yang bergantung
-  pada paket `yamlresume/core`.
+  CLI adalah lapisan tipis di atas `@yamlresume/node`, yang pada gilirannya
+  menggunakan `@yamlresume/core`, `@yamlresume/samples`, dan `@yamlresume/ai`.
+  Jika Anda mengubah salah satu dependensi tersebut, build terlebih dahulu
+  sebelum menjalankan CLI, atau jalankan `pnpm build:watch` dari root repository.
 </Callout>
 
 ## Cakupan Tes
@@ -51,12 +57,12 @@ kualitas kode tinggi dan mencegah regresi. Anda dapat memeriksa laporan cakupan
 tes dengan menjalankan:
 
 ```bash
-# periksa cakupan tes untuk paket yamlresume/cli
+# check test coverage for yamlresume/cli package
 pnpm cli test:cov
 
-# periksa cakupan tes untuk paket yamlresume/core
+# check test coverage for yamlresume/core package
 pnpm core test:cov
 
-# periksa cakupan tes untuk semua paket
+# check test coverage for all packages
 pnpm test:cov
 ```

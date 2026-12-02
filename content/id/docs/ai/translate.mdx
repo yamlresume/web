@@ -23,6 +23,18 @@ Options:
   -b, --base-url <url>  AI provider base URL
   -r, --retry <count>   maximum retries when validation fails (default: 2)
   -h, --help            display help for command
+
+Environment variables:
+
+  Required (one API key for the selected cloud provider):
+    DEEPSEEK_API_KEY          DeepSeek API key
+    OPENAI_API_KEY            OpenAI API key
+    MOONSHOT_API_KEY          Kimi (Moonshot AI) API key
+
+  Optional:
+    OLLAMA_HOST               Ollama host for local models
+    YAMLRESUME_AI_MODEL       model override (overridden by --model)
+    YAMLRESUME_AI_BASE_URL    API base URL override (overridden by --base-url)
 ```
 
 ## Contoh
@@ -45,9 +57,21 @@ Bahasa sumber dan tujuan harus berupa [bahasa lokal yang
 didukung](/id/docs/locale): `de`, `en`, `es`, `fr`, `id`, `it`, `ja`, `nl`, `no`,
 `pt-br`, `zh-hans`, `zh-hant-hk`, atau `zh-hant-tw`.
 
-Model dan URL dasar dapat dipilih dengan `--model` dan `--base-url`, atau
-melalui `YAMLRESUME_AI_MODEL` dan `YAMLRESUME_AI_BASE_URL`. Lihat
-[Generate](./generate) untuk penyedia yang didukung dan variabel lingkungannya.
+Model dan URL dasar dapat diganti dengan flag CLI:
+
+```console
+$ yamlresume ai translate \
+    --to fr \
+    --model gpt-5 \
+    --base-url https://custom.openai.endpoint/v1 \
+    resume.en.yml \
+    resume.fr.yml
+```
+
+Anda juga dapat menggunakan variabel lingkungan `YAMLRESUME_AI_MODEL` dan
+`YAMLRESUME_AI_BASE_URL`. Lihat [Generate: Penyedia yang
+Didukung](./generate#penyedia-yang-didukung) untuk penyedia yang tersedia
+beserta model bawaannya.
 
 ### `--retry`
 
@@ -78,6 +102,7 @@ dokumen sumber. Perintah ini:
 - Tidak mengubah URL, alamat email, nomor telepon, tanggal, dan kolom lokasi.
 - Mempertahankan nilai enum skema dalam bahasa Inggris, seperti gelar,
   kefasihan, bahasa, tingkat keahlian, jaringan profil, dan negara.
+- Mempertahankan ringkasan multi-paragraf sebagai literal block scalar YAML.
 - Tidak menambah atau menghapus bagian, item, maupun kolom.
 
 Hasil diparsing dan divalidasi sebelum ditulis ke disk.
@@ -98,3 +123,8 @@ const yaml = await translateResume(sourceYaml, "en", "zh-hans", {
   model,
 });
 ```
+
+Saat bekerja dengan berkas di Node.js, [`@yamlresume/node`](/id/docs/ecosystem/node)
+menyediakan `translateResumeFile`, yang membaca bahasa sumber dari
+`locale.language` dan menulis hasil terjemahan yang telah divalidasi ke berkas
+baru.
