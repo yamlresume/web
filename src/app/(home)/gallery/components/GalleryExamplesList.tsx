@@ -15,7 +15,6 @@ import { GalleryExampleCard } from './GalleryExampleCard'
 import { GalleryFilterBar } from './GalleryFilterBar'
 import { GalleryIndexBreadcrumb } from './GalleryIndexBreadcrumb'
 import { GalleryPagination } from './GalleryPagination'
-import { GallerySection } from './GallerySection'
 import {
   GalleryBreadcrumbJsonLd,
   GalleryItemListJsonLd,
@@ -148,7 +147,7 @@ export function GalleryExamplesList({
           onClear={clearFilters}
         />
 
-        <GallerySection title={copy.title} description={copy.description}>
+        <div className="fd-container px-6 py-12">
           {filteredExamples.length === 0 ? (
             <GalleryEmptyState onClear={clearFilters} />
           ) : (
@@ -177,7 +176,7 @@ export function GalleryExamplesList({
               />
             </>
           )}
-        </GallerySection>
+        </div>
       </main>
     </>
   )

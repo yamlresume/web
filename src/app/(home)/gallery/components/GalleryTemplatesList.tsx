@@ -3,7 +3,6 @@ import { getGalleryMessages, getLocalizedUrl, type Language } from '@/i18n'
 import { getTemplateGalleryPath, getTemplateRouteId } from '@/lib/galleryRoutes'
 import { getTemplateShowcases } from '@/lib/templates'
 import { GalleryIndexBreadcrumb } from './GalleryIndexBreadcrumb'
-import { GallerySection } from './GallerySection'
 import {
   GalleryBreadcrumbJsonLd,
   GalleryItemListJsonLd,
@@ -47,7 +46,7 @@ export function GalleryTemplatesList({ language }: GalleryTemplatesListProps) {
             </p>
           </div>
         </header>
-        <GallerySection title={copy.title}>
+        <div className="fd-container px-6 py-12">
           <div
             className={clsx([
               'grid grid-cols-1 gap-6',
@@ -68,7 +67,7 @@ export function GalleryTemplatesList({ language }: GalleryTemplatesListProps) {
               />
             ))}
           </div>
-        </GallerySection>
+        </div>
       </main>
     </>
   )

@@ -9,7 +9,10 @@ describe('GalleryExamplesList', () => {
   it('renders the examples heading and resume cards', () => {
     render(<GalleryExamplesList items={getGalleryItems()} language="en" />)
 
-    expect(screen.getAllByRole('heading', { name: 'Examples' })).toHaveLength(2)
+    expect(screen.getAllByRole('heading', { name: 'Examples' })).toHaveLength(1)
+    expect(
+      screen.getByRole('heading', { name: 'Examples', level: 1 })
+    ).toBeInTheDocument()
     const exampleCount = new Set(getGalleryItems().map((item) => item.id)).size
     expect(
       screen.getByText(new RegExp(`^${exampleCount} resumes$`))

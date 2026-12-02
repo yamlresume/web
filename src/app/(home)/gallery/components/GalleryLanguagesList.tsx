@@ -4,7 +4,6 @@ import { getLanguageGalleryPath } from '@/lib/galleryRoutes'
 import { getLanguageShowcases } from '@/lib/templates'
 import { GalleryIndexBreadcrumb } from './GalleryIndexBreadcrumb'
 import { GalleryLanguageCard } from './GalleryLanguageCard'
-import { GallerySection } from './GallerySection'
 import {
   GalleryBreadcrumbJsonLd,
   GalleryItemListJsonLd,
@@ -44,7 +43,7 @@ export function GalleryLanguagesList({ language }: GalleryLanguagesListProps) {
             </p>
           </div>
         </header>
-        <GallerySection title={copy.title}>
+        <div className="fd-container px-6 py-12">
           <div
             className={clsx([
               'grid grid-cols-1 gap-6',
@@ -62,7 +61,7 @@ export function GalleryLanguagesList({ language }: GalleryLanguagesListProps) {
               />
             ))}
           </div>
-        </GallerySection>
+        </div>
       </main>
     </>
   )
