@@ -5,7 +5,7 @@ description: "ギャラリーを支えるサンプル履歴書コレクション
 
 [`@yamlresume/samples`](https://www.npmjs.com/package/@yamlresume/samples) は、YAMLResume のサンプル履歴書機能を支えるパッケージです。ソフトウェアエンジニア、AI エンジニア、データアナリスト、看護師、UX デザイナーなど、一般的な職種向けの 20 個のサンプル履歴書カタログを提供し、それぞれが 13 のロケール言語に翻訳されています。
 
-このパッケージは、[`yamlresume new --sample`](/ja/docs/cli#new) コマンドや [`yamlresume samples list`](/ja/docs/cli#samples) サブコマンドでも使用されています。
+このパッケージは、[`yamlresume new --sample`](/ja/docs/cli#new) コマンドや [`yamlresume samples list`](/ja/docs/cli#サンプル履歴書) サブコマンドでも使用されています。
 
 ## 使用方法
 
@@ -70,14 +70,20 @@ const yaml = getSampleResume('software-engineer', 'en', {
 
 ## クエリ API
 
-| Function | Description |
+| 関数 | 説明 |
 | --- | --- |
-| `listSampleResumes()` | List all available sample resumes |
-| `listSampleResumesByLanguage(language)` | List sample resumes supporting a locale language |
-| `listSampleResumesByCategory(category)` | List sample resumes in a category (case-insensitive) |
-| `listSampleResumesByTag(tag)` | List sample resumes having a tag (case-insensitive) |
-| `listSampleResumeCategories()` | List all unique categories, sorted |
-| `listSampleResumeTags()` | List all unique tags, sorted |
-| `getSampleResume(id, language, options?)` | Get the raw YAML string of a sample resume |
+| `listSampleResumes()` | 利用可能なすべてのサンプル履歴書を一覧表示 |
+| `listSampleResumesByLanguage(language)` | 指定したロケール言語に対応するサンプル履歴書を一覧表示 |
+| `listSampleResumesByCategory(category)` | 指定したカテゴリのサンプル履歴書を一覧表示（大文字小文字を区別しない） |
+| `listSampleResumesByTag(tag)` | 指定したタグを持つサンプル履歴書を一覧表示（大文字小文字を区別しない） |
+| `listSampleResumeCategories()` | 一意のカテゴリをすべて一覧表示（ソート済み） |
+| `listSampleResumeTags()` | 一意のタグをすべて一覧表示（ソート済み） |
+| `getSampleResume(id, language, options?)` | サンプル履歴書の生の YAML 文字列を取得（レイアウトとコメントをオプションで含めることが可能） |
+
+`getSampleResume` は、型 `{ withLayouts?: boolean; withComments?: boolean }`
+のオプションの 3 番目の `options` 引数を受け付けます（どちらもデフォルトは
+`false`）。`withLayouts: true` を設定するとデフォルトのレイアウトブロックが
+追加され、`withComments: true` を設定するとエディター向けの YAML コメントが
+出力に挿入されます。
 
 `getSampleResume` は、サンプル ID が存在しない場合や、サンプルに対して要求された言語が利用できない場合にエラーをスローします。

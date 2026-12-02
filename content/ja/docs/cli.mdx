@@ -6,7 +6,7 @@ description: "yamlresume の全サブコマンドのリファレンス：new、b
 YAMLResume は履歴書の管理を支援する CLI ツールを提供します。[インストールガイド](/ja/docs/installation) に従ってインストールできます。
 
 <Callout title="Docker での YAMLResume CLI">
-[docker イメージ](/ja/docs/installation#docker-users) をご用意しており、`yamlresume` CLI およびすべての必要な依存関係がインストールされていることに注意してください。
+[docker イメージ](/ja/docs/installation#docker-ユーザー) をご用意しており、`yamlresume` CLI およびすべての必要な依存関係がインストールされていることに注意してください。
 
 このガイドの各サブコマンドについて、`yamlresume/yamlresume` の後にサブコマンドを追加することで docker で実行できます。
 
@@ -46,7 +46,7 @@ Options:
   -h, --help                     display help for command
 
 Commands:
-  ai                             AI-powered resume generation
+  ai                             AI-powered resume commands
   build [options] <resume-path>  build a resume to Docx, HTML, Markdown,
                                  LaTeX/PDF or Typst/PDF
   dev [options] <resume-path>    build a resume on file changes (watch mode)
@@ -65,6 +65,29 @@ YAMLResume CLI のバージョンを表示：
 $ yamlresume -V
 0.18.0
 ```
+
+## AI
+
+LLM を使って新しい履歴書を生成したり、既存の履歴書を翻訳したりします：
+
+```console
+$ yamlresume ai --help
+Usage: yamlresume ai [options] [command]
+
+AI-powered resume commands
+
+Options:
+  -h, --help                            display help for command
+
+Commands:
+  generate [options] <filename>         generate a new resume with AI
+  translate [options] <input> <output>  translate a resume from one locale
+                                        language to another with AI
+  help [command]                        display help for command
+```
+
+プロバイダーの設定やコマンドオプションについては、[AI 概要](/ja/docs/ai)、
+[生成ガイド](/ja/docs/ai/generate)、[翻訳ガイド](/ja/docs/ai/translate)を参照してください。
 
 ## New
 
@@ -92,7 +115,7 @@ v0.15.0 以降、`yamlresume new` は厳選されたサンプル履歴書から�
 
 ### `--sample`
 
-特定のサンプル履歴書から始めたい場合は、`--sample` オプションを使用します。[`yamlresume samples list`](#samples) を実行すると、利用可能なすべてのサンプルを確認できます：
+特定のサンプル履歴書から始めたい場合は、`--sample` オプションを使用します。[`yamlresume samples list`](#サンプル履歴書) を実行すると、利用可能なすべてのサンプルを確認できます：
 
 ```console
 $ yamlresume new ux-designer.yml --sample ux-designer
@@ -257,12 +280,13 @@ Usage: yamlresume dev [options] <resume-path>
 build a resume on file changes (watch mode)
 
 Arguments:
-  resume-path    the resume file path
+  resume-path         the resume file path
 
 Options:
-  --no-pdf       only generate TeX file without PDF
-  --no-validate  skip resume schema validation
-  -h, --help     display help for command
+  --no-pdf            only generate TeX file without PDF
+  --no-validate       skip resume schema validation
+  -o, --output <dir>  output directory for generated files
+  -h, --help          display help for command
 ```
 
 ## Validate

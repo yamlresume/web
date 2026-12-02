@@ -5,7 +5,7 @@ description: "同梱の TeX ツールチェーンを含む、YAMLResume Docker �
 
 [CLI パッケージ](https://www.npmjs.com/package/yamlresume)に加えて、YAMLResume はクイックスタートを容易にするための[docker イメージ](https://hub.docker.com/r/yamlresume/yamlresume)も提供しています。
 
-[ドキュメント](/zh-cn/docs/installation#docker-users)で説明されているように、以下のコマンドを使用して yamlresume docker コンテナを実行できます：
+[ドキュメント](/ja/docs/installation#docker-ユーザー)で説明されているように、以下のコマンドを使用して yamlresume docker コンテナを実行できます：
 
 ```bash
 docker run --rm -v $(pwd):/app -w /app yamlresume/yamlresume <command>
@@ -19,7 +19,7 @@ YAMLResume の Docker イメージは2つの段階で定義・生成されます
 
 ### Dockerfile.base
 
-[Dockerfile.base](https://github.com/yamlresume/yamlresume/blob/main/Dockerfile.base) には、YAMLResume を実行するための基本環境が含まれており、[TeX Live](https://www.tug.org/texlive/) からの [XeTeX](/ja/docs/installation#xetex) や [Google Noto フォント](/zh-cn/docs/installation#google-noto) など、すべての必要な依存関係が含まれています。
+[Dockerfile.base](https://github.com/yamlresume/yamlresume/blob/main/Dockerfile.base) には、YAMLResume を実行するための基本環境が含まれており、[TeX Live](https://www.tug.org/texlive/) からの [XeTeX](/ja/docs/installation#xetex) や [Google Noto フォント](/ja/docs/installation#google-noto) など、すべての必要な依存関係が含まれています。
 
 これは基本イメージで、主に GitHub Actions でのビルドプロセスを加速するために使用されます。apt 経由で TeX Live 全体をインストールする（約[30分](https://github.com/yamlresume/yamlresume/actions/runs/15438395862)かかる）代わりに、[TinyTeX](https://yihui.org/tinytex/) をインストールし、`tlmgr` で組み込みテンプレートが実際に必要とする 37 個の LaTeX パッケージだけをインストールします。その後、XeTeX が読まないもの——未使用のエンジン、pTeX 時代の CJK フォントツリー、ビルド時専用のツール——をすべて削除します。また、テンプレートが参照する Noto CJK SC の 4 ウェイトのみを同梱し、完全な `fonts-noto-cjk` パッケージは含めません。これらの変更により、基本イメージは 894 MB から 807 MB に削減されました。詳細は [Docker イメージの軽量化に関するブログ記事](/ja/blog/slim-docker-image)をご覧ください。
 

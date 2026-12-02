@@ -1,142 +1,109 @@
 ---
-title: CLI
+title: CLI とパッケージ
 description: "pnpm モノレポの構成、CLI が薄いラッパーである理由、そして各パッケージでの作業方法。"
 ---
 
-YAMLResume はモノレポ（mono-repo）構造を採用しており、すべてのパッケージが単一のリポジトリに含まれていることを意味します。[pnpm workspace](https://pnpm.io/workspaces) のおかげで、このアプローチはパッケージ間の依存関係管理とバージョン管理を簡素化します。
+YAMLResume は pnpm モノレポです。`yamlresume` CLI は意図的に再利用可能な
+パッケージの上に置かれた薄いコマンドラインラッパーであり、CLI の動作を変更する
+場合は `packages/cli` に直接ではなく、より下位のパッケージに変更を加えることが
+多くあります。
 
-この記事の執筆時点で、YAMLResume リポジトリには2つのパッケージがあります：
+## パッケージアーキテクチャ
 
-- [yamlresume/cli](https://github.com/yamlresume/yamlresume/tree/main/packages/cli)：YAMLResume の CLI インターフェース。
-- [yamlresume/core](https://github.com/yamlresume/yamlresume/tree/main/packages/core)：YAMLResume のコアエンジンを含みます。公式[スキーマ](/zh-cn/docs/compiler/schema)に基づく履歴書の解析、検証、レンダリングを処理します。
+ワークスペースには以下の公開パッケージとコマンドが含まれています：
 
-## yamlresume/core ビルド
+| パッケージ | 役割 |
+| --- | --- |
+| [`@yamlresume/core`](https://github.com/yamlresume/yamlresume/tree/main/packages/core) | プラットフォームに依存しないスキーマ、コンパイラー、レンダラー、および翻訳 |
+| [`@yamlresume/node`](https://github.com/yamlresume/yamlresume/tree/main/packages/node) | Node.js のファイル I/O、ビルド、ウォッチモード、および LaTeX と Typst のコンパイル |
+| [`yamlresume`](https://github.com/yamlresume/yamlresume/tree/main/packages/cli) | CLI コマンドとターミナル出力 |
+| [`@yamlresume/ai`](https://github.com/yamlresume/yamlresume/tree/main/packages/ai) | モデルレベルの履歴書生成と翻訳 |
+| [`@yamlresume/samples`](https://github.com/yamlresume/yamlresume/tree/main/packages/samples) | 厳選されたローカライズ済みサンプル履歴書カタログ |
+| [`@yamlresume/playground`](https://github.com/yamlresume/yamlresume/tree/main/packages/playground) | ブラウザベースの React エディターおよびプレビューコンポーネント |
+| [`create-yamlresume`](https://github.com/yamlresume/yamlresume/tree/main/packages/create-yamlresume) | プロジェクトのスキャフォールディングコマンド |
+| [`json2yamlresume`](https://github.com/yamlresume/yamlresume/tree/main/packages/json2yamlresume) | JSON Resume コンバーター |
 
-`yamlresume/cli` は正常に動作するために `yamlresume/core` に依存しています。したがって、`yamlresume/cli` をテストしたい場合は、`yamlresume/core` もビルドされて利用可能であることを確認する必要があります。
+非公開の `@yamlresume/testing` ワークスペースパッケージは、共有のテスト
+フィクスチャ、ロガーのモック、コマンドヘルパーを提供します。
 
-以下のコマンドを使用してこれを行うことができます：
+たとえば、`yamlresume build` はファイルの解析と出力の生成を
+`@yamlresume/node` の `buildResumeFile` に委譲します。Node パッケージは検証と
+レンダリングのために `@yamlresume/core` を呼び出し、その後ファイルシステムへのアクセスと
+LaTeX および Typst のコンパイルを処理します。Commander のアクションを小さく保つことで、
+同じビルドワークフローをスクリプト、Web サービス、将来の統合でも利用できます。
+
+## インストールとビルド
+
+リポジトリのルートからすべてのワークスペースの依存関係をインストールします：
 
 ```bash
-# 開発目的でビルド
-pnpm core build
-
-# 本番用にビルド、出力を圧縮し、TypeScript
-# DTS ファイル `.d.ts` を生成
-pnpm core build:prod
-
-# ファイル変更を監視して自動的にビルド
-pnpm core build:watch
+pnpm install
 ```
 
-## yamlresume/cli ビルド
+すべてのパッケージを一度にビルドするか、作業中に再ビルドを続けます：
 
-`yamlresume/core` のビルドが完了したら、CLI コマンドを実行する方法は2つあります：
+```bash
+pnpm build
+pnpm build:watch
+```
 
-1. `yamlresume/cli` をローカルでビルドし、`dist/cli.js` を使用して node.js で実行：
+ルートのショートカットで特定のパッケージを対象にできます：
+
+```bash
+pnpm core build
+pnpm node build
+pnpm cli build
+```
+
+または pnpm のフィルターを直接使用します：
+
+```bash
+pnpm --filter @yamlresume/node build
+```
+
+CLI の依存関係を変更する場合は、まずその依存関係をビルドしてください。たとえば、
+`@yamlresume/node` 経由で使用される `@yamlresume/core` の変更は、CLI をテストする前に
+ビルドしておく必要があります。ルートから `pnpm build:watch` を実行するのが、
+依存チェーンを最新に保つ最も簡単な方法です。
+
+## CLI をローカルで実行
+
+`tsx` を使用して TypeScript のソースを直接実行します：
+
+```bash
+pnpm cli dev --help
+pnpm cli dev new resume.yml
+pnpm cli dev build resume.yml
+pnpm cli dev ai translate --to fr resume.en.yml resume.fr.yml
+```
+
+コンパイル済みのバンドルを代わりに実行するには：
 
 ```bash
 pnpm cli build
-node packages/cli/dist/cli.js <command> [options]
+node packages/cli/dist/cli.js --help
 ```
 
-2. [tsx](https://tsx.is/) を使用して `yamlresume/cli` を直接実行：
+ソースのエントリーポイントは `packages/cli/src/cli.ts` です。コマンドファクトリーは
+`packages/cli/src/commands` にあり、ターミナル表示に固有でない再利用可能なランタイムの
+動作は `packages/node/src` に属します。
+
+## テストの実行
+
+開発中に特定のテストを実行します：
 
 ```bash
-pnpm cli dev <command> [options]
-
-# このコマンドは以下に変換されます
-# tsx src/cli.ts
+pnpm cli test
+pnpm node test
+pnpm core test
 ```
 
-## デモ
+Pull Request を作成する前に、ワークスペース全体のテストスイートとコード品質チェックを
+実行します：
 
-`yamlresume/core` ビルド：
-
-```console
-$ pnpm core build
-
-> @yamlresume/yamlresume@0.7.1 core /Users/hanyu/work/yamlresume/yamlresume
-> pnpm --filter @yamlresume/core build
-
-> @yamlresume/core@0.7.1 build /Users/hanyu/work/yamlresume/yamlresume/packages/core
-> tsup
-
-CLI Building entry: src/index.ts
-CLI Using tsconfig: tsconfig.json
-CLI tsup v8.4.0
-CLI Using tsup config: /Users/hanyu/work/yamlresume/yamlresume/packages/core/tsup.config.ts
-CLI Target: esnext
-CLI Cleaning output folder
-ESM Build start
-ESM dist/index.js 160.91 KB
-ESM ⚡️ Build success in 111ms
+```bash
+pnpm test
+pnpm check:ci
 ```
 
-`yamlresume/cli` ビルド：
-
-```console
-$ pnpm cli build
-
-> @yamlresume/yamlresume@0.7.1 cli /Users/hanyu/work/yamlresume/yamlresume
-> pnpm --filter yamlresume build
-
-> yamlresume@0.7.1 build /Users/hanyu/work/yamlresume/yamlresume/packages/cli
-> tsup
-
-CLI Building entry: src/cli.ts
-CLI Using tsconfig: tsconfig.json
-CLI tsup v8.4.0
-CLI Using tsup config: /Users/hanyu/work/yamlresume/yamlresume/packages/cli/tsup.config.ts
-CLI Target: esnext
-CLI Cleaning output folder
-ESM Build start
-ESM dist/cli.js 11.36 KB
-ESM ⚡️ Build success in 42ms
-```
-
-`pnpm cli dev` を使用して tsx で `yamlresume/cli` をテスト：
-
-```console
-$ pnpm cli dev help
-
-> @yamlresume/yamlresume@0.7.1 cli /Users/hanyu/work/yamlresume/yamlresume
-> pnpm --filter yamlresume dev help
-
-> yamlresume@0.7.1 dev /Users/hanyu/work/yamlresume/yamlresume/packages/cli
-> tsx src/cli.ts help
-
-Usage: yamlresume [options] [command]
-
-YAMLResume — Resume as Code in YAML
-
- __   __ _    __  __ _     ____
- \ \ / // \  |  \/  | |   |  _ \ ___  ___ _   _ ___  ___   ___
-  \ V // _ \ | |\/| | |   | |_) / _ \/ __| | | / _ \/ _ \ / _ \
-   | |/ ___ \| |  | | |___|  _ <  __/\__ \ |_| | | | | | |  __/
-   |_/_/   \_\_|  |_|_____|_| \_\___||___/\____|_| |_| |_|\___|
-
-
-Options:
-  -V, --version                  output the version number
-  -v, --verbose                  verbose output
-  -h, --help                     display help for command
-
-Commands:
-  ai                             AI-powered resume generation
-  build [options] <resume-path>  build a resume to Docx, HTML, Markdown or
-                                 LaTeX/PDF
-  dev [options] <resume-path>    build a resume on file changes (watch mode)
-  doctor                         check environment for YAMLResume dependencies
-  languages                      i18n and l10n support
-  new [filename]                 create a new resume
-  templates                      manage resume templates
-  validate <resume-path>         validate a resume against the YAMLResume schema
-  help [command]                 display help for command
-```
-
-Node.js を使用して `yamlresume/cli` をテスト：
-
-```console
-$ node packages/cli/dist/cli.js -V
-0.7.1
-```
+ウォッチモードとカバレッジコマンドについては[テストガイド](./test)をご覧ください。

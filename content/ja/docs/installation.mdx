@@ -22,10 +22,10 @@ CLI、XeTeX、Typst、フォントがすでにインストールされた環境�
 Docker ユーザーの場合、[Docker イメージ](https://hub.docker.com/r/yamlresume/yamlresume) をご用意しており、すべてが事前にパッケージ化されています：
 
 - [Node.js](/ja/docs/installation#nodejs)
-- [yamlresume CLI](/ja/docs/installation#yamlresume)
+- [yamlresume CLI](/ja/docs/installation#yamlresume-cli)
 - [XeTeX](/ja/docs/installation#xetex)
 - [Typst](/ja/docs/installation#typst)
-- [推奨フォント](/ja/docs/installation#font)
+- [推奨フォント](/ja/docs/installation#フォント)
 
 以下のコマンドで新しい履歴書を即座に作成できます：
 
@@ -43,7 +43,7 @@ docker run --rm -v $(pwd):/home/yamlresume yamlresume/yamlresume new my-resume.y
 
 </Callout>
 
-編集後、yaml から pdf に履歴書をビルドします：
+`my-resume.yml` を適切に編集し、yaml から pdf に履歴書をビルドします：
 
 ```sh
 docker run --rm -v $(pwd):/home/yamlresume yamlresume/yamlresume build my-resume.yml
@@ -208,13 +208,14 @@ Options:
   -h, --help                     display help for command
 
 Commands:
-  ai                             AI-powered resume generation
+  ai                             AI-powered resume commands
   build [options] <resume-path>  build a resume to Docx, HTML, Markdown,
                                  LaTeX/PDF or Typst/PDF
   dev [options] <resume-path>    build a resume on file changes (watch mode)
   doctor                         check environment for YAMLResume dependencies
   languages                      i18n and l10n support
-  new [filename]                 create a new resume
+  new [options] [filename]       create a new resume
+  samples                        manage sample resumes
   templates                      manage resume templates
   validate <resume-path>         validate a resume against the YAMLResume schema
   help [command]                 display help for command
@@ -240,6 +241,23 @@ bun exec yamlresume help
 ```
 
 </Tabs>
+
+### Node.js ライブラリ
+
+コマンドラインではなく Node.js アプリケーションに YAMLResume を統合する場合は、
+ランタイムパッケージをローカルにインストールします：
+
+```console
+$ npm install @yamlresume/node
+```
+
+`@yamlresume/node` は、履歴書の読み込み、検証、ビルド、監視、生成、翻訳のための
+ファイル指向 API を提供します。CLI と同じランタイム実装を使用しています。
+セットアップ、例、完全な API リファレンスへのリンクについては、
+[`@yamlresume/node` エコシステムガイド](/ja/docs/ecosystem/node) を参照してください。
+
+文字列を対象とするモデルレベルの AI API が必要な場合は、
+[`@yamlresume/ai`](https://www.npmjs.com/package/@yamlresume/ai) をインストールしてください。
 
 ### タイプセッティングエンジン
 
@@ -376,7 +394,7 @@ named COPYING and the XeTeX source.
 Primary author of XeTeX: Jonathan Kew.
 Compiled with ICU version 70.1; using 70.1
 Compiled with zlib version 1.2.11; using 1.2.11
-Compiled with FreeType2 version 2.11.1; using 1.2.11
+Compiled with FreeType2 version 2.11.1; using 2.11.1
 Compiled with Graphite2 version 1.3.14; using 1.3.14
 Compiled with HarfBuzz version 3.4.0; using 3.4.0
 Compiled with libpng version 1.6.37; using 1.6.37

@@ -16,11 +16,11 @@ YAMLResume は、LaTeX ベースのビルダーである [PPResume](https://ppre
 
 ![YAMLResume 新規作成とビルド履歴書](/static/images/docs/yamlresume-new-and-build.webp)
 
-## はじめに
+## はじめかた
 
 ### Docker ユーザー
 
-Docker ユーザーの場合、[Docker イメージ](https://hub.docker.com/r/yamlresume/yamlresume) をご用意しており、[XeTeX](https://www.tug.org/xetex/) や[推奨フォント](/ja/docs/installation#font) などのすべての依存関係とともに [yamlresume cli](https://www.npmjs.com/package/yamlresume) がインストールされています。
+Docker ユーザーの場合、[Docker イメージ](https://hub.docker.com/r/yamlresume/yamlresume) をご用意しており、[XeTeX](https://www.tug.org/xetex/) や[推奨フォント](/ja/docs/installation#フォント) などのすべての依存関係とともに [yamlresume cli](https://www.npmjs.com/package/yamlresume) がインストールされています。
 
 以下のコマンドで新しい履歴書を作成できます：
 
@@ -43,7 +43,8 @@ docker run --rm -v $(pwd):/home/yamlresume yamlresume/yamlresume build my-resume
 <Step>
 #### Node.js のインストール
 
-[Node.js](https://nodejs.org/en/download/package-manager/all#macos) 22.x 以降を[インストール](https://nodejs.org/en/download/package-manager/all#macos) する必要があります。
+[Node.js](https://nodejs.org/en/download/package-manager/all#macos) 22.x
+以降をインストールする必要があります。
 
 ```sh
 brew install node
@@ -128,13 +129,14 @@ Options:
   -h, --help                     display help for command
 
 Commands:
-  ai                             AI-powered resume generation
+  ai                             AI-powered resume commands
   build [options] <resume-path>  build a resume to Docx, HTML, Markdown,
                                  LaTeX/PDF or Typst/PDF
   dev [options] <resume-path>    build a resume on file changes (watch mode)
   doctor                         check environment for YAMLResume dependencies
   languages                      i18n and l10n support
-  new [filename]                 create a new resume
+  new [options] [filename]       create a new resume
+  samples                        manage sample resumes
   templates                      manage resume templates
   validate <resume-path>         validate a resume against the YAMLResume schema
   help [command]                 display help for command
@@ -431,6 +433,12 @@ layouts:
       # LaTeX engine only supports 10pt, 11pt, and 12pt
       fontSize: 11pt
   - engine: markdown
+  - engine: html
+    # Use `yamlresume templates list` to get the list of available templates
+    template: calm
+    typography:
+      # HTML engine only supports font size in px unit, from 14px to 20px
+      fontSize: 16px
 ```
 
 [生成された PDF](https://github.com/yamlresume/yamlresume/blob/main/packages/cli/resources/resume.pdf) のスクリーンショットは次のとおりです：

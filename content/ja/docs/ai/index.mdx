@@ -4,12 +4,19 @@ description: "yamlresume の AI コマンドで、プロンプトまたは既存
 ---
 
 YAMLResume は、[`@yamlresume/ai`](https://www.npmjs.com/package/@yamlresume/ai)
-パッケージと `yamlresume ai` CLI コマンドを通じて、AI による履歴書生成機能を提供しています。
+パッケージと `yamlresume ai` CLI コマンドを通じて、AI による履歴書の生成と翻訳を提供しています。
 
 ## 概要
 
-AI 機能は [Vercel AI SDK](https://sdk.vercel.ai/) を基盤として構築されており、複数の LLM プロバイダーをサポートしています。生成された履歴書は
-[YAMLResume スキーマ](/docs/compiler/schema) に対して解析・検証され、検証に失敗した場合は自動的に再試行されます。
+AI 機能は [Vercel AI SDK](https://sdk.vercel.ai/) を基盤として構築されており、OpenAI、DeepSeek、Kimi（Moonshot AI）、ローカルの Ollama モデル、その他の OpenAI 互換エンドポイントをサポートしています。生成および翻訳された履歴書は
+[YAMLResume スキーマ](/ja/docs/compiler/schema) に対して解析・検証され、検証に失敗した場合は自動的に再試行されます。
+
+CLI は 2 つのワークフローを提供します：
+
+- **Generate**：対象の職種とロケール言語から新しい履歴書を生成します。
+- **Translate**：既存の履歴書を、構造、コメント、レイアウト設定、スキーマの列挙値を維持したまま、別の対応ロケール言語へ翻訳します。
+
+プログラムから利用する場合、`@yamlresume/ai` はモデルレベルの `generateResume` と `translateResume` API を提供します。ファイルを扱う Node.js アプリケーションでは、[`@yamlresume/node`](/ja/docs/ecosystem/node) の `generateResumeFile` と `translateResumeFile` を利用できます。
 
 ## サブコマンド
 
@@ -17,14 +24,16 @@ AI 機能は [Vercel AI SDK](https://sdk.vercel.ai/) を基盤として構築さ
 $ yamlresume ai --help
 Usage: yamlresume ai [options] [command]
 
-AI-powered resume generation
+AI-powered resume commands
 
 Options:
-  -h, --help                     display help for command
+  -h, --help                            display help for command
 
 Commands:
-  generate [options] <filename>  generate a new resume with AI
-  help [command]                 display help for command
+  generate [options] <filename>         generate a new resume with AI
+  translate [options] <input> <output>  translate a resume from one locale
+                                        language to another with AI
+  help [command]                        display help for command
 ```
 
 ## 詳細
@@ -33,6 +42,11 @@ Commands:
   <Card
     href="./ai/generate"
     title="Generate"
-    description="AI を使って新しい履歴書を生成する"
+    description="AI を使って職種と言語に合わせた新しい履歴書を生成する"
+  />
+  <Card
+    href="./ai/translate"
+    title="Translate"
+    description="YAMLResume の構造を維持したまま既存の履歴書を翻訳する"
   />
 </Cards>

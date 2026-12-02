@@ -21,6 +21,18 @@ Options:
   -b, --base-url <url>  AI provider base URL
   -r, --retry <count>   maximum retries when validation fails (default: 2)
   -h, --help            display help for command
+
+Environment variables:
+
+  Required (one API key for the selected cloud provider):
+    DEEPSEEK_API_KEY          DeepSeek API key
+    OPENAI_API_KEY            OpenAI API key
+    MOONSHOT_API_KEY          Kimi (Moonshot AI) API key
+
+  Optional:
+    OLLAMA_HOST               Ollama host for local models
+    YAMLRESUME_AI_MODEL       model override (overridden by --model)
+    YAMLRESUME_AI_BASE_URL    API base URL override (overridden by --base-url)
 ```
 
 ## 使用例
@@ -39,7 +51,18 @@ $ yamlresume ai translate \
 
 翻訳元と翻訳先には、[対応しているロケール言語](/ja/docs/locale)を指定してください：`de`、`en`、`es`、`fr`、`id`、`it`、`ja`、`nl`、`no`、`pt-br`、`zh-hans`、`zh-hant-hk`、`zh-hant-tw`。
 
-モデルとベース URL は `--model` と `--base-url`、または `YAMLRESUME_AI_MODEL` と `YAMLRESUME_AI_BASE_URL` で指定できます。対応プロバイダーと環境変数については、[Generate](./generate) を参照してください。
+CLI フラグでモデルとベース URL を上書きできます。
+
+```console
+$ yamlresume ai translate \
+    --to fr \
+    --model gpt-5 \
+    --base-url https://custom.openai.endpoint/v1 \
+    resume.en.yml \
+    resume.fr.yml
+```
+
+`YAMLRESUME_AI_MODEL` と `YAMLRESUME_AI_BASE_URL` 環境変数も使用できます。対応プロバイダーとデフォルトモデルについては、[Generate: サポートされているプロバイダー](./generate#サポートされているプロバイダー)を参照してください。
 
 ### `--retry`
 
@@ -63,6 +86,7 @@ $ yamlresume ai translate \
 - `locale.language` を翻訳先の言語に更新します。
 - URL、メールアドレス、電話番号、日付、所在地フィールドは変更しません。
 - 学位、言語レベル、言語、スキルレベル、プロフィールのネットワーク、国など、スキーマの列挙値は英語のまま維持します。
+- 複数段落の要約は YAML リテラルブロックスカラーとして保持します。
 - セクション、項目、フィールドを追加または削除しません。
 
 結果はディスクへ書き込まれる前に解析・検証されます。
@@ -82,3 +106,5 @@ const yaml = await translateResume(sourceYaml, "en", "zh-hans", {
   model,
 });
 ```
+
+Node.js でファイルを扱う場合は、[`@yamlresume/node`](/ja/docs/ecosystem/node) が `translateResumeFile` を提供します。これは `locale.language` から翻訳元の言語を読み取り、検証済みの翻訳結果を新しいファイルへ書き込みます。

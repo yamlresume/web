@@ -10,31 +10,35 @@ description: "テストスイートをローカルで実行する方法：ユニ
 以下のコマンドを使用して単体テストを実行できます：
 
 ```bash
-# yamlresume/cli パッケージのテストを実行
+# run tests for selected packages
 pnpm cli test
-
-# yamlresume/core パッケージのテストを実行
 pnpm core test
+pnpm node test
+pnpm playground test
 
-# すべてのパッケージのテストを実行
+# run tests for all packages
 pnpm test
 ```
+
+同じルートショートカットは `ai`、`samples`、`create-yamlresume`、
+`json2yamlresume` でも使用できます。pnpm を直接使用して任意のパッケージを
+対象にすることもできます。例：`pnpm --filter @yamlresume/node test`。
 
 新機能を開発している場合は、ファイルが変更されたときにテストを実行できます：
 
 ```bash
-# yamlresume/cli パッケージの変更を監視してテスト
+# watch and test for changes in yamlresume/cli package
 pnpm cli test:watch
 
-# yamlresume/core パッケージの変更を監視してテスト
+# watch and test for changes in yamlresume/core package
 pnpm core test:watch
 
-# すべてのパッケージの変更を監視してテスト
+# watch and test for changes in all packages
 pnpm test:watch
 ```
 
 <Callout>
-  `yamlresume/core` パッケージに依存する CLI 機能を開発している場合は、`yamlresume/core` パッケージを[ビルド](./contributing/cli#yamlresumecore-build)することを忘れないでください。
+  CLI は `@yamlresume/node` の薄いラッパーであり、`@yamlresume/node` はさらに `@yamlresume/core`、`@yamlresume/samples`、`@yamlresume/ai` を使用しています。これらの依存関係のいずれかを変更した場合は、CLI を実行する前にビルドするか、リポジトリのルートで `pnpm build:watch` を実行してください。
 </Callout>
 
 ## テストカバレッジ
@@ -42,12 +46,12 @@ pnpm test:watch
 YAMLResume は高品質なコードとリグレッション防止を追求して、**[100% 単体テストカバレッジ](https://app.codecov.io/gh/yamlresume/yamlresume)** を維持しています。以下のコマンドを実行してテストカバレッジレポートを確認できます：
 
 ```bash
-# yamlresume/cli パッケージのテストカバレッジをチェック
+# check test coverage for yamlresume/cli package
 pnpm cli test:cov
 
-# yamlresume/core パッケージのテストカバレッジをチェック
+# check test coverage for yamlresume/core package
 pnpm core test:cov
 
-# すべてのパッケージのテストカバレッジをチェック
+# check test coverage for all packages
 pnpm test:cov
 ```
