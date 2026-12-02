@@ -19,7 +19,7 @@ describe('GalleryExamplesList', () => {
     ).toHaveLength(1)
     expect(
       screen.getByRole('link', { name: /Software Engineer/ })
-    ).toHaveAttribute('href', '/gallery/examples/software-engineer/en')
+    ).toHaveAttribute('href', '/gallery/examples/software-engineer')
   })
 
   it('uses the selected language without duplicating examples', () => {
@@ -44,7 +44,7 @@ describe('GalleryExamplesList', () => {
     ).toBeInTheDocument()
     expect(
       screen.getByRole('link', { name: /ソフトウェアエンジニア/ })
-    ).toHaveAttribute('href', '/gallery/examples/software-engineer/ja')
+    ).toHaveAttribute('href', '/gallery/examples/software-engineer')
     expect(
       screen.queryByRole('link', { name: /Software Engineer/ })
     ).not.toBeInTheDocument()

@@ -1,4 +1,4 @@
-import { IconLanguage } from '@tabler/icons-react'
+import { IconArrowRight, IconLanguage } from '@tabler/icons-react'
 import Link from 'next/link'
 import {
   getGalleryDetailMessages,
@@ -6,7 +6,10 @@ import {
   type Language,
 } from '@/i18n'
 import { type GalleryItem, getGalleryItems } from '@/lib/gallery'
-import { getExampleGalleryPath } from '@/lib/galleryRoutes'
+import {
+  getExampleGalleryIndexPath,
+  getExampleGalleryPath,
+} from '@/lib/galleryRoutes'
 
 interface ExampleLanguageAlternativesProps {
   item: GalleryItem
@@ -30,7 +33,22 @@ export function ExampleLanguageAlternatives({
   return (
     <section className="fd-container border-t border-fd-border px-6 py-10 md:py-14">
       <div className="mb-6">
-        <h2 className="text-2xl font-bold">{messages.otherLanguages.title}</h2>
+        <h2 className="text-2xl font-bold">
+          <Link
+            href={getLocalizedUrl(
+              getExampleGalleryIndexPath(item.id),
+              language
+            )}
+            className="group inline-flex items-center gap-2 hover:text-fd-primary"
+          >
+            {messages.otherLanguages.title}
+            <IconArrowRight
+              aria-hidden="true"
+              size={20}
+              className="transition-transform group-hover:translate-x-1"
+            />
+          </Link>
+        </h2>
         <p className="mt-1 text-fd-muted-foreground">
           {messages.otherLanguages.description}
         </p>

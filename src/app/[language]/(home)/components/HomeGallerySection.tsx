@@ -4,7 +4,7 @@ import { GalleryBadge } from '@/app/(home)/gallery/components/GalleryBadge'
 import { GalleryCard } from '@/app/(home)/gallery/components/GalleryCard'
 import { getHomeGalleryMessages, type Language } from '@/i18n'
 import { getGalleryItemsByLanguage } from '@/lib/gallery'
-import { getExampleGalleryPath } from '@/lib/galleryRoutes'
+import { getExampleGalleryIndexPath } from '@/lib/galleryRoutes'
 import { Section } from './common'
 
 interface HomeGallerySectionProps {
@@ -48,7 +48,7 @@ export function HomeGallerySection({ language }: HomeGallerySectionProps) {
           {items.map((item) => (
             <GalleryCard
               key={item.id}
-              href={getExampleGalleryPath(item.id, item.language)}
+              href={getExampleGalleryIndexPath(item.id)}
               title={item.title}
               description={item.description}
               thumbnailSrc={item.thumbnailUrl}

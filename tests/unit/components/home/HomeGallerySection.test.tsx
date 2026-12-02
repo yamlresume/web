@@ -15,20 +15,17 @@ describe('HomeGallerySection', () => {
       screen.getByRole('link', { name: 'Explore all resumes' })
     ).toHaveAttribute('href', '/gallery')
 
-    const expectedTitles = [
-      'Software Engineer',
-      'Product Manager',
-      'Data Scientist',
-      'UX Designer',
+    const expectedExamples = [
+      ['Software Engineer', 'software-engineer'],
+      ['Product Manager', 'product-manager'],
+      ['Data Scientist', 'data-scientist'],
+      ['UX Designer', 'ux-designer'],
     ]
 
-    for (const title of expectedTitles) {
+    for (const [title, sampleId] of expectedExamples) {
       expect(
         screen.getByRole('link', { name: new RegExp(title) })
-      ).toHaveAttribute(
-        'href',
-        expect.stringMatching(/^\/gallery\/examples\/.+\/en$/)
-      )
+      ).toHaveAttribute('href', `/gallery/examples/${sampleId}`)
     }
   })
 
@@ -47,6 +44,6 @@ describe('HomeGallerySection', () => {
     ).toHaveAttribute('href', '/gallery')
     expect(
       screen.getByRole('link', { name: /Ingeniero de software/ })
-    ).toHaveAttribute('href', '/gallery/examples/software-engineer/es')
+    ).toHaveAttribute('href', '/gallery/examples/software-engineer')
   })
 })

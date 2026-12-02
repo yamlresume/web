@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import yaml from 'yaml'
 import {
+  getExampleGalleryIndexParams,
+  getExampleGalleryIndexPath,
   getExampleGalleryPath,
   getExampleInitializeCommand,
   getExampleInitializeSnippet,
@@ -9,6 +11,7 @@ import {
   getTemplateGalleryPath,
   type ResolvedGalleryDetail,
   resolveExampleGalleryDetail,
+  resolveExampleGalleryIndex,
   resolveLanguageGalleryDetail,
   resolveTemplateGalleryDetail,
 } from './galleryRoutes'
@@ -24,6 +27,9 @@ describe('galleryRoutes', () => {
       '/gallery/templates/html/calm'
     )
     expect(getLanguageGalleryPath('zh-hans')).toBe('/gallery/languages/zh-hans')
+    expect(getExampleGalleryIndexPath('software-engineer')).toBe(
+      '/gallery/examples/software-engineer'
+    )
     expect(getExampleGalleryPath('software-engineer', 'ja')).toBe(
       '/gallery/examples/software-engineer/ja'
     )
@@ -38,6 +44,23 @@ describe('galleryRoutes', () => {
         '  my-resume.yml',
       ].join('\n')
     )
+  })
+
+  it('resolves sample indexes with one static route per sample', () => {
+    const index = resolveExampleGalleryIndex('software-engineer')
+
+    expect(index?.primaryItem.language).toBe('en')
+    expect(index?.items.length).toBeGreaterThan(1)
+    expect(index?.items.every((item) => item.id === 'software-engineer')).toBe(
+      true
+    )
+    expect(index?.canonicalPath).toBe('/gallery/examples/software-engineer')
+    expect(resolveExampleGalleryIndex('not-an-example')).toBeUndefined()
+
+    const params = getExampleGalleryIndexParams()
+    const sampleIds = params.map(({ sampleId }) => sampleId)
+    expect(new Set(sampleIds).size).toBe(sampleIds.length)
+    expect(sampleIds).toContain('software-engineer')
   })
 
   it('resolves templates by engine and engine-specific template id', () => {

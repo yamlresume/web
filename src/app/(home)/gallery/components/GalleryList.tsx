@@ -9,7 +9,7 @@ import clsx from 'clsx'
 import { useMemo } from 'react'
 import { getGalleryMessages, getLocalizedUrl, type Language } from '@/i18n'
 import {
-  getExampleGalleryPath,
+  getExampleGalleryIndexPath,
   getLanguageGalleryPath,
   getTemplateGalleryPath,
   getTemplateRouteId,
@@ -68,7 +68,7 @@ export function GalleryList({ language }: GalleryListProps) {
           })),
           ...featuredExamples.map((item) => ({
             name: item.title,
-            path: getExampleGalleryPath(item.id, item.language),
+            path: getExampleGalleryIndexPath(item.id),
           })),
         ]}
       />
@@ -144,7 +144,7 @@ export function GalleryList({ language }: GalleryListProps) {
                 key={`${item.language}-${item.id}`}
                 item={item}
                 href={getLocalizedUrl(
-                  getExampleGalleryPath(item.id, item.language),
+                  getExampleGalleryIndexPath(item.id),
                   language
                 )}
               />

@@ -145,6 +145,10 @@ export function getExampleInitializeSnippet(
   ].join('\n')
 }
 
+export function getExampleGalleryIndexPath(sampleId: string): string {
+  return `/gallery/examples/${sampleId}`
+}
+
 export function getExampleGalleryPath(
   sampleId: string,
   resumeLanguage: LocaleLanguage
@@ -270,6 +274,34 @@ export function getExampleGalleryParams(): {
     sampleId: item.id,
     resumeLanguage: item.language,
   }))
+}
+
+export interface ResolvedExampleGalleryIndex {
+  items: GalleryItem[]
+  primaryItem: GalleryItem
+  canonicalPath: string
+}
+
+export function resolveExampleGalleryIndex(
+  sampleId: string
+): ResolvedExampleGalleryIndex | undefined {
+  const items = getGalleryItems().filter((item) => item.id === sampleId)
+  const primaryItem = items.find((item) => item.language === 'en') ?? items[0]
+
+  if (!primaryItem) {
+    return undefined
+  }
+
+  return {
+    items,
+    primaryItem,
+    canonicalPath: getExampleGalleryIndexPath(sampleId),
+  }
+}
+
+export function getExampleGalleryIndexParams(): { sampleId: string }[] {
+  const sampleIds = new Set(getGalleryItems().map((item) => item.id))
+  return Array.from(sampleIds, (sampleId) => ({ sampleId }))
 }
 
 function getDetailTitle(detail: ResolvedGalleryDetail): string {

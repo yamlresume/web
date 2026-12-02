@@ -1,5 +1,6 @@
 import { getGalleryMessages, type Language } from '@/i18n'
 import {
+  getExampleGalleryIndexPath,
   getExampleInitializeCommand,
   getExampleInitializeSnippet,
   type ResolvedGalleryDetail as ResolvedGalleryDetailModel,
@@ -49,14 +50,25 @@ export async function ResolvedGalleryDetail({
             name: getGalleryMessages(language).categories.examples.title,
             path: '/gallery/examples',
           }
+  const parent =
+    detail.target.type === 'example'
+      ? {
+          name: detail.item.title,
+          path: getExampleGalleryIndexPath(detail.target.sampleId),
+        }
+      : undefined
 
   return (
     <>
       <GalleryBreadcrumbJsonLd
         language={language}
         category={category}
+        parent={parent}
         current={{
-          name: detail.currentTemplate?.name ?? detail.item.title,
+          name:
+            detail.target.type === 'example'
+              ? detail.item.languageLabel
+              : (detail.currentTemplate?.name ?? detail.item.title),
           path: detail.canonicalPath,
         }}
       />

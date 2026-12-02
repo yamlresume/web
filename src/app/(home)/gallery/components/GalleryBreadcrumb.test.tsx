@@ -29,7 +29,13 @@ describe('GalleryBreadcrumb', () => {
     expect(
       within(breadcrumb).getByRole('link', { name: 'Examples' })
     ).toHaveAttribute('href', '/gallery/examples')
-    expect(breadcrumb).toHaveTextContent('Software Engineer')
+    expect(
+      within(breadcrumb).getByRole('link', { name: 'Software Engineer' })
+    ).toHaveAttribute('href', '/gallery/examples/software-engineer')
+    expect(within(breadcrumb).getByText('English')).toHaveAttribute(
+      'aria-current',
+      'page'
+    )
   })
 
   it('renders the language hierarchy with a localized gallery link', () => {

@@ -346,6 +346,9 @@ describe('GalleryDetail', () => {
     expect(
       screen.getByRole('heading', { name: 'Available in other languages' })
     ).toBeInTheDocument()
+    expect(
+      screen.getByRole('link', { name: 'Available in other languages' })
+    ).toHaveAttribute('href', '/gallery/examples/software-engineer')
     expect(screen.getByRole('link', { name: '简体中文' })).toHaveAttribute(
       'href',
       '/gallery/examples/software-engineer/zh-hans'

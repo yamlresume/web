@@ -6,7 +6,10 @@ import {
   type Language,
 } from '@/i18n'
 import type { GalleryItem } from '@/lib/gallery'
-import type { GalleryDetailTarget } from '@/lib/galleryRoutes'
+import {
+  type GalleryDetailTarget,
+  getExampleGalleryIndexPath,
+} from '@/lib/galleryRoutes'
 import type { TemplateShowcase } from '@/lib/templates'
 
 function getEngineLabel(engine: string): string {
@@ -63,7 +66,11 @@ export function GalleryBreadcrumb({
         label: messages.breadcrumb.examples,
         href: getLocalizedUrl('/gallery/examples', language),
       },
-      { label: item.title },
+      {
+        label: item.title,
+        href: getLocalizedUrl(getExampleGalleryIndexPath(item.id), language),
+      },
+      { label: item.languageLabel },
     ]
   }
 

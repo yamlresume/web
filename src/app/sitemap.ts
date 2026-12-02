@@ -6,6 +6,8 @@ import {
   galleryLastModified,
 } from '@/lib/contentDates'
 import {
+  getExampleGalleryIndexParams,
+  getExampleGalleryIndexPath,
   getExampleGalleryParams,
   getExampleGalleryPath,
   getLanguageGalleryParams,
@@ -70,6 +72,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ),
     ...getLanguageGalleryParams().map(({ resumeLanguage }) =>
       getLanguageGalleryPath(resumeLanguage)
+    ),
+    ...getExampleGalleryIndexParams().map(({ sampleId }) =>
+      getExampleGalleryIndexPath(sampleId)
     ),
     ...getExampleGalleryParams().map(({ sampleId, resumeLanguage }) =>
       getExampleGalleryPath(sampleId, resumeLanguage)

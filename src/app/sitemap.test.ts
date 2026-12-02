@@ -74,6 +74,9 @@ describe('sitemap', () => {
 
     expect(urls).toContain('https://yamlresume.dev/gallery')
     expect(urls).toContain(
+      'https://yamlresume.dev/gallery/examples/software-engineer'
+    )
+    expect(urls).toContain(
       'https://yamlresume.dev/gallery/examples/software-engineer/es'
     )
     expect(urls).not.toContain('https://yamlresume.dev/ja/gallery/templates')

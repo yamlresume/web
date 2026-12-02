@@ -1,3 +1,4 @@
+export { ExampleGalleryIndex } from './ExampleGalleryIndex'
 export { ExampleLanguageAlternatives } from './ExampleLanguageAlternatives'
 export { GalleryCard } from './GalleryCard'
 export { GalleryDetail } from './GalleryDetail'

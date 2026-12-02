@@ -9,7 +9,7 @@ import {
   useTranslations,
 } from '@/i18n'
 import type { GalleryItem } from '@/lib/gallery'
-import { getExampleGalleryPath } from '@/lib/galleryRoutes'
+import { getExampleGalleryIndexPath } from '@/lib/galleryRoutes'
 import { GalleryEmptyState } from './GalleryEmptyState'
 import { GalleryExampleCard } from './GalleryExampleCard'
 import { GalleryFilterBar } from './GalleryFilterBar'
@@ -120,7 +120,7 @@ export function GalleryExamplesList({
         language={language}
         items={visibleExamples.map((item) => ({
           name: item.title,
-          path: getExampleGalleryPath(item.id, item.language),
+          path: getExampleGalleryIndexPath(item.id),
         }))}
       />
       <main className="min-h-[900px] pb-24">
@@ -162,7 +162,7 @@ export function GalleryExamplesList({
                     key={`${item.language}-${item.id}`}
                     item={item}
                     href={getLocalizedUrl(
-                      getExampleGalleryPath(item.id, item.language),
+                      getExampleGalleryIndexPath(item.id),
                       language
                     )}
                   />

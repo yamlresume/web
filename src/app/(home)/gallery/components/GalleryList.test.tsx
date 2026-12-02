@@ -36,7 +36,7 @@ describe('GalleryList', () => {
     ).toHaveAttribute('href', '/gallery/languages/en')
     expect(
       screen.getByRole('heading', { name: 'Account Executive' }).closest('a')
-    ).toHaveAttribute('href', '/gallery/examples/account-executive/en')
+    ).toHaveAttribute('href', '/gallery/examples/account-executive')
   })
 
   it('renders icon headings with dividers for all showcase sections', () => {

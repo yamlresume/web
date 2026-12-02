@@ -35,10 +35,12 @@ export function GalleryItemListJsonLd({
 export function GalleryBreadcrumbJsonLd({
   language,
   category,
+  parent,
   current,
 }: {
   language: Language
   category?: { name: string; path: string }
+  parent?: { name: string; path: string }
   current?: { name: string; path: string }
 }) {
   const entries = [
@@ -47,6 +49,7 @@ export function GalleryBreadcrumbJsonLd({
       path: '/gallery',
     },
     ...(category ? [category] : []),
+    ...(parent ? [parent] : []),
     ...(current ? [current] : []),
   ]
 
