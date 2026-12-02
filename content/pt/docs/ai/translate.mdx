@@ -23,6 +23,18 @@ Options:
   -b, --base-url <url>  AI provider base URL
   -r, --retry <count>   maximum retries when validation fails (default: 2)
   -h, --help            display help for command
+
+Environment variables:
+
+  Required (one API key for the selected cloud provider):
+    DEEPSEEK_API_KEY          DeepSeek API key
+    OPENAI_API_KEY            OpenAI API key
+    MOONSHOT_API_KEY          Kimi (Moonshot AI) API key
+
+  Optional:
+    OLLAMA_HOST               Ollama host for local models
+    YAMLRESUME_AI_MODEL       model override (overridden by --model)
+    YAMLRESUME_AI_BASE_URL    API base URL override (overridden by --base-url)
 ```
 
 ## Exemplo
@@ -46,9 +58,21 @@ Os idiomas de origem e destino devem ser [idiomas regionais
 compatíveis](/pt/docs/locale): `de`, `en`, `es`, `fr`, `id`, `it`, `ja`, `nl`,
 `no`, `pt-br`, `zh-hans`, `zh-hant-hk` ou `zh-hant-tw`.
 
-O modelo e a URL base podem ser definidos com `--model` e `--base-url`, ou com
-`YAMLRESUME_AI_MODEL` e `YAMLRESUME_AI_BASE_URL`. Consulte [Gerar](./generate)
-para ver os provedores compatíveis e suas variáveis de ambiente.
+Substitua o modelo e a URL base com flags da CLI:
+
+```console
+$ yamlresume ai translate \
+    --to fr \
+    --model gpt-5 \
+    --base-url https://custom.openai.endpoint/v1 \
+    resume.en.yml \
+    resume.fr.yml
+```
+
+Você também pode usar as variáveis de ambiente `YAMLRESUME_AI_MODEL` e
+`YAMLRESUME_AI_BASE_URL`. Consulte [Gerar: Provedores
+suportados](./generate#provedores-suportados) para ver os provedores
+disponíveis e seus modelos padrão.
 
 ### `--retry`
 
@@ -79,6 +103,7 @@ do documento de origem. Ele:
   localização.
 - Mantém em inglês os valores enumerados do esquema, como formação, fluência,
   idioma, nível de habilidade, rede do perfil e país.
+- Preserva resumos com vários parágrafos como escalares literais de bloco YAML.
 - Não adiciona nem remove seções, itens ou campos.
 
 O resultado é analisado e validado antes de ser gravado no disco.
@@ -99,3 +124,7 @@ const yaml = await translateResume(sourceYaml, "en", "zh-hans", {
   model,
 });
 ```
+
+Ao trabalhar com arquivos no Node.js, [`@yamlresume/node`](/pt/docs/ecosystem/node)
+expõe `translateResumeFile`, que lê o idioma de origem de `locale.language` e
+grava a tradução validada em um novo arquivo.

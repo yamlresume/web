@@ -5,7 +5,7 @@ description: "Instale a CLI do YAMLResume com npm, pnpm, Docker ou Homebrew, al�
 
 import { Tab, Tabs } from "fumadocs-ui/components/tabs";
 
-O YAMLResume é distribuído como um CLI Node.js e um conjunto de pacotes reutilizáveis. Para gerar DOCX, HTML, Markdown e código-fonte LaTeX e Typst, só precisa do Node.js e do CLI `yamlresume`. A saída PDF requer adicionalmente o [motor de composição tipográfica](#typesetting-engine) correspondente, e instalar as fontes recomendadas melhora a tipografia final.
+O YAMLResume é distribuído como um CLI Node.js e um conjunto de pacotes reutilizáveis. Para gerar DOCX, HTML, Markdown e código-fonte LaTeX e Typst, só precisa do Node.js e do CLI `yamlresume`. A saída PDF requer adicionalmente o [motor de composição tipográfica](#motor-de-composição-tipográfica) correspondente, e instalar as fontes recomendadas melhora a tipografia final.
 
 Em resumo, uma instalação local do CLI precisa de:
 
@@ -24,10 +24,10 @@ Isto parece um pouco complicado, mas não se preocupe, nós cobrimos tudo.
 Se é utilizador de docker, tem sorte, temos uma [imagem de docker](https://hub.docker.com/r/yamlresume/yamlresume) para si. Esta imagem tem tudo pré-embalado, incluindo:
 
 - [Node.js](/pt/docs/installation#nodejs)
-- [CLI yamlresume](/pt/docs/installation#yamlresume)
+- [CLI yamlresume](/pt/docs/installation#cli-do-yamlresume)
 - [XeTeX](/pt/docs/installation#xetex)
 - [Typst](/pt/docs/installation#typst)
-- [algumas fontes recomendadas](/pt/docs/installation#font)
+- [algumas fontes recomendadas](/pt/docs/installation#fonte)
 
 Pode criar um novo currículo instantaneamente com o seguinte comando:
 
@@ -209,13 +209,14 @@ Options:
   -h, --help                     display help for command
 
 Commands:
-  ai                             AI-powered resume generation
+  ai                             AI-powered resume commands
   build [options] <resume-path>  build a resume to Docx, HTML, Markdown,
                                  LaTeX/PDF or Typst/PDF
   dev [options] <resume-path>    build a resume on file changes (watch mode)
   doctor                         check environment for YAMLResume dependencies
   languages                      i18n and l10n support
-  new [filename]                 create a new resume
+  new [options] [filename]       create a new resume
+  samples                        manage sample resumes
   templates                      manage resume templates
   validate <resume-path>         validate a resume against the YAMLResume schema
   help [command]                 display help for command
@@ -240,6 +241,25 @@ bun exec yamlresume help
 ```
 
 </Tabs>
+
+### Biblioteca Node.js
+
+Se estiver a integrar o YAMLResume numa aplicação Node.js em vez de usar a
+linha de comandos, instale o pacote de runtime localmente:
+
+```console
+$ npm install @yamlresume/node
+```
+
+O `@yamlresume/node` fornece APIs orientadas a ficheiros para ler, validar,
+construir, observar, gerar e traduzir currículos. Usa a mesma implementação de
+runtime que a CLI. Consulte o
+[guia do ecossistema `@yamlresume/node`](/pt/docs/ecosystem/node) para
+configuração, exemplos e ligações para a referência completa da API.
+
+Para APIs de IA ao nível do modelo que operam sobre strings em vez de
+ficheiros, instale
+[`@yamlresume/ai`](https://www.npmjs.com/package/@yamlresume/ai).
 
 ### Motor de Composição Tipográfica
 

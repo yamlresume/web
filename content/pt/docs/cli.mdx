@@ -6,7 +6,7 @@ description: "Referência de todos os subcomandos do yamlresume: new, build, val
 O YAMLResume fornece uma ferramenta CLI para ajudá-lo a gerir o seu currículo. Pode seguir o [guia de instalação](/pt/docs/installation) para instalá-la.
 
 <Callout title="CLI do YAMLResume em docker">
-Note que temos uma [imagem de docker](/pt/docs/installation#docker-users) para si, que tem o CLI do `yamlresume` instalado com todas as dependências necessárias.
+Note que temos uma [imagem de docker](/pt/docs/installation#utilizadores-de-docker) para si, que tem o CLI do `yamlresume` instalado com todas as dependências necessárias.
 
 Para cada subcomando neste guia, pode executá-lo no docker adicionando o subcomando depois de `yamlresume/yamlresume`.
 
@@ -47,7 +47,7 @@ Options:
   -h, --help                     display help for command
 
 Commands:
-  ai                             AI-powered resume generation
+  ai                             AI-powered resume commands
   build [options] <resume-path>  build a resume to Docx, HTML, Markdown,
                                  LaTeX/PDF or Typst/PDF
   dev [options] <resume-path>    build a resume on file changes (watch mode)
@@ -66,6 +66,30 @@ Mostrar versão do CLI do YAMLResume:
 $ yamlresume -V
 0.18.0
 ```
+
+## AI
+
+Gere um novo currículo ou traduza um existente com um LLM:
+
+```console
+$ yamlresume ai --help
+Usage: yamlresume ai [options] [command]
+
+AI-powered resume commands
+
+Options:
+  -h, --help                            display help for command
+
+Commands:
+  generate [options] <filename>         generate a new resume with AI
+  translate [options] <input> <output>  translate a resume from one locale
+                                        language to another with AI
+  help [command]                        display help for command
+```
+
+Consulte a [visão geral de IA](/pt/docs/ai), o [guia de geração](/pt/docs/ai/generate)
+e o [guia de tradução](/pt/docs/ai/translate) para configuração de provedores e
+opções de comando.
 
 ## New
 
@@ -284,12 +308,13 @@ Usage: yamlresume dev [options] <resume-path>
 build a resume on file changes (watch mode)
 
 Arguments:
-  resume-path    the resume file path
+  resume-path         the resume file path
 
 Options:
-  --no-pdf       only generate TeX file without PDF
-  --no-validate  skip resume schema validation
-  -h, --help     display help for command
+  --no-pdf            only generate TeX file without PDF
+  --no-validate       skip resume schema validation
+  -o, --output <dir>  output directory for generated files
+  -h, --help          display help for command
 ```
 
 ## Validate
@@ -313,6 +338,7 @@ Por exemplo, para o seguinte currículo:
 
 ```yml lineNumbers
 # yaml-language-server: $schema=https://yamlresume.dev/schema.json
+
 ---
 content:
   basics:

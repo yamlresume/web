@@ -3,17 +3,31 @@ title: IA
 description: "Gere ou traduza currículos com os comandos de IA do yamlresume, a partir de um prompt ou de um arquivo existente."
 ---
 
-O YAMLResume fornece geração de currículos com IA por meio do pacote
+O YAMLResume fornece geração e tradução de currículos com IA por meio do pacote
 [`@yamlresume/ai`](https://www.npmjs.com/package/@yamlresume/ai) e do comando
 `yamlresume ai` da CLI.
 
 ## Visão geral
 
 As capacidades de IA são construídas sobre o
-[Vercel AI SDK](https://sdk.vercel.ai/) e suportam vários provedores de LLM. O
-currículo gerado é analisado e validado contra o [esquema do
-YAMLResume](/docs/compiler/schema), com novas tentativas automáticas caso a
-validação falhe.
+[Vercel AI SDK](https://sdk.vercel.ai/) e suportam OpenAI, DeepSeek, Kimi
+(Moonshot AI), modelos Ollama locais e outros endpoints compatíveis com
+OpenAI. Os currículos gerados e traduzidos são analisados e validados contra o
+[esquema do YAMLResume](/pt/docs/compiler/schema), com novas tentativas
+automáticas caso a validação falhe.
+
+A CLI oferece dois fluxos de trabalho:
+
+- **Generate**: gera um novo currículo a partir de uma posição pretendida e de
+  um idioma regional.
+- **Translate**: traduz um currículo existente para outro idioma regional
+  suportado, preservando a estrutura, os comentários, a configuração de layout
+  e os valores enumerados do esquema.
+
+Para uso programático, o `@yamlresume/ai` expõe as APIs de nível de modelo
+`generateResume` e `translateResume`. Aplicações Node.js que trabalham com
+ficheiros podem usar `generateResumeFile` e `translateResumeFile` do
+[`@yamlresume/node`](/pt/docs/ecosystem/node).
 
 ## Subcomandos
 
@@ -21,14 +35,16 @@ validação falhe.
 $ yamlresume ai --help
 Usage: yamlresume ai [options] [command]
 
-AI-powered resume generation
+AI-powered resume commands
 
 Options:
-  -h, --help                     display help for command
+  -h, --help                            display help for command
 
 Commands:
-  generate [options] <filename>  generate a new resume with AI
-  help [command]                 display help for command
+  generate [options] <filename>         generate a new resume with AI
+  translate [options] <input> <output>  translate a resume from one locale
+                                        language to another with AI
+  help [command]                        display help for command
 ```
 
 ## Saiba mais
@@ -37,6 +53,11 @@ Commands:
   <Card
     href="./ai/generate"
     title="Gerar"
-    description="Gerar um novo currículo com IA"
+    description="Gerar um novo currículo para uma posição e um idioma com IA"
+  />
+  <Card
+    href="./ai/translate"
+    title="Traduzir"
+    description="Traduzir um currículo existente preservando a sua estrutura YAMLResume"
   />
 </Cards>
