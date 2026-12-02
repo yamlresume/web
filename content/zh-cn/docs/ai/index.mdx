@@ -1,15 +1,28 @@
 ---
 title: AI
+description: 使用 yamlresume AI 命令，根据提示或现有简历文件生成或翻译简历。
 ---
 
 YAMLResume 通过 [`@yamlresume/ai`](https://www.npmjs.com/package/@yamlresume/ai)
-包和 `yamlresume ai` CLI 命令提供 AI 驱动的简历生成功能。
+包和 `yamlresume ai` CLI 命令提供 AI 驱动的简历生成和翻译功能。
 
 ## 概述
 
-AI 功能基于 [Vercel AI SDK](https://sdk.vercel.ai/) 构建，支持多个 LLM
-提供商。生成的简历会针对 [YAMLResume
-schema](/docs/compiler/schema) 进行解析和验证，如果验证失败会自动重试。
+AI 功能基于 [Vercel AI SDK](https://sdk.vercel.ai/) 构建，支持 OpenAI、
+DeepSeek、Kimi（Moonshot AI）、本地 Ollama 模型以及其他 OpenAI 兼容端点。
+生成和翻译的简历都会根据 [YAMLResume Schema](/zh-cn/docs/compiler/schema)
+进行解析和验证，验证失败时会自动重试。
+
+CLI 提供两种工作流：
+
+- **生成**：根据目标职位和区域语言创建新简历。
+- **翻译**：将现有简历翻译成另一种支持的区域语言，同时保留其结构、注释、
+  布局配置和 Schema 枚举值。
+
+对于程序化使用，`@yamlresume/ai` 提供模型级 `generateResume` 和
+`translateResume` API。处理文件的 Node.js 应用程序可以使用
+[`@yamlresume/node`](/zh-cn/docs/ecosystem/node) 中的 `generateResumeFile`
+和 `translateResumeFile`。
 
 ## 子命令
 
@@ -17,14 +30,16 @@ schema](/docs/compiler/schema) 进行解析和验证，如果验证失败会自�
 $ yamlresume ai --help
 Usage: yamlresume ai [options] [command]
 
-AI-powered resume generation
+AI-powered resume commands
 
 Options:
-  -h, --help                     display help for command
+  -h, --help                            display help for command
 
 Commands:
-  generate [options] <filename>  generate a new resume with AI
-  help [command]                 display help for command
+  generate [options] <filename>         generate a new resume with AI
+  translate [options] <input> <output>  translate a resume from one locale
+                                        language to another with AI
+  help [command]                        display help for command
 ```
 
 ## 了解更多
@@ -32,7 +47,12 @@ Commands:
 <Cards>
   <Card
     href="./ai/generate"
-    title="Generate"
-    description="使用 AI 生成新简历"
+    title="生成"
+    description="使用 AI 根据职位和语言生成新简历"
+  />
+  <Card
+    href="./ai/translate"
+    title="翻译"
+    description="翻译现有简历，同时保留其 YAMLResume 结构"
   />
 </Cards>

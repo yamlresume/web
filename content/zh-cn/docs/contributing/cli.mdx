@@ -1,141 +1,95 @@
 ---
-title: CLI
+title: CLI 与包
+description: 了解 pnpm 单仓库的组织方式、CLI 为何是轻量封装，以及如何开发各个包。
 ---
 
-YAMLResume 采用单仓库（mono-repo）结构，这意味着所有包都包含在单个仓库中。得益于 [pnpm workspace](https://pnpm.io/workspaces)，这种方法简化了包之间的依赖管理和版本控制。
+YAMLResume 是一个 pnpm 单仓库（monorepo）。`yamlresume` CLI 有意设计为可复用包之上的轻量命令行封装，因此 CLI 行为的更改通常应放在较底层的包中，而不是直接放在 `packages/cli` 中。
 
-在撰写本文时，YAMLResume 仓库有两个包：
+## 包架构
 
-- [yamlresume/cli](https://github.com/yamlresume/yamlresume/tree/main/packages/cli)：YAMLResume 的 CLI 接口。
-- [yamlresume/core](https://github.com/yamlresume/yamlresume/tree/main/packages/core)：包含 YAMLResume 的核心引擎。它处理基于官方[模式](/zh-cn/docs/compiler/schema)的解析、验证和渲染简历。
+工作区包含以下公共包和命令：
 
-## yamlresume/core 构建
+| 包 | 职责 |
+| --- | --- |
+| [`@yamlresume/core`](https://github.com/yamlresume/yamlresume/tree/main/packages/core) | 平台无关的 Schema、编译器、渲染器和翻译 |
+| [`@yamlresume/node`](https://github.com/yamlresume/yamlresume/tree/main/packages/node) | Node.js 文件 I/O、构建、监视模式，以及 LaTeX 和 Typst 编译 |
+| [`yamlresume`](https://github.com/yamlresume/yamlresume/tree/main/packages/cli) | CLI 命令和终端输出 |
+| [`@yamlresume/ai`](https://github.com/yamlresume/yamlresume/tree/main/packages/ai) | 模型层的简历生成和翻译 |
+| [`@yamlresume/samples`](https://github.com/yamlresume/yamlresume/tree/main/packages/samples) | 精选的本地化示例简历目录 |
+| [`@yamlresume/playground`](https://github.com/yamlresume/yamlresume/tree/main/packages/playground) | 基于浏览器的 React 编辑器和预览组件 |
+| [`create-yamlresume`](https://github.com/yamlresume/yamlresume/tree/main/packages/create-yamlresume) | 项目脚手架命令 |
+| [`json2yamlresume`](https://github.com/yamlresume/yamlresume/tree/main/packages/json2yamlresume) | JSON Resume 转换器 |
 
-`yamlresume/cli` 依赖于 `yamlresume/core` 才能正常工作。因此，当您想要测试 `yamlresume/cli` 时，您需要确保 `yamlresume/core` 也已构建并可用。
+私有的 `@yamlresume/testing` 工作区包提供共享测试夹具、日志器模拟和命令辅助工具。
 
-您可以使用以下命令来做到这一点：
+例如，`yamlresume build` 将文件解析和输出生成交给 `@yamlresume/node` 中的 `buildResumeFile`。Node 包调用 `@yamlresume/core` 进行验证和渲染，然后处理文件系统访问以及 LaTeX 和 Typst 编译。让 Commander 动作保持精简，可以使同一套构建工作流用于脚本、Web 服务和未来的集成。
+
+## 安装与构建
+
+在仓库根目录安装所有工作区依赖：
 
 ```bash
-# build for dev purpose
-pnpm core build
-
-# build for production, which will minify the output and generate TypeScript
-# DTS files `.d.ts`
-pnpm core build:prod
-
-# watch for file changes and build automatically
-pnpm core build:watch
+pnpm install
 ```
 
-## yamlresume/cli 构建
+一次性构建所有包，或在开发时持续重新构建：
 
-一旦 `yamlresume/core` 构建完成，您可以通过两种方式运行 CLI 命令：
+```bash
+pnpm build
+pnpm build:watch
+```
 
-1. 本地构建 `yamlresume/cli` 并使用 `dist/cli.js` 运行 node.js：
+您可以通过根目录快捷命令指定一个包：
+
+```bash
+pnpm core build
+pnpm node build
+pnpm cli build
+```
+
+也可以直接使用 pnpm 过滤器：
+
+```bash
+pnpm --filter @yamlresume/node build
+```
+
+更改 CLI 的依赖时，请先构建该依赖。例如，在测试 CLI 之前，应先构建通过 `@yamlresume/node` 使用的 `@yamlresume/core` 更改。从根目录运行 `pnpm build:watch` 是让依赖链保持最新的最简单方法。
+
+## 在本地运行 CLI
+
+使用 `tsx` 直接运行 TypeScript 源码：
+
+```bash
+pnpm cli dev --help
+pnpm cli dev new resume.yml
+pnpm cli dev build resume.yml
+pnpm cli dev ai translate --to fr resume.en.yml resume.fr.yml
+```
+
+如果要改为运行编译后的 bundle：
 
 ```bash
 pnpm cli build
-node packages/cli/dist/cli.js <command> [options]
+node packages/cli/dist/cli.js --help
 ```
 
-2. 借助 [tsx](https://tsx.is/) 直接运行 `yamlresume/cli`：
+源码入口是 `packages/cli/src/cli.ts`。命令工厂位于 `packages/cli/src/commands`；只要与终端展示无关，可复用的运行时行为就应放在 `packages/node/src` 中。
+
+## 运行测试
+
+开发时运行有针对性的测试：
 
 ```bash
-pnpm cli dev <command> [options]
-
-# this command will translate to
-# tsx src/cli.ts
+pnpm cli test
+pnpm node test
+pnpm core test
 ```
 
-## 演示
+在创建 Pull Request 之前，运行完整的工作区测试套件和代码质量检查：
 
-`yamlresume/core` 构建：
-
-```console
-$ pnpm core build
-
-> @yamlresume/yamlresume@0.7.1 core /Users/hanyu/work/yamlresume/yamlresume
-> pnpm --filter @yamlresume/core build
-
-> @yamlresume/core@0.7.1 build /Users/hanyu/work/yamlresume/yamlresume/packages/core
-> tsup
-
-CLI Building entry: src/index.ts
-CLI Using tsconfig: tsconfig.json
-CLI tsup v8.4.0
-CLI Using tsup config: /Users/hanyu/work/yamlresume/yamlresume/packages/core/tsup.config.ts
-CLI Target: esnext
-CLI Cleaning output folder
-ESM Build start
-ESM dist/index.js 160.91 KB
-ESM ⚡️ Build success in 111ms
+```bash
+pnpm test
+pnpm check:ci
 ```
 
-`yamlresume/cli` 构建：
-
-```console
-$ pnpm cli build
-
-> @yamlresume/yamlresume@0.7.1 cli /Users/hanyu/work/yamlresume/yamlresume
-> pnpm --filter yamlresume build
-
-> yamlresume@0.7.1 build /Users/hanyu/work/yamlresume/yamlresume/packages/cli
-> tsup
-
-CLI Building entry: src/cli.ts
-CLI Using tsconfig: tsconfig.json
-CLI tsup v8.4.0
-CLI Using tsup config: /Users/hanyu/work/yamlresume/yamlresume/packages/cli/tsup.config.ts
-CLI Target: esnext
-CLI Cleaning output folder
-ESM Build start
-ESM dist/cli.js 11.36 KB
-ESM ⚡️ Build success in 42ms
-```
-
-通过 `pnpm cli dev` 使用 tsx 测试 `yamlresume/cli`：
-
-```console
-$ pnpm cli dev help
-
-> @yamlresume/yamlresume@0.7.1 cli /Users/hanyu/work/yamlresume/yamlresume
-> pnpm --filter yamlresume dev help
-
-> yamlresume@0.7.1 dev /Users/hanyu/work/yamlresume/yamlresume/packages/cli
-> tsx src/cli.ts help
-
-Usage: yamlresume [options] [command]
-
-YAMLResume — Resume as Code in YAML
-
- __   __ _    __  __ _     ____
- \ \ / // \  |  \/  | |   |  _ \ ___  ___ _   _ ___  ___   ___
-  \ V // _ \ | |\/| | |   | |_) / _ \/ __| | | / _ \/ _ \ / _ \
-   | |/ ___ \| |  | | |___|  _ <  __/\__ \ |_| | | | | | |  __/
-   |_/_/   \_\_|  |_|_____|_| \_\___||___/\____|_| |_| |_|\___|
-
-
-Options:
-  -V, --version                  output the version number
-  -v, --verbose                  verbose output
-  -h, --help                     display help for command
-
-Commands:
-  ai                             AI-powered resume generation
-  build [options] <resume-path>  build a resume to Docx, HTML, Markdown,
-                                 LaTeX/PDF or Typst/PDF
-  dev [options] <resume-path>    build a resume on file changes (watch mode)
-  doctor                         check environment for YAMLResume dependencies
-  languages                      i18n and l10n support
-  new [filename]                 create a new resume
-  templates                      manage resume templates
-  validate <resume-path>         validate a resume against the YAMLResume schema
-  help [command]                 display help for command
-```
-
-使用 Node.js 测试 `yamlresume/cli`：
-
-```console
-$ node packages/cli/dist/cli.js -V
-0.7.1
-```
+监视模式和覆盖率命令请参阅[测试指南](./test)。

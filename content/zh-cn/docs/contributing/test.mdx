@@ -1,5 +1,6 @@
 ---
 title: 测试
+description: "在本地运行测试套件：单元测试、端到端测试，以及各测试层的覆盖范围。"
 ---
 
 为了拥有流畅的开发体验，拥有可靠的测试策略非常重要。这包括单元测试、集成测试和端到端测试，以确保应用程序的所有方面都按预期运行。
@@ -9,15 +10,17 @@ title: 测试
 您可以使用以下命令运行单元测试：
 
 ```bash
-# run tests for yamlresume/cli package
+# run tests for selected packages
 pnpm cli test
-
-# run tests for yamlresume/core package
 pnpm core test
+pnpm node test
+pnpm playground test
 
 # run tests for all packages
 pnpm test
 ```
+
+同样的根目录快捷命令也可用于 `ai`、`samples`、`create-yamlresume` 和 `json2yamlresume`。您也可以直接使用 pnpm 指定任意包，例如 `pnpm --filter @yamlresume/node test`。
 
 如果您正在开发新功能，可以在文件变化时运行测试：
 
@@ -33,7 +36,7 @@ pnpm test:watch
 ```
 
 <Callout>
-  如果您正在开发依赖于 `yamlresume/core` 包的 CLI 功能，不要忘记[构建](./contributing/cli#yamlresumecore-build) `yamlresume/core` 包。
+  CLI 是 `@yamlresume/node` 的轻量封装，而后者又使用 `@yamlresume/core`、`@yamlresume/samples` 和 `@yamlresume/ai`。如果您更改了其中某个依赖，请在运行 CLI 前构建它，或从仓库根目录运行 `pnpm build:watch`。
 </Callout>
 
 ## 测试覆盖率

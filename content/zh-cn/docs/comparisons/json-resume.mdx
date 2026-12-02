@@ -1,5 +1,6 @@
 ---
 title: YAMLResume 与 JSON Resume 对比
+description: YAMLResume 与 JSON Resume 标准的对比，以及 json2yamlresume 如何在两种格式之间转换。
 ---
 
 [JSON Resume](https://jsonresume.org) 是构建简历结构化数据格式开放标准的先驱。其
@@ -43,7 +44,7 @@ YAMLResume 深受 [JSON Resume](https://jsonresume.org/) 的启发，采取了�
 | **富文本支持**      | 在 `summary` 字段中支持精选的 [Markdown 富文本语法](/zh-cn/docs/content/rich-text)                                                               | 无                                                       |
 | **Schema 验证**     | [严格的 Schema 验证](/zh-cn/docs/compiler/schema)，配合[编译器](/zh-cn/docs/compiler/architecture) + IDE 集成                                    | [基础的 JSON Schema 验证](https://jsonresume.org/schema) |
 | **字体自定义**      | [字体族、字号、行距](/zh-cn/docs/layouts/latex) 等                                                                                               | 无                                                       |
-| **布局自定义**      | [页边距、页码、纸张尺寸](/zh-cn/docs/layouts/latex#page) 等                                                                                      | 无                                                       |
+| **布局自定义**      | [页边距、页码、纸张尺寸](/zh-cn/docs/layouts/latex#页面) 等                                                                                      | 无                                                       |
 | **章节自定义**      | [别名](/zh-cn/docs/layouts/sections/aliases)与[重新排序](/zh-cn/docs/layouts/sections/reorder)                                                   | 无                                                       |
 | **排版引擎**        | [DOCX](/zh-cn/docs/layouts/docx)、[HTML](/zh-cn/docs/layouts/html)、[LaTeX](/zh-cn/docs/layouts/latex)、[Typst](/zh-cn/docs/layouts/typst)、[Markdown](/zh-cn/docs/layouts/markdown) | HTML                                                     |
 | **输出格式**        | DOCX、HTML、LaTeX/PDF、Typst/PDF、Markdown                                                                                                       | [HTML 与 PDF](https://github.com/jsonresume/resume-cli)  |
@@ -54,6 +55,8 @@ YAMLResume 深受 [JSON Resume](https://jsonresume.org/) 的启发，采取了�
 | **GitHub Action**   | [官方 GitHub Action](https://github.com/yamlresume/action)，用于 CI/CD                                                                           | 无                                                       |
 | **Homebrew**        | [Homebrew formula](https://formulae.brew.sh/formula/yamlresume)，便于在 macOS 和 Linux 上安装                                                    | 无                                                       |
 | **网页 Playground** | 交互式网页 [Playground](/zh-cn/playground)                                                                                                       | 无                                                       |
+| **AI 集成**         | 通过 CLI 和 API 内置[生成](/zh-cn/docs/ai/generate)和[翻译](/zh-cn/docs/ai/translate)                                                          | 无                                                       |
+| **Node.js API**     | [`@yamlresume/node`](/zh-cn/docs/ecosystem/node)，用于读取、验证、构建、监听、生成和翻译文件                                                      | 无                                                       |
 
 ## 关键差异详解
 
@@ -63,7 +66,7 @@ YAMLResume 深受 [JSON Resume](https://jsonresume.org/) 的启发，采取了�
 用的方式，不仅提供数据格式，还提供丰富的工具集来验证、自定义、渲染和分发你的简
 历，支持多种格式和语言。
 
-### Content
+### 内容
 
 YAMLResume 与 JSON Resume 的内容结构相似，但 YAMLResume 通过更强的 Schema 验证、
 更标准化的字段、`summary` 字段的富文本支持以及更扁平的结构扩展了数据模型：
@@ -191,7 +194,7 @@ content:
 
 以下是使用 LaTeX 引擎生成的 PDF：
 
-![Rich Text Support in Summary Field](/static/images/docs/content/rich-text/rich-text-support-in-summary-field.webp)
+![Summary 字段中的富文本支持](/static/images/docs/content/rich-text/rich-text-support-in-summary-field.webp)
 
 以下是用 JSON 表达的相同富文本语法内容：
 
@@ -235,7 +238,7 @@ YAMLResume 将 `location` 和社交 `profiles` 键放在顶层，与 `basics` �
 了数据模型，并使其在各个章节之间更加一致和对齐。JSON Resume 将这些嵌套在
 `basics` 之下，可能导致更复杂的数据结构。
 
-### Layouts
+### 布局
 
 JSON Resume 止步于数据层。它告诉你如何用 JSON 结构化简历，但将渲染完全抛在脑
 后。YAMLResume 则提供了从 YAML 源文件到精美输出的完整、成熟的流水线：
@@ -255,7 +258,7 @@ YAMLResume 还提供了一系列丰富的布局自定义选项，远超 JSON Res
 
 #### 页面自定义
 
-YAMLResume 让你完全掌控[物理页面布局](/zh-cn/docs/layouts/latex#page)，这对于
+YAMLResume 让你完全掌控[物理页面布局](/zh-cn/docs/layouts/latex#页面)，这对于
 LaTeX 引擎的 PDF 输出至关重要，因为精确的格式排版至关重要：
 
 - **纸张尺寸**：在 A4（默认）和 US Letter 之间选择，以符合地区标准
@@ -268,7 +271,7 @@ LaTeX 引擎的 PDF 输出至关重要，因为精确的格式排版至关重要
 
 #### 排版自定义
 
-YAMLResume 提供了[语义化排版控制](/zh-cn/docs/layouts/latex#typography)，映射到
+YAMLResume 提供了[语义化排版控制](/zh-cn/docs/layouts/latex#排版)，映射到
 引擎特定的实现：
 
 - **字体族**：指定按优先级排列的字体名称列表（例如 `"Merriweather, serif"`），在
@@ -278,7 +281,7 @@ YAMLResume 提供了[语义化排版控制](/zh-cn/docs/layouts/latex#typography
   `loose`——无需手动计算行距值即可控制内容密度，同时支持 LaTeX 和 HTML 引擎
 
 JSON Resume 完全没有排版系统。格式完全取决于主题，这意味着更换主题可能会
-drastically 改变简历的外观。
+显著改变简历的外观。
 
 #### 章节自定义
 
@@ -297,9 +300,9 @@ YAMLResume 让你通
 JSON Resume 在 Schema 中定义了章节结构，但没有提供重命名或重新排序章节的机制——展
 示效果完全锁定在主题硬编码的内容上。
 
-### Locale (i18n)
+### 语言区域（i18n）
 
-截至本文撰写时，YAMLResume 开箱即用地支持 11 种语言
+截至本文撰写时，YAMLResume 开箱即用地支持 11 种语言、13 个区域代码
 （[English](/zh-cn/docs/locale/english)、[Chinese](/zh-cn/docs/locale/chinese)、[Spanish](/zh-cn/docs/locale/spanish)、[French](/zh-cn/docs/locale/french)、[Norwegian](/zh-cn/docs/locale/norwegian)、[Dutch](/zh-cn/docs/locale/dutch)、[Japanese](/zh-cn/docs/locale/japanese)、[German](/zh-cn/docs/locale/german)、[Indonesian](/zh-cn/docs/locale/indonesian)、[Italian](/zh-cn/docs/locale/italian)
 等），内置了章节标题、国家名称和各种术语的翻译，地道的地址和日期格式，最佳实践的
 LaTeX 配置等。
@@ -322,8 +325,8 @@ $ yamlresume languages list
 | ja              | Japanese                        |
 | de              | German                          |
 | id              | Indonesian                      |
-| it              | Italian                         |
 | pt-br           | Brazilian Portuguese            |
+| it              | Italian                         |
 ```
 
 YAMLResume 通过以下方式支持国际化：
@@ -345,13 +348,13 @@ YAMLResume 在生成的简历中自动使用适合语言区域的标点符号。
 则，远不止简单的翻译：
 
 - **CJK 语
-  言**（[Chinese](/zh-cn/docs/locale/chinese#punctuations)、[Japanese](/zh-cn/docs/locale/japanese#punctuations)）：
+  言**（[Chinese](/zh-cn/docs/locale/chinese#标点符号)、[Japanese](/zh-cn/docs/locale/japanese#标点符号)）：
   使用全角标点符号（`、`表示逗号，`：`表示冒号），以匹配字符宽度
-- **[French](/zh-cn/docs/locale/french#punctuations)**：在高标点符号（`:` `!`
+- **[French](/zh-cn/docs/locale/french#标点符号)**：在高标点符号（`:` `!`
   `?`）前添加不间断空格，并使用尖括号（`« »`）表示引语
-- **[German](/zh-cn/docs/locale/german#punctuations)**：使用低高引号（`„“`）或向
+- **[German](/zh-cn/docs/locale/german#标点符号)**：使用低高引号（`„“`）或向
   内指向的尖括号（`»«`）
-- **[Spanish](/zh-cn/docs/locale/spanish#punctuations)**：支持倒置标点符号（`¿`
+- **[Spanish](/zh-cn/docs/locale/spanish#标点符号)**：支持倒置标点符号（`¿`
   `¡`）
 
 简历模板会根据 `locale.language` 设置自动选择正确的标点样式，确保与本地惯例的排
@@ -398,7 +401,7 @@ YAMLResume 为每种支持的语言配置
 正确断字模式。这种程度的排版精细度在 JSON Resume 仅支持 HTML 的生态系统中是无法
 实现的。
 
-### Developer Experience
+### 开发者体验
 
 YAMLResume 提供了 JSON Resume 所缺乏的现代开发者体验（DX）功能：
 
@@ -409,12 +412,16 @@ YAMLResume 提供了 JSON Resume 所缺乏的现代开发者体验（DX）功能
 - **`yamlresume validate`**：无需构建即可检查简历
 - **`yamlresume languages list`**：列出所有支持的语言及其语言区域代码
 - **`yamlresume templates list`**：列出每个引擎的所有可用模板
+- **`yamlresume ai generate`**：根据职位和区域语言生成通过验证的简历
+- **`yamlresume ai translate`**：在保留 YAMLResume 结构的前提下翻译简历
+- **[`@yamlresume/node`](/zh-cn/docs/ecosystem/node)**：在 Node.js 应用程序中
+  复用文件读取、验证、构建、监听和 AI 工作流
 
 YAMLResume 将你的简历视为代码。内置的[编译器](/zh-cn/docs/compiler)解析你的
 YAML，用全面的 Zod Schema 进行验证，转换数据并生成输出——如前所述，通过
 [clang 风格的诊断信息](/zh-cn/blog/yamlresume-compiler)及早发现错误。
 
-## Ecosystem and Community
+## 生态系统与社区
 
 ### json2yamlresume
 
