@@ -8,6 +8,7 @@ import {
   type Language,
   useTranslations,
 } from '@/i18n'
+import { categorizeExamples } from '@/lib/exampleCategories'
 import type { GalleryItem } from '@/lib/gallery'
 import { getExampleGalleryIndexPath } from '@/lib/galleryRoutes'
 import { GalleryEmptyState } from './GalleryEmptyState'
@@ -128,10 +129,10 @@ export function GalleryExamplesList({
           <div className="fd-container px-6 py-16 md:py-24">
             <div className="max-w-3xl">
               <h1 className="mb-6 text-4xl font-bold leading-tight md:text-6xl">
-                {copy.title}
+                {getGalleryMessages(language).metadata.examples.title}
               </h1>
-              <p className="text-lg text-fd-muted-foreground md:text-xl">
-                {copy.description}
+              <p className="max-w-4xl text-lg text-fd-muted-foreground md:text-xl">
+                {getGalleryMessages(language).metadata.examples.description}
               </p>
             </div>
           </div>
@@ -155,17 +156,39 @@ export function GalleryExamplesList({
               <p className="mb-4 text-sm text-fd-muted-foreground">
                 {filteredExamples.length} {t('resultsCount')}
               </p>
-              <div className={gridClasses}>
-                {visibleExamples.map((item) => (
-                  <GalleryExampleCard
-                    key={`${item.language}-${item.id}`}
-                    item={item}
-                    href={getLocalizedUrl(
-                      getExampleGalleryIndexPath(item.id),
-                      language
-                    )}
-                  />
-                ))}
+              <div className="space-y-14">
+                {categorizeExamples(visibleExamples).map(
+                  ({ category, items: categoryItems }) => (
+                    <section
+                      key={category.id}
+                      aria-labelledby={`example-category-${category.id}`}
+                    >
+                      <div className="mb-6 max-w-3xl border-b border-fd-border pb-4">
+                        <h2
+                          id={`example-category-${category.id}`}
+                          className="mb-2 text-2xl font-bold"
+                        >
+                          {category.title}
+                        </h2>
+                        <p className="text-fd-muted-foreground">
+                          {category.description}
+                        </p>
+                      </div>
+                      <div className={gridClasses}>
+                        {categoryItems.map((item) => (
+                          <GalleryExampleCard
+                            key={`${item.language}-${item.id}`}
+                            item={item}
+                            href={getLocalizedUrl(
+                              getExampleGalleryIndexPath(item.id),
+                              language
+                            )}
+                          />
+                        ))}
+                      </div>
+                    </section>
+                  )
+                )}
               </div>
               <GalleryPagination
                 currentPage={currentPage}

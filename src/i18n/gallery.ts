@@ -65,9 +65,9 @@ const messages: Record<Language, GalleryMessages> = {
           'Browse localized resume examples with language-aware typography and content.',
       },
       examples: {
-        title: 'Examples',
+        title: 'Resume Examples by Role and Language',
         description:
-          'Browse realistic resume examples by category, skill, and language.',
+          'Preview, download, edit, and localize real YAML resume examples for 20 roles. Choose a role to compare 13 languages, inspect the source, and open it in the playground.',
       },
     },
     browseAll: 'Browse all',

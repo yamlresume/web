@@ -9,10 +9,15 @@ describe('GalleryExamplesList', () => {
   it('renders the examples heading and resume cards', () => {
     render(<GalleryExamplesList items={getGalleryItems()} language="en" />)
 
-    expect(screen.getAllByRole('heading', { name: 'Examples' })).toHaveLength(1)
     expect(
-      screen.getByRole('heading', { name: 'Examples', level: 1 })
+      screen.getByRole('heading', {
+        name: 'Resume Examples by Role and Language',
+        level: 1,
+      })
     ).toBeInTheDocument()
+    expect(
+      screen.getByText(/Preview, download, edit, and localize/)
+    ).toBeVisible()
     const exampleCount = new Set(getGalleryItems().map((item) => item.id)).size
     expect(
       screen.getByText(new RegExp(`^${exampleCount} resumes$`))
@@ -23,6 +28,25 @@ describe('GalleryExamplesList', () => {
     expect(
       screen.getByRole('link', { name: /Software Engineer/ })
     ).toHaveAttribute('href', '/gallery/examples/software-engineer')
+  })
+
+  it('organizes every role into curated categories', () => {
+    render(<GalleryExamplesList items={getGalleryItems()} language="en" />)
+
+    const categoryNames = [
+      'Engineering',
+      'Data',
+      'Design',
+      'Management',
+      'Sales, Marketing & Customer Success',
+      'Healthcare',
+    ]
+    const categoryHeadings = screen
+      .getAllByRole('heading', { level: 2 })
+      .map((heading) => heading.textContent)
+
+    expect(categoryHeadings).toEqual(categoryNames)
+    expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(20)
   })
 
   it('uses the selected language without duplicating examples', () => {
