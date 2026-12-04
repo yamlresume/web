@@ -28,19 +28,19 @@ export function NewsChannel() {
           <IconSpeakerphone size={20} stroke={1.5} />
           <div className="text-sm text-fd-foreground">
             <Link
-              href={getLocalizedUrl('/blog/v0.18', language)}
+              href={getLocalizedUrl('/blog/v0.20', language)}
               prefetch={false}
               className="underline font-semibold"
             >
-              YAMLResume v0.18
+              YAMLResume v0.20
             </Link>{' '}
             is here with{' '}
             <Link
-              href={getLocalizedUrl('/blog/v0.18', language)}
+              href={getLocalizedUrl('/blog/v0.20', language)}
               prefetch={false}
               className="underline"
             >
-              Typst, Italian, and 20 localized sample resumes
+              AI image import, RenderCV migration, and 30 localized samples
             </Link>
             .
           </div>

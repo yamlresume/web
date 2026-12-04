@@ -6,35 +6,35 @@ import { NewsChannel } from '@/app/[language]/(home)/components/NewsChannel'
 describe('NewsChannel', () => {
   it('renders the announcement text and links', () => {
     render(<NewsChannel />)
-    expect(screen.getByText('YAMLResume v0.18')).toBeInTheDocument()
+    expect(screen.getByText('YAMLResume v0.20')).toBeInTheDocument()
     expect(
-      screen.getByRole('link', { name: 'YAMLResume v0.18' })
-    ).toHaveAttribute('href', '/blog/v0.18')
+      screen.getByRole('link', { name: 'YAMLResume v0.20' })
+    ).toHaveAttribute('href', '/blog/v0.20')
     expect(
       screen.getByRole('link', {
-        name: 'Typst, Italian, and 20 localized sample resumes',
+        name: 'AI image import, RenderCV migration, and 30 localized samples',
       })
-    ).toHaveAttribute('href', '/blog/v0.18')
+    ).toHaveAttribute('href', '/blog/v0.20')
   })
 
   it('localizes the announcement links', () => {
     setMockParams({ language: 'es' })
     render(<NewsChannel />)
     expect(
-      screen.getByRole('link', { name: 'YAMLResume v0.18' })
-    ).toHaveAttribute('href', '/es/blog/v0.18')
+      screen.getByRole('link', { name: 'YAMLResume v0.20' })
+    ).toHaveAttribute('href', '/es/blog/v0.20')
     expect(
       screen.getByRole('link', {
-        name: 'Typst, Italian, and 20 localized sample resumes',
+        name: 'AI image import, RenderCV migration, and 30 localized samples',
       })
-    ).toHaveAttribute('href', '/es/blog/v0.18')
+    ).toHaveAttribute('href', '/es/blog/v0.20')
   })
 
   it('falls back to the default language when no language param is set', () => {
     setMockParams({})
     render(<NewsChannel />)
     expect(
-      screen.getByRole('link', { name: 'YAMLResume v0.18' })
-    ).toHaveAttribute('href', '/blog/v0.18')
+      screen.getByRole('link', { name: 'YAMLResume v0.20' })
+    ).toHaveAttribute('href', '/blog/v0.20')
   })
 })
