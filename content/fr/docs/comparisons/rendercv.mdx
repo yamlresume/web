@@ -62,7 +62,7 @@ modèles de données. Voici comment ils se comparent :
 | **GitHub Action**                       | [GitHub Action officielle](https://github.com/yamlresume/action) pour CI/CD                                                                | Aucune (des solutions communautaires existent)                                                      |
 | **Homebrew**                            | [Formule Homebrew](https://formulae.brew.sh/formula/yamlresume) pour une installation facile sur macOS et Linux                            | Aucun (installation via pip uniquement)                                                             |
 | **Playground Web**                      | [Playground](/fr/playground) interactif basé sur le web                                                                                    | Application web sur [rendercv.com](https://rendercv.com)                                            |
-| **Intégration IA**                      | [Génération](/fr/docs/ai/generate) et [traduction](/fr/docs/ai/translate) intégrées via CLI et APIs                                      | [AI agent skill](https://docs.rendercv.com/user_guide/how_to/use_the_ai_agent_skill) officiel    |
+| **Intégration IA**                      | [Génération](/fr/docs/ai/generate), [import d'images](/fr/docs/ai/import) et [traduction](/fr/docs/ai/translate) intégrées via CLI et APIs | [AI agent skill](https://docs.rendercv.com/user_guide/how_to/use_the_ai_agent_skill) officiel    |
 | **API Node.js**                         | [`@yamlresume/node`](/fr/docs/ecosystem/node) pour lire, valider, compiler, surveiller, générer et traduire des fichiers                  | Aucune                                                                                             |
 | **Sortie déterministe**                 | Oui                                                                                                                                        | Oui (identique octet pour octet à partir de la même entrée)                                         |
 
@@ -96,7 +96,11 @@ Resume, et le convertisseur
 [`json2yamlresume`](/fr/docs/ecosystem/json2yamlresume) gère toutes les sections
 standard de JSON Resume. Cela signifie que les CV YAMLResume sont interopérables
 avec l'écosystème plus large de JSON Resume — thèmes, registres, APIs et outils
-tiers — sans adaptateurs personnalisés.
+tiers — sans adaptateurs personnalisés. Si vous avez déjà un fichier RenderCV,
+le convertisseur
+[`rendercv2yamlresume`](/fr/docs/ecosystem/rendercv2yamlresume) le migre
+directement vers YAMLResume, en associant les sections, les types d'entrées et
+les valeurs libres au schéma fixe de YAMLResume.
 
 RenderCV utilise un **modèle de dictionnaire flexible** où les titres de section
 sont des chaînes arbitraires et chaque section contient une liste d'entrées.
@@ -443,6 +447,8 @@ YAMLResume fournit :
 - **`yamlresume templates list`** : Liste tous les modèles disponibles pour
   chaque moteur
 - **`yamlresume ai generate`** : Génère un CV validé par le schéma avec un LLM
+- **`yamlresume ai import`** : Importe un CV à partir d'une ou plusieurs images
+  avec un modèle capable de vision
 - **`yamlresume ai translate`** : Traduit un CV tout en préservant sa
   structure et sa configuration de mise en page
 - **[`@yamlresume/node`](/fr/docs/ecosystem/node)** : Réutilise la lecture, la
@@ -568,6 +574,10 @@ Code, Cursor, Copilot et autres agents de codage IA.
   d'embauche qui ont besoin d'un document modifiable
 - Un modèle de données strictement validé et standardisé qui assure la cohérence
   entre CV, équipes et outils
+- Un chemin de migration direct depuis RenderCV avec le convertisseur
+  [rendercv2yamlresume](/fr/docs/ecosystem/rendercv2yamlresume), plus
+  [l'import d'images par IA](/fr/docs/ai/import) pour les pages de CV scannées
+  ou exportées
 - Des données à sections fixes compatibles JSON Resume, faciles à interroger
   dans des bases de données, consommer depuis des APIs et échanger avec d'autres
   outils

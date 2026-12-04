@@ -1,0 +1,144 @@
+---
+title:
+  "YAMLResume v0.20 : import d'images par IA, migration depuis RenderCV et 30
+  exemples localisés"
+description:
+  "YAMLResume v0.20 ajoute l'import de CV à partir d'images avec l'IA, un outil
+  de migration depuis RenderCV, des constructions filtrées par moteur, une
+  gestion au meilleur effort des échecs de construction et dix nouveaux exemples
+  de CV localisés."
+author: Xiao Hanyu
+profile: https://x.com/xiaohanyu1988
+date: 2026-12-04
+---
+
+[YAMLResume v0.20](https://github.com/yamlresume/yamlresume/releases/tag/v0.20.0)
+est disponible. Cette version facilite l'import d'un CV existant *dans*
+YAMLResume — à partir d'images avec l'IA ou d'un fichier RenderCV — et rend les
+constructions plus prévisibles grâce au filtrage par moteur et à une gestion au
+meilleur effort des échecs. La bibliothèque d'exemples passe également de 20 à 30
+CV localisés.
+
+## Importer un CV à partir d'images avec l'IA
+
+La nouvelle commande [`yamlresume ai import`](/fr/docs/ai/import) transforme des
+captures d'écran, des scans ou les pages exportées d'un CV existant en fichier
+YAMLResume avec un modèle capable de vision. Les images PNG, JPEG, WebP et GIF
+sont prises en charge, et chaque image — ainsi que l'entrée combinée — est
+limitée à 20 MiB.
+
+Importez une seule image :
+
+```console
+$ export OPENAI_API_KEY=sk-...
+$ yamlresume ai import screenshot.png resume.yml
+```
+
+Ou passez plusieurs pages dans l'ordre — le dernier chemin est toujours le
+fichier de sortie :
+
+```console
+$ yamlresume ai import page-01.png page-02.png page-03.png resume.yml
+```
+
+Utilisez `--model` lorsque le modèle par défaut de votre fournisseur n'accepte
+pas d'entrée image, `--language` pour remplacer la détection de la locale, et
+`--no-layouts` ou `--no-comments` pour omettre le bloc `layouts` par défaut et
+les commentaires YAML.
+
+L'import est délibérément au meilleur effort : il préserve le contenu source
+récupérable au lieu d'écarter les champs qui ne correspondent pas encore au
+schéma, et avertit lorsque le YAML généré contient encore des problèmes à
+examiner. Exécutez `yamlresume validate` ensuite pour peaufiner le résultat avant
+de compiler. La même capacité est disponible par programmation sous le nom
+`importResume` dans `@yamlresume/ai` et `importResumeFile` dans
+`@yamlresume/node`.
+
+## Migrer depuis RenderCV
+
+Si vous avez déjà un fichier RenderCV, la nouvelle commande
+[rendercv2yamlresume](/fr/docs/ecosystem/rendercv2yamlresume) le convertit au
+format YAMLResume :
+
+```console
+$ rendercv2yamlresume John_Doe_CV.yaml resume.yml
+```
+
+Le convertisseur associe les titres de section arbitraires, les types d'entrées
+et les valeurs libres de RenderCV (diplômes, réseaux sociaux, locales, niveaux de
+maîtrise) au schéma fixe de YAMLResume, puis valide le résultat avant de l'écrire.
+Il s'agit d'une aide à la migration plutôt que d'un aller-retour sans perte :
+tout ce que YAMLResume ne peut pas exprimer — réglages de design par élément,
+sections arbitraires, photos de profil — est listé dans un rapport au lieu d'être
+supprimé silencieusement.
+
+## Constructions filtrées par moteur et meilleure gestion des échecs
+
+Les [commandes `build` et `dev`](/fr/docs/cli) acceptent désormais `-e, --engine`
+pour ne construire que les mises en page dont vous avez besoin. L'option est
+répétable et accepte aussi des valeurs séparées par des virgules :
+
+```console
+$ yamlresume build -e latex resume.yml
+$ yamlresume dev -e html,markdown resume.yml
+```
+
+Le filtrage ne renomme jamais les sorties, donc une construction partielle écrit
+exactement les fichiers qu'écrirait une construction complète. Les constructions
+sont aussi au meilleur effort désormais : lorsqu'une mise en page échoue — par
+exemple une installation TeX manquante — les mises en page restantes s'exécutent
+quand même, et les échecs sont signalés à la fin avec un code de sortie non nul.
+
+La commande `dev` prend désormais en charge et transmet `--timeout` pour la
+compilation LaTeX et Typst, et la sortie LaTeX échappe correctement les URL dans
+`\url` et `\href`.
+
+## 30 exemples de CV sur 13 locales
+
+La bibliothèque d'exemples sélectionnés passe de 20 à **30 CV** avec dix nouveaux
+postes : comptable, ingénieur civil, ingénieur électricien, graphiste, avocat,
+pharmacien, recruteur, responsable commercial, responsable de la chaîne
+d'approvisionnement et rédacteur technique. Chaque exemple reste disponible dans
+les 13 codes de locale.
+
+```console
+$ yamlresume samples list
+$ yamlresume new resume.yml --sample graphic-designer --language fr
+```
+
+Explorez les nouveaux postes dans la [galerie](/fr/gallery/examples), ou
+consultez la [documentation du package d'exemples](/fr/docs/ecosystem/samples)
+pour les API programmatiques.
+
+## Des nombres de réessais plus stricts
+
+L'option `--retry` des commandes IA valide désormais strictement son entrée :
+seuls les entiers sûrs non négatifs sont acceptés. Les nombres négatifs, les
+nombres décimaux, les chaînes partiellement numériques comme `2x` et les entiers
+non sûrs sont rejetés au lieu d'être silencieusement mal interprétés.
+
+## Obtenez la v0.20
+
+Mettez à jour avec votre gestionnaire de packages préféré :
+
+```console
+$ npm install -g yamlresume@latest
+$ yarn global add yamlresume@latest
+$ pnpm add -g yamlresume@latest
+$ brew upgrade yamlresume
+```
+
+Ou tirez la nouvelle image :
+
+```console
+$ docker pull yamlresume/yamlresume:latest
+```
+
+Consultez le [guide d'import IA](/fr/docs/ai/import), la
+[documentation de rendercv2yamlresume](/fr/docs/ecosystem/rendercv2yamlresume) et
+la [galerie](/fr/gallery) enrichie. Si vous rencontrez le moindre problème,
+[ouvrez une issue](https://github.com/yamlresume/yamlresume/issues) sur GitHub.
+La liste complète des changements se trouve dans le
+[changelog](https://github.com/yamlresume/yamlresume/blob/main/CHANGELOG.md).
+
+Profitez de la v0.20 !

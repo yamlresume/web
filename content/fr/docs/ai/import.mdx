@@ -1,0 +1,161 @@
+---
+title: Importer
+description: "La commande `yamlresume ai import` transforme une ou plusieurs images de CV en fichier YAMLResume avec un modèle capable de vision."
+---
+
+La commande `yamlresume ai import` importe un CV à partir d'une ou plusieurs
+images dans un fichier YAMLResume. Elle est pratique lorsque tout ce que vous
+avez est une capture d'écran, un scan ou les pages exportées d'un CV existant.
+
+```console
+$ yamlresume ai import --help
+Usage: yamlresume ai import [options] <image-1.png> [image-2.png ...] <output>
+
+import a resume from one or more images with AI
+
+Arguments:
+  paths                      ordered image paths followed by the output resume
+                             filename
+
+Options:
+  -m, --model <model>        AI provider model to use
+  -b, --base-url <url>       AI provider base URL
+  -r, --retry <count>        maximum retries when validation fails (default: 2)
+  -l, --language <language>  locale language override
+  --no-layouts               do not append the default layouts block
+  --no-comments              do not inject YAML comments
+  -h, --help                 display help for command
+
+Environment variables:
+
+  Required (one API key for the selected cloud provider):
+    DEEPSEEK_API_KEY          DeepSeek API key
+    OPENAI_API_KEY            OpenAI API key
+    MOONSHOT_API_KEY          Kimi (Moonshot AI) API key
+
+  Optional:
+    OLLAMA_HOST               Ollama host for local models
+    YAMLRESUME_AI_MODEL       model override (overridden by --model)
+    YAMLRESUME_AI_BASE_URL    API base URL override (overridden by --base-url)
+
+Import notes:
+
+  Only image files are supported: .png, .jpg, .jpeg, .webp, .gif.
+  Pass image paths in page order, followed by the output resume filename:
+    yamlresume ai import page-01.png page-02.png resume.yml
+  A vision-capable model is required. Use --model to select one when the
+  provider default does not accept image input.
+```
+
+## Exemples
+
+Définissez la clé API d'un fournisseur et importez une seule image. Le dernier
+chemin est toujours le nom du fichier de CV de sortie :
+
+```console
+$ export OPENAI_API_KEY=sk-...
+$ yamlresume ai import screenshot.png resume.yml
+```
+
+Pour un CV de plusieurs pages, passez les images dans l'ordre des pages avant la
+sortie :
+
+```console
+$ yamlresume ai import page-01.png page-02.png page-03.png resume.yml
+```
+
+Seuls les fichiers image sont pris en charge : `.png`, `.jpg`, `.jpeg`, `.webp`
+et `.gif`. Chaque image ainsi que l'entrée combinée sont limitées à 20 MiB.
+L'import de PDF et de DOCX est prévu pour une phase ultérieure.
+
+La commande n'écrase pas un fichier de sortie existant ; choisissez un nouveau
+chemin de sortie ou supprimez d'abord l'ancien fichier.
+
+Un modèle capable de vision est requis. Utilisez `-m, --model` pour en choisir
+un lorsque le modèle par défaut du fournisseur n'accepte pas d'entrée image.
+Consultez [Générer : Fournisseurs pris en charge](./generate#fournisseurs-pris-en-charge)
+pour connaître les fournisseurs disponibles et leurs modèles par défaut ; vous
+pouvez aussi remplacer le modèle et l'URL de base avec les variables
+d'environnement `YAMLRESUME_AI_MODEL` et `YAMLRESUME_AI_BASE_URL`.
+
+### `-l, --language`
+
+Par défaut, le modèle détecte la langue locale du CV à partir des images.
+Utilisez `-l, --language` pour remplacer la détection et définir explicitement
+[`locale.language`](/fr/docs/locale) :
+
+```console
+$ yamlresume ai import --language zh-hans page-01.png resume.yml
+```
+
+### `--no-layouts` et `--no-comments`
+
+Par défaut, le CV importé inclut le bloc `layouts` par défaut et des commentaires
+YAML utiles pour la validation du schéma dans l'éditeur/l'IDE, afin que vous
+puissiez le compiler immédiatement. Désactivez l'un ou l'autre avec :
+
+```console
+$ yamlresume ai import --no-layouts --no-comments screenshot.png resume.yml
+```
+
+### `--retry`
+
+L'import valide le YAML généré après chaque tentative. Les échecs structurels —
+une sortie qui n'est pas du YAML valide ou qui n'a pas la forme d'un document
+YAMLResume — sont réinjectés au modèle et réessayés, jusqu'à 2 réessais par
+défaut.
+
+Utilisez `-r, --retry` avec un entier non négatif pour modifier la limite :
+
+```console
+$ yamlresume ai import --retry 5 screenshot.png resume.yml
+```
+
+Le nombre de réessais doit être un entier sûr non négatif. Les nombres négatifs,
+les nombres décimaux, les chaînes partiellement numériques comme `2x` et les
+entiers non sûrs sont rejetés. Utilisez `--retry 0` pour échouer dès la première
+erreur structurelle sans réessayer.
+
+## Validation et relecture
+
+L'import utilise une validation au meilleur effort. Il exige un YAML valide avec
+la forme d'un document YAMLResume, mais préserve les champs manquants et les
+problèmes de schéma au niveau des valeurs afin qu'aucune information source ne
+soit perdue. Lorsque le YAML généré contient encore des problèmes de schéma, la
+commande journalise un avertissement au lieu d'échouer.
+
+Exécutez `yamlresume validate` ensuite pour identifier et corriger les problèmes
+restants avant de compiler :
+
+```console
+$ yamlresume validate resume.yml
+```
+
+## API programmatique
+
+Le paquet [`@yamlresume/ai`](https://www.npmjs.com/package/@yamlresume/ai)
+expose l'API d'import sous-jacente. Passez plusieurs pièces jointes pour les
+traiter comme les pages d'un même CV :
+
+```ts
+import { importResume } from "@yamlresume/ai";
+import { openai } from "@ai-sdk/openai";
+import { readFileSync } from "node:fs";
+
+const model = openai("gpt-5");
+const data = readFileSync("resume.png");
+
+const yaml = await importResume(
+  { attachments: [{ data, mediaType: "image/png" }] },
+  {
+    model,
+    // Optional: override locale detection
+    language: "en",
+  }
+);
+```
+
+Lorsque vous travaillez avec des fichiers dans Node.js,
+[`@yamlresume/node`](/fr/docs/ecosystem/node) expose `importResumeFile`, qui
+accepte un seul chemin ou un tableau ordonné de chemins et écrit le CV importé
+dans un nouveau fichier.
