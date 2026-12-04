@@ -82,6 +82,10 @@ export function Footer({ language }: FooterProps) {
       label: 'json2yamlresume',
       href: '/developer/json2yamlresume/index.html',
     },
+    {
+      label: 'rendercv2yamlresume',
+      href: '/developer/rendercv2yamlresume/index.html',
+    },
     { label: '@yamlresume/ai', href: '/developer/ai/index.html' },
     {
       label: '@yamlresume/core',

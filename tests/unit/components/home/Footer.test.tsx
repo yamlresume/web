@@ -80,6 +80,9 @@ describe('Footer', () => {
     expect(
       screen.getByRole('link', { name: '@yamlresume/core' })
     ).toHaveAttribute('href', '/developer/core/index.html')
+    expect(
+      screen.getByRole('link', { name: 'rendercv2yamlresume' })
+    ).toHaveAttribute('href', '/developer/rendercv2yamlresume/index.html')
 
     expect(screen.getByRole('link', { name: 'Chat' })).toHaveAttribute(
       'href',
@@ -96,7 +99,7 @@ describe('Footer', () => {
       const { unmount } = render(<Footer language={language} />)
 
       for (const link of screen.getAllByRole('link', {
-        name: /^(@yamlresume\/|CLI$|json2yamlresume$|create-yamlresume$)/,
+        name: /^(@yamlresume\/|CLI$|json2yamlresume$|create-yamlresume$|rendercv2yamlresume$)/,
       })) {
         expect(link.getAttribute('href')).toMatch(/^\/developer\//)
       }
