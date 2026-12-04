@@ -61,7 +61,7 @@ compare:
 | **GitHub Action**         | [Official GitHub action](https://github.com/yamlresume/action) for CI/CD                                                       | None (community solutions exist)                                                                 |
 | **Homebrew**              | [Homebrew formula](https://formulae.brew.sh/formula/yamlresume) for easy installation on macOS and Linux                       | None (pip install only)                                                                          |
 | **Web Playground**        | Interactive web-based [playground](/playground)                                                                                | Web app at [rendercv.com](https://rendercv.com)                                                  |
-| **AI Integration**        | Built-in [generation](/docs/ai/generate) and [translation](/docs/ai/translate) via CLI and APIs                                  | Official [AI agent skill](https://docs.rendercv.com/user_guide/how_to/use_the_ai_agent_skill)    |
+| **AI Integration**        | Built-in [generation](/docs/ai/generate), [image import](/docs/ai/import), and [translation](/docs/ai/translate) via CLI and APIs              | Official [AI agent skill](https://docs.rendercv.com/user_guide/how_to/use_the_ai_agent_skill)    |
 | **Node.js API**           | [`@yamlresume/node`](/docs/ecosystem/node) for reading, validating, building, watching, generating, and translating files       | None                                                                                             |
 | **Deterministic Output**  | Yes                                                                                                                            | Yes (byte-for-byte identical from same input)                                                    |
 
@@ -92,7 +92,11 @@ and the two schemas align closely. YAMLResume's compiler accepts JSON Resume
 files directly, and the [`json2yamlresume`](/docs/ecosystem/json2yamlresume)
 converter handles all standard JSON Resume sections. This means YAMLResume
 resumes are interoperable with the broader JSON Resume ecosystem—themes,
-registries, APIs, and third-party tools—without custom adapters.
+registries, APIs, and third-party tools—without custom adapters. If you already
+have a RenderCV file, the
+[`rendercv2yamlresume`](/docs/ecosystem/rendercv2yamlresume) converter migrates
+it to YAMLResume directly, mapping sections, entry types, and free-form values
+onto YAMLResume's fixed schema.
 
 RenderCV uses a **flexible dictionary model** where section titles are arbitrary
 strings and each section contains a list of entries. You can name a section
@@ -405,6 +409,8 @@ YAMLResume provides:
 - **`yamlresume languages list`**: List all supported languages
 - **`yamlresume templates list`**: List all available templates for each engine
 - **`yamlresume ai generate`**: Generate a schema-validated resume with an LLM
+- **`yamlresume ai import`**: Import a resume from one or more images with a
+  vision-capable model
 - **`yamlresume ai translate`**: Translate a resume while preserving its
   structure and layout configuration
 - **[`@yamlresume/node`](/docs/ecosystem/node)**: Reuse reading, validation,
@@ -524,6 +530,9 @@ Copilot, and other AI coding agents.
   an editable document
 - A strictly validated, standardized data model that ensures consistency across
   resumes, teams, and tools
+- A direct migration path from RenderCV with the
+  [rendercv2yamlresume](/docs/ecosystem/rendercv2yamlresume) converter, plus
+  [AI image import](/docs/ai/import) for scanned or exported resume pages
 - JSON Resume-compatible, fixed-section data that is easy to query in databases,
   consume from APIs, and exchange with other tools
 - A rich ecosystem of distribution tools: Docker, Homebrew, GitHub Action, and
