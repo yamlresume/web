@@ -1,0 +1,134 @@
+---
+title:
+  "YAMLResume v0.20: AI Image Import, RenderCV Migration, and 30 Localized
+  Samples"
+description:
+  "YAMLResume v0.20 adds AI resume import from images, a RenderCV migration
+  tool, engine-filtered builds, best-effort build failures, and ten new
+  localized sample resumes."
+author: Xiao Hanyu
+profile: https://x.com/xiaohanyu1988
+date: 2026-12-04
+---
+
+[YAMLResume v0.20](https://github.com/yamlresume/yamlresume/releases/tag/v0.20.0)
+is out. This release makes it easier to get an existing resume *into*
+YAMLResume — from images with AI or from a RenderCV file — and makes builds
+more predictable with engine filtering and best-effort failure handling. The
+sample library also grows from 20 to 30 localized resumes.
+
+## Import a Resume from Images with AI
+
+The new [`yamlresume ai import`](/docs/ai/import) command turns screenshots,
+scans, or exported pages of an existing resume into a YAMLResume file with a
+vision-capable model. PNG, JPEG, WebP, and GIF images are supported, and each
+image — as well as the combined input — is limited to 20 MiB.
+
+Import a single image:
+
+```console
+$ export OPENAI_API_KEY=sk-...
+$ yamlresume ai import screenshot.png resume.yml
+```
+
+Or pass multiple pages in order — the last path is always the output file:
+
+```console
+$ yamlresume ai import page-01.png page-02.png page-03.png resume.yml
+```
+
+Use `--model` when your provider's default model does not accept image input,
+`--language` to override locale detection, and `--no-layouts` or
+`--no-comments` to skip the default layouts block and YAML comments.
+
+Import is deliberately best-effort: it preserves recoverable source content
+instead of discarding fields that do not yet match the schema, and warns when
+the generated YAML still has issues to review. Run `yamlresume validate`
+afterward to polish the result before building. The same capability is
+available programmatically as `importResume` in `@yamlresume/ai` and
+`importResumeFile` in `@yamlresume/node`.
+
+## Migrate from RenderCV
+
+If you already have a RenderCV file, the new
+[rendercv2yamlresume](/docs/ecosystem/rendercv2yamlresume) command converts it
+to YAMLResume format:
+
+```console
+$ rendercv2yamlresume John_Doe_CV.yaml resume.yml
+```
+
+The converter maps RenderCV's arbitrary section titles, entry types, and
+free-form values (degrees, social networks, locales, fluency levels) onto
+YAMLResume's fixed schema, then validates the result before writing it. It is
+a migration aid rather than a lossless round-trip, so anything YAMLResume
+cannot express — per-element design settings, arbitrary sections, profile
+photos — is listed in a report instead of being silently dropped.
+
+## Engine-Filtered Builds and Better Failure Handling
+
+The [`build` and `dev` commands](/docs/cli) now accept `-e, --engine` to build
+only the layouts you need. The option is repeatable and also accepts
+comma-separated values:
+
+```console
+$ yamlresume build -e latex resume.yml
+$ yamlresume dev -e html,markdown resume.yml
+```
+
+Filtering never renames outputs, so a partial build writes exactly the files a
+full build would. Builds are also best-effort now: when one layout fails — for
+example a missing TeX installation — the remaining layouts still run, and the
+failures are reported at the end with a non-zero exit code.
+
+The `dev` command now supports and forwards `--timeout` for LaTeX and Typst
+compilation, and LaTeX output correctly escapes URLs in `\url` and `\href`.
+
+## 30 Sample Resumes Across 13 Locales
+
+The curated sample library grows from 20 to **30 resumes** with ten new roles:
+accountant, civil engineer, electrical engineer, graphic designer, lawyer,
+pharmacist, recruiter, sales manager, supply chain manager, and technical
+writer. Every sample remains available in all 13 locale codes.
+
+```console
+$ yamlresume samples list
+$ yamlresume new resume.yml --sample graphic-designer --language fr
+```
+
+Explore the new roles in the [gallery](/gallery/examples), or read the
+[samples package documentation](/docs/ecosystem/samples) for the programmatic
+APIs.
+
+## Stricter Retry Counts
+
+The `--retry` option of the AI commands now validates its input strictly: only
+non-negative safe integers are accepted. Negative numbers, decimals, partial
+numeric strings like `2x`, and unsafe integers are rejected instead of being
+silently misinterpreted.
+
+## Get v0.20
+
+Update with your favorite package manager:
+
+```console
+$ npm install -g yamlresume@latest
+$ yarn global add yamlresume@latest
+$ pnpm add -g yamlresume@latest
+$ brew upgrade yamlresume
+```
+
+Or pull the new image:
+
+```console
+$ docker pull yamlresume/yamlresume:latest
+```
+
+Check out the [AI import guide](/docs/ai/import), the
+[rendercv2yamlresume documentation](/docs/ecosystem/rendercv2yamlresume), and
+the expanded [gallery](/gallery). If you run into anything, [open an
+issue](https://github.com/yamlresume/yamlresume/issues) on GitHub. The full
+list of changes is in the
+[changelog](https://github.com/yamlresume/yamlresume/blob/main/CHANGELOG.md).
+
+Enjoy v0.20!
