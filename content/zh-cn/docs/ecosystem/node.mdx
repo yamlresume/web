@@ -1,6 +1,6 @@
 ---
 title: "@yamlresume/node"
-description: 在 Node.js 中读取、验证、构建、监视、生成和翻译 YAMLResume 文件。
+description: 在 Node.js 中读取、验证、构建、监视、生成、导入和翻译 YAMLResume 文件。
 ---
 
 [`@yamlresume/node`](https://www.npmjs.com/package/@yamlresume/node) 提供 [`yamlresume` CLI](/zh-cn/docs/cli) 所使用的 Node.js 运行时 API。它将 YAMLResume 的平台无关编译器与文件系统访问、文件监视、AI 文件工作流以及 PDF 编译结合在一起。
@@ -38,14 +38,14 @@ if (result.validated === 'failed') {
   process.exit(1)
 }
 
-const { outputs } = await buildResumeFile('resume.yml', {
+const { outputs, failures } = await buildResumeFile('resume.yml', {
   output: 'dist',
 })
 
 console.log(outputs)
 ```
 
-`buildResumeFile` 会遍历简历的 `layouts` 数组，并返回所有生成文件的路径。根据所配置的引擎，这些文件可以包括 DOCX、HTML、Markdown、LaTeX、Typst 和 PDF 文件。在构建过程中，架构验证是建议性的：无效的简历只会产生日志警告，构建仍会继续。当验证错误应当中断工作流时，请先使用 `readResumeFile`，如上例所示。
+`buildResumeFile` 会遍历简历的 `layouts` 数组，并通过 `outputs` 返回所有生成文件的路径。根据所配置的引擎，这些文件可以包括 DOCX、HTML、Markdown、LaTeX、Typst 和 PDF 文件。构建是尽力而为（best-effort）的：失败的布局会被收集到 `failures` 中，而不是中断整个构建，因此在没有 TeX 或 Typst 引擎的机器上仍然可以产出 HTML、DOCX 和 Markdown 输出。在构建过程中，架构验证是建议性的：无效的简历只会产生日志警告，构建仍会继续。当验证错误应当中断工作流时，请先使用 `readResumeFile`，如上例所示。
 
 ## 读取并验证文件
 
@@ -105,11 +105,12 @@ const errors = validateResume(source, ResumeSchema)
 ```ts
 import { buildResumeFile } from '@yamlresume/node'
 
-const { outputs } = await buildResumeFile('resume.yml', {
+const { outputs, failures } = await buildResumeFile('resume.yml', {
   pdf: true,
   validate: true,
   output: 'dist',
   timeout: 60,
+  engines: ['latex'],
 })
 ```
 
@@ -121,9 +122,34 @@ const { outputs } = await buildResumeFile('resume.yml', {
 | `validate` | `boolean` | `true` | 在构建前验证简历 |
 | `output` | `string` | 源文件目录 | 生成文件的输出目录 |
 | `timeout` | `number` | `30` | PDF 编译器超时时间（秒）；设为 `0` 表示禁用 |
+| `engines` | `BuildEngine[]` | 所有已配置引擎 | 只构建使用指定引擎的布局 |
 | `logger` | `Logger` | `undefined` | 接收进度、警告和错误消息 |
 
 如果简历没有 `layouts` 块，YAMLResume 会使用默认布局。当多个布局使用同一引擎时，它们的输出文件名会带上索引，例如 `resume.0.html` 和 `resume.1.html`。
+
+`engines` 会把构建范围缩小到使用这些引擎的布局（`docx`、`html`、`latex`、`markdown` 或 `typst`）。输出文件名只取决于简历所配置的布局，与过滤条件无关，因此部分构建写出的文件与完整构建相同，绝不会在第二个名字下留下过期的副本。请求简历未配置的引擎会抛出一个带有 `NO_MATCHING_LAYOUT` 代码的 [`YAMLResumeError`](#错误处理)。
+
+### 构建失败
+
+失败的布局——例如缺少 TeX 或 Typst 编译器时——不会中断构建。每个失败都会连同 `engine` 和 `error` 一起被收集到 `failures` 中，其余布局仍会继续执行：
+
+```ts
+const { outputs, failures } = await buildResumeFile('resume.yml')
+
+for (const failure of failures) {
+  console.error(`${failure.engine}: ${failure.error}`)
+}
+```
+
+可以使用 `logBuildFailures` 通过日志器报告收集到的失败。它会为每个失败的布局输出一条日志，并附带一行摘要，说明其他布局是否已写出，或者什么都没有产出：
+
+```ts
+import { buildResumeFile, logBuildFailures } from '@yamlresume/node'
+
+const { outputs, failures } = await buildResumeFile('resume.yml')
+
+logBuildFailures(failures, outputs, logger)
+```
 
 <Callout title="PDF 依赖">
   构建 LaTeX 或 Typst 源文件不需要外部编译器，但生成 PDF 需要：LaTeX 布局需要安装 [XeTeX 或 Tectonic](/zh-cn/docs/installation#排版引擎)，Typst 布局需要安装 Typst CLI。如果只需要源文件，请设置 `pdf: false`。
@@ -198,6 +224,26 @@ await generateResumeFile('resume.yml', 'Backend Engineer', 'en', {
 })
 ```
 
+### 导入简历
+
+`importResumeFile` 会借助具备视觉能力的模型，从一张或多张 PNG、JPEG、WebP 或 GIF
+图片中导入简历。可以传入单个路径，也可以传入有序的路径数组，以便把多页简历导入到
+同一个输出文件中：
+
+```ts
+import { importResumeFile } from '@yamlresume/node'
+
+await importResumeFile(
+  ['page-01.png', 'page-02.png', 'page-03.png'],
+  'resume.yml',
+  { language: 'en' }
+)
+```
+
+每张图片以及合并后的输入都限制在 20 MiB 以内，且输出文件必须尚不存在。导入会保留
+可恢复的源内容，并在生成的 YAML 仍存在待核查的架构问题时记录一条警告。可以使用
+`withLayouts` 和 `withComments` 选项来控制默认布局块和 YAML 注释。
+
 ### 翻译简历
 
 ```ts
@@ -214,7 +260,7 @@ await translateResumeFile(
 )
 ```
 
-源语言从 `locale.language` 中读取。生成和翻译会验证区域设置代码，并拒绝覆盖已存在的输出文件。提供商 API 密钥和模型默认值使用与 [`yamlresume ai` 命令](/zh-cn/docs/ai)相同的环境变量。
+源语言从 `locale.language` 中读取。生成和翻译会验证区域设置代码，三种工作流都会拒绝覆盖已存在的输出文件。提供商 API 密钥和模型默认值使用与 [`yamlresume ai` 命令](/zh-cn/docs/ai)相同的环境变量。
 
 ## 错误处理
 
@@ -243,9 +289,11 @@ try {
 | `readResumeFile` | 读取并可选验证 YAML、YML 或 JSON 简历 |
 | `validateResume` | 验证内存中的 YAML 字符串并返回带位置的错误 |
 | `buildResumeFile` | 生成所有已配置的布局和可选的 PDF |
+| `logBuildFailures` | 记录收集到的各布局构建失败信息以及摘要 |
 | `watchResumeFile` | 先构建一次，并在文件变化时重新构建 |
 | `newResumeFile` | 从精选的本地化示例创建简历 |
 | `generateResumeFile` | 使用 AI 生成并写入简历 |
+| `importResumeFile` | 使用 AI 从图片导入并写入简历 |
 | `translateResumeFile` | 使用 AI 翻译并写入现有简历 |
 | `LATEX_COMPILE_TIMEOUT` | 默认的 LaTeX 编译超时时间 |
 | `TYPST_COMPILE_TIMEOUT` | 默认的 Typst 编译超时时间 |

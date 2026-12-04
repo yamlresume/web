@@ -57,7 +57,7 @@ YAMLResume 与 RenderCV 共享相同的核心理念——**简历即代码**—�
 | **GitHub Action**   | [官方 GitHub Action](https://github.com/yamlresume/action)，用于 CI/CD                                                                                 | 无（存在社区解决方案）                                                                    |
 | **Homebrew**        | [Homebrew formula](https://formulae.brew.sh/formula/yamlresume)，便于在 macOS 和 Linux 上安装                                                          | 无（仅支持 pip install）                                                                  |
 | **网页 Playground** | 交互式网页 [Playground](/zh-cn/playground)                                                                                                             | 在线应用 [rendercv.com](https://rendercv.com)                                             |
-| **AI 集成**         | 通过 CLI 和 API 内置[生成](/zh-cn/docs/ai/generate)和[翻译](/zh-cn/docs/ai/translate)                                                                | 官方 [AI agent skill](https://docs.rendercv.com/user_guide/how_to/use_the_ai_agent_skill) |
+| **AI 集成**         | 通过 CLI 和 API 内置[生成](/zh-cn/docs/ai/generate)、[图片导入](/zh-cn/docs/ai/import)和[翻译](/zh-cn/docs/ai/translate)                                                                | 官方 [AI agent skill](https://docs.rendercv.com/user_guide/how_to/use_the_ai_agent_skill) |
 | **Node.js API**     | [`@yamlresume/node`](/zh-cn/docs/ecosystem/node)，用于读取、验证、构建、监听、生成和翻译文件                                                            | 无                                                                                        |
 | **确定性输出**      | 是                                                                                                                                                     | 是（相同输入生成字节级一致的输出）                                                        |
 
@@ -84,7 +84,10 @@ YAMLResume 还深受 [JSON Resume](https://jsonresume.org/) 的启发，两者 S
 度一致。YAMLResume 的编译器直接接受 JSON Resume 文件，并且
 [`json2yamlresume`](/zh-cn/docs/ecosystem/json2yamlresume) 转换器可处理所有标准
 JSON Resume 章节。这意味着 YAMLResume 的简历可与更广泛的 JSON Resume 生态系统——
-主题、注册表、API 和第三方工具——互操作，无需自定义适配器。
+主题、注册表、API 和第三方工具——互操作，无需自定义适配器。如果你已经有一份
+RenderCV 文件，[`rendercv2yamlresume`](/zh-cn/docs/ecosystem/rendercv2yamlresume)
+转换器可以直接将其迁移为 YAMLResume，把章节、条目类型和自由格式的值映射到
+YAMLResume 的固定 Schema 上。
 
 RenderCV 使用**灵活的字典模型**：章节标题是任意字符串，每个章节包含一个条目列
 表。你可以将章节命名为任何名称——"Professional Experience"、"Employment History"
@@ -352,6 +355,7 @@ YAMLResume 提供：
 - **`yamlresume languages list`**：列出所有支持的语言
 - **`yamlresume templates list`**：列出每个引擎的所有可用模板
 - **`yamlresume ai generate`**：使用 LLM 生成通过 Schema 验证的简历
+- **`yamlresume ai import`**：借助具备视觉能力的模型，从一张或多张图片中导入简历
 - **`yamlresume ai translate`**：在保留结构和布局配置的前提下翻译简历
 - **[`@yamlresume/node`](/zh-cn/docs/ecosystem/node)**：在 Node.js 应用程序中
   复用读取、验证、构建、监听和 AI 文件工作流
@@ -454,6 +458,9 @@ Typst 流水线的在线应用。它还提供官方
 - 从单份源文件输出五种渲染引擎（DOCX、HTML、LaTeX/PDF、Typst/PDF、Markdown）
 - 原生 Microsoft Word（DOCX）输出，满足招聘人员或招聘经理对可编辑文档的需求
 - 严格验证、标准化的数据模型，确保跨简历、团队和工具的一致性
+- 借助 [rendercv2yamlresume](/zh-cn/docs/ecosystem/rendercv2yamlresume) 转换器提供
+  从 RenderCV 直接迁移的路径，并可用 [AI 图片导入](/zh-cn/docs/ai/import) 处理扫描
+  或导出的简历页面
 - 与 JSON Resume 兼容的固定章节数据，易于在数据库中查询、从 API 消费以及与其他工
   具交换
 - 丰富的分发工具生态：Docker、Homebrew、GitHub Action 和交互式网页 Playground

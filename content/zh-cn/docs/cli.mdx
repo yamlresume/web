@@ -63,12 +63,12 @@ Commands:
 
 ```console
 $ yamlresume -V
-0.18.0
+0.20.0
 ```
 
 ## AI
 
-使用 LLM 生成新简历或翻译现有简历：
+使用 LLM 生成新简历、从图片导入简历或翻译现有简历：
 
 ```console
 $ yamlresume ai --help
@@ -81,13 +81,16 @@ Options:
 
 Commands:
   generate [options] <filename>         generate a new resume with AI
+  import [options] <paths...>           import a resume from one or more images
+                                        with AI
   translate [options] <input> <output>  translate a resume from one locale
                                         language to another with AI
   help [command]                        display help for command
 ```
 
 有关提供商设置和命令选项，请参阅 [AI 概述](/zh-cn/docs/ai)、
-[生成指南](/zh-cn/docs/ai/generate)和[翻译指南](/zh-cn/docs/ai/translate)。
+[生成指南](/zh-cn/docs/ai/generate)、[导入指南](/zh-cn/docs/ai/import)
+和[翻译指南](/zh-cn/docs/ai/translate)。
 
 ## New
 
@@ -131,30 +134,40 @@ $ yamlresume new my-resume.yml --sample no-such-sample
 
 ℹ Available samples:
   - account-executive: Account Executive
+  - accountant: Accountant
   - ai-engineer: AI Engineer
   - business-analyst: Business Analyst
+  - civil-engineer: Civil Engineer
   - customer-success-manager: Customer Success Manager
   - cybersecurity-engineer: Cybersecurity Engineer
   - data-analyst: Data Analyst
   - data-engineer: Data Engineer
   - data-scientist: Data Scientist
   - devops-engineer: DevOps Engineer
+  - electrical-engineer: Electrical Engineer
   - financial-analyst: Financial Analyst
+  - graphic-designer: Graphic Designer
   - human-resources-manager: Human Resources Manager
+  - lawyer: Lawyer
   - marketing-manager: Marketing Manager
   - mechanical-engineer: Mechanical Engineer
   - operations-manager: Operations Manager
+  - pharmacist: Pharmacist
   - product-manager: Product Manager
   - project-manager: Project Manager
   - qa-engineer: QA Engineer
+  - recruiter: Recruiter
   - registered-nurse: Registered Nurse
+  - sales-manager: Sales Manager
   - software-engineer: Software Engineer
+  - supply-chain-manager: Supply Chain Manager
+  - technical-writer: Technical Writer
   - ux-designer: UX Designer
 ```
 
 ### `--language`
 
-全部 20 个示例简历都翻译成了 13 种区域语言。您可以使用 `--language` 选项从本地化的示例创建简历，这对于编写非英语简历非常方便：
+全部 30 个示例简历都翻译成了 13 种区域语言。您可以使用 `--language` 选项从本地化的示例创建简历，这对于编写非英语简历非常方便：
 
 ```console
 $ yamlresume new my-resume.yml --sample software-engineer --language zh-hans
@@ -163,7 +176,7 @@ $ yamlresume new my-resume.yml --sample software-engineer --language zh-hans
 
 ## 示例简历
 
-YAMLResume 为常见职位提供了 20 个精选示例简历，每个都翻译成 13 种区域语言（`de`、`en`、`es`、`fr`、`id`、`it`、`ja`、`nl`、`no`、`pt-br`、`zh-hans`、`zh-hant-hk`、`zh-hant-tw`）。使用 `samples list` 子命令列出全部示例：
+YAMLResume 为常见职位提供了 30 个精选示例简历，每个都翻译成 13 种区域语言（`de`、`en`、`es`、`fr`、`id`、`it`、`ja`、`nl`、`no`、`pt-br`、`zh-hans`、`zh-hant-hk`、`zh-hant-tw`）。使用 `samples list` 子命令列出全部示例：
 
 ```console
 $ yamlresume samples --help
@@ -183,24 +196,34 @@ $ yamlresume samples list
 | ID                       | Position                 | Title                    | Category         |
 | ------------------------ | ------------------------ | ------------------------ | ---------------- |
 | account-executive        | account executive        | Account Executive        | Sales            |
+| accountant               | accountant               | Accountant               | Finance          |
 | ai-engineer              | ai engineer              | AI Engineer              | Engineering      |
 | business-analyst         | business analyst         | Business Analyst         | Business         |
+| civil-engineer           | civil engineer           | Civil Engineer           | Engineering      |
 | customer-success-manager | customer success manager | Customer Success Manager | Customer Success |
 | cybersecurity-engineer   | cybersecurity engineer   | Cybersecurity Engineer   | Engineering      |
 | data-analyst             | data analyst             | Data Analyst             | Data Analytics   |
 | data-engineer            | data engineer            | Data Engineer            | Engineering      |
 | data-scientist           | data scientist           | Data Scientist           | Data Science     |
 | devops-engineer          | devops engineer          | DevOps Engineer          | Engineering      |
+| electrical-engineer      | electrical engineer      | Electrical Engineer      | Engineering      |
 | financial-analyst        | financial analyst        | Financial Analyst        | Finance          |
+| graphic-designer         | graphic designer         | Graphic Designer         | Design           |
 | human-resources-manager  | human resources manager  | Human Resources Manager  | Human Resources  |
+| lawyer                   | lawyer                   | Lawyer                   | Legal            |
 | marketing-manager        | marketing manager        | Marketing Manager        | Marketing        |
 | mechanical-engineer      | mechanical engineer      | Mechanical Engineer      | Engineering      |
 | operations-manager       | operations manager       | Operations Manager       | Operations       |
+| pharmacist               | pharmacist               | Pharmacist               | Healthcare       |
 | product-manager          | product manager          | Product Manager          | Product          |
 | project-manager          | project manager          | Project Manager          | Management       |
 | qa-engineer              | qa engineer              | QA Engineer              | Engineering      |
+| recruiter                | recruiter                | Recruiter                | Human Resources  |
 | registered-nurse         | registered nurse         | Registered Nurse         | Healthcare       |
+| sales-manager            | sales manager            | Sales Manager            | Sales            |
 | software-engineer        | software engineer        | Software Engineer        | Engineering      |
+| supply-chain-manager     | supply chain manager     | Supply Chain Manager     | Operations       |
+| technical-writer         | technical writer         | Technical Writer         | Writing          |
 | ux-designer              | ux designer              | UX Designer              | Design           |
 ```
 
@@ -211,6 +234,8 @@ $ yamlresume samples list
 构建 YAML 简历中配置的所有布局。一条命令可以生成 DOCX、HTML、Markdown、LaTeX/PDF 和 Typst/PDF 输出，LaTeX 和 Typst 布局还会分别生成 `.tex` 和 `.typ` 源文件。使用 [XeTeX](/zh-cn/docs/installation#xetex) 时可能留下 `.aux`、`.log` 等中间文件。
 
 同时配置两种 PDF 引擎时，LaTeX 和 Typst 输出分别命名为 `resume.tex.pdf` 和 `resume.typ.pdf`，避免相互覆盖；只配置一种 PDF 引擎时仍使用 `resume.pdf`。
+
+构建是尽力而为（best-effort）的：如果某个布局失败——例如缺少 LaTeX 或 Typst 编译器——其余布局仍会继续构建。失败会在所有其他布局都尝试完成后才报告，只要有任一布局失败，命令就以非零状态退出。
 
 ```console
 $ yamlresume build --help
@@ -224,6 +249,8 @@ Arguments:
 Options:
   --no-pdf                 only generate source files (TeX/Typst) without PDF
   --no-validate            skip resume schema validation
+  -e, --engine <engine>    only build the given engine(s): docx, html, latex,
+                           markdown, typst
   -o, --output <dir>       output directory for generated files
   -t, --timeout <seconds>  timeout for LaTeX/Typst compilation in seconds
                            (default: 30, 0 to disable)
@@ -250,6 +277,24 @@ $ yamlresume build --no-pdf my-resume.yml
 $ yamlresume build --no-validate my-resume.yml
 ```
 
+### `--engine`
+
+如果只想构建使用特定引擎的布局，可以使用 `-e, --engine` 选项。支持的引擎有
+`docx`、`html`、`latex`、`markdown` 和 `typst`。该选项可重复使用，也接受逗号分隔
+的值：
+
+```console
+$ yamlresume build -e latex my-resume.yml
+$ yamlresume build -e latex -e typst my-resume.yml
+$ yamlresume build -e latex,typst my-resume.yml
+```
+
+未知的引擎会被拒绝，并给出列出受支持引擎的错误；如果请求的引擎没有任何简历布局
+使用，则会以 "no matching layout" 错误失败。
+
+过滤只会跳过布局，绝不会重命名输出。经过过滤的构建写出的文件名与完整构建一致，
+因此不会在第二个名字下留下过期的副本。
+
 ### `--output`
 
 如果你想为生成的文件指定自定义输出目录，可以使用 `-o, --output` 选项。
@@ -270,7 +315,8 @@ $ yamlresume build --timeout 60 my-resume.yml
 ## Dev
 
 监听 YAML 简历，并在文件更改时重新构建所有配置的布局。这便于实时预览编辑
-结果。`dev` 支持 [`build`](#build) 的 PDF、验证和输出目录选项。
+结果。`dev` 支持 [`build`](#build) 的 PDF、验证、引擎、输出目录和超时选项；超时
+会传递给每一次重新构建。
 
 ```console
 $ yamlresume dev --help
@@ -279,13 +325,17 @@ Usage: yamlresume dev [options] <resume-path>
 build a resume on file changes (watch mode)
 
 Arguments:
-  resume-path         the resume file path
+  resume-path              the resume file path
 
 Options:
-  --no-pdf            only generate TeX file without PDF
-  --no-validate       skip resume schema validation
-  -o, --output <dir>  output directory for generated files
-  -h, --help          display help for command
+  --no-pdf                 only generate TeX file without PDF
+  --no-validate            skip resume schema validation
+  -e, --engine <engine>    only build the given engine(s): docx, html, latex,
+                           markdown, typst
+  -o, --output <dir>       output directory for generated files
+  -t, --timeout <seconds>  timeout for LaTeX/Typst compilation in seconds
+                           (default: 30, 0 to disable)
+  -h, --help               display help for command
 ```
 
 ## Validate
