@@ -1,0 +1,142 @@
+---
+title: 匯入
+description: "`yamlresume ai import` 指令可使用具備視覺能力的模型，將一張或多張履歷圖片轉換為 YAMLResume 檔案。"
+---
+
+`yamlresume ai import` 指令可將一張或多張圖片中的履歷匯入為 YAMLResume 檔案。當您
+手邊只有現有履歷的截圖、掃描檔或匯出的頁面時，這個指令特別好用。
+
+```console
+$ yamlresume ai import --help
+Usage: yamlresume ai import [options] <image-1.png> [image-2.png ...] <output>
+
+import a resume from one or more images with AI
+
+Arguments:
+  paths                      ordered image paths followed by the output resume
+                             filename
+
+Options:
+  -m, --model <model>        AI provider model to use
+  -b, --base-url <url>       AI provider base URL
+  -r, --retry <count>        maximum retries when validation fails (default: 2)
+  -l, --language <language>  locale language override
+  --no-layouts               do not append the default layouts block
+  --no-comments              do not inject YAML comments
+  -h, --help                 display help for command
+
+Environment variables:
+
+  Required (one API key for the selected cloud provider):
+    DEEPSEEK_API_KEY          DeepSeek API key
+    OPENAI_API_KEY            OpenAI API key
+    MOONSHOT_API_KEY          Kimi (Moonshot AI) API key
+
+  Optional:
+    OLLAMA_HOST               Ollama host for local models
+    YAMLRESUME_AI_MODEL       model override (overridden by --model)
+    YAMLRESUME_AI_BASE_URL    API base URL override (overridden by --base-url)
+
+Import notes:
+
+  Only image files are supported: .png, .jpg, .jpeg, .webp, .gif.
+  Pass image paths in page order, followed by the output resume filename:
+    yamlresume ai import page-01.png page-02.png resume.yml
+  A vision-capable model is required. Use --model to select one when the
+  provider default does not accept image input.
+```
+
+## 範例
+
+設定供應商的 API 金鑰並匯入單一圖片。最後一個路徑永遠是輸出的履歷檔案名稱：
+
+```console
+$ export OPENAI_API_KEY=sk-...
+$ yamlresume ai import screenshot.png resume.yml
+```
+
+對於多頁履歷，請依頁面順序在輸出檔案之前傳入各張圖片：
+
+```console
+$ yamlresume ai import page-01.png page-02.png page-03.png resume.yml
+```
+
+僅支援圖片檔案：`.png`、`.jpg`、`.jpeg`、`.webp` 和 `.gif`。每張圖片與合併後的
+輸入都限制為 20 MiB。PDF 與 DOCX 匯入預計在後續版本提供。
+
+此指令不會覆寫已存在的輸出檔案；請選擇新的輸出路徑，或先移除舊檔案。
+
+必須使用具備視覺能力的模型。當供應商預設模型不接受圖片輸入時，可使用
+`-m, --model` 指定一個模型。可用的供應商及其預設模型請參閱
+[產生：支援的提供者](./generate#支援的提供者)；您也可以透過
+`YAMLRESUME_AI_MODEL` 和 `YAMLRESUME_AI_BASE_URL` 環境變數覆蓋模型與基礎 URL。
+
+### `-l, --language`
+
+預設情況下，模型會從圖片中偵測履歷的區域語言。使用 `-l, --language` 可覆蓋偵測
+結果，並明確設定 [`locale.language`](/zh-tw/docs/locale)：
+
+```console
+$ yamlresume ai import --language zh-hans page-01.png resume.yml
+```
+
+### `--no-layouts` 與 `--no-comments`
+
+預設情況下，匯入的履歷會包含預設的 `layouts` 區塊，以及便於編輯器/IDE 進行
+schema 驗證的實用 YAML 註解，因此您可以立即建置它。若要停用其中任一項：
+
+```console
+$ yamlresume ai import --no-layouts --no-comments screenshot.png resume.yml
+```
+
+### `--retry`
+
+匯入會在每次嘗試後驗證生成的 YAML。結構性失敗——輸出不是有效的 YAML，或不具備
+YAMLResume 文件結構——會被回饋給模型並重新嘗試，預設最多重試 2 次。
+
+使用 `-r, --retry` 並傳入非負整數即可修改重試上限：
+
+```console
+$ yamlresume ai import --retry 5 screenshot.png resume.yml
+```
+
+重試次數必須是非負的安全整數。負數、小數、`2x` 這類部分數字的字串，以及不安全的
+整數都會被拒絕。使用 `--retry 0` 可在首次結構性錯誤時直接結束，不再重試。
+
+## 驗證與檢視
+
+匯入採用盡力而為的驗證方式。它要求有效的 YAML 且具備 YAMLResume 文件結構，但會
+保留缺少的欄位與值層級的架構問題，因此不會捨棄任何來源資訊。當生成的 YAML 仍有
+架構問題時，指令會記錄警告而不是直接失敗。
+
+匯入後請執行 `yamlresume validate` 找出並修正任何遺留問題，再進行建置：
+
+```console
+$ yamlresume validate resume.yml
+```
+
+## 程式化 API
+
+[`@yamlresume/ai`](https://www.npmjs.com/package/@yamlresume/ai) 套件也提供
+底層的匯入 API。傳入多個附件即可將它們視為同一份履歷的多個頁面：
+
+```ts
+import { importResume } from "@yamlresume/ai";
+import { openai } from "@ai-sdk/openai";
+import { readFileSync } from "node:fs";
+
+const model = openai("gpt-5");
+const data = readFileSync("resume.png");
+
+const yaml = await importResume(
+  { attachments: [{ data, mediaType: "image/png" }] },
+  {
+    model,
+    // Optional: override locale detection
+    language: "en",
+  }
+);
+```
+
+在 Node.js 中處理檔案時，[`@yamlresume/node`](/zh-tw/docs/ecosystem/node) 提供
+`importResumeFile`，它接受單一路徑或依序排列的路徑陣列，並將匯入的履歷寫入新檔案。

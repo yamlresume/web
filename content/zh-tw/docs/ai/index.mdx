@@ -1,10 +1,10 @@
 ---
 title: AI
-description: 使用 yamlresume AI 指令，根據提示或現有履歷檔案產生或翻譯履歷。
+description: 使用 yamlresume AI 指令，從提示、圖片或現有履歷檔案產生、匯入或翻譯履歷。
 ---
 
 YAMLResume 透過 [`@yamlresume/ai`](https://www.npmjs.com/package/@yamlresume/ai)
-套件和 `yamlresume ai` CLI 指令提供 AI 驅動的履歷產生和翻譯功能。
+套件和 `yamlresume ai` CLI 指令提供 AI 驅動的履歷產生、圖片匯入和翻譯功能。
 
 ## 概述
 
@@ -13,16 +13,17 @@ DeepSeek、Kimi（Moonshot AI）、本機 Ollama 模型以及其他 OpenAI 相�
 產生和翻譯的履歷都會根據 [YAMLResume Schema](/zh-tw/docs/compiler/schema)
 進行解析和驗證，驗證失敗時會自動重試。
 
-CLI 提供兩種工作流程：
+CLI 提供三種工作流程：
 
 - **產生**：根據目標職位和區域語言建立新履歷。
+- **匯入**：使用具備視覺能力的模型，從現有履歷的一張或多張圖片匯入履歷。
 - **翻譯**：將現有履歷翻譯成另一種支援的區域語言，同時保留其結構、註解、
   佈局配置和 Schema 列舉值。
 
-對於程式化使用，`@yamlresume/ai` 提供模型層 `generateResume` 和
-`translateResume` API。處理檔案的 Node.js 應用程式可以使用
-[`@yamlresume/node`](/zh-tw/docs/ecosystem/node) 中的 `generateResumeFile`
-和 `translateResumeFile`。
+對於程式化使用，`@yamlresume/ai` 提供模型層 `generateResume`、`importResume`
+和 `translateResume` API。處理檔案的 Node.js 應用程式可以使用
+[`@yamlresume/node`](/zh-tw/docs/ecosystem/node) 中的 `generateResumeFile`、
+`importResumeFile` 和 `translateResumeFile`。
 
 ## 子指令
 
@@ -37,6 +38,8 @@ Options:
 
 Commands:
   generate [options] <filename>         generate a new resume with AI
+  import [options] <paths...>           import a resume from one or more images
+                                        with AI
   translate [options] <input> <output>  translate a resume from one locale
                                         language to another with AI
   help [command]                        display help for command
@@ -49,6 +52,11 @@ Commands:
     href="./ai/generate"
     title="產生"
     description="使用 AI 根據職位和語言產生新履歷"
+  />
+  <Card
+    href="./ai/import"
+    title="匯入"
+    description="使用具備視覺能力的模型從一張或多張圖片匯入履歷"
   />
   <Card
     href="./ai/translate"

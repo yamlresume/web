@@ -63,12 +63,12 @@ Commands:
 
 ```console
 $ yamlresume -V
-0.18.0
+0.20.0
 ```
 
 ## AI
 
-使用 LLM 產生新履歷或翻譯現有履歷：
+使用 LLM 產生新履歷、從圖片匯入履歷或翻譯現有履歷：
 
 ```console
 $ yamlresume ai --help
@@ -81,13 +81,16 @@ Options:
 
 Commands:
   generate [options] <filename>         generate a new resume with AI
+  import [options] <paths...>           import a resume from one or more images
+                                        with AI
   translate [options] <input> <output>  translate a resume from one locale
                                         language to another with AI
   help [command]                        display help for command
 ```
 
 有關供應商設定和指令選項，請參閱 [AI 概述](/zh-tw/docs/ai)、
-[產生指南](/zh-tw/docs/ai/generate)和[翻譯指南](/zh-tw/docs/ai/translate)。
+[產生指南](/zh-tw/docs/ai/generate)、[匯入指南](/zh-tw/docs/ai/import)和
+[翻譯指南](/zh-tw/docs/ai/translate)。
 
 ## New
 
@@ -134,30 +137,40 @@ $ yamlresume new my-resume.yml --sample no-such-sample
 
 ℹ Available samples:
   - account-executive: Account Executive
+  - accountant: Accountant
   - ai-engineer: AI Engineer
   - business-analyst: Business Analyst
+  - civil-engineer: Civil Engineer
   - customer-success-manager: Customer Success Manager
   - cybersecurity-engineer: Cybersecurity Engineer
   - data-analyst: Data Analyst
   - data-engineer: Data Engineer
   - data-scientist: Data Scientist
   - devops-engineer: DevOps Engineer
+  - electrical-engineer: Electrical Engineer
   - financial-analyst: Financial Analyst
+  - graphic-designer: Graphic Designer
   - human-resources-manager: Human Resources Manager
+  - lawyer: Lawyer
   - marketing-manager: Marketing Manager
   - mechanical-engineer: Mechanical Engineer
   - operations-manager: Operations Manager
+  - pharmacist: Pharmacist
   - product-manager: Product Manager
   - project-manager: Project Manager
   - qa-engineer: QA Engineer
+  - recruiter: Recruiter
   - registered-nurse: Registered Nurse
+  - sales-manager: Sales Manager
   - software-engineer: Software Engineer
+  - supply-chain-manager: Supply Chain Manager
+  - technical-writer: Technical Writer
   - ux-designer: UX Designer
 ```
 
 ### `--language`
 
-全部 20 個範例履歷都翻譯成了 13 種語言。您可以使用 `--language`
+全部 30 個範例履歷都翻譯成了 13 種語言。您可以使用 `--language`
 選項從本地化的範例建立履歷，這對於撰寫非英文履歷非常方便：
 
 ```console
@@ -167,7 +180,7 @@ $ yamlresume new my-resume.yml --sample software-engineer --language zh-hans
 
 ## 範例履歷
 
-YAMLResume 為常見職位提供了 20 個精選範例履歷，每個都翻譯成 13
+YAMLResume 為常見職位提供了 30 個精選範例履歷，每個都翻譯成 13
 種語言（`de`、`en`、`es`、`fr`、`id`、`it`、`ja`、`nl`、`no`、`pt-br`、`zh-hans`、
 `zh-hant-hk`、`zh-hant-tw`）。使用 `samples list` 子指令列出所有範例：
 
@@ -189,24 +202,34 @@ $ yamlresume samples list
 | ID                       | Position                 | Title                    | Category         |
 | ------------------------ | ------------------------ | ------------------------ | ---------------- |
 | account-executive        | account executive        | Account Executive        | Sales            |
+| accountant               | accountant               | Accountant               | Finance          |
 | ai-engineer              | ai engineer              | AI Engineer              | Engineering      |
 | business-analyst         | business analyst         | Business Analyst         | Business         |
+| civil-engineer           | civil engineer           | Civil Engineer           | Engineering      |
 | customer-success-manager | customer success manager | Customer Success Manager | Customer Success |
 | cybersecurity-engineer   | cybersecurity engineer   | Cybersecurity Engineer   | Engineering      |
 | data-analyst             | data analyst             | Data Analyst             | Data Analytics   |
 | data-engineer            | data engineer            | Data Engineer            | Engineering      |
 | data-scientist           | data scientist           | Data Scientist           | Data Science     |
 | devops-engineer          | devops engineer          | DevOps Engineer          | Engineering      |
+| electrical-engineer      | electrical engineer      | Electrical Engineer      | Engineering      |
 | financial-analyst        | financial analyst        | Financial Analyst        | Finance          |
+| graphic-designer         | graphic designer         | Graphic Designer         | Design           |
 | human-resources-manager  | human resources manager  | Human Resources Manager  | Human Resources  |
+| lawyer                   | lawyer                   | Lawyer                   | Legal            |
 | marketing-manager        | marketing manager        | Marketing Manager        | Marketing        |
 | mechanical-engineer      | mechanical engineer      | Mechanical Engineer      | Engineering      |
 | operations-manager       | operations manager       | Operations Manager       | Operations       |
+| pharmacist               | pharmacist               | Pharmacist               | Healthcare       |
 | product-manager          | product manager          | Product Manager          | Product          |
 | project-manager          | project manager          | Project Manager          | Management       |
 | qa-engineer              | qa engineer              | QA Engineer              | Engineering      |
+| recruiter                | recruiter                | Recruiter                | Human Resources  |
 | registered-nurse         | registered nurse         | Registered Nurse         | Healthcare       |
+| sales-manager            | sales manager            | Sales Manager            | Sales            |
 | software-engineer        | software engineer        | Software Engineer        | Engineering      |
+| supply-chain-manager     | supply chain manager     | Supply Chain Manager     | Operations       |
+| technical-writer         | technical writer         | Technical Writer         | Writing          |
 | ux-designer              | ux designer              | UX Designer              | Design           |
 ```
 
@@ -217,6 +240,10 @@ $ yamlresume samples list
 建置 YAML 履歷中配置的所有佈局。一條指令可以產生 DOCX、HTML、Markdown、LaTeX/PDF 和 Typst/PDF 輸出，LaTeX 和 Typst 佈局還會分別產生 `.tex` 和 `.typ` 原始檔。使用 [XeTeX](/zh-tw/docs/installation#xetex) 時可能留下 `.aux`、`.log` 等中間檔案。
 
 同時配置兩種 PDF 引擎時，LaTeX 和 Typst 輸出分別命名為 `resume.tex.pdf` 和 `resume.typ.pdf`，避免互相覆蓋；只配置一種 PDF 引擎時仍使用 `resume.pdf`。
+
+建置採用盡力而為（best-effort）的方式：如果某個佈局失敗——例如缺少 LaTeX 或 Typst
+編譯器——其餘佈局仍會繼續執行。所有其他佈局嘗試完畢後才會回報失敗，而且只要有任
+何佈局失敗，指令就會以非零狀態結束。
 
 ```console
 $ yamlresume build --help
@@ -230,6 +257,8 @@ Arguments:
 Options:
   --no-pdf                 only generate source files (TeX/Typst) without PDF
   --no-validate            skip resume schema validation
+  -e, --engine <engine>    only build the given engine(s): docx, html, latex,
+                           markdown, typst
   -o, --output <dir>       output directory for generated files
   -t, --timeout <seconds>  timeout for LaTeX/Typst compilation in seconds
                            (default: 30, 0 to disable)
@@ -256,6 +285,24 @@ $ yamlresume build --no-pdf my-resume.yml
 $ yamlresume build --no-validate my-resume.yml
 ```
 
+### `--engine`
+
+如果您只想使用特定引擎建置佈局，可以使用 `-e, --engine` 選項。支援的引擎為
+`docx`、`html`、`latex`、`markdown` 和 `typst`。此選項可重複使用，也接受以逗號
+分隔的值：
+
+```console
+$ yamlresume build -e latex my-resume.yml
+$ yamlresume build -e latex -e typst my-resume.yml
+$ yamlresume build -e latex,typst my-resume.yml
+```
+
+未知的引擎會被拒絕，錯誤訊息會列出支援的引擎；若指定的引擎未被履歷的任何佈局使
+用，則會以「no matching layout」錯誤失敗。
+
+篩選只會略過佈局，絕不會重新命名輸出。經過篩選的建置會寫出與完整建置相同的檔名，
+因此不會以第二個名稱留下過期的副本。
+
 ### `--output`
 
 如果你想為生成的檔案指定自訂輸出目錄，可以使用 `-o, --output` 選項。
@@ -276,7 +323,8 @@ $ yamlresume build --timeout 60 my-resume.yml
 ## Dev
 
 監聽 YAML 履歷，並在檔案更改時重新建置所有配置的佈局。這便於即時預覽編輯
-結果。`dev` 支援 [`build`](#build) 的 PDF、驗證和輸出目錄選項。
+結果。`dev` 支援 [`build`](#build) 的 PDF、驗證、引擎、輸出目錄和超時選項；
+每次重新建置都會沿用該超時設定。
 
 ```console
 $ yamlresume dev --help
@@ -285,13 +333,17 @@ Usage: yamlresume dev [options] <resume-path>
 build a resume on file changes (watch mode)
 
 Arguments:
-  resume-path         the resume file path
+  resume-path              the resume file path
 
 Options:
-  --no-pdf            only generate TeX file without PDF
-  --no-validate       skip resume schema validation
-  -o, --output <dir>  output directory for generated files
-  -h, --help          display help for command
+  --no-pdf                 only generate TeX file without PDF
+  --no-validate            skip resume schema validation
+  -e, --engine <engine>    only build the given engine(s): docx, html, latex,
+                           markdown, typst
+  -o, --output <dir>       output directory for generated files
+  -t, --timeout <seconds>  timeout for LaTeX/Typst compilation in seconds
+                           (default: 30, 0 to disable)
+  -h, --help               display help for command
 ```
 
 ## Validate

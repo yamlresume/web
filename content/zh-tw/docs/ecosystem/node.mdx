@@ -1,6 +1,6 @@
 ---
 title: "@yamlresume/node"
-description: 在 Node.js 中讀取、驗證、構建、監視、生成和翻譯 YAMLResume 檔案。
+description: 在 Node.js 中讀取、驗證、構建、監視、生成、匯入和翻譯 YAMLResume 檔案。
 ---
 
 [`@yamlresume/node`](https://www.npmjs.com/package/@yamlresume/node) 提供 [`yamlresume` CLI](/zh-tw/docs/cli) 所使用的 Node.js 執行時 API。它將 YAMLResume 的平台無關編譯器與檔案系統存取、檔案監視、AI 檔案工作流程以及 PDF 編譯結合在一起。
@@ -38,14 +38,14 @@ if (result.validated === 'failed') {
   process.exit(1)
 }
 
-const { outputs } = await buildResumeFile('resume.yml', {
+const { outputs, failures } = await buildResumeFile('resume.yml', {
   output: 'dist',
 })
 
 console.log(outputs)
 ```
 
-`buildResumeFile` 會遍歷履歷的 `layouts` 陣列，並返回所有生成檔案的路徑。根據所配置的引擎，這些檔案可以包括 DOCX、HTML、Markdown、LaTeX、Typst 和 PDF 檔案。在構建過程中，架構驗證是建議性的：無效的履歷只會產生日誌警告，構建仍會繼續。當驗證錯誤應當中斷工作流程時，請先使用 `readResumeFile`，如上例所示。
+`buildResumeFile` 會遍歷履歷的 `layouts` 陣列，並在 `outputs` 中返回所有生成檔案的路徑。根據所配置的引擎，這些檔案可以包括 DOCX、HTML、Markdown、LaTeX、Typst 和 PDF 檔案。構建採用盡力而為的方式：失敗的佈局會被收集到 `failures` 中，而不會中斷整個構建，因此即使機器上沒有 TeX 或 Typst 引擎，仍會產生 HTML、DOCX 和 Markdown 輸出。在構建過程中，架構驗證是建議性的：無效的履歷只會產生日誌警告，構建仍會繼續。當驗證錯誤應當中斷工作流程時，請先使用 `readResumeFile`，如上例所示。
 
 ## 讀取並驗證檔案
 
@@ -105,11 +105,12 @@ const errors = validateResume(source, ResumeSchema)
 ```ts
 import { buildResumeFile } from '@yamlresume/node'
 
-const { outputs } = await buildResumeFile('resume.yml', {
+const { outputs, failures } = await buildResumeFile('resume.yml', {
   pdf: true,
   validate: true,
   output: 'dist',
   timeout: 60,
+  engines: ['latex'],
 })
 ```
 
@@ -121,9 +122,36 @@ const { outputs } = await buildResumeFile('resume.yml', {
 | `validate` | `boolean` | `true` | 在構建前驗證履歷 |
 | `output` | `string` | 源檔案目錄 | 生成檔案的輸出目錄 |
 | `timeout` | `number` | `30` | PDF 編譯器超時時間（秒）；設為 `0` 表示停用 |
+| `engines` | `BuildEngine[]` | 所有已配置的佈局 | 只建置使用指定引擎的佈局 |
 | `logger` | `Logger` | `undefined` | 接收進度、警告和錯誤訊息 |
 
 如果履歷沒有 `layouts` 區塊，YAMLResume 會使用預設佈局。當多個佈局使用同一引擎時，它們的輸出檔名會帶上索引，例如 `resume.0.html` 和 `resume.1.html`。
+
+`engines` 會將構建範圍縮小到使用這些引擎的佈局（`docx`、`html`、`latex`、`markdown` 或 `typst`）。輸出檔名只取決於履歷所配置的佈局，與篩選無關，因此部分構建會寫出與完整構建相同的檔案，也絕不會以第二個名稱留下過期的副本。若要求的引擎並未在履歷中配置，會拋出帶有 `NO_MATCHING_LAYOUT` 代碼的 [`YAMLResumeError`](#錯誤處理)。
+
+### 構建失敗
+
+失敗的佈局——例如缺少 TeX 或 Typst 編譯器——不會中斷整個構建。每個失敗都會連同
+`engine` 與 `error` 收集到 `failures` 中，其餘佈局仍會繼續執行：
+
+```ts
+const { outputs, failures } = await buildResumeFile('resume.yml')
+
+for (const failure of failures) {
+  console.error(`${failure.engine}: ${failure.error}`)
+}
+```
+
+使用 `logBuildFailures` 可透過日誌器回報收集到的失敗。它會記錄每個失敗的佈局，並
+輸出一行摘要，說明其他佈局是否已寫出，或完全沒有產生任何內容：
+
+```ts
+import { buildResumeFile, logBuildFailures } from '@yamlresume/node'
+
+const { outputs, failures } = await buildResumeFile('resume.yml')
+
+logBuildFailures(failures, outputs, logger)
+```
 
 <Callout title="PDF 依賴">
   構建 LaTeX 或 Typst 原始檔不需要外部編譯器，但生成 PDF 需要：LaTeX 佈局需要安裝 [XeTeX 或 Tectonic](/zh-tw/docs/installation#排版引擎)，Typst 佈局需要安裝 Typst CLI。如果只需要原始檔，請設置 `pdf: false`。
@@ -198,6 +226,25 @@ await generateResumeFile('resume.yml', 'Backend Engineer', 'en', {
 })
 ```
 
+### 匯入履歷
+
+`importResumeFile` 會使用具備視覺能力的模型，從一張或多張 PNG、JPEG、WebP 或 GIF
+圖片匯入履歷。傳入單一路徑或依序排列的路徑陣列，即可將多頁履歷匯入同一個輸出檔案：
+
+```ts
+import { importResumeFile } from '@yamlresume/node'
+
+await importResumeFile(
+  ['page-01.png', 'page-02.png', 'page-03.png'],
+  'resume.yml',
+  { language: 'en' }
+)
+```
+
+每張圖片與合併後的輸入都限制為 20 MiB，且輸出檔案必須尚不存在。匯入會保留可復原
+的來源內容，並在生成的 YAML 仍有需要檢視的架構問題時記錄警告。可使用 `withLayouts`
+和 `withComments` 選項控制預設佈局區塊與 YAML 註解。
+
 ### 翻譯履歷
 
 ```ts
@@ -214,7 +261,9 @@ await translateResumeFile(
 )
 ```
 
-源語言從 `locale.language` 中讀取。生成和翻譯會驗證區域設置代碼，並拒絕覆蓋已存在的輸出檔案。提供商 API 金鑰和模型預設值使用與 [`yamlresume ai` 指令](/zh-tw/docs/ai)相同的環境變數。
+源語言從 `locale.language` 中讀取。生成和翻譯會驗證區域設置代碼，而且這三種工作流
+程都會拒絕覆蓋已存在的輸出檔案。提供商 API 金鑰和模型預設值使用與
+[`yamlresume ai` 指令](/zh-tw/docs/ai)相同的環境變數。
 
 ## 錯誤處理
 
@@ -243,9 +292,11 @@ try {
 | `readResumeFile` | 讀取並可選驗證 YAML、YML 或 JSON 履歷 |
 | `validateResume` | 驗證記憶體中的 YAML 字串並返回帶位置的錯誤 |
 | `buildResumeFile` | 生成所有已配置的佈局和可選的 PDF |
+| `logBuildFailures` | 記錄收集到的各佈局構建失敗與摘要 |
 | `watchResumeFile` | 先構建一次，並在檔案變化時重新構建 |
 | `newResumeFile` | 從精選的本地化範例建立履歷 |
 | `generateResumeFile` | 使用 AI 生成並寫入履歷 |
+| `importResumeFile` | 使用 AI 從圖片匯入並寫入履歷 |
 | `translateResumeFile` | 使用 AI 翻譯並寫入現有履歷 |
 | `LATEX_COMPILE_TIMEOUT` | 預設的 LaTeX 編譯超時時間 |
 | `TYPST_COMPILE_TIMEOUT` | 預設的 Typst 編譯超時時間 |

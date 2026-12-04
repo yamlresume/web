@@ -1,0 +1,118 @@
+---
+title:
+  "YAMLResume v0.20：AI 圖片匯入、RenderCV 遷移與 30 份多語言履歷樣例"
+description:
+  "YAMLResume v0.20 新增從圖片以 AI 匯入履歷、RenderCV 遷移工具、依引擎篩選的建置、盡力而為的建置失敗處理，以及 10 份新的多語言履歷樣例。"
+author: Xiao Hanyu
+profile: https://x.com/xiaohanyu1988
+date: 2026-12-04
+---
+
+[YAMLResume v0.20](https://github.com/yamlresume/yamlresume/releases/tag/v0.20.0)
+正式發布。這個版本讓您更容易把既有履歷*帶進* YAMLResume——無論是透過 AI 從圖片
+匯入，或從 RenderCV 檔案遷移——並透過依引擎篩選與盡力而為的失敗處理，讓建置結果
+更可預期。樣例庫也從 20 份增加到 30 份多語言履歷。
+
+## 使用 AI 從圖片匯入履歷
+
+新的 [`yamlresume ai import`](/zh-tw/docs/ai/import) 指令可透過具備視覺能力的模型，
+將既有履歷的截圖、掃描檔或匯出頁面轉換為 YAMLResume 檔案。支援 PNG、JPEG、WebP
+與 GIF 圖片，每張圖片——以及合併後的輸入——上限為 20 MiB。
+
+匯入單一圖片：
+
+```console
+$ export OPENAI_API_KEY=sk-...
+$ yamlresume ai import screenshot.png resume.yml
+```
+
+或依序傳入多個頁面——最後一個路徑永遠是輸出檔案：
+
+```console
+$ yamlresume ai import page-01.png page-02.png page-03.png resume.yml
+```
+
+當供應商的預設模型不接受圖片輸入時，請使用 `--model`；使用 `--language` 可覆蓋區
+域語言偵測；使用 `--no-layouts` 或 `--no-comments` 可略過預設的 layouts 區塊與
+YAML 註解。
+
+匯入刻意採用盡力而為的方式：它會保留可復原的來源內容，而不是捨棄尚未符合 schema
+的欄位，並在生成的 YAML 仍有問題需要檢視時提出警告。建置前請執行
+`yamlresume validate` 潤飾結果。同樣的能力也可以透過程式方式使用：`@yamlresume/ai`
+中的 `importResume`，以及 `@yamlresume/node` 中的 `importResumeFile`。
+
+## 從 RenderCV 遷移
+
+如果您已經有 RenderCV 檔案，新的
+[rendercv2yamlresume](/zh-tw/docs/ecosystem/rendercv2yamlresume) 指令可以將其轉換
+為 YAMLResume 格式：
+
+```console
+$ rendercv2yamlresume John_Doe_CV.yaml resume.yml
+```
+
+轉換器會將 RenderCV 任意的章節標題、條目類型與自由格式的值（學位、社群網路、區域
+設定、流利程度）對應到 YAMLResume 的固定 schema，然後在寫入前驗證結果。它是遷移
+輔助工具，而非無損的來回轉換，因此任何 YAMLResume 無法表達的內容——逐元素的設計
+設定、任意章節、個人照片——都會被列在報告中，而不是默默捨棄。
+
+## 依引擎篩選的建置與更好的失敗處理
+
+[`build` 與 `dev` 指令](/zh-tw/docs/cli)現在接受 `-e, --engine`，只建置您需要的
+佈局。此選項可重複使用，也接受以逗號分隔的值：
+
+```console
+$ yamlresume build -e latex resume.yml
+$ yamlresume dev -e html,markdown resume.yml
+```
+
+篩選絕不會重新命名輸出，因此部分建置寫出的檔案與完整建置完全相同。建置現在也採用
+盡力而為的方式：當某個佈局失敗時——例如缺少 TeX 安裝——其餘佈局仍會執行，失敗會
+在最後連同非零結束碼一起回報。
+
+`dev` 指令現在支援並轉發用於 LaTeX 與 Typst 編譯的 `--timeout`，而且 LaTeX 輸出
+會正確轉義 `\url` 與 `\href` 中的 URL。
+
+## 涵蓋 13 種區域設定的 30 份履歷樣例
+
+精選樣例庫從 20 份增加到 **30 份履歷**，新增十種職位：會計師、土木工程師、電機工
+程師、平面設計師、律師、藥師、招聘人員、業務經理、供應鏈經理與技術寫作人員。每份
+樣例仍提供所有 13 種區域代碼的版本。
+
+```console
+$ yamlresume samples list
+$ yamlresume new resume.yml --sample graphic-designer --language fr
+```
+
+在[作品集](/zh-tw/gallery/examples)中探索這些新職位，或閱讀
+[範例套件文件](/zh-tw/docs/ecosystem/samples)了解程式化 API。
+
+## 更嚴格的重試次數
+
+AI 指令的 `--retry` 選項現在會嚴格驗證輸入：只接受非負的安全整數。負數、小數、
+`2x` 這類部分數字的字串，以及不安全的整數都會被拒絕，而不是被默默誤解。
+
+## 取得 v0.20
+
+使用您慣用的套件管理器更新：
+
+```console
+$ npm install -g yamlresume@latest
+$ yarn global add yamlresume@latest
+$ pnpm add -g yamlresume@latest
+$ brew upgrade yamlresume
+```
+
+或拉取新映像檔：
+
+```console
+$ docker pull yamlresume/yamlresume:latest
+```
+
+查看 [AI 匯入指南](/zh-tw/docs/ai/import)、
+[rendercv2yamlresume 文件](/zh-tw/docs/ecosystem/rendercv2yamlresume)，以及擴充後
+的[作品集](/zh-tw/gallery)。如果遇到任何問題，歡迎在 GitHub 上
+[提出 issue](https://github.com/yamlresume/yamlresume/issues)。完整變更清單請見
+[changelog](https://github.com/yamlresume/yamlresume/blob/main/CHANGELOG.md)。
+
+盡情享受 v0.20！
