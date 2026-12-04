@@ -1,0 +1,271 @@
+---
+title: rendercv2yamlresume
+description: "rendercv2yamlresume で既存の RenderCV YAML ファイルを YAMLResume 形式へ変換。セクション、フィールド、語彙のマッピングも含みます。"
+---
+
+import { Tab, Tabs } from "fumadocs-ui/components/tabs";
+
+[rendercv2yamlresume](https://yamlresume.dev/docs/ecosystem/rendercv2yamlresume)
+は、[RenderCV](https://rendercv.com/) の YAML ファイルを
+[YAMLResume](https://yamlresume.dev/) 形式に変換するための
+[コマンドラインツール](https://www.npmjs.com/package/rendercv2yamlresume)です。
+
+RenderCV と YAMLResume は、履歴書はテキストファイルであるという同じ考え方を共有
+していますが、データのモデリング方法が異なります。RenderCV はあらゆるセクション
+タイトルを任意の文字列として扱い、セクションごとにエントリタイプを推論します。一
+方、YAMLResume は固定のセクションキー、安定したフィールド名、`degree` などの値に
+対する統制された語彙を持っています。このツールは両者の橋渡しをします。
+
+## 機能
+
+- **セクションマッピング**：`experience` → `work`、`selected_honors` → `awards`、
+  および RenderCV 自身のサンプルが使うその他の名前
+- **フィールドマッピング**：`company`/`position` → `name`/`position`、`journal` →
+  `publisher`、`label`/`details` → スキルの `name`/`keywords` など
+- **語彙マッピング**：自由形式の学位（`PhD`、`BS`、`M.Sc.`）やソーシャルネット
+  ワーク（`X`、`StackOverflow`）を YAMLResume の固定リストにマッピング
+- **日付の扱い**：`start_date`/`end_date` の範囲は `startDate`/`endDate` になり、
+  単一の `date` は範囲の開始日になり、`present` は削除されます（空の `endDate` が
+  すでに "Present" としてレンダリングされるため）
+- **レポート付きのベストエフォート変換**：YAMLResume で表現できないものは、黙って
+  捨てられるのではなく一覧化されます
+- **検証**：結果は書き込まれる前に YAMLResume 自身の
+  [スキーマ](/ja/docs/compiler/schema) に対してチェックされます
+
+## インストール
+
+<Tabs groupId='package-manager' persist items={['npm', 'pnpm', 'yarn', 'bun']}>
+```console tab="npm"
+npm install -g rendercv2yamlresume
+```
+
+```console tab="pnpm"
+pnpm add -g rendercv2yamlresume
+```
+
+```console tab="yarn"
+yarn global add rendercv2yamlresume
+```
+
+```console tab="bun"
+bun add -g rendercv2yamlresume
+```
+
+</Tabs>
+
+## 使用方法
+
+```bash
+# Convert and write alongside the input file
+rendercv2yamlresume John_Doe_CV.yaml
+
+# Or choose the output path
+rendercv2yamlresume John_Doe_CV.yaml resume.yml
+
+# Write even if the result does not validate
+rendercv2yamlresume John_Doe_CV.yaml --force
+```
+
+`output-file` を省略すると、結果は入力と同じ場所に `.yml` 拡張子で書き出され、
+`John_Doe_CV.yaml` は `John_Doe_CV.yml` になります。入力がすでに `.yml` で終わって
+いる場合は同じパスになるため、その場合は明示的な出力パスを指定するか、`--force`
+で入力を上書きしてください。
+
+このコマンドは成功時に `0` で終了し、入力が読み取れない場合、`cv` ブロックがない
+場合、サポートされていないロケールを使用している場合、検証に失敗する履歴書が生成
+された場合、または `--force` なしで入力ファイルを上書きしてしまう場合に `1` で終了
+します。`--force` は無効な出力と入力・出力パスが同一の場合を許可しますが、サポー
+トされていないロケールは許可しません。
+
+| コード | 意味 |
+| --- | --- |
+| `0` | 変換して書き込み済み（報告された問題がある場合もあります） |
+| `1` | 入力がない、解析できない、`cv` ブロックがない、サポートされていないロケールを使用している、検証に失敗した、または `--force` なしで入力を上書きしてしまう |
+
+## 例
+
+入力：
+
+```yaml title="John_Doe_CV.yaml"
+cv:
+  name: John Doe
+  headline: Backend Engineer
+  email: john.doe@email.com
+  location: San Francisco, CA
+  social_networks:
+    - network: LinkedIn
+      username: rendercv
+  sections:
+    education:
+      - institution: Princeton University
+        area: Computer Science
+        degree: PhD
+        start_date: 2018-09
+        end_date: 2023-05
+    experience:
+      - company: Nexus AI
+        position: Co-Founder & CTO
+        start_date: 2023-06
+        end_date: present
+        highlights:
+          - Built foundation model infrastructure serving 2M+ monthly API requests
+    selected_honors:
+      - bullet: Forbes 30 Under 30 in Enterprise Technology (2024)
+```
+
+出力：
+
+```yaml title="resume.yml"
+---
+content:
+  basics:
+    name: John Doe
+    headline: Backend Engineer
+    email: john.doe@email.com
+  location:
+    city: San Francisco
+    region: CA
+  profiles:
+    - network: LinkedIn
+      username: rendercv
+  education:
+    - institution: Princeton University
+      area: Computer Science
+      degree: Doctor
+      startDate: 2018-09
+      endDate: 2023-05
+  work:
+    - name: Nexus AI
+      position: Co-Founder & CTO
+      startDate: 2023-06
+      summary: '- Built foundation model infrastructure serving 2M+ monthly API requests'
+  awards:
+    - title: Forbes 30 Under 30 in Enterprise Technology
+      awarder: Unknown
+      date: '2024'
+```
+
+## 変換ルール
+
+### セクション
+
+RenderCV のセクションタイトルは任意です。既知のエイリアスに一致するタイトルは
+マッピングされ、それ以外は削除されてレポートに記載されます。アンダースコア、連続
+する空白、全角 Unicode 文字は正規化されるため、`selected_honors` と
+`Selected Honors` はどちらも機能します。YAMLResume がサポートするすべてのロケー
+ルの正規セクションタイトルは、以下の英語のエイリアスに加えて自動的に認識されま
+す。
+
+| RenderCV のタイトル | YAMLResume のキー |
+| --- | --- |
+| `education`, `education_and_training` | `education` |
+| `experience`, `work`, `employment`, `professional_experience`, `work_experience` | `work` |
+| `projects`, `personal_projects` | `projects` |
+| `publications` | `publications` |
+| `skills`, `technical_skills` | `skills` |
+| `languages` | `languages` |
+| `interests` | `interests` |
+| `awards`, `honors`, `selected_honors`, `honors_and_awards` | `awards` |
+| `certificates`, `certifications` | `certificates` |
+| `volunteer`, `volunteer_experience` | `volunteer` |
+| `references` | `references` |
+
+2 つのタイトルが同じキーにマッピングされる場合（例えば `experience` と `work` の
+両方）、それらのエントリは上書きされるのではなく追記されます。
+
+### エントリ
+
+| RenderCV のエントリ | 動作 |
+| --- | --- |
+| `ExperienceEntry` | → work または volunteer の項目；`company` → `name`/`organization`、`position` はそのまま |
+| `EducationEntry` | → education の項目；学位は固定リストにマッピング |
+| `PublicationEntry` | → publication の項目；`title` → `name`、`journal` → `publisher` |
+| `NormalEntry` | → project または certificate の項目；`[Name](url)` 形式の名前は `name` + `url` に分割 |
+| `OneLineEntry` | → セクションに応じて skill、language、interest、reference の項目 |
+| `BulletEntry` / 文字列 | → awards セクションでは award の項目、それ以外はレポートに記載 |
+
+### 値
+
+- **学位** は大文字小文字と句読点を区別せずにマッピングされます：`PhD`、`Ph.D.`、
+  `Doctorate` → `Doctor`；`BS`、`BSc`、`Bachelor of Science` → `Bachelor`；
+  `MSc`、`M.S.`、`MBA` → `Master`。
+- **ソーシャルネットワーク** は YAMLResume のリストと照合されます：`X` → `Twitter`、
+  `StackOverflow` → `Stack Overflow`。対応するものがないネットワーク（`ORCID`、
+  `ResearchGate`、`Mastodon`）は削除され、レポートに記載されます。
+- **ロケール** は RenderCV の名前（`english`、`mandarin_chinese`）を YAMLResume の
+  コード（`en`、`zh-hans`）にマッピングします。YAMLResume が要求されたロケールを
+  サポートしていない場合、変換は警告とともに停止し、出力ファイルは書き込まれませ
+  ん。
+- **言語と流暢さ** は大文字小文字を区別せずに YAMLResume の固定リストと照合され、
+  `Native` や `Fluent` などのエイリアスも扱われます。サポートされていない値は削除
+  され、レポートに記載されます。
+- **日付** はそのまま引き継がれますが、`present` は削除されます。
+- **見出し、メール、電話、ウェブサイト** はコピーされます。RenderCV がメール/電話/
+  ウェブサイトにリストを指定している場合は、最初の値が使用され、残りはレポートに
+  記載されます。
+
+## 制限事項
+
+これは移行の補助であり、ロスレスなラウンドトリップではありません。2 つのデータモ
+デルは等価ではなく、境界を越えられない情報もあります。レポートなしに捨てられるも
+のはなく、すべての破棄は原因となったフィールドを明示します。
+
+**まったく表現できないもの** — レポート付きで削除されます：
+
+- **任意のセクション。** `patents`、`invited_talks`、`Things I Did` など、
+  YAMLResume に対応するものがないもの。
+- **要素ごとのスタイリング。** RenderCV の `design` ブロック全体：要素ごとのカ
+  ラー、フォント、サイズ、間隔、ヘッダーの配置、写真の位置、セクションタイトルの
+  スタイル、Jinja2 テンプレートの上書き。YAMLResume は `layouts[]` 配下でエンジン
+  ごとにレイアウトを設定します。
+- **`settings`。** `pdf_title`、`current_date`、`bold_keywords`、レンダーコマンド
+  のオプションは、履歴書データではなくレンダリング実行を記述するものです。
+- **プロフィール写真。** YAMLResume には写真フィールドがありません。
+- **カスタムヘッダー接続。** Font Awesome アイコンを伴う `custom_connections` に
+  は、YAMLResume のヘッダーに相当するスロットがありません。
+- **エントリの所在地。** YAMLResume はヘッダーの所在地をサポートしますが、
+  education、work、project、volunteer の各項目に所在地フィールドはありません。
+- **Typst の数式とコマンド。** テキストフィールド内の `$inline math$` や
+  `#emph[...]` は、組版された出力ではなくリテラルテキストとして残ります。
+
+**表現されるが、確認すべき損失があるもの** — それぞれについてレポートされます：
+
+- **`OneLineEntry` → skills は習熟度レベルを失います。** YAMLResume はレベルを必須
+  とするため、コンバーターは `level: Intermediate` を書き込みます。すべてのスキル
+  項目を調整してください。
+- **裸の箇条書き → awards は awarder を捏造します。** コンバーターは
+  `awarder: Unknown` を書き込み、記入できるように各賞を一覧化します。
+- **certificates は発行者を捏造します。** 変換された証明書は
+  `issuer: Unknown` を使用し、確認のためにレポートされます。
+- **`NormalEntry` → projects は開始日を必要とします。** `start_date` も `date` も
+  ないエントリは削除され、レポートに記載されます。
+- **ハイライトは `summary` 内の Markdown の箇条書きになります。** RenderCV は
+  `summary` と `highlights` を分けて保持しますが、YAMLResume のリッチテキスト
+  フィールドは 1 つだけです。
+- **`summary` には最小長があります。** マージ後のサマリーが 16 文字未満のエントリ
+  は変換されますが、拡充できるようにレポートされます。
+- **公開情報の `publisher` は導出されます。** コンバーターは `journal`、次に著者
+  リスト、次に `Unknown` を使用します。ジャーナルがある場合、著者は削除されます。
+- **単一の `date` は `startDate` になります。** YAMLResume には単一日付のフィール
+  ドがないため、範囲を持たないエントリは（日付未定ではなく）開始日を持つ形になり
+  ます。
+- **語彙にない自由形式の学位は削除されます。** `Habilitation`、`Licentiate` など
+  は YAMLResume の 7 つの学位に対応するものがありません。`Doctor` などマッピング
+  済みの学位を使って手動で項目を追加してください。
+- **RenderCV の `location` は単一の文字列です。** コンバーターはカンマで分割し、
+  最後のセグメントが YAMLResume のリストに一致する場合は国として、それ以外は地域
+  として扱います。結果を確認してください。
+- **メール/電話/ウェブサイトに複数の値がある場合。** 最初の値のみが保持され、破棄
+  された値はレポートされます。
+
+**設計上変換されないもの：**
+
+- RenderCV の `locale.phrases`、`month_names`、`month_abbreviations`。
+  YAMLResume はサポートするロケール向けに独自の翻訳を同梱しているため、その
+  `locale` ブロックを使用してください。
+
+## 関連プロジェクト
+
+- [YAMLResume](https://yamlresume.dev/) — YAML で履歴書をコードとして扱う
+- [RenderCV](https://rendercv.com/) — YAML で CV を書き、Typst で PDF をレンダリング
+- [json2yamlresume](./json2yamlresume) — JSON Resume を YAMLResume に変換

@@ -1,0 +1,90 @@
+---
+title: "YAMLResume v0.20: AI による画像インポート、RenderCV からの移行、30 個のローカライズされたサンプル履歴書"
+description:
+  "YAMLResume v0.20 では、AI による画像からの履歴書インポート、RenderCV 移行ツール、エンジンで絞り込むビルド、ベストエフォートのビルド失敗処理、10 個の新しいローカライズされたサンプル履歴書を追加しました。"
+author: Xiao Hanyu
+profile: https://x.com/xiaohanyu1988
+date: 2026-12-04
+---
+
+[YAMLResume v0.20](https://github.com/yamlresume/yamlresume/releases/tag/v0.20.0) がリリースされました。このリリースでは、既存の履歴書を YAMLResume に*取り込む*ことが容易になります——AI を使って画像から、あるいは RenderCV ファイルから。さらに、エンジンによる絞り込みとベストエフォートの失敗処理により、ビルドがより予測可能になります。サンプルライブラリも 20 個から 30 個のローカライズされた履歴書に拡大しました。
+
+## AI で画像から履歴書をインポート
+
+新しい [`yamlresume ai import`](/ja/docs/ai/import) コマンドは、画像入力に対応したモデルを使って、既存の履歴書のスクリーンショット、スキャン、書き出したページを YAMLResume ファイルに変換します。PNG、JPEG、WebP、GIF 画像をサポートしており、各画像および結合された入力は 20 MiB に制限されています。
+
+1 枚の画像をインポートします：
+
+```console
+$ export OPENAI_API_KEY=sk-...
+$ yamlresume ai import screenshot.png resume.yml
+```
+
+複数ページを順番に渡すこともできます——最後のパスは常に出力ファイルです：
+
+```console
+$ yamlresume ai import page-01.png page-02.png page-03.png resume.yml
+```
+
+プロバイダーのデフォルトモデルが画像入力を受け付けない場合は `--model` を使用し、ロケール検出を上書きするには `--language` を使用します。デフォルトのレイアウトブロックと YAML コメントを省略するには、`--no-layouts` または `--no-comments` を使用します。
+
+インポートは意図的にベストエフォートです：まだスキーマに一致しないフィールドを捨てるのではなく、復元可能なソースコンテンツを保持し、生成された YAML にまだ確認すべき問題がある場合は警告を出します。ビルド前に結果を仕上げるには、後で `yamlresume validate` を実行してください。同じ機能は、`@yamlresume/ai` の `importResume` および `@yamlresume/node` の `importResumeFile` としてプログラムからも利用できます。
+
+## RenderCV からの移行
+
+既に RenderCV のファイルをお持ちの場合は、新しい [rendercv2yamlresume](/ja/docs/ecosystem/rendercv2yamlresume) コマンドで YAMLResume 形式に変換できます：
+
+```console
+$ rendercv2yamlresume John_Doe_CV.yaml resume.yml
+```
+
+このコンバーターは、RenderCV の任意のセクションタイトル、エントリタイプ、自由形式の値（学位、ソーシャルネットワーク、ロケール、流暢さレベル）を YAMLResume の固定スキーマにマッピングし、書き込む前に結果を検証します。これはロスレスなラウンドトリップではなく移行の補助であるため、要素ごとのデザイン設定、任意のセクション、プロフィール写真など、YAMLResume で表現できないものは、黙って捨てられるのではなくレポートに一覧化されます。
+
+## エンジンで絞り込むビルドと改善された失敗処理
+
+[`build` と `dev` コマンド](/ja/docs/cli) は、必要なレイアウトだけをビルドするための `-e, --engine` を受け付けるようになりました。このオプションは繰り返し指定でき、カンマ区切りの値も受け付けます：
+
+```console
+$ yamlresume build -e latex resume.yml
+$ yamlresume dev -e html,markdown resume.yml
+```
+
+フィルタリングは出力名を変更しないため、部分的なビルドは完全なビルドとまったく同じファイルを書き出します。ビルドはベストエフォートにもなりました。あるレイアウトが失敗した場合——例えば TeX がインストールされていない場合——でも、残りのレイアウトは引き続き実行され、失敗は最後に報告され、終了コードは非ゼロになります。
+
+`dev` コマンドは LaTeX と Typst のコンパイル用の `--timeout` をサポートし、再ビルドに引き継ぐようになりました。また、LaTeX 出力は `\url` と `\href` 内の URL を正しくエスケープします。
+
+## 13 ロケールにわたる 30 個のサンプル履歴書
+
+厳選されたサンプルライブラリは、10 個の新しい職種を加えて 20 個から **30 個の履歴書** に拡大しました：会計士、土木技師、電気技師、グラフィックデザイナー、弁護士、薬剤師、採用担当者、営業マネージャー、サプライチェーンマネージャー、テクニカルライターです。すべてのサンプルは引き続き 13 のロケールコードすべてで利用できます。
+
+```console
+$ yamlresume samples list
+$ yamlresume new resume.yml --sample graphic-designer --language fr
+```
+
+新しい職種は[ギャラリー](/ja/gallery/examples)で確認するか、プログラム API については [samples パッケージのドキュメント](/ja/docs/ecosystem/samples) をご覧ください。
+
+## より厳格な再試行回数
+
+AI コマンドの `--retry` オプションは、入力を厳格に検証するようになりました：負でない安全な整数のみを受け付けます。負の数、小数、`2x` のような一部が数値の文字列、安全でない整数は、暗黙に誤解釈されるのではなく拒否されます。
+
+## v0.20 を入手する
+
+お好みのパッケージマネージャーでアップデートしてください：
+
+```console
+$ npm install -g yamlresume@latest
+$ yarn global add yamlresume@latest
+$ pnpm add -g yamlresume@latest
+$ brew upgrade yamlresume
+```
+
+あるいは、新しいイメージをプルしてください：
+
+```console
+$ docker pull yamlresume/yamlresume:latest
+```
+
+[AI インポートガイド](/ja/docs/ai/import)、[rendercv2yamlresume のドキュメント](/ja/docs/ecosystem/rendercv2yamlresume)、拡大した[ギャラリー](/ja/gallery)をご覧ください。問題が発生した場合は、GitHub で[イシューを開いて](https://github.com/yamlresume/yamlresume/issues)ください。変更の完全な一覧は[changelog](https://github.com/yamlresume/yamlresume/blob/main/CHANGELOG.md)にあります。
+
+v0.20 をお楽しみください！

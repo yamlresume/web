@@ -1,0 +1,129 @@
+---
+title: インポート
+description: "`yamlresume ai import` コマンドは、画像入力に対応したモデルを使って、1 枚以上の履歴書画像から YAMLResume ファイルを生成します。"
+---
+
+`yamlresume ai import` コマンドは、1 枚以上の画像から履歴書をインポートして YAMLResume ファイルにします。既存の履歴書のスクリーンショット、スキャン、書き出したページしか手元にない場合に便利です。
+
+```console
+$ yamlresume ai import --help
+Usage: yamlresume ai import [options] <image-1.png> [image-2.png ...] <output>
+
+import a resume from one or more images with AI
+
+Arguments:
+  paths                      ordered image paths followed by the output resume
+                             filename
+
+Options:
+  -m, --model <model>        AI provider model to use
+  -b, --base-url <url>       AI provider base URL
+  -r, --retry <count>        maximum retries when validation fails (default: 2)
+  -l, --language <language>  locale language override
+  --no-layouts               do not append the default layouts block
+  --no-comments              do not inject YAML comments
+  -h, --help                 display help for command
+
+Environment variables:
+
+  Required (one API key for the selected cloud provider):
+    DEEPSEEK_API_KEY          DeepSeek API key
+    OPENAI_API_KEY            OpenAI API key
+    MOONSHOT_API_KEY          Kimi (Moonshot AI) API key
+
+  Optional:
+    OLLAMA_HOST               Ollama host for local models
+    YAMLRESUME_AI_MODEL       model override (overridden by --model)
+    YAMLRESUME_AI_BASE_URL    API base URL override (overridden by --base-url)
+
+Import notes:
+
+  Only image files are supported: .png, .jpg, .jpeg, .webp, .gif.
+  Pass image paths in page order, followed by the output resume filename:
+    yamlresume ai import page-01.png page-02.png resume.yml
+  A vision-capable model is required. Use --model to select one when the
+  provider default does not accept image input.
+```
+
+## 例
+
+プロバイダーの API キーを設定し、1 枚の画像をインポートします。最後のパスは常に出力する履歴書のファイル名です：
+
+```console
+$ export OPENAI_API_KEY=sk-...
+$ yamlresume ai import screenshot.png resume.yml
+```
+
+複数ページの履歴書の場合は、画像をページ順に並べ、その後に出力先を指定します：
+
+```console
+$ yamlresume ai import page-01.png page-02.png page-03.png resume.yml
+```
+
+サポートされているのは画像ファイルのみです：`.png`、`.jpg`、`.jpeg`、`.webp`、`.gif`。各画像および結合された入力は 20 MiB に制限されています。PDF と DOCX のインポートは今後のフェーズで計画されています。
+
+このコマンドは既存の出力ファイルを上書きしません。新しい出力パスを選ぶか、先に古いファイルを削除してください。
+
+画像入力に対応したモデルが必要です。プロバイダーのデフォルトモデルが画像入力を受け付けない場合は、`-m, --model` でモデルを指定してください。利用可能なプロバイダーとそのデフォルトモデルについては、[Generate: サポートされているプロバイダー](./generate#サポートされているプロバイダー)を参照してください。モデルとベース URL は、`YAMLRESUME_AI_MODEL` と `YAMLRESUME_AI_BASE_URL` 環境変数で上書きすることもできます。
+
+### `-l, --language`
+
+デフォルトでは、モデルが画像から履歴書のロケール言語を検出します。`-l, --language` を使うと検出を上書きし、[`locale.language`](/ja/docs/locale) を明示的に設定できます：
+
+```console
+$ yamlresume ai import --language zh-hans page-01.png resume.yml
+```
+
+### `--no-layouts` と `--no-comments`
+
+デフォルトでは、インポートされた履歴書にはデフォルトの `layouts` ブロックと、エディター/IDE でのスキーマ検証に役立つ YAML コメントが含まれるため、すぐにビルドできます。どちらかを無効にするには次のようにします：
+
+```console
+$ yamlresume ai import --no-layouts --no-comments screenshot.png resume.yml
+```
+
+### `--retry`
+
+インポートは試行ごとに生成された YAML を検証します。構造上の失敗——出力が有効な YAML でない、または YAMLResume のドキュメント形状になっていない——はモデルにフィードバックされ、デフォルトで最大 2 回まで再試行されます。
+
+上限を変更するには、`-r, --retry` に負でない整数を指定します：
+
+```console
+$ yamlresume ai import --retry 5 screenshot.png resume.yml
+```
+
+再試行回数は負でない安全な整数である必要があります。負の数、小数、`2x` のような一部が数値の文字列、安全でない整数は拒否されます。再試行せず、最初の構造エラーで失敗させるには `--retry 0` を指定します。
+
+## 検証とレビュー
+
+インポートはベストエフォートの検証を行います。YAMLResume のドキュメント形状を持つ有効な YAML は必須ですが、欠けているフィールドや値レベルのスキーマ上の問題は保持されるため、ソースの情報が捨てられることはありません。生成された YAML にまだスキーマ上の問題がある場合、コマンドは失敗せずに警告をログに記録します。
+
+ビルド前に残りの問題を特定して修正するには、後で `yamlresume validate` を実行してください：
+
+```console
+$ yamlresume validate resume.yml
+```
+
+## プログラム API
+
+[`@yamlresume/ai`](https://www.npmjs.com/package/@yamlresume/ai) パッケージは、基盤となるインポート API を公開しています。複数の添付ファイルを渡すと、それらは同じ履歴書のページとして扱われます：
+
+```ts
+import { importResume } from "@yamlresume/ai";
+import { openai } from "@ai-sdk/openai";
+import { readFileSync } from "node:fs";
+
+const model = openai("gpt-5");
+const data = readFileSync("resume.png");
+
+const yaml = await importResume(
+  { attachments: [{ data, mediaType: "image/png" }] },
+  {
+    model,
+    // Optional: override locale detection
+    language: "en",
+  }
+);
+```
+
+Node.js でファイルを扱う場合は、[`@yamlresume/node`](/ja/docs/ecosystem/node) が `importResumeFile` を提供します。これは単一のパス、または順序付きのパスの配列を受け付け、インポートした履歴書を新しいファイルへ書き込みます。

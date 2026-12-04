@@ -1,22 +1,23 @@
 ---
 title: AI
-description: "yamlresume の AI コマンドで、プロンプトまたは既存の履歴書ファイルから履歴書を生成・翻訳します。"
+description: "yamlresume の AI コマンドで、プロンプト、画像、既存の履歴書ファイルから履歴書を生成・インポート・翻訳します。"
 ---
 
 YAMLResume は、[`@yamlresume/ai`](https://www.npmjs.com/package/@yamlresume/ai)
-パッケージと `yamlresume ai` CLI コマンドを通じて、AI による履歴書の生成と翻訳を提供しています。
+パッケージと `yamlresume ai` CLI コマンドを通じて、AI による履歴書の生成、画像インポート、翻訳を提供しています。
 
 ## 概要
 
-AI 機能は [Vercel AI SDK](https://sdk.vercel.ai/) を基盤として構築されており、OpenAI、DeepSeek、Kimi（Moonshot AI）、ローカルの Ollama モデル、その他の OpenAI 互換エンドポイントをサポートしています。生成および翻訳された履歴書は
+AI 機能は [Vercel AI SDK](https://sdk.vercel.ai/) を基盤として構築されており、OpenAI、DeepSeek、Kimi（Moonshot AI）、ローカルの Ollama モデル、その他の OpenAI 互換エンドポイントをサポートしています。生成・インポート・翻訳された履歴書は
 [YAMLResume スキーマ](/ja/docs/compiler/schema) に対して解析・検証され、検証に失敗した場合は自動的に再試行されます。
 
-CLI は 2 つのワークフローを提供します：
+CLI は 3 つのワークフローを提供します：
 
 - **Generate**：対象の職種とロケール言語から新しい履歴書を生成します。
+- **Import**：画像入力に対応したモデルを使って、既存の履歴書の 1 枚以上の画像から履歴書をインポートします。
 - **Translate**：既存の履歴書を、構造、コメント、レイアウト設定、スキーマの列挙値を維持したまま、別の対応ロケール言語へ翻訳します。
 
-プログラムから利用する場合、`@yamlresume/ai` はモデルレベルの `generateResume` と `translateResume` API を提供します。ファイルを扱う Node.js アプリケーションでは、[`@yamlresume/node`](/ja/docs/ecosystem/node) の `generateResumeFile` と `translateResumeFile` を利用できます。
+プログラムから利用する場合、`@yamlresume/ai` はモデルレベルの `generateResume`、`importResume`、`translateResume` API を提供します。ファイルを扱う Node.js アプリケーションでは、[`@yamlresume/node`](/ja/docs/ecosystem/node) の `generateResumeFile`、`importResumeFile`、`translateResumeFile` を利用できます。
 
 ## サブコマンド
 
@@ -31,6 +32,8 @@ Options:
 
 Commands:
   generate [options] <filename>         generate a new resume with AI
+  import [options] <paths...>           import a resume from one or more images
+                                        with AI
   translate [options] <input> <output>  translate a resume from one locale
                                         language to another with AI
   help [command]                        display help for command
@@ -43,6 +46,11 @@ Commands:
     href="./ai/generate"
     title="Generate"
     description="AI を使って職種と言語に合わせた新しい履歴書を生成する"
+  />
+  <Card
+    href="./ai/import"
+    title="Import"
+    description="画像入力に対応したモデルで、1 枚以上の画像から履歴書をインポートする"
   />
   <Card
     href="./ai/translate"

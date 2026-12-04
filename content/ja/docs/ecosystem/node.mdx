@@ -1,6 +1,6 @@
 ---
 title: "@yamlresume/node"
-description: Node.js から YAMLResume ファイルの読み取り、検証、ビルド、監視、生成、翻訳を行う。
+description: Node.js から YAMLResume ファイルの読み取り、検証、ビルド、監視、生成、インポート、翻訳を行う。
 ---
 
 [`@yamlresume/node`](https://www.npmjs.com/package/@yamlresume/node) は、[`yamlresume` CLI](/ja/docs/cli) が使用する Node.js ランタイム API を提供します。YAMLResume のプラットフォーム非依存のコンパイラに、ファイルシステムアクセス、ファイル監視、AI ファイルワークフロー、PDF コンパイルを組み合わせたパッケージです。
@@ -38,14 +38,14 @@ if (result.validated === 'failed') {
   process.exit(1)
 }
 
-const { outputs } = await buildResumeFile('resume.yml', {
+const { outputs, failures } = await buildResumeFile('resume.yml', {
   output: 'dist',
 })
 
 console.log(outputs)
 ```
 
-`buildResumeFile` は履歴書の `layouts` 配列を走査し、生成されたすべてのファイルのパスを返します。設定されたエンジンに応じて、DOCX、HTML、Markdown、LaTeX、Typst、PDF ファイルなどが含まれます。ビルド中のスキーマ検証はアドバイザリです：無効な履歴書でもロガーの警告が出力されるだけで、ビルドは続行されます。検証エラーでワークフローを停止したい場合は、上の例のように先に `readResumeFile` を使用してください。
+`buildResumeFile` は履歴書の `layouts` 配列を走査し、生成されたすべてのファイルのパスを `outputs` で返します。設定されたエンジンに応じて、DOCX、HTML、Markdown、LaTeX、Typst、PDF ファイルなどが含まれます。ビルドはベストエフォートで行われます：失敗したレイアウトはビルドを中断するのではなく `failures` に収集されるため、TeX や Typst のエンジンがないマシンでも HTML、DOCX、Markdown の出力は生成されます。ビルド中のスキーマ検証はアドバイザリです：無効な履歴書でもロガーの警告が出力されるだけで、ビルドは続行されます。検証エラーでワークフローを停止したい場合は、上の例のように先に `readResumeFile` を使用してください。
 
 ## ファイルの読み取りと検証
 
@@ -105,11 +105,12 @@ const errors = validateResume(source, ResumeSchema)
 ```ts
 import { buildResumeFile } from '@yamlresume/node'
 
-const { outputs } = await buildResumeFile('resume.yml', {
+const { outputs, failures } = await buildResumeFile('resume.yml', {
   pdf: true,
   validate: true,
   output: 'dist',
   timeout: 60,
+  engines: ['latex'],
 })
 ```
 
@@ -121,9 +122,34 @@ const { outputs } = await buildResumeFile('resume.yml', {
 | `validate` | `boolean` | `true` | ビルド前に履歴書を検証 |
 | `output` | `string` | ソースディレクトリ | 生成ファイルの出力ディレクトリ |
 | `timeout` | `number` | `30` | PDF コンパイラのタイムアウト（秒）。`0` で無効化 |
+| `engines` | `BuildEngine[]` | 設定済みのすべて | 指定したエンジンを使うレイアウトのみをビルド |
 | `logger` | `Logger` | `undefined` | 進行状況、警告、エラーメッセージを受け取る |
 
 履歴書に `layouts` ブロックがない場合、YAMLResume はデフォルトのレイアウトを使用します。複数のレイアウトが同じエンジンを使用する場合、出力ファイル名には `resume.0.html` や `resume.1.html` のようなインデックスが付きます。
+
+`engines` は、指定したエンジン（`docx`、`html`、`latex`、`markdown`、`typst`）を使うレイアウトだけにビルドを絞り込みます。出力名は履歴書が設定したレイアウトのみに依存し、フィルターには依存しないため、部分的なビルドでも完全なビルドと同じファイルが書き出され、別名の古いコピーが残ることはありません。履歴書が設定していないエンジンを指定すると、`NO_MATCHING_LAYOUT` コードを持つ [`YAMLResumeError`](#エラー処理) がスローされます。
+
+### ビルドの失敗
+
+レイアウトの失敗——例えば TeX や Typst のコンパイラが見つからない場合——はビルドを中断しません。各失敗は `engine` と `error` とともに `failures` に収集され、残りのレイアウトは引き続き実行されます：
+
+```ts
+const { outputs, failures } = await buildResumeFile('resume.yml')
+
+for (const failure of failures) {
+  console.error(`${failure.engine}: ${failure.error}`)
+}
+```
+
+収集した失敗をロガーを通じて報告するには、`logBuildFailures` を使用します。失敗した各レイアウトと、他のレイアウトが書き出されたのか何も生成されなかったのかを示す 1 行のサマリーをログに記録します：
+
+```ts
+import { buildResumeFile, logBuildFailures } from '@yamlresume/node'
+
+const { outputs, failures } = await buildResumeFile('resume.yml')
+
+logBuildFailures(failures, outputs, logger)
+```
 
 <Callout title="PDF の依存関係">
   LaTeX や Typst のソースをビルドするのに外部コンパイラは不要ですが、PDF の生成には必要です：LaTeX レイアウトには [XeTeX または Tectonic](/ja/docs/installation#タイプセッティングエンジン) を、Typst レイアウトには Typst CLI をインストールしてください。ソースファイルだけが必要な場合は `pdf: false` を設定してください。
@@ -198,6 +224,22 @@ await generateResumeFile('resume.yml', 'Backend Engineer', 'en', {
 })
 ```
 
+### 履歴書のインポート
+
+`importResumeFile` は、画像入力に対応したモデルを使って、1 枚以上の PNG、JPEG、WebP、GIF 画像から履歴書をインポートします。単一のパス、または複数ページの履歴書を 1 つの出力ファイルにインポートするための順序付きパスの配列を渡します：
+
+```ts
+import { importResumeFile } from '@yamlresume/node'
+
+await importResumeFile(
+  ['page-01.png', 'page-02.png', 'page-03.png'],
+  'resume.yml',
+  { language: 'en' }
+)
+```
+
+各画像および結合された入力は 20 MiB に制限され、出力先はまだ存在していてはいけません。インポートは復元可能なソースコンテンツを保持し、生成された YAML にまだ確認すべきスキーマ上の問題がある場合は警告をログに記録します。`withLayouts` と `withComments` オプションで、デフォルトのレイアウトブロックと YAML コメントを制御できます。
+
 ### 履歴書の翻訳
 
 ```ts
@@ -214,7 +256,7 @@ await translateResumeFile(
 )
 ```
 
-ソース言語は `locale.language` から読み込まれます。生成と翻訳はロケールコードを検証し、既存の出力ファイルの上書きを拒否します。プロバイダの API キーとモデルのデフォルト値は、[`yamlresume ai` コマンド](/ja/docs/ai)と同じ環境変数を使用します。
+ソース言語は `locale.language` から読み込まれます。生成、インポート、翻訳はロケールコードを検証し、3 つのワークフローすべてが既存の出力ファイルの上書きを拒否します。プロバイダの API キーとモデルのデフォルト値は、[`yamlresume ai` コマンド](/ja/docs/ai)と同じ環境変数を使用します。
 
 ## エラー処理
 
@@ -243,9 +285,11 @@ try {
 | `readResumeFile` | YAML、YML、JSON の履歴書を読み込み、必要に応じて検証 |
 | `validateResume` | メモリ上の YAML 文字列を位置情報付きエラーで検証 |
 | `buildResumeFile` | 設定されたすべてのレイアウトとオプションの PDF を生成 |
+| `logBuildFailures` | 収集したレイアウトごとのビルド失敗とサマリーをログに記録 |
 | `watchResumeFile` | 初回ビルドを行い、ファイル変更時に再ビルド |
 | `newResumeFile` | 厳選されたローカライズされたサンプルから履歴書を作成 |
 | `generateResumeFile` | AI で履歴書を生成して書き込む |
+| `importResumeFile` | AI で画像から履歴書をインポートして書き込む |
 | `translateResumeFile` | AI で既存の履歴書を翻訳して書き込む |
 | `LATEX_COMPILE_TIMEOUT` | LaTeX コンパイルのデフォルトタイムアウト |
 | `TYPST_COMPILE_TIMEOUT` | Typst コンパイルのデフォルトタイムアウト |

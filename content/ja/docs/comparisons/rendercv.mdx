@@ -61,7 +61,7 @@ YAMLResume と RenderCV は同じ中核となる哲学、つまり **履歴書�
 | **GitHub Action**          | CI/CD 用の [公式 GitHub Action](https://github.com/yamlresume/action)                                                                                                       | なし（コミュニティのソリューションが存在）                                                         |
 | **Homebrew**               | macOS および Linux での簡単なインストールのための [Homebrew 公式パッケージ](https://formulae.brew.sh/formula/yamlresume)                                                    | なし（pip install のみ）                                                                           |
 | **Web プレイグラウンド**   | インタラクティブな Web ベースの [プレイグラウンド](/ja/playground)                                                                                                          | [rendercv.com](https://rendercv.com) の Web アプリ                                                 |
-| **AI 統合**                | CLI と API による組み込みの[生成](/ja/docs/ai/generate)と[翻訳](/ja/docs/ai/translate)                                                                                     | 公式の [AI エージェントスキル](https://docs.rendercv.com/user_guide/how_to/use_the_ai_agent_skill) |
+| **AI 統合**                | CLI と API による組み込みの[生成](/ja/docs/ai/generate)、[画像インポート](/ja/docs/ai/import)、[翻訳](/ja/docs/ai/translate)                                                      | 公式の [AI エージェントスキル](https://docs.rendercv.com/user_guide/how_to/use_the_ai_agent_skill) |
 | **Node.js API**            | ファイルの読み取り、検証、ビルド、監視、生成、翻訳のための [`@yamlresume/node`](/ja/docs/ecosystem/node)                                                                    | なし                                                                                               |
 | **決定論的出力**           | はい                                                                                                                                                                        | はい（同じ入力からバイト単位で同一の出力）                                                         |
 
@@ -93,7 +93,10 @@ Resume ファイルを直接受け入
 れ、[`json2yamlresume`](/ja/docs/ecosystem/json2yamlresume) コンバータはすべての
 標準 JSON Resume セクションを処理します。これは、YAMLResume の履歴書が、カスタム
 アダプタなしに、より広範な JSON Resume エコシステム（テーマ、レジストリ、API、
-サードパーティツール）と相互運用可能であることを意味します。
+サードパーティツール）と相互運用可能であることを意味します。既に RenderCV ファイ
+ルをお持ちの場合は、[`rendercv2yamlresume`](/ja/docs/ecosystem/rendercv2yamlresume)
+コンバーターがそれを YAMLResume へ直接移行し、セクション、エントリタイプ、自由形
+式の値を YAMLResume の固定スキーマにマッピングします。
 
 RenderCV は、セクションタイトルが任意の文字列であり、各セクションがエントリのリ
 ストを含む **柔軟な辞書モデル** を使用します。セクションに "Professional
@@ -395,6 +398,12 @@ YAMLResume は以下を提供します：
 - **`yamlresume languages list`**：サポートされているすべての言語を一覧表示
 - **`yamlresume templates list`**：各エンジンで利用可能なすべてのテンプレートを
   一覧表示
+- **`yamlresume ai generate`**：LLM でスキーマ検証済みの履歴書を生成
+- **`yamlresume ai import`**：画像入力に対応したモデルで、1 枚以上の画像から履歴
+  書をインポート
+- **`yamlresume ai translate`**：構造とレイアウト設定を保持しながら履歴書を翻訳
+- **[`@yamlresume/node`](/ja/docs/ecosystem/node)**：読み取り、検証、ビルド、監
+  視、AI ファイルワークフローを Node.js アプリケーションで再利用
 
 RenderCV は以下を提供します：
 
@@ -508,6 +517,9 @@ Code、Cursor、Copilot、その他の AI コーディングエージェント�
   Microsoft Word（DOCX）出力
 - 履歴書、チーム、ツール間で一貫性を保証する、厳密に検証された標準化されたデータ
   モデル
+- [rendercv2yamlresume](/ja/docs/ecosystem/rendercv2yamlresume) コンバーターによる
+  RenderCV からの直接の移行パスに加え、スキャンした履歴書や書き出した履歴書ペー
+  ジ向けの [AI 画像インポート](/ja/docs/ai/import)
 - データベースでのクエリ、API からの消費、その他のツールとの交換が容易な、JSON
   Resume 互換の固定セクションデータ
 - Docker、Homebrew、GitHub Action、インタラクティブな Web プレイグラウンドを含む

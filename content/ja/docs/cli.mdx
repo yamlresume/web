@@ -63,12 +63,12 @@ YAMLResume CLI のバージョンを表示：
 
 ```console
 $ yamlresume -V
-0.18.0
+0.20.0
 ```
 
 ## AI
 
-LLM を使って新しい履歴書を生成したり、既存の履歴書を翻訳したりします：
+LLM を使って新しい履歴書を生成したり、画像からインポートしたり、既存の履歴書を翻訳したりできます：
 
 ```console
 $ yamlresume ai --help
@@ -81,13 +81,15 @@ Options:
 
 Commands:
   generate [options] <filename>         generate a new resume with AI
+  import [options] <paths...>           import a resume from one or more images
+                                        with AI
   translate [options] <input> <output>  translate a resume from one locale
                                         language to another with AI
   help [command]                        display help for command
 ```
 
 プロバイダーの設定やコマンドオプションについては、[AI 概要](/ja/docs/ai)、
-[生成ガイド](/ja/docs/ai/generate)、[翻訳ガイド](/ja/docs/ai/translate)を参照してください。
+[生成ガイド](/ja/docs/ai/generate)、[インポートガイド](/ja/docs/ai/import)、[翻訳ガイド](/ja/docs/ai/translate)を参照してください。
 
 ## New
 
@@ -131,30 +133,40 @@ $ yamlresume new my-resume.yml --sample no-such-sample
 
 ℹ Available samples:
   - account-executive: Account Executive
+  - accountant: Accountant
   - ai-engineer: AI Engineer
   - business-analyst: Business Analyst
+  - civil-engineer: Civil Engineer
   - customer-success-manager: Customer Success Manager
   - cybersecurity-engineer: Cybersecurity Engineer
   - data-analyst: Data Analyst
   - data-engineer: Data Engineer
   - data-scientist: Data Scientist
   - devops-engineer: DevOps Engineer
+  - electrical-engineer: Electrical Engineer
   - financial-analyst: Financial Analyst
+  - graphic-designer: Graphic Designer
   - human-resources-manager: Human Resources Manager
+  - lawyer: Lawyer
   - marketing-manager: Marketing Manager
   - mechanical-engineer: Mechanical Engineer
   - operations-manager: Operations Manager
+  - pharmacist: Pharmacist
   - product-manager: Product Manager
   - project-manager: Project Manager
   - qa-engineer: QA Engineer
+  - recruiter: Recruiter
   - registered-nurse: Registered Nurse
+  - sales-manager: Sales Manager
   - software-engineer: Software Engineer
+  - supply-chain-manager: Supply Chain Manager
+  - technical-writer: Technical Writer
   - ux-designer: UX Designer
 ```
 
 ### `--language`
 
-20 個のサンプル履歴書はすべて 13 のロケール言語に翻訳されています。`--language` オプションを使用すると、ローカライズされたサンプルから履歴書を作成できます。これは英語以外の履歴書を書く際に非常に便利です：
+30 個のサンプル履歴書はすべて 13 のロケール言語に翻訳されています。`--language` オプションを使用すると、ローカライズされたサンプルから履歴書を作成できます。これは英語以外の履歴書を書く際に非常に便利です：
 
 ```console
 $ yamlresume new my-resume.yml --sample software-engineer --language zh-hans
@@ -163,7 +175,7 @@ $ yamlresume new my-resume.yml --sample software-engineer --language zh-hans
 
 ## サンプル履歴書
 
-YAMLResume には、一般的な職種向けに厳選された 20 個のサンプル履歴書が付属しており、それぞれが 13 のロケール言語（`de`、`en`、`es`、`fr`、`id`、`it`、`ja`、`nl`、`no`、`pt-br`、`zh-hans`、`zh-hant-hk`、`zh-hant-tw`）に翻訳されています。`samples list` サブコマンドですべてをリストできます：
+YAMLResume には、一般的な職種向けに厳選された 30 個のサンプル履歴書が付属しており、それぞれが 13 のロケール言語（`de`、`en`、`es`、`fr`、`id`、`it`、`ja`、`nl`、`no`、`pt-br`、`zh-hans`、`zh-hant-hk`、`zh-hant-tw`）に翻訳されています。`samples list` サブコマンドですべてをリストできます：
 
 ```console
 $ yamlresume samples --help
@@ -183,24 +195,34 @@ $ yamlresume samples list
 | ID                       | Position                 | Title                    | Category         |
 | ------------------------ | ------------------------ | ------------------------ | ---------------- |
 | account-executive        | account executive        | Account Executive        | Sales            |
+| accountant               | accountant               | Accountant               | Finance          |
 | ai-engineer              | ai engineer              | AI Engineer              | Engineering      |
 | business-analyst         | business analyst         | Business Analyst         | Business         |
+| civil-engineer           | civil engineer           | Civil Engineer           | Engineering      |
 | customer-success-manager | customer success manager | Customer Success Manager | Customer Success |
 | cybersecurity-engineer   | cybersecurity engineer   | Cybersecurity Engineer   | Engineering      |
 | data-analyst             | data analyst             | Data Analyst             | Data Analytics   |
 | data-engineer            | data engineer            | Data Engineer            | Engineering      |
 | data-scientist           | data scientist           | Data Scientist           | Data Science     |
 | devops-engineer          | devops engineer          | DevOps Engineer          | Engineering      |
+| electrical-engineer      | electrical engineer      | Electrical Engineer      | Engineering      |
 | financial-analyst        | financial analyst        | Financial Analyst        | Finance          |
+| graphic-designer         | graphic designer         | Graphic Designer         | Design           |
 | human-resources-manager  | human resources manager  | Human Resources Manager  | Human Resources  |
+| lawyer                   | lawyer                   | Lawyer                   | Legal            |
 | marketing-manager        | marketing manager        | Marketing Manager        | Marketing        |
 | mechanical-engineer      | mechanical engineer      | Mechanical Engineer      | Engineering      |
 | operations-manager       | operations manager       | Operations Manager       | Operations       |
+| pharmacist               | pharmacist               | Pharmacist               | Healthcare       |
 | product-manager          | product manager          | Product Manager          | Product          |
 | project-manager          | project manager          | Project Manager          | Management       |
 | qa-engineer              | qa engineer              | QA Engineer              | Engineering      |
+| recruiter                | recruiter                | Recruiter                | Human Resources  |
 | registered-nurse         | registered nurse         | Registered Nurse         | Healthcare       |
+| sales-manager            | sales manager            | Sales Manager            | Sales            |
 | software-engineer        | software engineer        | Software Engineer        | Engineering      |
+| supply-chain-manager     | supply chain manager     | Supply Chain Manager     | Operations       |
+| technical-writer         | technical writer         | Technical Writer         | Writing          |
 | ux-designer              | ux designer              | UX Designer              | Design           |
 ```
 
@@ -211,6 +233,8 @@ $ yamlresume samples list
 YAML 履歴書で設定されたすべてのレイアウトをビルドします。1 つのコマンドで、DOCX、HTML、Markdown、LaTeX/PDF、Typst/PDF の出力を生成できます。LaTeX と Typst のレイアウトは、`.tex` と `.typ` のソースも生成します。XeTeX は `.aux` や `.log` などの中間ファイルを残すことがあります。
 
 PDF エンジンを両方設定した場合、出力はそれぞれ異なる名前になります：LaTeX は `resume.tex.pdf`、Typst は `resume.typ.pdf` です。PDF エンジンが 1 つだけの場合は、従来どおり `resume.pdf` という名前になります。
+
+ビルドはベストエフォートで行われます。あるレイアウトが失敗した場合——例えば LaTeX や Typst のコンパイラが見つからない場合——でも、残りのレイアウトは引き続き実行されます。失敗は他のすべてのレイアウトを試した後に報告され、いずれかのレイアウトが失敗した場合はコマンドが非ゼロで終了します。
 
 ```console
 $ yamlresume build --help
@@ -224,6 +248,8 @@ Arguments:
 Options:
   --no-pdf                 only generate source files (TeX/Typst) without PDF
   --no-validate            skip resume schema validation
+  -e, --engine <engine>    only build the given engine(s): docx, html, latex,
+                           markdown, typst
   -o, --output <dir>       output directory for generated files
   -t, --timeout <seconds>  timeout for LaTeX/Typst compilation in seconds
                            (default: 30, 0 to disable)
@@ -250,6 +276,20 @@ $ yamlresume build --no-pdf my-resume.yml
 $ yamlresume build --no-validate my-resume.yml
 ```
 
+### `--engine`
+
+特定のエンジンを使うレイアウトだけをビルドしたい場合は、`-e, --engine` オプションを使用します。対応しているエンジンは `docx`、`html`、`latex`、`markdown`、`typst` です。このオプションは繰り返し指定でき、カンマ区切りの値も受け付けます：
+
+```console
+$ yamlresume build -e latex my-resume.yml
+$ yamlresume build -e latex -e typst my-resume.yml
+$ yamlresume build -e latex,typst my-resume.yml
+```
+
+未知のエンジンは、対応しているエンジンを列挙したエラーで拒否されます。また、履歴書のどのレイアウトも使っていないエンジンを指定した場合は、"no matching layout" エラーで失敗します。
+
+フィルタリングはレイアウトをスキップするだけで、出力名を変更することはありません。フィルタリングしたビルドは、完全なビルドと同じファイル名を書き出すため、別名の古いコピーが残ることはありません。
+
 ### `--output`
 
 生成されたファイルの出力ディレクトリを指定したい場合は、`-o, --output`
@@ -271,7 +311,7 @@ $ yamlresume build --timeout 60 my-resume.yml
 
 ## Dev
 
-ファイル変更時に YAML から PDF に履歴書をビルド。[`build`](#build) と同じオプションを受け入れますが、YAML ファイルが変更されると自動的に履歴書を再ビルドします（つまり、ウォッチモード）。履歴書の変更をリアルタイムでプレビューするのに非常に便利です。
+YAML 履歴書を監視し、ファイルが変更されるたびに設定されたすべてのレイアウトを再ビルドします。編集内容をリアルタイムでプレビューするのに便利です。`dev` は [`build`](#build) の PDF、検証、エンジン、出力ディレクトリ、タイムアウトの各オプションをサポートしており、タイムアウトは毎回の再ビルドに引き継がれます。
 
 ```console
 $ yamlresume dev --help
@@ -280,13 +320,17 @@ Usage: yamlresume dev [options] <resume-path>
 build a resume on file changes (watch mode)
 
 Arguments:
-  resume-path         the resume file path
+  resume-path              the resume file path
 
 Options:
-  --no-pdf            only generate TeX file without PDF
-  --no-validate       skip resume schema validation
-  -o, --output <dir>  output directory for generated files
-  -h, --help          display help for command
+  --no-pdf                 only generate TeX file without PDF
+  --no-validate            skip resume schema validation
+  -e, --engine <engine>    only build the given engine(s): docx, html, latex,
+                           markdown, typst
+  -o, --output <dir>       output directory for generated files
+  -t, --timeout <seconds>  timeout for LaTeX/Typst compilation in seconds
+                           (default: 30, 0 to disable)
+  -h, --help               display help for command
 ```
 
 ## Validate
