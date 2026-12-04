@@ -69,12 +69,13 @@ Mostrar versión del CLI de YAMLResume:
 
 ```console
 $ yamlresume -V
-0.18.0
+0.20.0
 ```
 
 ## AI
 
-Genera un nuevo currículum o traduce uno existente con un LLM:
+Genera un nuevo currículum, importa uno desde imágenes o traduce uno existente
+con un LLM:
 
 ```console
 $ yamlresume ai --help
@@ -87,13 +88,16 @@ Options:
 
 Commands:
   generate [options] <filename>         generate a new resume with AI
+  import [options] <paths...>           import a resume from one or more images
+                                        with AI
   translate [options] <input> <output>  translate a resume from one locale
                                         language to another with AI
   help [command]                        display help for command
 ```
 
 Consulta la [descripción general de IA](/es/docs/ai), la [guía de
-generación](/es/docs/ai/generate) y la [guía de
+generación](/es/docs/ai/generate), la [guía de
+importación](/es/docs/ai/import) y la [guía de
 traducción](/es/docs/ai/translate) para la configuración del proveedor y las
 opciones de los comandos.
 
@@ -147,30 +151,40 @@ $ yamlresume new my-resume.yml --sample no-such-sample
 
 ℹ Available samples:
   - account-executive: Account Executive
+  - accountant: Accountant
   - ai-engineer: AI Engineer
   - business-analyst: Business Analyst
+  - civil-engineer: Civil Engineer
   - customer-success-manager: Customer Success Manager
   - cybersecurity-engineer: Cybersecurity Engineer
   - data-analyst: Data Analyst
   - data-engineer: Data Engineer
   - data-scientist: Data Scientist
   - devops-engineer: DevOps Engineer
+  - electrical-engineer: Electrical Engineer
   - financial-analyst: Financial Analyst
+  - graphic-designer: Graphic Designer
   - human-resources-manager: Human Resources Manager
+  - lawyer: Lawyer
   - marketing-manager: Marketing Manager
   - mechanical-engineer: Mechanical Engineer
   - operations-manager: Operations Manager
+  - pharmacist: Pharmacist
   - product-manager: Product Manager
   - project-manager: Project Manager
   - qa-engineer: QA Engineer
+  - recruiter: Recruiter
   - registered-nurse: Registered Nurse
+  - sales-manager: Sales Manager
   - software-engineer: Software Engineer
+  - supply-chain-manager: Supply Chain Manager
+  - technical-writer: Technical Writer
   - ux-designer: UX Designer
 ```
 
 ### `--language`
 
-Los 20 currículums de ejemplo están traducidos a 13 idiomas regionales. Puedes
+Los 30 currículums de ejemplo están traducidos a 13 idiomas regionales. Puedes
 usar la opción `--language` para crear un currículum a partir de un ejemplo
 localizado, lo cual es muy útil para escribir currículums en idiomas distintos
 del inglés:
@@ -182,7 +196,7 @@ $ yamlresume new my-resume.yml --sample software-engineer --language zh-hans
 
 ## Samples
 
-YAMLResume incluye 20 currículums de ejemplo seleccionados para puestos comunes,
+YAMLResume incluye 30 currículums de ejemplo seleccionados para puestos comunes,
 cada uno traducido a 13 idiomas (`de`, `en`, `es`, `fr`, `id`, `it`, `ja`, `nl`,
 `no`, `pt-br`, `zh-hans`, `zh-hant-hk`, `zh-hant-tw`). Enuméralos todos con el
 subcomando `samples list`:
@@ -205,24 +219,34 @@ $ yamlresume samples list
 | ID                       | Position                 | Title                    | Category         |
 | ------------------------ | ------------------------ | ------------------------ | ---------------- |
 | account-executive        | account executive        | Account Executive        | Sales            |
+| accountant               | accountant               | Accountant               | Finance          |
 | ai-engineer              | ai engineer              | AI Engineer              | Engineering      |
 | business-analyst         | business analyst         | Business Analyst         | Business         |
+| civil-engineer           | civil engineer           | Civil Engineer           | Engineering      |
 | customer-success-manager | customer success manager | Customer Success Manager | Customer Success |
 | cybersecurity-engineer   | cybersecurity engineer   | Cybersecurity Engineer   | Engineering      |
 | data-analyst             | data analyst             | Data Analyst             | Data Analytics   |
 | data-engineer            | data engineer            | Data Engineer            | Engineering      |
 | data-scientist           | data scientist           | Data Scientist           | Data Science     |
 | devops-engineer          | devops engineer          | DevOps Engineer          | Engineering      |
+| electrical-engineer      | electrical engineer      | Electrical Engineer      | Engineering      |
 | financial-analyst        | financial analyst        | Financial Analyst        | Finance          |
+| graphic-designer         | graphic designer         | Graphic Designer         | Design           |
 | human-resources-manager  | human resources manager  | Human Resources Manager  | Human Resources  |
+| lawyer                   | lawyer                   | Lawyer                   | Legal            |
 | marketing-manager        | marketing manager        | Marketing Manager        | Marketing        |
 | mechanical-engineer      | mechanical engineer      | Mechanical Engineer      | Engineering      |
 | operations-manager       | operations manager       | Operations Manager       | Operations       |
+| pharmacist               | pharmacist               | Pharmacist               | Healthcare       |
 | product-manager          | product manager          | Product Manager          | Product          |
 | project-manager          | project manager          | Project Manager          | Management       |
 | qa-engineer              | qa engineer              | QA Engineer              | Engineering      |
+| recruiter                | recruiter                | Recruiter                | Human Resources  |
 | registered-nurse         | registered nurse         | Registered Nurse         | Healthcare       |
+| sales-manager            | sales manager            | Sales Manager            | Sales            |
 | software-engineer        | software engineer        | Software Engineer        | Engineering      |
+| supply-chain-manager     | supply chain manager     | Supply Chain Manager     | Operations       |
+| technical-writer         | technical writer         | Technical Writer         | Writing          |
 | ux-designer              | ux designer              | UX Designer              | Design           |
 ```
 
@@ -240,6 +264,12 @@ Cuando se configuran ambos motores PDF, sus salidas usan nombres distintos:
 `resume.tex.pdf` para LaTeX y `resume.typ.pdf` para Typst. Con un solo motor
 PDF, la salida conserva el nombre histórico `resume.pdf`.
 
+Las construcciones son de mejor esfuerzo: si un layout falla —por ejemplo,
+cuando falta un compilador de LaTeX o Typst—, los layouts restantes se siguen
+ejecutando. Los fallos se informan después de haber intentado todos los demás
+layouts, y el comando termina con un código distinto de cero si algún layout
+falló.
+
 ```console
 $ yamlresume build --help
 Usage: yamlresume build [options] <resume-path>
@@ -252,6 +282,8 @@ Arguments:
 Options:
   --no-pdf                 only generate source files (TeX/Typst) without PDF
   --no-validate            skip resume schema validation
+  -e, --engine <engine>    only build the given engine(s): docx, html, latex,
+                           markdown, typst
   -o, --output <dir>       output directory for generated files
   -t, --timeout <seconds>  timeout for LaTeX/Typst compilation in seconds
                            (default: 30, 0 to disable)
@@ -280,6 +312,27 @@ opción `--no-validate`.
 $ yamlresume build --no-validate my-resume.yml
 ```
 
+### `--engine`
+
+Si solo quieres construir los layouts que usan motores específicos, usa la
+opción `-e, --engine`. Los motores admitidos son `docx`, `html`, `latex`,
+`markdown` y `typst`. La opción se puede repetir y también acepta valores
+separados por comas:
+
+```console
+$ yamlresume build -e latex my-resume.yml
+$ yamlresume build -e latex -e typst my-resume.yml
+$ yamlresume build -e latex,typst my-resume.yml
+```
+
+Un motor desconocido se rechaza con un error que enumera los motores admitidos,
+y solicitar un motor que no utiliza ninguno de los layouts del currículum falla
+con un error de "no matching layout".
+
+El filtrado solo omite layouts; nunca renombra las salidas. Una construcción
+filtrada escribe los mismos nombres de archivo que escribiría una construcción
+completa, por lo que nunca deja una copia obsoleta con un segundo nombre.
+
 ### `--output`
 
 Si quieres especificar un directorio de salida personalizado para los archivos
@@ -303,8 +356,9 @@ $ yamlresume build --timeout 60 my-resume.yml
 
 Vigila un currículum YAML y reconstruye todos los layouts configurados cada vez
 que el archivo cambia. Esto es conveniente para previsualizar los cambios en
-tiempo real. `dev` admite las opciones de PDF, validación y directorio de
-salida de [`build`](#build).
+tiempo real. `dev` admite las opciones de PDF, validación, motor, directorio de
+salida y tiempo de espera de [`build`](#build); el tiempo de espera se
+transfiere a cada reconstrucción.
 
 ```console
 $ yamlresume dev --help
@@ -313,13 +367,17 @@ Usage: yamlresume dev [options] <resume-path>
 build a resume on file changes (watch mode)
 
 Arguments:
-  resume-path         the resume file path
+  resume-path              the resume file path
 
 Options:
-  --no-pdf            only generate TeX file without PDF
-  --no-validate       skip resume schema validation
-  -o, --output <dir>  output directory for generated files
-  -h, --help          display help for command
+  --no-pdf                 only generate TeX file without PDF
+  --no-validate            skip resume schema validation
+  -e, --engine <engine>    only build the given engine(s): docx, html, latex,
+                           markdown, typst
+  -o, --output <dir>       output directory for generated files
+  -t, --timeout <seconds>  timeout for LaTeX/Typst compilation in seconds
+                           (default: 30, 0 to disable)
+  -h, --help               display help for command
 ```
 
 ## Validate

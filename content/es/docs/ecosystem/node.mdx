@@ -1,6 +1,6 @@
 ---
 title: "@yamlresume/node"
-description: Lee, valida, construye, supervisa, genera y traduce archivos YAMLResume desde Node.js.
+description: Lee, valida, construye, supervisa, genera, importa y traduce archivos YAMLResume desde Node.js.
 ---
 
 [`@yamlresume/node`](https://www.npmjs.com/package/@yamlresume/node) proporciona
@@ -46,7 +46,7 @@ if (result.validated === 'failed') {
   process.exit(1)
 }
 
-const { outputs } = await buildResumeFile('resume.yml', {
+const { outputs, failures } = await buildResumeFile('resume.yml', {
   output: 'dist',
 })
 
@@ -54,8 +54,11 @@ console.log(outputs)
 ```
 
 `buildResumeFile` itera sobre el array `layouts` del currículum y devuelve las
-rutas de todos los archivos generados. Dependiendo de los motores configurados,
-estos pueden incluir archivos DOCX, HTML, Markdown, LaTeX, Typst y PDF. La
+rutas de todos los archivos generados en `outputs`. Dependiendo de los motores
+configurados, estos pueden incluir archivos DOCX, HTML, Markdown, LaTeX, Typst y
+PDF. La construcción es de mejor esfuerzo: un layout que falla se recopila en
+`failures` en lugar de abortar la construcción, de modo que una máquina sin
+motor TeX o Typst sigue produciendo las salidas HTML, DOCX y Markdown. La
 validación de esquema es orientativa durante las construcciones: los
 currículums inválidos producen advertencias en el logger y la construcción
 continúa. Usa `readResumeFile` primero, como en el ejemplo anterior, cuando los
@@ -124,11 +127,12 @@ cuando la fuente cumple con el esquema.
 ```ts
 import { buildResumeFile } from '@yamlresume/node'
 
-const { outputs } = await buildResumeFile('resume.yml', {
+const { outputs, failures } = await buildResumeFile('resume.yml', {
   pdf: true,
   validate: true,
   output: 'dist',
   timeout: 60,
+  engines: ['latex'],
 })
 ```
 
@@ -140,11 +144,46 @@ const { outputs } = await buildResumeFile('resume.yml', {
 | `validate` | `boolean` | `true` | Validar el currículum antes de construir |
 | `output` | `string` | Directorio de origen | Directorio para los archivos generados |
 | `timeout` | `number` | `30` | Tiempo de espera del compilador de PDF en segundos; usa `0` para deshabilitarlo |
+| `engines` | `BuildEngine[]` | Todos los configurados | Construir solo los diseños que usan los motores indicados |
 | `logger` | `Logger` | `undefined` | Recibir mensajes de progreso, advertencia y error |
 
 Si el currículum no tiene un bloque `layouts`, YAMLResume utiliza sus diseños
 predeterminados. Cuando varios diseños usan el mismo motor, sus nombres de
 archivo de salida reciben un índice, como `resume.0.html` y `resume.1.html`.
+
+`engines` limita la construcción a los diseños que usan esos motores (`docx`,
+`html`, `latex`, `markdown` o `typst`). Los nombres de salida dependen solo de
+los diseños que configura el currículum, nunca del filtro, por lo que una
+construcción parcial escribe los mismos archivos que escribiría una
+construcción completa y nunca deja una copia obsoleta con un segundo nombre.
+Solicitar un motor que el currículum no configura lanza un
+[`YAMLResumeError`](#manejo-de-errores) con el código `NO_MATCHING_LAYOUT`.
+
+### Fallos de construcción
+
+Un diseño que falla —por ejemplo, cuando falta un compilador de TeX o Typst— no
+aborta la construcción. Cada fallo se recopila en `failures` con el `engine` y
+el `error`, y los diseños restantes se siguen ejecutando:
+
+```ts
+const { outputs, failures } = await buildResumeFile('resume.yml')
+
+for (const failure of failures) {
+  console.error(`${failure.engine}: ${failure.error}`)
+}
+```
+
+Usa `logBuildFailures` para informar de los fallos recopilados mediante un
+logger. Registra cada diseño fallido y un resumen de una línea que indica si se
+escribieron los demás diseños o no se produjo nada:
+
+```ts
+import { buildResumeFile, logBuildFailures } from '@yamlresume/node'
+
+const { outputs, failures } = await buildResumeFile('resume.yml')
+
+logBuildFailures(failures, outputs, logger)
+```
 
 <Callout title="Dependencias de PDF">
   Construir fuentes LaTeX o Typst no requiere un compilador externo. La
@@ -232,6 +271,29 @@ await generateResumeFile('resume.yml', 'Backend Engineer', 'en', {
 })
 ```
 
+### Importar un currículum
+
+`importResumeFile` importa un currículum desde una o varias imágenes PNG, JPEG,
+WebP o GIF con un modelo con capacidad de visión. Pasa una única ruta o un array
+ordenado de rutas para importar un currículum de varias páginas en un único
+archivo de salida:
+
+```ts
+import { importResumeFile } from '@yamlresume/node'
+
+await importResumeFile(
+  ['page-01.png', 'page-02.png', 'page-03.png'],
+  'resume.yml',
+  { language: 'en' }
+)
+```
+
+Cada imagen y la entrada combinada están limitadas a 20 MiB, y la salida no debe
+existir ya. La importación conserva el contenido de origen recuperable y
+registra una advertencia cuando el YAML generado aún tiene problemas de esquema
+que revisar. Usa las opciones `withLayouts` y `withComments` para controlar el
+bloque de diseños predeterminado y los comentarios YAML.
+
 ### Traducir un currículum
 
 ```ts
@@ -249,10 +311,10 @@ await translateResumeFile(
 ```
 
 El idioma de origen se lee de `locale.language`. La generación y la traducción
-validan los códigos de configuración regional y se niegan a sobrescribir un
-archivo de salida existente. Las claves de API de los proveedores y los
-valores predeterminados de los modelos utilizan las mismas variables de
-entorno que los [comandos `yamlresume ai`](/es/docs/ai).
+validan los códigos de configuración regional, y los tres flujos de trabajo se
+niegan a sobrescribir un archivo de salida existente. Las claves de API de los
+proveedores y los valores predeterminados de los modelos utilizan las mismas
+variables de entorno que los [comandos `yamlresume ai`](/es/docs/ai).
 
 ## Manejo de errores
 
@@ -283,9 +345,11 @@ try {
 | `readResumeFile` | Leer y opcionalmente validar un currículum YAML, YML o JSON |
 | `validateResume` | Validar una cadena YAML en memoria con errores posicionales |
 | `buildResumeFile` | Generar todos los diseños configurados y PDFs opcionales |
+| `logBuildFailures` | Registrar los fallos de construcción recopilados por diseño y un resumen |
 | `watchResumeFile` | Construir inicialmente y reconstruir al cambiar el archivo |
 | `newResumeFile` | Crear un currículum a partir de un ejemplo localizado curado |
 | `generateResumeFile` | Generar y escribir un currículum con IA |
+| `importResumeFile` | Importar y escribir un currículum desde imágenes con IA |
 | `translateResumeFile` | Traducir y escribir un currículum existente con IA |
 | `LATEX_COMPILE_TIMEOUT` | Tiempo de espera predeterminado de compilación de LaTeX |
 | `TYPST_COMPILE_TIMEOUT` | Tiempo de espera predeterminado de compilación de Typst |
