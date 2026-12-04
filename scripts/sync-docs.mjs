@@ -13,6 +13,7 @@ const PACKAGES = [
   'json2yamlresume',
   'node',
   'playground',
+  'rendercv2yamlresume',
   'samples',
 ]
 

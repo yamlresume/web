@@ -1,0 +1,317 @@
+<!DOCTYPE html><html class="default" lang="en" data-base="./"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>rendercv2yamlresume</title><meta name="description" content="Documentation for rendercv2yamlresume"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="assets/style.css"/><link rel="stylesheet" href="assets/highlight.css"/><script defer src="assets/main.js"></script><script async src="assets/icons.js" id="tsd-icons-script"></script><script async src="assets/search.js" id="tsd-search-script"></script><script async src="assets/navigation.js" id="tsd-nav-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
+<div class="tsd-toolbar-contents container"><a href="index.html" class="title">rendercv2yamlresume</a>
+<div id="tsd-toolbar-links"></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="Search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="Search"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="Search the docs" maxLength="100"/>
+<ul role="listbox" id="tsd-search-results"></ul>
+<div id="tsd-search-status" aria-live="polite" aria-atomic="true">
+<div>Preparing search index...</div></div></dialog><a href="#" class="tsd-widget menu" id="tsd-toolbar-menu-trigger" data-toggle="menu" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-menu"></use></svg></a></div></header>
+<div class="container container-main">
+<div class="col-content">
+<div class="tsd-page-title">
+<h1>rendercv2yamlresume</h1></div>
+<div class="tsd-panel tsd-typography"><h1 id="rendercv2yamlresume" class="tsd-anchor-link">rendercv2yamlresume<a href="#rendercv2yamlresume" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h1>
+<p><a href="https://www.npmjs.com/package/rendercv2yamlresume"><img src="https://img.shields.io/npm/v/rendercv2yamlresume.svg?style=flat-square&amp;logo=npm" alt="npm version"></a>
+<a href="https://www.npmjs.com/package/rendercv2yamlresume"><img src="https://img.shields.io/npm/dm/rendercv2yamlresume.svg?style=flat-square&amp;logo=npm&amp;color=CB3837" alt="npm downloads"></a>
+<a href="https://nodejs.org/"><img src="https://img.shields.io/node/v/rendercv2yamlresume.svg?style=flat-square&amp;logo=node.js&amp;color=339933" alt="Node.js Version"></a>
+<a href="https://discord.gg/9SyT7mVV4K"><img src="https://img.shields.io/discord/1371488902023479336?style=flat-square&amp;logo=discord&amp;color=5865F2" alt="Discord"></a></p>
+<p><a href="https://yamlresume.dev/docs/ecosystem/rendercv2yamlresume">rendercv2yamlresume</a>
+is a command-line tool to convert a <a href="https://rendercv.com/">RenderCV</a> YAML file
+to <a href="https://yamlresume.dev/">YAMLResume</a> format.</p>
+<p>RenderCV and YAMLResume share the same idea — a resume is a text file — but they
+model the data differently. RenderCV lets every section title be an arbitrary
+string and infers an entry type per section, while YAMLResume has a fixed set of
+section keys, stable field names and a controlled vocabulary for values such as
+<code>degree</code>. This tool bridges the two.</p>
+<h2 id="features" class="tsd-anchor-link">Features<a href="#features" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<ul>
+<li><strong>Section mapping</strong>: <code>experience</code> → <code>work</code>, <code>selected_honors</code> → <code>awards</code>, and
+the other names RenderCV's own samples use</li>
+<li><strong>Field mapping</strong>: <code>company</code>/<code>position</code> → <code>name</code>/<code>position</code>, <code>journal</code> →
+<code>publisher</code>, <code>label</code>/<code>details</code> → skill <code>name</code>/<code>keywords</code>, and more</li>
+<li><strong>Vocabulary mapping</strong>: free-form degrees (<code>PhD</code>, <code>BS</code>, <code>M.Sc.</code>) and social
+networks (<code>X</code>, <code>StackOverflow</code>) are mapped onto YAMLResume's fixed lists</li>
+<li><strong>Date handling</strong>: <code>start_date</code>/<code>end_date</code> ranges become <code>startDate</code>/<code>endDate</code>,
+a single <code>date</code> becomes the range start, and <code>present</code> is dropped because an
+empty <code>endDate</code> already renders as &quot;Present&quot;</li>
+<li><strong>Best-effort conversion with a report</strong>: anything YAMLResume cannot express is
+listed rather than silently dropped</li>
+<li><strong>Validation</strong>: the result is checked against YAMLResume's own schema before it
+is written</li>
+</ul>
+<h2 id="installation" class="tsd-anchor-link">Installation<a href="#installation" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<pre><code class="bash"><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-2">install</span><span class="hl-1"> </span><span class="hl-3">-g</span><span class="hl-1"> </span><span class="hl-2">rendercv2yamlresume</span><br/><br/><span class="hl-4"># or</span><br/><span class="hl-0">yarn</span><span class="hl-1"> </span><span class="hl-2">global</span><span class="hl-1"> </span><span class="hl-2">add</span><span class="hl-1"> </span><span class="hl-2">rendercv2yamlresume</span><br/><br/><span class="hl-4"># or</span><br/><span class="hl-0">pnpm</span><span class="hl-1"> </span><span class="hl-2">add</span><span class="hl-1"> </span><span class="hl-3">-g</span><span class="hl-1"> </span><span class="hl-2">rendercv2yamlresume</span><br/><br/><span class="hl-4"># or</span><br/><span class="hl-0">bun</span><span class="hl-1"> </span><span class="hl-2">add</span><span class="hl-1"> </span><span class="hl-3">-g</span><span class="hl-1"> </span><span class="hl-2">rendercv2yamlresume</span>
+</code><button type="button">Copy</button></pre>
+
+<h2 id="usage" class="tsd-anchor-link">Usage<a href="#usage" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<pre><code class="bash"><span class="hl-4"># Convert and write alongside the input file</span><br/><span class="hl-0">rendercv2yamlresume</span><span class="hl-1"> </span><span class="hl-2">John_Doe_CV.yaml</span><br/><br/><span class="hl-4"># Or choose the output path</span><br/><span class="hl-0">rendercv2yamlresume</span><span class="hl-1"> </span><span class="hl-2">John_Doe_CV.yaml</span><span class="hl-1"> </span><span class="hl-2">resume.yml</span><br/><br/><span class="hl-4"># Write even if the result does not validate</span><br/><span class="hl-0">rendercv2yamlresume</span><span class="hl-1"> </span><span class="hl-2">John_Doe_CV.yaml</span><span class="hl-1"> </span><span class="hl-3">--force</span>
+</code><button type="button">Copy</button></pre>
+
+<p>The command exits with <code>0</code> on success and <code>1</code> when the input cannot be read, has
+no <code>cv</code> block, uses an unsupported locale, produces a resume that fails
+validation, or would overwrite its input without <code>--force</code>. <code>--force</code> permits
+invalid output and identical input/output paths, but not unsupported locales.</p>
+<h2 id="example" class="tsd-anchor-link">Example<a href="#example" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>Input:</p>
+<pre><code class="yaml"><span class="hl-5">cv</span><span class="hl-1">:</span><br/><span class="hl-1">  </span><span class="hl-5">name</span><span class="hl-1">: </span><span class="hl-6">John Doe</span><br/><span class="hl-1">  </span><span class="hl-5">headline</span><span class="hl-1">: </span><span class="hl-6">Backend Engineer</span><br/><span class="hl-1">  </span><span class="hl-5">email</span><span class="hl-1">: </span><span class="hl-6">john.doe@email.com</span><br/><span class="hl-1">  </span><span class="hl-5">location</span><span class="hl-1">: </span><span class="hl-6">San Francisco, CA</span><br/><span class="hl-1">  </span><span class="hl-5">social_networks</span><span class="hl-1">:</span><br/><span class="hl-1">    - </span><span class="hl-5">network</span><span class="hl-1">: </span><span class="hl-6">LinkedIn</span><br/><span class="hl-1">      </span><span class="hl-5">username</span><span class="hl-1">: </span><span class="hl-6">rendercv</span><br/><span class="hl-1">  </span><span class="hl-5">sections</span><span class="hl-1">:</span><br/><span class="hl-1">    </span><span class="hl-5">education</span><span class="hl-1">:</span><br/><span class="hl-1">      - </span><span class="hl-5">institution</span><span class="hl-1">: </span><span class="hl-6">Princeton University</span><br/><span class="hl-1">        </span><span class="hl-5">area</span><span class="hl-1">: </span><span class="hl-6">Computer Science</span><br/><span class="hl-1">        </span><span class="hl-5">degree</span><span class="hl-1">: </span><span class="hl-6">PhD</span><br/><span class="hl-1">        </span><span class="hl-5">start_date</span><span class="hl-1">: </span><span class="hl-6">2018-09</span><br/><span class="hl-1">        </span><span class="hl-5">end_date</span><span class="hl-1">: </span><span class="hl-6">2023-05</span><br/><span class="hl-1">    </span><span class="hl-5">experience</span><span class="hl-1">:</span><br/><span class="hl-1">      - </span><span class="hl-5">company</span><span class="hl-1">: </span><span class="hl-6">Nexus AI</span><br/><span class="hl-1">        </span><span class="hl-5">position</span><span class="hl-1">: </span><span class="hl-6">Co-Founder &amp; CTO</span><br/><span class="hl-1">        </span><span class="hl-5">start_date</span><span class="hl-1">: </span><span class="hl-6">2023-06</span><br/><span class="hl-1">        </span><span class="hl-5">end_date</span><span class="hl-1">: </span><span class="hl-6">present</span><br/><span class="hl-1">        </span><span class="hl-5">highlights</span><span class="hl-1">:</span><br/><span class="hl-1">          - </span><span class="hl-6">Built foundation model infrastructure serving 2M+ monthly API requests</span><br/><span class="hl-1">    </span><span class="hl-5">selected_honors</span><span class="hl-1">:</span><br/><span class="hl-1">      - </span><span class="hl-5">bullet</span><span class="hl-1">: </span><span class="hl-6">Forbes 30 Under 30 in Enterprise Technology (2024)</span>
+</code><button type="button">Copy</button></pre>
+
+<p>Output:</p>
+<pre><code class="yaml"><span class="hl-1">---</span><br/><span class="hl-5">content</span><span class="hl-1">:</span><br/><span class="hl-1">  </span><span class="hl-5">basics</span><span class="hl-1">:</span><br/><span class="hl-1">    </span><span class="hl-5">name</span><span class="hl-1">: </span><span class="hl-6">John Doe</span><br/><span class="hl-1">    </span><span class="hl-5">headline</span><span class="hl-1">: </span><span class="hl-6">Backend Engineer</span><br/><span class="hl-1">    </span><span class="hl-5">email</span><span class="hl-1">: </span><span class="hl-6">john.doe@email.com</span><br/><span class="hl-1">  </span><span class="hl-5">location</span><span class="hl-1">:</span><br/><span class="hl-1">    </span><span class="hl-5">city</span><span class="hl-1">: </span><span class="hl-6">San Francisco</span><br/><span class="hl-1">    </span><span class="hl-5">region</span><span class="hl-1">: </span><span class="hl-6">CA</span><br/><span class="hl-1">  </span><span class="hl-5">profiles</span><span class="hl-1">:</span><br/><span class="hl-1">    - </span><span class="hl-5">network</span><span class="hl-1">: </span><span class="hl-6">LinkedIn</span><br/><span class="hl-1">      </span><span class="hl-5">username</span><span class="hl-1">: </span><span class="hl-6">rendercv</span><br/><span class="hl-1">  </span><span class="hl-5">education</span><span class="hl-1">:</span><br/><span class="hl-1">    - </span><span class="hl-5">institution</span><span class="hl-1">: </span><span class="hl-6">Princeton University</span><br/><span class="hl-1">      </span><span class="hl-5">area</span><span class="hl-1">: </span><span class="hl-6">Computer Science</span><br/><span class="hl-1">      </span><span class="hl-5">degree</span><span class="hl-1">: </span><span class="hl-6">Doctor</span><br/><span class="hl-1">      </span><span class="hl-5">startDate</span><span class="hl-1">: </span><span class="hl-6">2018-09</span><br/><span class="hl-1">      </span><span class="hl-5">endDate</span><span class="hl-1">: </span><span class="hl-6">2023-05</span><br/><span class="hl-1">  </span><span class="hl-5">work</span><span class="hl-1">:</span><br/><span class="hl-1">    - </span><span class="hl-5">name</span><span class="hl-1">: </span><span class="hl-6">Nexus AI</span><br/><span class="hl-1">      </span><span class="hl-5">position</span><span class="hl-1">: </span><span class="hl-6">Co-Founder &amp; CTO</span><br/><span class="hl-1">      </span><span class="hl-5">startDate</span><span class="hl-1">: </span><span class="hl-6">2023-06</span><br/><span class="hl-1">      </span><span class="hl-5">summary</span><span class="hl-1">: </span><span class="hl-6">&#39;- Built foundation model infrastructure serving 2M+ monthly API requests&#39;</span><br/><span class="hl-1">  </span><span class="hl-5">awards</span><span class="hl-1">:</span><br/><span class="hl-1">    - </span><span class="hl-5">title</span><span class="hl-1">: </span><span class="hl-6">Forbes 30 Under 30 in Enterprise Technology</span><br/><span class="hl-1">      </span><span class="hl-5">awarder</span><span class="hl-1">: </span><span class="hl-6">Unknown</span><br/><span class="hl-1">      </span><span class="hl-5">date</span><span class="hl-1">: </span><span class="hl-6">&#39;2024&#39;</span>
+</code><button type="button">Copy</button></pre>
+
+<h2 id="conversion-rules" class="tsd-anchor-link">Conversion rules<a href="#conversion-rules" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<h3 id="sections" class="tsd-anchor-link">Sections<a href="#sections" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<p>RenderCV section titles are arbitrary. Titles that match a known alias are
+mapped; anything else is dropped and reported. Underscores, repeated spaces and
+full-width Unicode characters are normalized, so <code>selected_honors</code> and
+<code>Selected Honors</code> both work. Canonical section titles from every locale supported
+by YAMLResume are recognized automatically in addition to the English aliases
+below.</p>
+<table>
+<thead>
+<tr>
+<th>RenderCV title</th>
+<th>YAMLResume key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>education</code>, <code>education_and_training</code></td>
+<td><code>education</code></td>
+</tr>
+<tr>
+<td><code>experience</code>, <code>work</code>, <code>employment</code>, <code>professional_experience</code>, <code>work_experience</code></td>
+<td><code>work</code></td>
+</tr>
+<tr>
+<td><code>projects</code>, <code>personal_projects</code></td>
+<td><code>projects</code></td>
+</tr>
+<tr>
+<td><code>publications</code></td>
+<td><code>publications</code></td>
+</tr>
+<tr>
+<td><code>skills</code>, <code>technical_skills</code></td>
+<td><code>skills</code></td>
+</tr>
+<tr>
+<td><code>languages</code></td>
+<td><code>languages</code></td>
+</tr>
+<tr>
+<td><code>interests</code></td>
+<td><code>interests</code></td>
+</tr>
+<tr>
+<td><code>awards</code>, <code>honors</code>, <code>selected_honors</code>, <code>honors_and_awards</code></td>
+<td><code>awards</code></td>
+</tr>
+<tr>
+<td><code>certificates</code>, <code>certifications</code></td>
+<td><code>certificates</code></td>
+</tr>
+<tr>
+<td><code>volunteer</code>, <code>volunteer_experience</code></td>
+<td><code>volunteer</code></td>
+</tr>
+<tr>
+<td><code>references</code></td>
+<td><code>references</code></td>
+</tr>
+</tbody>
+</table>
+<p>If two titles map onto the same key (for example both <code>experience</code> and <code>work</code>),
+their entries are appended rather than overwritten.</p>
+<h3 id="entries" class="tsd-anchor-link">Entries<a href="#entries" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<table>
+<thead>
+<tr>
+<th>RenderCV entry</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ExperienceEntry</code></td>
+<td>→ work or volunteer item; <code>company</code> → <code>name</code>/<code>organization</code>, <code>position</code> kept</td>
+</tr>
+<tr>
+<td><code>EducationEntry</code></td>
+<td>→ education item; degree mapped onto the fixed list</td>
+</tr>
+<tr>
+<td><code>PublicationEntry</code></td>
+<td>→ publication item; <code>title</code> → <code>name</code>, <code>journal</code> → <code>publisher</code></td>
+</tr>
+<tr>
+<td><code>NormalEntry</code></td>
+<td>→ project or certificate item; a <code>[Name](url)</code> name is split into <code>name</code> + <code>url</code></td>
+</tr>
+<tr>
+<td><code>OneLineEntry</code></td>
+<td>→ skill, language, interest or reference item, depending on the section</td>
+</tr>
+<tr>
+<td><code>BulletEntry</code> / string</td>
+<td>→ award item in an awards section, otherwise reported</td>
+</tr>
+</tbody>
+</table>
+<h3 id="values" class="tsd-anchor-link">Values<a href="#values" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul>
+<li><strong>Degrees</strong> are mapped case- and punctuation-insensitively: <code>PhD</code>, <code>Ph.D.</code>,
+<code>Doctorate</code> → <code>Doctor</code>; <code>BS</code>, <code>BSc</code>, <code>Bachelor of Science</code> → <code>Bachelor</code>;
+<code>MSc</code>, <code>M.S.</code>, <code>MBA</code> → <code>Master</code>.</li>
+<li><strong>Social networks</strong> are matched against YAMLResume's list: <code>X</code> → <code>Twitter</code>,
+<code>StackOverflow</code> → <code>Stack Overflow</code>. Networks with no counterpart (<code>ORCID</code>,
+<code>ResearchGate</code>, <code>Mastodon</code>) are dropped and reported.</li>
+<li><strong>Locales</strong> map RenderCV names (<code>english</code>, <code>mandarin_chinese</code>) onto YAMLResume
+codes (<code>en</code>, <code>zh-hans</code>). If YAMLResume does not support the requested locale,
+conversion stops with a warning and no output file is written.</li>
+<li><strong>Languages and fluency</strong> are matched case-insensitively against YAMLResume's
+fixed lists, with aliases such as <code>Native</code> and <code>Fluent</code>. Unsupported values are
+dropped and reported.</li>
+<li><strong>Dates</strong> pass through unchanged, except that <code>present</code> is dropped.</li>
+<li><strong>Headline, email, phone and website</strong> are copied; if RenderCV supplies a list
+for email/phone/website, the first value is used and the rest are reported.</li>
+</ul>
+<h2 id="limitations" class="tsd-anchor-link">Limitations<a href="#limitations" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>This is a migration aid, not a lossless round-trip. The two data models are not
+equivalent, and some information cannot cross the boundary.</p>
+<p><strong>Cannot be represented at all</strong> — dropped with a report:</p>
+<ul>
+<li><strong>Arbitrary sections.</strong> <code>patents</code>, <code>invited_talks</code>, <code>Things I Did</code> — anything
+without a YAMLResume counterpart. YAMLResume has a fixed set of section keys,
+and there is no way to express a new one.</li>
+<li><strong>Per-element styling.</strong> The whole RenderCV <code>design</code> block: per-element colors,
+fonts, sizes, spacing, header alignment, photo placement, section title styles
+and Jinja2 template overrides. YAMLResume configures layout per engine under
+<code>layouts[]</code>, which does not share these options.</li>
+<li><strong><code>settings</code>.</strong> <code>pdf_title</code>, <code>current_date</code>, <code>bold_keywords</code> and render-command
+options describe a rendering run rather than resume data.</li>
+<li><strong>The profile photo.</strong> YAMLResume has no photo field.</li>
+<li><strong>Custom header connections.</strong> <code>custom_connections</code> with their Font Awesome
+icons have no slot in YAMLResume's header.</li>
+<li><strong>Entry locations.</strong> YAMLResume supports a header location but has no location
+field on education, work, project, or volunteer items, so these are reported.</li>
+<li><strong>Typst math and commands.</strong> <code>$inline math$</code> and <code>#emph[...]</code> inside text fields
+will survive as literal text, not as typeset output.</li>
+</ul>
+<p><strong>Represented, but with a loss you should review</strong> — reported for each case:</p>
+<ul>
+<li><strong><code>OneLineEntry</code> → skills loses the proficiency level.</strong> RenderCV one-line
+entries carry no level, and YAMLResume requires one, so the converter writes
+<code>level: Intermediate</code>. Adjust every skill entry.</li>
+<li><strong>Bare bullets → awards invent an awarder.</strong> <code>selected_honors</code> bullets carry
+only free text, but YAMLResume's <code>awards</code> wants an <code>awarder</code>. The converter
+writes <code>awarder: Unknown</code>, and lists each award so you can fill it in.</li>
+<li><strong>Certificates invent an issuer.</strong> RenderCV normal entries have no issuer, so
+converted certificates use <code>issuer: Unknown</code> and are reported for review.</li>
+<li><strong><code>NormalEntry</code> → projects requires a start date.</strong> YAMLResume requires
+<code>startDate</code> for projects. An entry with neither <code>start_date</code> nor <code>date</code> is
+dropped and reported.</li>
+<li><strong>Highlights become Markdown bullets inside <code>summary</code>.</strong> RenderCV keeps
+<code>summary</code> and <code>highlights</code> separate; YAMLResume has one rich-text field. Nested
+sub-bullets are already flattened by RenderCV's YAML, so they arrive as a single
+line of dash-joined text.</li>
+<li><strong><code>summary</code> has a minimum length.</strong> YAMLResume requires at least 16 characters.
+Entries whose merged summary is shorter are converted but reported so you can
+expand them before building.</li>
+<li><strong>Publication <code>publisher</code> is derived.</strong> YAMLResume requires <code>publisher</code>, but
+RenderCV has <code>journal</code>. The converter uses <code>journal</code>, then the author list, then
+<code>Unknown</code>. Authors are dropped when a journal is available; every fallback and
+dropped author list is reported.</li>
+<li><strong>A single <code>date</code> becomes a <code>startDate</code>.</strong> YAMLResume has no single-date field,
+so an undated-by-range entry starts rather than floats.</li>
+<li><strong>Free-form degrees outside the vocabulary are dropped.</strong> <code>Habilitation</code>,
+<code>Licentiate</code> and similar have no counterpart in YAMLResume's seven degrees, so
+those education entries are dropped and reported. Add the entry by hand with a
+mapped degree such as <code>Doctor</code>.</li>
+<li><strong><code>location</code> is a single string in RenderCV.</strong> The converter splits on commas,
+treats the last segment as the country when it matches YAMLResume's list, and
+otherwise as the region. A location like <code>Remote</code> becomes <code>city: Remote</code>.
+Verify the result.</li>
+<li><strong>Multiple email/phone/website values.</strong> RenderCV allows a list; YAMLResume has
+one field each. Only the first value is kept, and discarded values are reported.</li>
+</ul>
+<p>Every drop names the field that caused it, so the report distinguishes a missing
+<code>institution</code> from an unmappable <code>degree</code> rather than blaming the degree for
+both. Nothing is ever dropped without a report.</p>
+<p><strong>Not converted by design:</strong></p>
+<ul>
+<li>RenderCV's <code>locale.phrases</code>, <code>month_names</code> and <code>month_abbreviations</code>. YAMLResume
+ships its own translations for the locales it supports; use its <code>locale</code> block.</li>
+</ul>
+<h2 id="exit-codes" class="tsd-anchor-link">Exit codes<a href="#exit-codes" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>Converted and written (possibly with reported issues)</td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td>Input missing, unparseable, has no <code>cv</code> block, uses an unsupported locale, failed validation, or would overwrite the input without <code>--force</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="related-projects" class="tsd-anchor-link">Related projects<a href="#related-projects" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<ul>
+<li><a href="https://yamlresume.dev/">YAMLResume</a> — resume as code in YAML</li>
+<li><a href="https://rendercv.com/">RenderCV</a> — write a CV in YAML, render a Typst PDF</li>
+<li><a href="https://www.npmjs.com/package/json2yamlresume">json2yamlresume</a> — convert
+JSON Resume to YAMLResume</li>
+</ul>
+<h2 id="license" class="tsd-anchor-link">License<a href="#license" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>MIT License — see <a href="https://github.com/yamlresume/yamlresume/blob/main/LICENSE">LICENSE</a>
+for details.</p>
+<h2 id="contributing" class="tsd-anchor-link">Contributing<a href="#contributing" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>Contributions are welcome! Please feel free to submit a Pull Request.</p>
+<h2 id="support" class="tsd-anchor-link">Support<a href="#support" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>If you find this tool helpful, consider supporting the YAMLResume project:</p>
+<p><a href="https://buymeacoffee.com/xiaohanyu"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?style=for-the-badge&amp;logo=buy-me-a-coffee&amp;logoColor=black" alt="Buy Me a Coffee"></a></p>
+</div></div>
+<div class="col-sidebar">
+<div class="page-menu">
+<div class="tsd-navigation settings">
+<details class="tsd-accordion"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>Settings</h3></summary>
+<div class="tsd-accordion-details">
+<div class="tsd-filter-visibility"><span class="settings-label">Member Visibility</span>
+<ul id="tsd-filter-options">
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-protected" name="protected"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Protected</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-inherited" name="inherited" checked/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Inherited</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-external" name="external"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>External</span></label></li></ul></div>
+<div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">Theme</label><select id="tsd-theme"><option value="os">OS</option><option value="light">Light</option><option value="dark">Dark</option></select></div></div></details></div>
+<details open class="tsd-accordion tsd-page-navigation"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>On This Page</h3></summary>
+<div class="tsd-accordion-details"><a href="#rendercv2yamlresume"><span>rendercv2yamlresume</span></a>
+<ul>
+<li><a href="#features"><span>Features</span></a></li>
+<li><a href="#installation"><span>Installation</span></a></li>
+<li><a href="#usage"><span>Usage</span></a></li>
+<li><a href="#example"><span>Example</span></a></li>
+<li><a href="#conversion-rules"><span>Conversion rules</span></a></li>
+<li>
+<ul>
+<li><a href="#sections"><span>Sections</span></a></li>
+<li><a href="#entries"><span>Entries</span></a></li>
+<li><a href="#values"><span>Values</span></a></li></ul></li>
+<li><a href="#limitations"><span>Limitations</span></a></li>
+<li><a href="#exit-codes"><span>Exit codes</span></a></li>
+<li><a href="#related-projects"><span>Related projects</span></a></li>
+<li><a href="#license"><span>License</span></a></li>
+<li><a href="#contributing"><span>Contributing</span></a></li>
+<li><a href="#support"><span>Support</span></a></li></ul></div></details></div>
+<div class="site-menu">
+<nav class="tsd-navigation"><a href="modules.html">rendercv2yamlresume</a>
+<ul class="tsd-small-nested-navigation" id="tsd-nav-container">
+<li>Loading...</li></ul></nav></div></div></div><footer>
+<p class="tsd-generator">Generated using <a href="https://typedoc.org/" target="_blank">TypeDoc</a></p></footer>
+<div class="overlay"></div></body></html>
