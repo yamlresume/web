@@ -1,6 +1,6 @@
 ---
 title: "@yamlresume/node"
-description: Read, validate, build, watch, generate, and translate YAMLResume files from Node.js.
+description: Read, validate, build, watch, generate, import, and translate YAMLResume files from Node.js.
 ---
 
 [`@yamlresume/node`](https://www.npmjs.com/package/@yamlresume/node) provides
@@ -45,7 +45,7 @@ if (result.validated === 'failed') {
   process.exit(1)
 }
 
-const { outputs } = await buildResumeFile('resume.yml', {
+const { outputs, failures } = await buildResumeFile('resume.yml', {
   output: 'dist',
 })
 
@@ -53,11 +53,14 @@ console.log(outputs)
 ```
 
 `buildResumeFile` iterates over the resume's `layouts` array and returns the
-paths of all generated files. Depending on the configured engines, these can
-include DOCX, HTML, Markdown, LaTeX, Typst, and PDF files. Schema validation is
+paths of all generated files in `outputs`. Depending on the configured
+engines, these can include DOCX, HTML, Markdown, LaTeX, Typst, and PDF files.
+Building is best-effort: a layout that fails is collected in `failures`
+instead of aborting the build, so a machine without a TeX or Typst engine
+still produces the HTML, DOCX, and Markdown outputs. Schema validation is
 advisory during builds: invalid resumes produce logger warnings and the build
-continues. Use `readResumeFile` first, as in the example above, when validation
-errors should stop your workflow.
+continues. Use `readResumeFile` first, as in the example above, when
+validation errors should stop your workflow.
 
 ## Read and Validate Files
 
@@ -121,11 +124,12 @@ source matches the schema.
 ```ts
 import { buildResumeFile } from '@yamlresume/node'
 
-const { outputs } = await buildResumeFile('resume.yml', {
+const { outputs, failures } = await buildResumeFile('resume.yml', {
   pdf: true,
   validate: true,
   output: 'dist',
   timeout: 60,
+  engines: ['latex'],
 })
 ```
 
@@ -137,11 +141,45 @@ const { outputs } = await buildResumeFile('resume.yml', {
 | `validate` | `boolean` | `true` | Validate the resume before building |
 | `output` | `string` | Source directory | Directory for generated files |
 | `timeout` | `number` | `30` | PDF compiler timeout in seconds; use `0` to disable it |
+| `engines` | `BuildEngine[]` | All configured | Only build layouts using the given engines |
 | `logger` | `Logger` | `undefined` | Receive progress, warning, and error messages |
 
 If the resume has no `layouts` block, YAMLResume uses its default layouts.
 When several layouts use the same engine, their output filenames receive an
 index such as `resume.0.html` and `resume.1.html`.
+
+`engines` narrows the build to layouts using those engines (`docx`, `html`,
+`latex`, `markdown`, or `typst`). Output names depend only on the layouts the
+resume configures, never on the filter, so a partial build writes the same
+files a full build would and never leaves a stale copy under a second name.
+Requesting an engine the resume does not configure throws a
+[`YAMLResumeError`](#error-handling) with the `NO_MATCHING_LAYOUT` code.
+
+### Build failures
+
+A layout that fails — for example when a TeX or Typst compiler is missing —
+does not abort the build. Each failure is collected in `failures` with the
+`engine` and the `error`, and the remaining layouts still run:
+
+```ts
+const { outputs, failures } = await buildResumeFile('resume.yml')
+
+for (const failure of failures) {
+  console.error(`${failure.engine}: ${failure.error}`)
+}
+```
+
+Use `logBuildFailures` to report the collected failures through a logger. It
+logs each failed layout and a one-line summary noting whether the other
+layouts were written or nothing was produced:
+
+```ts
+import { buildResumeFile, logBuildFailures } from '@yamlresume/node'
+
+const { outputs, failures } = await buildResumeFile('resume.yml')
+
+logBuildFailures(failures, outputs, logger)
+```
 
 <Callout title="PDF dependencies">
   Building LaTeX or Typst source does not require an external compiler. PDF
@@ -225,6 +263,28 @@ await generateResumeFile('resume.yml', 'Backend Engineer', 'en', {
 })
 ```
 
+### Import a resume
+
+`importResumeFile` imports a resume from one or more PNG, JPEG, WebP, or GIF
+images with a vision-capable model. Pass a single path or an ordered array of
+paths to import a multi-page resume into one output file:
+
+```ts
+import { importResumeFile } from '@yamlresume/node'
+
+await importResumeFile(
+  ['page-01.png', 'page-02.png', 'page-03.png'],
+  'resume.yml',
+  { language: 'en' }
+)
+```
+
+Each image and the combined input are limited to 20 MiB, and the output must
+not already exist. Import preserves recoverable source content and logs a
+warning when the generated YAML still has schema issues to review. Use the
+`withLayouts` and `withComments` options to control the default layouts block
+and YAML comments.
+
 ### Translate a resume
 
 ```ts
@@ -242,9 +302,9 @@ await translateResumeFile(
 ```
 
 The source language is read from `locale.language`. Generation and translation
-validate locale codes and refuse to overwrite an existing output file. Provider
-API keys and model defaults use the same environment variables as the
-[`yamlresume ai` commands](/docs/ai).
+validate locale codes, and all three workflows refuse to overwrite an existing
+output file. Provider API keys and model defaults use the same environment
+variables as the [`yamlresume ai` commands](/docs/ai).
 
 ## Error Handling
 
@@ -275,9 +335,11 @@ try {
 | `readResumeFile` | Read and optionally validate a YAML, YML, or JSON resume |
 | `validateResume` | Validate an in-memory YAML string with positional errors |
 | `buildResumeFile` | Generate all configured layouts and optional PDFs |
+| `logBuildFailures` | Log collected per-layout build failures and a summary |
 | `watchResumeFile` | Build initially and rebuild on file changes |
 | `newResumeFile` | Create a resume from a curated localized sample |
 | `generateResumeFile` | Generate and write a resume with AI |
+| `importResumeFile` | Import and write a resume from images with AI |
 | `translateResumeFile` | Translate and write an existing resume with AI |
 | `LATEX_COMPILE_TIMEOUT` | Default LaTeX compilation timeout |
 | `TYPST_COMPILE_TIMEOUT` | Default Typst compilation timeout |
