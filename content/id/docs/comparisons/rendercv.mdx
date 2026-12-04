@@ -62,7 +62,7 @@ Berikut adalah perbandingannya:
 | **GitHub Action**          | [GitHub action resmi](https://github.com/yamlresume/action) untuk CI/CD                                                                    | Tidak ada (solusi komunitas tersedia)                                                            |
 | **Homebrew**               | [Formula Homebrew](https://formulae.brew.sh/formula/yamlresume) untuk instalasi mudah di macOS dan Linux                                   | Tidak ada (hanya pip install)                                                                    |
 | **Taman Bermain Web**      | [Taman bermain](/id/playground) berbasis web interaktif                                                                                    | Aplikasi web di [rendercv.com](https://rendercv.com)                                             |
-| **Integrasi AI**           | [Pembuatan](/id/docs/ai/generate) dan [penerjemahan](/id/docs/ai/translate) bawaan melalui CLI dan API                                   | [Keterampilan agen AI resmi](https://docs.rendercv.com/user_guide/how_to/use_the_ai_agent_skill) |
+| **Integrasi AI**           | [Pembuatan](/id/docs/ai/generate), [impor gambar](/id/docs/ai/import), dan [penerjemahan](/id/docs/ai/translate) bawaan melalui CLI dan API | [Keterampilan agen AI resmi](https://docs.rendercv.com/user_guide/how_to/use_the_ai_agent_skill) |
 | **API Node.js**            | [`@yamlresume/node`](/id/docs/ecosystem/node) untuk membaca, memvalidasi, membangun, mengawasi, membuat, dan menerjemahkan berkas        | Tidak ada                                                                                        |
 | **Output Deterministik**   | Ya                                                                                                                                         | Ya (byte-for-byte identik dari input yang sama)                                                  |
 
@@ -95,7 +95,10 @@ JSON Resume secara langsung, dan konverter
 [`json2yamlresume`](/id/docs/ecosystem/json2yamlresume) menangani semua bagian
 JSON Resume standar. Ini berarti resume YAMLResume dapat dioperasikan dengan
 ekosistem JSON Resume yang lebih luas—tema, registry, API, dan alat pihak
-ketiga—tanpa adapter kustom.
+ketiga—tanpa adapter kustom. Jika Anda sudah memiliki file RenderCV, konverter
+[`rendercv2yamlresume`](/id/docs/ecosystem/rendercv2yamlresume) memigrasikannya
+langsung ke YAMLResume, dengan memetakan bagian, jenis entri, dan nilai bebas ke
+skema tetap YAMLResume.
 
 RenderCV menggunakan **model kamus fleksibel** di mana judul bagian adalah
 string sewenang-wenang dan setiap bagian berisi daftar entri. Anda dapat memberi
@@ -421,6 +424,13 @@ YAMLResume menyediakan:
 - **`yamlresume languages list`**: Daftar semua bahasa yang didukung
 - **`yamlresume templates list`**: Daftar semua template yang tersedia untuk
   setiap mesin
+- **`yamlresume ai generate`**: Hasilkan resume tervalidasi skema dengan LLM
+- **`yamlresume ai import`**: Impor resume dari satu atau beberapa gambar dengan
+  model yang mendukung visi
+- **`yamlresume ai translate`**: Terjemahkan resume sambil mempertahankan
+  struktur dan konfigurasi tata letaknya
+- **[`@yamlresume/node`](/id/docs/ecosystem/node)**: Gunakan kembali alur kerja
+  baca, validasi, build, pantau, dan file AI di aplikasi Node.js
 
 RenderCV menyediakan:
 
@@ -536,6 +546,10 @@ Cursor, Copilot, dan agen pengkodean AI lainnya.
   membutuhkan dokumen yang dapat diedit
 - Model data terstandarisasi yang divalidasi secara ketat yang memastikan
   konsistensi di berbagai resume, tim, dan alat
+- Jalur migrasi langsung dari RenderCV dengan konverter
+  [rendercv2yamlresume](/id/docs/ecosystem/rendercv2yamlresume), plus
+  [impor gambar AI](/id/docs/ai/import) untuk halaman resume hasil pindai atau
+  ekspor
 - Data bagian tetap yang kompatibel dengan JSON Resume yang mudah dikueri dalam
   database, dikonsumsi dari API, dan ditukar dengan alat lain
 - Ekosistem alat distribusi yang kaya: Docker, Homebrew, GitHub Action, dan

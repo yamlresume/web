@@ -1,6 +1,6 @@
 ---
 title: "@yamlresume/node"
-description: Baca, validasi, bangun, pantau, hasilkan, dan terjemahkan file YAMLResume dari Node.js.
+description: Baca, validasi, bangun, pantau, hasilkan, impor, dan terjemahkan file YAMLResume dari Node.js.
 ---
 
 [`@yamlresume/node`](https://www.npmjs.com/package/@yamlresume/node) menyediakan
@@ -46,7 +46,7 @@ if (result.validated === 'failed') {
   process.exit(1)
 }
 
-const { outputs } = await buildResumeFile('resume.yml', {
+const { outputs, failures } = await buildResumeFile('resume.yml', {
   output: 'dist',
 })
 
@@ -54,12 +54,15 @@ console.log(outputs)
 ```
 
 `buildResumeFile` melakukan iterasi atas array `layouts` resume dan mengembalikan
-jalur semua file yang dihasilkan. Tergantung pada mesin yang dikonfigurasi, file
-tersebut dapat mencakup file DOCX, HTML, Markdown, LaTeX, Typst, dan PDF.
-Validasi skema bersifat advisori selama build: resume yang tidak valid hanya
-menghasilkan peringatan logger dan build tetap berlanjut. Gunakan
-`readResumeFile` terlebih dahulu, seperti pada contoh di atas, ketika error
-validasi harus menghentikan alur kerja Anda.
+jalur semua file yang dihasilkan di `outputs`. Tergantung pada mesin yang
+dikonfigurasi, file tersebut dapat mencakup file DOCX, HTML, Markdown, LaTeX,
+Typst, dan PDF. Build bersifat best-effort: tata letak yang gagal dikumpulkan di
+`failures` alih-alih membatalkan build, sehingga komputer tanpa mesin TeX atau
+Typst tetap menghasilkan output HTML, DOCX, dan Markdown. Validasi skema bersifat
+advisori selama build: resume yang tidak valid hanya menghasilkan peringatan
+logger dan build tetap berlanjut. Gunakan `readResumeFile` terlebih dahulu,
+seperti pada contoh di atas, ketika error validasi harus menghentikan alur kerja
+Anda.
 
 ## Membaca dan Memvalidasi File
 
@@ -93,7 +96,7 @@ const { resume, validated } = readResumeFile('resume.yml', {
 // validated === 'unknown'
 ```
 
-YAML yang tidak valid dan kegagalan sistem file akan melemparkan
+YAML yang tidak valid dan kegagalan sistem file akan melempar
 [`YAMLResumeError`](#penanganan-kesalahan).
 
 ### `validateResume`
@@ -123,11 +126,12 @@ atau array kosong ketika sumber sesuai dengan skema.
 ```ts
 import { buildResumeFile } from '@yamlresume/node'
 
-const { outputs } = await buildResumeFile('resume.yml', {
+const { outputs, failures } = await buildResumeFile('resume.yml', {
   pdf: true,
   validate: true,
   output: 'dist',
   timeout: 60,
+  engines: ['latex'],
 })
 ```
 
@@ -139,11 +143,47 @@ const { outputs } = await buildResumeFile('resume.yml', {
 | `validate` | `boolean` | `true` | Memvalidasi resume sebelum build |
 | `output` | `string` | Direktori sumber | Direktori untuk file yang dihasilkan |
 | `timeout` | `number` | `30` | Batas waktu kompiler PDF dalam detik; gunakan `0` untuk menonaktifkan |
+| `engines` | `BuildEngine[]` | Semua yang dikonfigurasi | Hanya bangun tata letak yang menggunakan mesin tersebut |
 | `logger` | `Logger` | `undefined` | Menerima pesan progres, peringatan, dan error |
 
 Jika resume tidak memiliki blok `layouts`, YAMLResume menggunakan tata letak
 default-nya. Ketika beberapa tata letak menggunakan mesin yang sama, nama file
 output-nya diberi indeks, seperti `resume.0.html` dan `resume.1.html`.
+
+`engines` mempersempit build ke tata letak yang menggunakan mesin tersebut
+(`docx`, `html`, `latex`, `markdown`, atau `typst`). Nama output hanya bergantung
+pada tata letak yang dikonfigurasi resume, tidak pernah pada filter, sehingga
+build parsial menulis file yang sama dengan build penuh dan tidak pernah
+meninggalkan salinan usang dengan nama kedua. Meminta mesin yang tidak
+dikonfigurasi resume akan melempar
+[`YAMLResumeError`](#penanganan-kesalahan) dengan kode `NO_MATCHING_LAYOUT`.
+
+### Kegagalan build
+
+Tata letak yang gagal — misalnya ketika kompiler TeX atau Typst tidak tersedia —
+tidak membatalkan build. Setiap kegagalan dikumpulkan di `failures` dengan
+`engine` dan `error`-nya, dan tata letak lainnya tetap dijalankan:
+
+```ts
+const { outputs, failures } = await buildResumeFile('resume.yml')
+
+for (const failure of failures) {
+  console.error(`${failure.engine}: ${failure.error}`)
+}
+```
+
+Gunakan `logBuildFailures` untuk melaporkan kegagalan yang terkumpul melalui
+logger. Fungsi ini mencatat setiap tata letak yang gagal dan ringkasan satu baris
+yang menyebutkan apakah tata letak lain telah ditulis atau tidak ada yang
+dihasilkan:
+
+```ts
+import { buildResumeFile, logBuildFailures } from '@yamlresume/node'
+
+const { outputs, failures } = await buildResumeFile('resume.yml')
+
+logBuildFailures(failures, outputs, logger)
+```
 
 <Callout title="Dependensi PDF">
   Membangun sumber LaTeX atau Typst tidak memerlukan kompiler eksternal.
@@ -228,6 +268,28 @@ await generateResumeFile('resume.yml', 'Backend Engineer', 'en', {
 })
 ```
 
+### Mengimpor resume
+
+`importResumeFile` mengimpor resume dari satu atau beberapa gambar PNG, JPEG,
+WebP, atau GIF dengan model yang mendukung visi. Berikan satu jalur atau array
+jalur berurutan untuk mengimpor resume multi-halaman ke dalam satu file output:
+
+```ts
+import { importResumeFile } from '@yamlresume/node'
+
+await importResumeFile(
+  ['page-01.png', 'page-02.png', 'page-03.png'],
+  'resume.yml',
+  { language: 'en' }
+)
+```
+
+Setiap gambar dan input gabungan dibatasi hingga 20 MiB, dan file output tidak
+boleh sudah ada. Impor mempertahankan konten sumber yang masih dapat dipulihkan
+dan mencatat peringatan ketika YAML yang dihasilkan masih memiliki masalah skema
+yang perlu ditinjau. Gunakan opsi `withLayouts` dan `withComments` untuk mengatur
+blok tata letak default dan komentar YAML.
+
 ### Menerjemahkan resume
 
 ```ts
@@ -244,10 +306,10 @@ await translateResumeFile(
 )
 ```
 
-Bahasa sumber dibaca dari `locale.language`. Pembuatan dan penerjemahan
-memvalidasi kode locale dan menolak menimpa file output yang sudah ada. Kunci
-API penyedia dan default model menggunakan variabel lingkungan yang sama dengan
-[perintah `yamlresume ai`](/id/docs/ai).
+Bahasa sumber dibaca dari `locale.language`. Pembuatan, impor, dan penerjemahan
+memvalidasi kode locale, dan ketiga alur kerja menolak menimpa file output yang
+sudah ada. Kunci API penyedia dan default model menggunakan variabel lingkungan
+yang sama dengan [perintah `yamlresume ai`](/id/docs/ai).
 
 ## Penanganan Kesalahan
 
@@ -278,9 +340,11 @@ try {
 | `readResumeFile` | Membaca dan secara opsional memvalidasi resume YAML, YML, atau JSON |
 | `validateResume` | Memvalidasi string YAML di memori dengan error posisi |
 | `buildResumeFile` | Menghasilkan semua tata letak yang dikonfigurasi dan PDF opsional |
+| `logBuildFailures` | Mencatat kegagalan build per tata letak yang terkumpul beserta ringkasannya |
 | `watchResumeFile` | Build awal dan build ulang saat file berubah |
 | `newResumeFile` | Membuat resume dari contoh terlokalisasi yang terkurasi |
 | `generateResumeFile` | Menghasilkan dan menulis resume dengan AI |
+| `importResumeFile` | Mengimpor dan menulis resume dari gambar dengan AI |
 | `translateResumeFile` | Menerjemahkan dan menulis resume yang sudah ada dengan AI |
 | `LATEX_COMPILE_TIMEOUT` | Batas waktu default kompilasi LaTeX |
 | `TYPST_COMPILE_TIMEOUT` | Batas waktu default kompilasi Typst |

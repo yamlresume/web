@@ -1,0 +1,160 @@
+---
+title: Impor
+description: "Perintah `yamlresume ai import` mengubah satu atau beberapa gambar resume menjadi berkas YAMLResume dengan model yang mendukung visi."
+---
+
+Perintah `yamlresume ai import` mengimpor resume dari satu atau beberapa gambar
+ke dalam berkas YAMLResume. Ini praktis ketika yang Anda miliki hanyalah
+tangkapan layar, hasil pindai, atau halaman hasil ekspor dari resume yang sudah
+ada.
+
+```console
+$ yamlresume ai import --help
+Usage: yamlresume ai import [options] <image-1.png> [image-2.png ...] <output>
+
+import a resume from one or more images with AI
+
+Arguments:
+  paths                      ordered image paths followed by the output resume
+                             filename
+
+Options:
+  -m, --model <model>        AI provider model to use
+  -b, --base-url <url>       AI provider base URL
+  -r, --retry <count>        maximum retries when validation fails (default: 2)
+  -l, --language <language>  locale language override
+  --no-layouts               do not append the default layouts block
+  --no-comments              do not inject YAML comments
+  -h, --help                 display help for command
+
+Environment variables:
+
+  Required (one API key for the selected cloud provider):
+    DEEPSEEK_API_KEY          DeepSeek API key
+    OPENAI_API_KEY            OpenAI API key
+    MOONSHOT_API_KEY          Kimi (Moonshot AI) API key
+
+  Optional:
+    OLLAMA_HOST               Ollama host for local models
+    YAMLRESUME_AI_MODEL       model override (overridden by --model)
+    YAMLRESUME_AI_BASE_URL    API base URL override (overridden by --base-url)
+
+Import notes:
+
+  Only image files are supported: .png, .jpg, .jpeg, .webp, .gif.
+  Pass image paths in page order, followed by the output resume filename:
+    yamlresume ai import page-01.png page-02.png resume.yml
+  A vision-capable model is required. Use --model to select one when the
+  provider default does not accept image input.
+```
+
+## Contoh
+
+Atur kunci API penyedia dan impor satu gambar. Jalur terakhir selalu merupakan
+nama berkas resume output:
+
+```console
+$ export OPENAI_API_KEY=sk-...
+$ yamlresume ai import screenshot.png resume.yml
+```
+
+Untuk resume multi-halaman, berikan gambar sesuai urutan halaman sebelum output:
+
+```console
+$ yamlresume ai import page-01.png page-02.png page-03.png resume.yml
+```
+
+Hanya berkas gambar yang didukung: `.png`, `.jpg`, `.jpeg`, `.webp`, dan `.gif`.
+Setiap gambar dan input gabungan dibatasi hingga 20 MiB. Impor PDF dan DOCX
+direncanakan untuk fase berikutnya.
+
+Perintah ini tidak menimpa berkas output yang sudah ada; pilih jalur output baru
+atau hapus berkas lama terlebih dahulu.
+
+Model yang mendukung visi diperlukan. Gunakan `-m, --model` untuk memilihnya
+ketika model bawaan penyedia tidak menerima input gambar. Lihat [Generate:
+Penyedia yang Didukung](./generate#penyedia-yang-didukung) untuk penyedia yang
+tersedia beserta model bawaannya; Anda juga dapat menimpa model dan URL basis
+dengan variabel lingkungan `YAMLRESUME_AI_MODEL` dan `YAMLRESUME_AI_BASE_URL`.
+
+### `-l, --language`
+
+Secara bawaan, model mendeteksi bahasa lokal resume dari gambar. Gunakan
+`-l, --language` untuk menimpa deteksi tersebut dan mengatur
+[`locale.language`](/id/docs/locale) secara eksplisit:
+
+```console
+$ yamlresume ai import --language zh-hans page-01.png resume.yml
+```
+
+### `--no-layouts` dan `--no-comments`
+
+Secara bawaan, resume hasil impor menyertakan blok `layouts` default dan komentar
+YAML yang membantu untuk validasi skema di editor/IDE, sehingga Anda dapat
+langsung membangunnya. Nonaktifkan salah satunya dengan:
+
+```console
+$ yamlresume ai import --no-layouts --no-comments screenshot.png resume.yml
+```
+
+### `--retry`
+
+Impor memvalidasi YAML yang dihasilkan setelah setiap percobaan. Kegagalan
+struktural — output yang bukan YAML valid atau tidak memiliki bentuk dokumen
+YAMLResume — dikirim kembali ke model dan dicoba ulang, hingga 2 percobaan ulang
+secara bawaan.
+
+Gunakan `-r, --retry` dengan bilangan bulat non-negatif untuk mengubah batas
+tersebut:
+
+```console
+$ yamlresume ai import --retry 5 screenshot.png resume.yml
+```
+
+Jumlah percobaan ulang harus berupa bilangan bulat aman non-negatif. Angka
+negatif, desimal, string numerik parsial seperti `2x`, dan bilangan bulat tidak
+aman akan ditolak. Gunakan `--retry 0` untuk gagal pada kesalahan struktural
+pertama tanpa mencoba ulang.
+
+## Validasi dan tinjauan
+
+Impor menggunakan validasi best-effort. Impor membutuhkan YAML valid dengan
+bentuk dokumen YAMLResume, tetapi mempertahankan kolom yang hilang dan masalah
+skema tingkat nilai agar tidak ada informasi sumber yang dibuang. Ketika YAML
+yang dihasilkan masih memiliki masalah skema, perintah mencatat peringatan
+alih-alih gagal.
+
+Jalankan `yamlresume validate` setelahnya untuk mengidentifikasi dan memperbaiki
+masalah yang tersisa sebelum membangun:
+
+```console
+$ yamlresume validate resume.yml
+```
+
+## API Programatis
+
+Paket [`@yamlresume/ai`](https://www.npmjs.com/package/@yamlresume/ai) juga
+mengekspos API impor yang mendasarinya. Berikan beberapa lampiran untuk
+memperlakukannya sebagai halaman dari resume yang sama:
+
+```ts
+import { importResume } from "@yamlresume/ai";
+import { openai } from "@ai-sdk/openai";
+import { readFileSync } from "node:fs";
+
+const model = openai("gpt-5");
+const data = readFileSync("resume.png");
+
+const yaml = await importResume(
+  { attachments: [{ data, mediaType: "image/png" }] },
+  {
+    model,
+    // Optional: override locale detection
+    language: "en",
+  }
+);
+```
+
+Saat bekerja dengan berkas di Node.js, [`@yamlresume/node`](/id/docs/ecosystem/node)
+menyediakan `importResumeFile`, yang menerima satu jalur atau array jalur
+berurutan dan menulis resume hasil impor ke berkas baru.

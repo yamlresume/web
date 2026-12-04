@@ -1,0 +1,137 @@
+---
+title:
+  "YAMLResume v0.20: Impor Gambar dengan AI, Migrasi dari RenderCV, dan 30
+  Contoh Resume Terlokalisasi"
+description:
+  "YAMLResume v0.20 menambahkan impor resume dari gambar dengan AI, alat
+  migrasi RenderCV, build dengan filter mesin, penanganan kegagalan build
+  best-effort, dan sepuluh contoh resume terlokalisasi baru."
+author: Xiao Hanyu
+profile: https://x.com/xiaohanyu1988
+date: 2026-12-04
+---
+
+[YAMLResume v0.20](https://github.com/yamlresume/yamlresume/releases/tag/v0.20.0)
+telah dirilis. Rilis ini memudahkan Anda membawa resume yang sudah ada *masuk*
+ke YAMLResume — dari gambar dengan AI atau dari berkas RenderCV — dan membuat
+build lebih dapat diprediksi dengan pemfilteran mesin serta penanganan kegagalan
+best-effort. Pustaka contoh juga bertambah dari 20 menjadi 30 resume
+terlokalisasi.
+
+## Impor Resume dari Gambar dengan AI
+
+Perintah [`yamlresume ai import`](/id/docs/ai/import) yang baru mengubah
+tangkapan layar, hasil pindai, atau halaman hasil ekspor dari resume yang sudah
+ada menjadi berkas YAMLResume dengan model yang mendukung visi. Gambar PNG,
+JPEG, WebP, dan GIF didukung, dan setiap gambar — serta input gabungan —
+dibatasi hingga 20 MiB.
+
+Impor satu gambar:
+
+```console
+$ export OPENAI_API_KEY=sk-...
+$ yamlresume ai import screenshot.png resume.yml
+```
+
+Atau berikan beberapa halaman secara berurutan — jalur terakhir selalu berkas
+output:
+
+```console
+$ yamlresume ai import page-01.png page-02.png page-03.png resume.yml
+```
+
+Gunakan `--model` ketika model bawaan penyedia Anda tidak menerima input gambar,
+`--language` untuk menimpa deteksi lokal, dan `--no-layouts` atau `--no-comments`
+untuk melewati blok tata letak default dan komentar YAML.
+
+Impor sengaja bersifat best-effort: impor mempertahankan konten sumber yang masih
+dapat dipulihkan alih-alih membuang kolom yang belum sesuai skema, dan
+memperingatkan ketika YAML yang dihasilkan masih memiliki masalah untuk ditinjau.
+Jalankan `yamlresume validate` setelahnya untuk merapikan hasilnya sebelum
+membangun. Kemampuan yang sama tersedia secara programatis sebagai `importResume`
+di `@yamlresume/ai` dan `importResumeFile` di `@yamlresume/node`.
+
+## Migrasi dari RenderCV
+
+Jika Anda sudah memiliki berkas RenderCV, perintah
+[rendercv2yamlresume](/id/docs/ecosystem/rendercv2yamlresume) yang baru
+mengonversinya ke format YAMLResume:
+
+```console
+$ rendercv2yamlresume John_Doe_CV.yaml resume.yml
+```
+
+Konverter memetakan judul bagian bebas RenderCV, jenis entri, dan nilai bebas
+(gelar, jaringan sosial, lokal, tingkat kefasihan) ke skema tetap YAMLResume,
+lalu memvalidasi hasilnya sebelum menulisnya. Ini adalah alat bantu migrasi,
+bukan konversi bolak-balik tanpa kehilangan data, sehingga apa pun yang tidak
+dapat diekspresikan YAMLResume — pengaturan desain per elemen, bagian bebas, foto
+profil — dicantumkan dalam laporan alih-alih dibuang secara diam-diam.
+
+## Build dengan Filter Mesin dan Penanganan Kegagalan yang Lebih Baik
+
+Perintah [`build` dan `dev`](/id/docs/cli) kini menerima `-e, --engine` untuk
+hanya membangun tata letak yang Anda butuhkan. Opsi ini dapat diulang dan juga
+menerima nilai yang dipisahkan koma:
+
+```console
+$ yamlresume build -e latex resume.yml
+$ yamlresume dev -e html,markdown resume.yml
+```
+
+Pemfilteran tidak pernah mengganti nama output, sehingga build parsial menulis
+persis berkas yang sama dengan build penuh. Build juga kini bersifat
+best-effort: ketika satu tata letak gagal — misalnya instalasi TeX yang tidak
+tersedia — tata letak lainnya tetap dijalankan, dan kegagalan dilaporkan di akhir
+dengan kode keluar non-nol.
+
+Perintah `dev` kini mendukung dan meneruskan `--timeout` untuk kompilasi LaTeX
+dan Typst, dan output LaTeX dengan benar meng-escape URL di `\url` dan `\href`.
+
+## 30 Contoh Resume di 13 Lokal
+
+Pustaka contoh terkurasi bertambah dari 20 menjadi **30 resume** dengan sepuluh
+peran baru: accountant, civil engineer, electrical engineer, graphic designer,
+lawyer, pharmacist, recruiter, sales manager, supply chain manager, dan technical
+writer. Setiap contoh tetap tersedia dalam semua 13 kode lokal.
+
+```console
+$ yamlresume samples list
+$ yamlresume new resume.yml --sample graphic-designer --language fr
+```
+
+Jelajahi peran baru di [galeri](/id/gallery/examples), atau baca
+[dokumentasi paket samples](/id/docs/ecosystem/samples) untuk API programatisnya.
+
+## Batas Percobaan Ulang yang Lebih Ketat
+
+Opsi `--retry` pada perintah AI kini memvalidasi inputnya secara ketat: hanya
+bilangan bulat aman non-negatif yang diterima. Angka negatif, desimal, string
+numerik parsial seperti `2x`, dan bilangan bulat tidak aman ditolak alih-alih
+ditafsirkan secara salah tanpa pemberitahuan.
+
+## Dapatkan v0.20
+
+Perbarui dengan manajer paket favorit Anda:
+
+```console
+$ npm install -g yamlresume@latest
+$ yarn global add yamlresume@latest
+$ pnpm add -g yamlresume@latest
+$ brew upgrade yamlresume
+```
+
+Atau tarik image baru:
+
+```console
+$ docker pull yamlresume/yamlresume:latest
+```
+
+Lihat [panduan impor AI](/id/docs/ai/import), [dokumentasi
+rendercv2yamlresume](/id/docs/ecosystem/rendercv2yamlresume), dan
+[galeri](/id/gallery) yang diperluas. Jika Anda menemui masalah apa pun, [buka
+issue](https://github.com/yamlresume/yamlresume/issues) di GitHub. Daftar
+lengkap perubahan ada di
+[changelog](https://github.com/yamlresume/yamlresume/blob/main/CHANGELOG.md).
+
+Nikmati v0.20!

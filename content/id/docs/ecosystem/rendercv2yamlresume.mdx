@@ -1,0 +1,277 @@
+---
+title: rendercv2yamlresume
+description: "Konversi berkas YAML RenderCV yang ada ke format YAMLResume dengan rendercv2yamlresume, termasuk pemetaan bagian, kolom, dan kosakata."
+---
+
+import { Tab, Tabs } from "fumadocs-ui/components/tabs";
+
+[rendercv2yamlresume](https://yamlresume.dev/docs/ecosystem/rendercv2yamlresume)
+adalah [alat baris perintah](https://www.npmjs.com/package/rendercv2yamlresume)
+untuk mengonversi berkas YAML [RenderCV](https://rendercv.com/) ke format
+[YAMLResume](https://yamlresume.dev/).
+
+RenderCV dan YAMLResume berbagi ide yang sama — resume adalah berkas teks —
+tetapi keduanya memodelkan data secara berbeda. RenderCV membiarkan setiap judul
+bagian berupa string bebas dan menyimpulkan jenis entri per bagian, sementara
+YAMLResume memiliki kumpulan kunci bagian yang tetap, nama kolom yang stabil,
+dan kosakata terkendali untuk nilai seperti `degree`. Alat ini menjembatani
+keduanya.
+
+## Fitur
+
+- **Pemetaan bagian**: `experience` → `work`, `selected_honors` → `awards`, dan
+  nama lain yang digunakan contoh bawaan RenderCV
+- **Pemetaan kolom**: `company`/`position` → `name`/`position`, `journal` →
+  `publisher`, `label`/`details` → `name`/`keywords` keterampilan, dan lainnya
+- **Pemetaan kosakata**: gelar bebas (`PhD`, `BS`, `M.Sc.`) dan jaringan sosial
+  (`X`, `StackOverflow`) dipetakan ke daftar tetap YAMLResume
+- **Penanganan tanggal**: rentang `start_date`/`end_date` menjadi
+  `startDate`/`endDate`, satu `date` menjadi awal rentang, dan `present` dibuang
+  karena `endDate` kosong sudah dirender sebagai "Present"
+- **Konversi best-effort dengan laporan**: apa pun yang tidak dapat
+  diekspresikan YAMLResume dicantumkan alih-alih dibuang secara diam-diam
+- **Validasi**: hasilnya diperiksa terhadap
+  [skema](/id/docs/compiler/schema) YAMLResume sendiri sebelum ditulis
+
+## Instalasi
+
+<Tabs groupId='package-manager' persist items={['npm', 'pnpm', 'yarn', 'bun']}>
+```console tab="npm"
+npm install -g rendercv2yamlresume
+```
+
+```console tab="pnpm"
+pnpm add -g rendercv2yamlresume
+```
+
+```console tab="yarn"
+yarn global add rendercv2yamlresume
+```
+
+```console tab="bun"
+bun add -g rendercv2yamlresume
+```
+
+</Tabs>
+
+## Penggunaan
+
+```bash
+# Convert and write alongside the input file
+rendercv2yamlresume John_Doe_CV.yaml
+
+# Or choose the output path
+rendercv2yamlresume John_Doe_CV.yaml resume.yml
+
+# Write even if the result does not validate
+rendercv2yamlresume John_Doe_CV.yaml --force
+```
+
+Saat Anda menghilangkan `output-file`, hasilnya ditulis di samping input dengan
+ekstensi `.yml`, sehingga `John_Doe_CV.yaml` menjadi `John_Doe_CV.yml`. Input
+yang sudah berakhiran `.yml` akan mengarah ke jalur yang sama, jadi dalam kasus
+itu berikan jalur output eksplisit — atau `--force` untuk menimpa input.
+
+Perintah ini keluar dengan kode `0` saat berhasil dan `1` ketika input tidak
+dapat dibaca, tidak memiliki blok `cv`, menggunakan lokal yang tidak didukung,
+menghasilkan resume yang gagal validasi, atau akan menimpa input-nya tanpa
+`--force`. `--force` mengizinkan output tidak valid dan jalur input/output yang
+identik, tetapi tidak mengizinkan lokal yang tidak didukung.
+
+| Kode | Arti |
+| --- | --- |
+| `0` | Dikonversi dan ditulis (mungkin dengan masalah yang dilaporkan) |
+| `1` | Input tidak ada, tidak dapat diparse, tidak memiliki blok `cv`, menggunakan lokal yang tidak didukung, gagal validasi, atau akan menimpa input tanpa `--force` |
+
+## Contoh
+
+Masukan:
+
+```yaml title="John_Doe_CV.yaml"
+cv:
+  name: John Doe
+  headline: Backend Engineer
+  email: john.doe@email.com
+  location: San Francisco, CA
+  social_networks:
+    - network: LinkedIn
+      username: rendercv
+  sections:
+    education:
+      - institution: Princeton University
+        area: Computer Science
+        degree: PhD
+        start_date: 2018-09
+        end_date: 2023-05
+    experience:
+      - company: Nexus AI
+        position: Co-Founder & CTO
+        start_date: 2023-06
+        end_date: present
+        highlights:
+          - Built foundation model infrastructure serving 2M+ monthly API requests
+    selected_honors:
+      - bullet: Forbes 30 Under 30 in Enterprise Technology (2024)
+```
+
+Keluaran:
+
+```yaml title="resume.yml"
+---
+content:
+  basics:
+    name: John Doe
+    headline: Backend Engineer
+    email: john.doe@email.com
+  location:
+    city: San Francisco
+    region: CA
+  profiles:
+    - network: LinkedIn
+      username: rendercv
+  education:
+    - institution: Princeton University
+      area: Computer Science
+      degree: Doctor
+      startDate: 2018-09
+      endDate: 2023-05
+  work:
+    - name: Nexus AI
+      position: Co-Founder & CTO
+      startDate: 2023-06
+      summary: '- Built foundation model infrastructure serving 2M+ monthly API requests'
+  awards:
+    - title: Forbes 30 Under 30 in Enterprise Technology
+      awarder: Unknown
+      date: '2024'
+```
+
+## Aturan Konversi
+
+### Bagian
+
+Judul bagian RenderCV bersifat bebas. Judul yang cocok dengan alias yang dikenal
+akan dipetakan; selain itu dibuang dan dilaporkan. Garis bawah, spasi berulang,
+dan karakter Unicode lebar penuh dinormalisasi, sehingga `selected_honors` dan
+`Selected Honors` sama-sama berfungsi. Judul bagian kanonis dari setiap lokal
+yang didukung YAMLResume dikenali secara otomatis selain alias bahasa Inggris di
+bawah ini.
+
+| Judul RenderCV | Kunci YAMLResume |
+| --- | --- |
+| `education`, `education_and_training` | `education` |
+| `experience`, `work`, `employment`, `professional_experience`, `work_experience` | `work` |
+| `projects`, `personal_projects` | `projects` |
+| `publications` | `publications` |
+| `skills`, `technical_skills` | `skills` |
+| `languages` | `languages` |
+| `interests` | `interests` |
+| `awards`, `honors`, `selected_honors`, `honors_and_awards` | `awards` |
+| `certificates`, `certifications` | `certificates` |
+| `volunteer`, `volunteer_experience` | `volunteer` |
+| `references` | `references` |
+
+Jika dua judul dipetakan ke kunci yang sama (misalnya `experience` dan `work`),
+entri-entrinya ditambahkan, bukan ditimpa.
+
+### Entri
+
+| Entri RenderCV | Perilaku |
+| --- | --- |
+| `ExperienceEntry` | → item work atau volunteer; `company` → `name`/`organization`, `position` dipertahankan |
+| `EducationEntry` | → item education; gelar dipetakan ke daftar tetap |
+| `PublicationEntry` | → item publication; `title` → `name`, `journal` → `publisher` |
+| `NormalEntry` | → item project atau certificate; nama `[Name](url)` dipecah menjadi `name` + `url` |
+| `OneLineEntry` | → item skill, language, interest, atau reference, tergantung bagiannya |
+| `BulletEntry` / string | → item award di bagian awards, selain itu dilaporkan |
+
+### Nilai
+
+- **Gelar** dipetakan tanpa peka huruf besar/kecil dan tanda baca: `PhD`,
+  `Ph.D.`, `Doctorate` → `Doctor`; `BS`, `BSc`, `Bachelor of Science` →
+  `Bachelor`; `MSc`, `M.S.`, `MBA` → `Master`.
+- **Jaringan sosial** dicocokkan dengan daftar YAMLResume: `X` → `Twitter`,
+  `StackOverflow` → `Stack Overflow`. Jaringan tanpa padanan (`ORCID`,
+  `ResearchGate`, `Mastodon`) dibuang dan dilaporkan.
+- **Lokal** memetakan nama RenderCV (`english`, `mandarin_chinese`) ke kode
+  YAMLResume (`en`, `zh-hans`). Jika YAMLResume tidak mendukung lokal yang
+  diminta, konversi berhenti dengan peringatan dan tidak ada berkas output yang
+  ditulis.
+- **Bahasa dan kefasihan** dicocokkan tanpa peka huruf besar/kecil terhadap
+  daftar tetap YAMLResume, dengan alias seperti `Native` dan `Fluent`. Nilai yang
+  tidak didukung dibuang dan dilaporkan.
+- **Tanggal** dilewatkan tanpa perubahan, kecuali `present` dibuang.
+- **Headline, email, phone, dan website** disalin; jika RenderCV menyediakan
+  daftar untuk email/phone/website, nilai pertama digunakan dan sisanya
+  dilaporkan.
+
+## Keterbatasan
+
+Ini adalah alat bantu migrasi, bukan konversi bolak-balik tanpa kehilangan data.
+Kedua model data tidak setara, dan sebagian informasi tidak dapat melewati batas
+tersebut. Tidak ada yang pernah dibuang tanpa laporan, dan setiap pembuangan
+menyebutkan kolom yang menyebabkannya.
+
+**Tidak dapat direpresentasikan sama sekali** — dibuang dengan laporan:
+
+- **Bagian bebas.** `patents`, `invited_talks`, `Things I Did` — apa pun yang
+  tidak memiliki padanan di YAMLResume.
+- **Gaya per elemen.** Seluruh blok `design` RenderCV: warna, font, ukuran, dan
+  jarak per elemen, perataan header, penempatan foto, gaya judul bagian, serta
+  penimpaan template Jinja2. YAMLResume mengonfigurasi tata letak per mesin di
+  `layouts[]`.
+- **`settings`.** `pdf_title`, `current_date`, `bold_keywords`, dan opsi
+  perintah render menggambarkan proses rendering, bukan data resume.
+- **Foto profil.** YAMLResume tidak memiliki kolom foto.
+- **Koneksi header kustom.** `custom_connections` beserta ikon Font Awesome-nya
+  tidak memiliki slot di header YAMLResume.
+- **Lokasi entri.** YAMLResume mendukung lokasi di header tetapi tidak memiliki
+  kolom lokasi pada item education, work, project, atau volunteer.
+- **Matematika dan perintah Typst.** `$inline math$` dan `#emph[...]` di dalam
+  kolom teks bertahan sebagai teks literal, bukan sebagai output yang ditype.
+
+**Direpresentasikan, tetapi dengan kehilangan yang perlu Anda tinjau** —
+dilaporkan untuk setiap kasus:
+
+- **`OneLineEntry` → skills kehilangan tingkat kemahiran.** YAMLResume mewajibkan
+  level, sehingga konverter menulis `level: Intermediate`. Sesuaikan setiap
+  entri keterampilan.
+- **Bullet polos → awards mengarang pemberi penghargaan.** Konverter menulis
+  `awarder: Unknown`, dan mencantumkan setiap penghargaan agar Anda dapat
+  mengisinya.
+- **Certificates mengarang penerbit.** Sertifikat hasil konversi menggunakan
+  `issuer: Unknown` dan dilaporkan untuk ditinjau.
+- **`NormalEntry` → projects membutuhkan tanggal mulai.** Entri tanpa
+  `start_date` maupun `date` dibuang dan dilaporkan.
+- **Highlights menjadi bullet Markdown di dalam `summary`.** RenderCV menyimpan
+  `summary` dan `highlights` secara terpisah; YAMLResume memiliki satu kolom
+  teks kaya.
+- **`summary` memiliki panjang minimum.** Entri yang ringkasan gabungannya lebih
+  pendek dari 16 karakter tetap dikonversi tetapi dilaporkan agar Anda dapat
+  memperluasnya.
+- **`publisher` publikasi diturunkan.** Konverter menggunakan `journal`, lalu
+  daftar penulis, lalu `Unknown`. Penulis dibuang ketika jurnal tersedia.
+- **Satu `date` menjadi `startDate`.** YAMLResume tidak memiliki kolom tanggal
+  tunggal, sehingga entri yang tidak memiliki rentang tanggal dimulai, bukan
+  mengambang.
+- **Gelar bebas di luar kosakata dibuang.** `Habilitation`, `Licentiate`, dan
+  sejenisnya tidak memiliki padanan dalam tujuh gelar YAMLResume. Tambahkan
+  entri secara manual dengan gelar yang dipetakan seperti `Doctor`.
+- **`location` adalah satu string di RenderCV.** Konverter memecahnya berdasarkan
+  koma, memperlakukan segmen terakhir sebagai negara ketika cocok dengan daftar
+  YAMLResume, dan jika tidak sebagai wilayah. Verifikasi hasilnya.
+- **Beberapa nilai email/phone/website.** Hanya nilai pertama yang dipertahankan,
+  dan nilai yang dibuang dilaporkan.
+
+**Tidak dikonversi secara sengaja:**
+
+- `locale.phrases`, `month_names`, dan `month_abbreviations` milik RenderCV.
+  YAMLResume menyertakan terjemahannya sendiri untuk lokal yang didukungnya;
+  gunakan blok `locale` miliknya.
+
+## Proyek Terkait
+
+- [YAMLResume](https://yamlresume.dev/) — resume sebagai kode dalam YAML
+- [RenderCV](https://rendercv.com/) — tulis CV dalam YAML, render PDF dengan
+  Typst
+- [json2yamlresume](./json2yamlresume) — konversi JSON Resume ke YAMLResume
