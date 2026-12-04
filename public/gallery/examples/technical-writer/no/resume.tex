@@ -1,0 +1,241 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for Norwegian language
+% ref:
+% - https://latex3.github.io/babel/guides/locale-norwegian.html
+\usepackage[norsk]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+}{}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{Ingrid Solberg}{}
+\title{Senior teknisk skribent og dokumentasjonsarkitekt}
+\phone[mobile]{+47 912 34 567}
+\email{ingrid.solberg@example.no}
+\homepage{https://ingridsolberg.no}
+
+\address{Storgata 15, Oslo, Oslo, Norge, 0155}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/ingridsolberg}{@ingridsolberg} {} {} {} • {} {} {} 
+{\small \faGithub}\ \href{https://github.com/ingridsolberg}{@ingridsolberg}}
+
+\begin{document}
+
+\maketitle
+
+\section{Grunnleggende informasjon}
+
+\cvline{}{\begin{itemize}
+\item Teknisk skribent med åtte års erfaring fra programvare- og skytjenester
+\item Spesialist på API-dokumentasjon, brukerveiledninger og docs-as-code-arbeidsflyt
+\item Erfaren med å strukturere kompleks informasjon for utviklere, sluttbrukere og supportteam
+\item Sterk på tverrfaglig samarbeid, informasjonsarkitektur og kontinuerlig forbedring av dokumentasjon
+\end{itemize}}
+\section{Utdanning}
+
+\cventry{aug. 2014–juni 2016}
+        {Master, Informasjonsvitenskap, Poeng: 3.9}
+        {Universitetet i Oslo}
+        {\url{https://www.uio.no}}
+        {}
+        {\begin{itemize}
+\item Fordypning i informasjonsarkitektur og strukturerte dokumentasjonsløsninger
+\item Prosjekter med brukertesting og evaluering av digitale brukeropplevelser
+\item Masteroppgave om gjenbruk av innhold i tekniske dokumentasjonsportaler
+\end{itemize}
+\textbf{Kurs}: Informasjonsarkitektur, Brukerorientert design, Teknisk kommunikasjon, Metadata og kunnskapsorganisering, Webpublisering og innholdsforvaltning}
+
+\cventry{aug. 2011–juni 2014}
+        {Bachelor, Nordisk språk og litteratur, Poeng: 3.8}
+        {Universitetet i Bergen}
+        {\url{https://www.uib.no}}
+        {}
+        {\begin{itemize}
+\item Solid språkfaglig grunnlag med vekt på klarhet, presisjon og målgruppetilpasning
+\item Erfaring med korrektur, redigering og kvalitetssikring av fagtekster
+\end{itemize}
+\textbf{Kurs}: Norsk språkstruktur, Sakprosa og fagskriving, Tekstanalyse, Retorikk og formidling}
+\section{Arbeidserfaring}
+
+\cventry{mars 2021–Nå}
+        {Senior teknisk skribent}
+        {Fjordline Systems AS}
+        {\url{https://www.fjordlinesystems.no}}
+        {}
+        {\begin{itemize}
+\item Ansvarlig for dokumentasjonsstrategien for selskapets API- og integrasjonsplattform
+\item Etablerte docs-as-code-arbeidsflyt med Markdown, Git og automatisk publisering
+\item Ledet arbeidet med informasjonsarkitektur, maler og gjenbrukbare innholdsmoduler
+\item Samarbeidet tett med utviklere, produktledere og support for å sikre oppdatert og presis dokumentasjon
+\item Innførte brukertesting og tilbakemeldingssløyfer som reduserte antall supporthenvendelser
+\end{itemize}
+\textbf{Nøkkelord}: API-dokumentasjon, Docs-as-code, Informasjonsarkitektur, Brukertesting}
+
+\cventry{aug. 2017–feb. 2021}
+        {Teknisk skribent}
+        {Nordisk Sky AS}
+        {\url{https://www.nordisksky.no}}
+        {}
+        {\begin{itemize}
+\item Skrev og vedlikeholdt brukerveiledninger, installasjonsguider og driftsdokumentasjon for skytjenester
+\item Utviklet dokumentasjonsmaler og bidro til innføring av strukturert skriving i DITA XML
+\item Koordinerte oversettelser og kvalitetssikret norsk og engelsk dokumentasjon
+\item Deltok i produktteamets sprintplanlegging og sikret dokumentasjonsbehov tidlig i utviklingsløpet
+\end{itemize}
+\textbf{Nøkkelord}: Brukerveiledninger, DITA XML, Skyplattform, Oversettelseskoordinering}
+
+\cventry{sep. 2016–juli 2017}
+        {Dokumentasjonskonsulent}
+        {Havn Digital}
+        {\url{https://www.havndigital.no}}
+        {}
+        {\begin{itemize}
+\item Kartla og ryddet i eksisterende dokumentasjon for flere digitale tjenester
+\item Utarbeidet stilguide og redaksjonelle retningslinjer for teknisk innhold
+\item Produserte hurtigguider, FAQ-er og opplæringsmateriell for interne og eksterne brukere
+\item Bidro i innføringen av Confluence som felles kunnskapsbase
+\end{itemize}
+\textbf{Nøkkelord}: Stilguide, Kunnskapsbase, Opplæringsmateriell, Confluence}
+\section{Språk}
+
+\cvline{Norsk}{Morsmål eller tospråklig nivå \hfill \textbf{Nøkkelord}: Morsmål, Bokmål, Nynorsk}
+\cvline{Engelsk}{Fullt profesjonelt nivå \hfill \textbf{Nøkkelord}: TOEFL 115, Teknisk skriving}
+\cvline{Tysk}{Begrenset arbeidskunnskap \hfill \textbf{Nøkkelord}: Goethe B1, Leseforståelse}
+\section{Ferdigheter}
+
+\cvline{Teknisk dokumentasjon}{Ekspert \hfill \textbf{Nøkkelord}: DITA, Markdown, docs-as-code, XML, Sphinx}
+\cvline{Verktøy og prosess}{Avansert \hfill \textbf{Nøkkelord}: Git, Jira, Confluence, Figma, Postman}
+\cvline{API-dokumentasjon}{Avansert \hfill \textbf{Nøkkelord}: OpenAPI, Swagger, REST, JSON, YAML}
+\cvline{Informasjonsarkitektur}{Avansert \hfill \textbf{Nøkkelord}: Emnebasert skriving, Gjenbruk, Metadata, Brukertesting}
+\section{Utmerkelser}
+
+\cventry{nov. 2023}
+        {Fjordline Systems AS}
+        {Årets dokumentasjonsprosjekt}
+        {}
+        {}
+        {\begin{itemize}
+\item Tildelt for utviklingen av en skalerbar API-portal med docs-as-code og tydelig informasjonsarkitektur
+\item Anerkjent for målbar reduksjon i supporthenvendelser og raskere onboarding av nye utviklere
+\end{itemize}}
+\section{Sertifikater}
+
+\cventry{mai 2020}
+        {Society for Technical Communication}
+        {Certified Professional Technical Communicator}
+        {\url{https://www.stc.org/certification}}
+        {}
+        {}
+\section{Publikasjoner}
+
+\cventry{mars 2021}
+        {Dokumentasjon som utviklerverktøy}
+        {Norsk Teknisk Dokumentasjonsforening}
+        {\url{https://www.ntd.no/publikasjoner/dokumentasjon-som-utviklerverktoy}}
+        {}
+        {\begin{itemize}
+\item Artikkel om hvordan teknisk dokumentasjon kan integreres i utviklingsprosessen
+\item Praktiske råd for docs-as-code, versjonskontroll og samarbeid mellom skribenter og utviklere
+\end{itemize}}
+\section{Prosjekter}
+
+\cventry{jan. 2022–nov. 2023}
+        {En samlet dokumentasjonsportal for selskapets API-er}
+        {FjordDocs API-portal}
+        {\url{https://docs.fjordlinesystems.no}}
+        {}
+        {\begin{itemize}
+\item Ledet prosjektet fra behovsanalyse til lansering av ny API-dokumentasjonsportal
+\item Etablerte OpenAPI-basert dokumentasjon med automatisk generering og versjonering
+\item Utformet navigasjon, søk og eksempler som gjorde det enklere for utviklere å komme i gang
+\item Resultatet var kortere integrasjonstid og færre gjentakende supportspørsmål
+\end{itemize}
+\textbf{Nøkkelord}: API-dokumentasjon, Informasjonsarkitektur, Docs-as-code}
+\section{Interesser}
+
+\cvline{Friluftsliv}{Fjellturer, Padling, Langrenn}
+\cvline{Litteratur}{Sakprosa, Oversatt skjønnlitteratur}
+\section{Frivillig arbeid}
+
+\cventry{jan. 2019–Nå}
+        {Fagansvarlig for nettsamfunn}
+        {Norsk Teknisk Dokumentasjonsforening}
+        {\url{https://www.ntd.no}}
+        {}
+        {\begin{itemize}
+\item Modererer og fasiliterer faglige diskusjoner om teknisk dokumentasjon og informasjonsarkitektur
+\item Arrangerer nettbaserte fagtreff og deler ressurser om verktøy, metoder og beste praksis
+\item Bidrar til å styrke fagmiljøet for tekniske skribenter i Norge
+\end{itemize}}
+    
+\end{document}

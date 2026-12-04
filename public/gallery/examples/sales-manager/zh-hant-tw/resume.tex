@@ -1,0 +1,252 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+% renew moderncv command to adapt for CJK colon
+\renewcommand*{\cvitem}[3][.25em]{%
+  \ifstrempty{#2}{}{\hintstyle{#2}：}{#3}%
+  \par\addvspace{#1}}
+
+\renewcommand*{\cvitemwithcomment}[4][.25em]{%
+  \savebox{\cvitemwithcommentmainbox}{\ifstrempty{#2}{}{\hintstyle{#2}：}#3}%
+  \setlength{\cvitemwithcommentmainlength}{\widthof{\usebox{\cvitemwithcommentmainbox}}}%
+  \setlength{\cvitemwithcommentcommentlength}{\maincolumnwidth-\separatorcolumnwidth-\cvitemwithcommentmainlength}%
+  \begin{minipage}[t]{\cvitemwithcommentmainlength}\usebox{\cvitemwithcommentmainbox}\end{minipage}%
+  \hfill% fill of \separatorcolumnwidth
+  \begin{minipage}[t]{\cvitemwithcommentcommentlength}\raggedleft\small\itshape#4\end{minipage}%
+  \par\addvspace{#1}}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for English language
+\usepackage[english]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=Lining, ItalicFont=Linux Libertine]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=Lining, ItalicFont=Linux Libertine O]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK TC}{
+  \setCJKmainfont{Noto Serif CJK TC}
+}{}
+\IfFontExistsTF{Noto Sans CJK TC}{
+  \setCJKsansfont{Noto Sans CJK TC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{陳志豪}{}
+\title{資深業務經理 | B2B 企業解決方案}
+\phone[mobile]{+886 912 345 678}
+\email{chihhao.chen@example.com}
+\homepage{https://www.chihhao-chen.com}
+
+\address{中國臺灣，台北市，台北市，台北市信義區松仁路100號，110}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/chihhao-chen}{@chihhao-chen} {} {} {} • {} {} {} 
+{\small \faTwitter}\ \href{https://twitter.com/chihhao\_chen}{@chihhao\_chen}}
+
+\begin{document}
+
+\maketitle
+
+\section{簡介}
+
+\cvline{}{具備 10 年以上 B2B 業務開發與團隊管理經驗的業務經理，專精於科技與軟體解決方案銷售。擅長制定市場策略、領導業務團隊達成營收目標，並建立長期客戶夥伴關係。
+%
+\begin{itemize}
+\item 曾帶領 12 人業務團隊，連續三年達成 120\% 以上業績目標
+\item 精通客戶關係管理（CRM）與銷售流程優化，提升成交率 35\%
+\item 擅長跨部門協作，與產品、行銷及技術團隊緊密合作，推動解決方案落地
+\item 具備卓越的談判技巧與商業敏銳度，成功簽下多家 Fortune 500 客戶
+\end{itemize}}
+\section{教育背景}
+
+\cventry{2008年9月–2012年6月}
+        {學士，企業管理學系，成績：3.9/4.0}
+        {國立臺灣大學}
+        {\url{https://www.ntu.edu.tw}}
+        {}
+        {\begin{itemize}
+\item 主修企業管理，副修國際貿易
+\item 畢業專題研究「台灣科技業 B2B 銷售模式之轉型」
+\item 曾獲書卷獎兩次，並擔任系學會公關長
+\end{itemize}
+\textbf{課程}：行銷管理、財務管理、組織行為、策略管理、商業分析、消費者行為}
+\section{工作經歷}
+
+\cventry{2020年1月至今}
+        {業務經理}
+        {台灣雲端科技股份有限公司}
+        {\url{https://www.twcloudtech.com}}
+        {}
+        {\begin{itemize}
+\item 領導 12 人業務團隊，負責企業級 SaaS 解決方案銷售
+\item 制定年度業務策略與目標，連續三年達成 120\% 以上業績
+\item 開發新市場與通路，成功拓展製造業與金融業客戶群
+\item 優化銷售流程與 CRM 系統，提升團隊效率與成交率 35\%
+\item 與產品及行銷團隊協作，推動新產品上市與市場定位
+\end{itemize}
+\textbf{關鍵字}：B2B銷售、團隊領導、客戶關係管理、業績成長、市場開發}
+
+\cventry{2015年7月–2019年12月}
+        {資深業務專員}
+        {智匯資訊股份有限公司}
+        {\url{https://www.zhihui-info.com}}
+        {}
+        {\begin{itemize}
+\item 負責大中華區企業客戶開發與維護，年度業績達 8,000 萬元
+\item 成功簽下 20 家以上中大型企業客戶，包括多家上市櫃公司
+\item 協助推動解決方案銷售，提升客戶續約率至 90\%
+\item 指導新進業務專員，協助團隊達成季度目標
+\end{itemize}
+\textbf{關鍵字}：企業客戶開發、解決方案銷售、客戶續約、大中華區}
+
+\cventry{2012年7月–2015年6月}
+        {業務專員}
+        {宏遠貿易有限公司}
+        {\url{https://www.hongyuan-trade.com}}
+        {}
+        {\begin{itemize}
+\item 負責國內外客戶訂單處理與業務推廣
+\item 開發 50 家以上新客戶，提升年度營收 25\%
+\item 參與國際商展，拓展東南亞市場
+\end{itemize}
+\textbf{關鍵字}：業務推廣、客戶開發、國際貿易}
+\section{語言}
+
+\cvline{普通話}{母語或雙語水平 \hfill \textbf{關鍵字}：母語、商業溝通}
+\cvline{英語}{完全專業水平 \hfill \textbf{關鍵字}：TOEIC 950、商務談判、國際業務}
+\section{專業技能}
+
+\cvline{銷售策略}{專家 \hfill \textbf{關鍵字}：B2B銷售、市場分析、競爭策略、目標設定}
+\cvline{客戶關係管理}{專家 \hfill \textbf{關鍵字}：CRM、客戶維繫、客戶開發、滿意度管理}
+\cvline{團隊領導}{高級 \hfill \textbf{關鍵字}：團隊激勵、績效管理、人才培育、跨部門協作}
+\cvline{談判技巧}{高級 \hfill \textbf{關鍵字}：商業談判、合約協商、價格策略}
+\cvline{數據分析}{中級 \hfill \textbf{關鍵字}：Excel、Salesforce、Tableau、銷售預測}
+\section{榮譽}
+
+\cventry{2022年12月}
+        {台灣雲端科技股份有限公司}
+        {年度最佳業務經理}
+        {}
+        {}
+        {表揚帶領團隊連續三年超標達成業績目標，並成功拓展新市場。}
+
+\cventry{2019年1月}
+        {智匯資訊股份有限公司}
+        {業務卓越獎}
+        {}
+        {}
+        {年度業績排名第一，客戶續約率達 95\%。}
+\section{證書}
+
+\cventry{2021年3月}
+        {Project Management Institute}
+        {國際專案管理師 (PMP)}
+        {\url{https://www.pmi.org/certifications/project-management-pmp}}
+        {}
+        {}
+
+\cventry{2018年6月}
+        {台灣商業總會}
+        {銷售管理認證}
+        {\url{https://www.roccoc.org.tw}}
+        {}
+        {}
+\section{出版刊物}
+
+\cventry{2023年8月}
+        {B2B 銷售數位轉型：從流程優化到客戶體驗}
+        {商業周刊}
+        {\url{https://www.businessweekly.com.tw}}
+        {}
+        {探討科技業如何透過 CRM 與數據分析提升銷售效率，並分享實務案例。}
+\section{項目}
+
+\cventry{2021年3月–2021年9月}
+        {帶領團隊導入 Salesforce CRM，重新設計銷售流程。}
+        {CRM 系統導入與銷售流程優化}
+        {\url{https://www.twcloudtech.com/crm-project}}
+        {}
+        {\begin{itemize}
+\item 主導需求訪談與流程盤點，定義 15 項關鍵銷售指標
+\item 協同 IT 部門完成系統客製化與資料遷移
+\item 培訓 30 位業務同仁，提升系統使用率至 95\%
+\item 導入後成交率提升 25\%，平均銷售週期縮短 20\%
+\end{itemize}
+\textbf{關鍵字}：CRM、銷售流程、數位轉型}
+\section{興趣愛好}
+
+\cvline{高爾夫球}{休閒運動、商務聯誼}
+\cvline{閱讀}{商業管理、歷史傳記}
+\cvline{旅行}{文化探索、美食體驗}
+\section{志願服務}
+
+\cventry{2022年1月至今}
+        {理事}
+        {台灣業務與行銷協會}
+        {\url{https://www.tsma.org.tw}}
+        {}
+        {\begin{itemize}
+\item 擔任理事，參與協會年度策略規劃與活動籌辦
+\item 主辦「B2B 銷售趨勢論壇」，吸引 200 位業界人士參與
+\item 協助建立青年業務人才培育計畫
+\end{itemize}}
+    
+\end{document}

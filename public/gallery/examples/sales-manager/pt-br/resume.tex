@@ -1,0 +1,223 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for Brazilian Portuguese language
+% ref:
+% - https://latex3.github.io/babel/guides/locale-portuguese.html
+\usepackage[brazilian]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+}{}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{Mariana Costa Almeida}{}
+\title{Gerente de Vendas B2B | Expansão de Receita e Liderança}
+\phone[mobile]{+55 11 98765-4321}
+\email{mariana.almeida@technovasolucoes.com.br}
+\homepage{https://www.marianaalmeida.com.br}
+
+\address{Av. Paulista, 1578, São Paulo, SP, Brasil, 01310-200}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/mariana-costa-almeida}{@mariana-costa-almeida} {} {} {} • {} {} {} 
+{\small \faInstagram}\ \href{https://www.instagram.com/marianacostaalmeida}{@marianacostaalmeida}}
+
+\begin{document}
+
+\maketitle
+
+\section{Informações Básicas}
+
+\cvline{}{Gerente de Vendas com mais de 10 anos de experiência em ambientes B2B de tecnologia e serviços, especializada em estruturação de times de alta performance e crescimento sustentável de receita. Histórico comprovado em gestão de pipeline, forecast e negociações complexas com clientes enterprise.
+%
+\begin{itemize}
+\item Liderança orientada por dados, com foco em desenvolvimento de pessoas e previsibilidade comercial
+\item Experiência em expansão de mercado, gestão de metas e relacionamento com clientes estratégicos
+\item Forte atuação em vendas consultivas, coaching de equipes e melhoria contínua de processos comerciais
+\end{itemize}}
+\section{Formação}
+
+\cventry{fev. de 2010–dez. de 2014}
+        {Bacharelado, Administração de Empresas, Nota: 8.7/10}
+        {Universidade de São Paulo}
+        {\url{https://www.usp.br}}
+        {}
+        {\begin{itemize}
+\item Formação com foco em gestão comercial, estratégia e desenvolvimento de negócios
+\item Participação em empresa júnior, com atuação em prospecção e atendimento a clientes
+\item Intercâmbio acadêmico com disciplinas voltadas a negociação internacional
+\end{itemize}
+\textbf{Cursos}: Estratégia Empresarial, Marketing, Comportamento Organizacional, Finanças Corporativas, Negociação, Gestão de Pessoas, Estatística Aplicada, Direito Empresarial}
+\section{Experiência Profissional}
+
+\cventry{jan. de 2021–Atual}
+        {Gerente de Vendas}
+        {TechNova Soluções}
+        {\url{https://www.technovasolucoes.com.br}}
+        {}
+        {\begin{itemize}
+\item Lidero equipe de 12 executivos de vendas, com metas individuais e coletivas voltadas ao segmento enterprise
+\item Responsável por receita anual de R\$ 45 milhões, com crescimento médio de 22\% ao ano
+\item Implementei funil de vendas consultivo e rotinas de pipeline review, elevando a previsibilidade comercial
+\item Desenvolvi programas de treinamento em negociação, prospecção e gestão de contas estratégicas
+\item Aumentei a taxa de conversão de oportunidades qualificadas em 18\% em dois anos
+\end{itemize}
+\textbf{Palavras-chave}: Gestão de Equipe, Receita Recorrente, Funil de Vendas, Negociação Enterprise, Forecast}
+
+\cventry{mar. de 2017–dez. de 2020}
+        {Executivo de Vendas Sênior}
+        {DataCore Brasil}
+        {\url{https://www.datacorebrasil.com.br}}
+        {}
+        {\begin{itemize}
+\item Gerenciei carteira de clientes enterprise nos setores de varejo, indústria e serviços financeiros
+\item Alcancei 118\% da meta anual em média, com destaque para contratos de longo prazo e renovação de receita
+\item Conduzi negociações complexas com múltiplos decisores e ciclos de venda superiores a seis meses
+\item Atuei em conjunto com pré-vendas e marketing para geração de demanda e qualificação de oportunidades
+\end{itemize}
+\textbf{Palavras-chave}: Vendas Consultivas, Clientes Enterprise, Gestão de Contratos, Pipeline}
+
+\cventry{jan. de 2015–fev. de 2017}
+        {Analista de Vendas}
+        {Comercial Sul Distribuidora}
+        {\url{https://www.comercialsul.com.br}}
+        {}
+        {\begin{itemize}
+\item Responsável por análise de desempenho comercial, acompanhamento de metas e suporte à equipe de vendas
+\item Elaborei relatórios gerenciais e dashboards para monitoramento de indicadores de conversão e receita
+\item Apoiei a estruturação de campanhas de prospecção e o cadastro de oportunidades no CRM
+\end{itemize}
+\textbf{Palavras-chave}: Análise de Dados, CRM, Relatórios Comerciais}
+\section{Idiomas}
+
+\cvline{Português}{Nativo ou Bilíngue \hfill \textbf{Palavras-chave}: Idioma nativo}
+\cvline{Inglês}{Proficiência Profissional Fluente \hfill \textbf{Palavras-chave}: TOEFL 105, Reuniões internacionais}
+\cvline{Espanhol}{Proficiência Profissional Limitada \hfill \textbf{Palavras-chave}: Comunicação comercial}
+\section{Competências}
+
+\cvline{Gestão de Vendas}{Especialista \hfill \textbf{Palavras-chave}: CRM, Salesforce, Pipeline, Forecast, Negociação}
+\cvline{Liderança de Equipes}{Especialista \hfill \textbf{Palavras-chave}: Coaching, Feedback, Metas, Desenvolvimento}
+\cvline{Análise Comercial}{Avançado \hfill \textbf{Palavras-chave}: Power BI, Excel Avançado, KPIs, Dashboards}
+\cvline{Marketing B2B}{Avançado \hfill \textbf{Palavras-chave}: Geração de Leads, Account-Based Marketing, Funil de Vendas}
+\section{Prêmios}
+
+\cventry{dez. de 2023}
+        {TechNova Soluções}
+        {Prêmio Vendedor do Ano}
+        {}
+        {}
+        {Reconhecimento por superar a meta anual em 32\% e liderar a equipe com o maior índice de satisfação de clientes da companhia.}
+\section{Certificados}
+
+\cventry{ago. de 2022}
+        {Fundação Getulio Vargas}
+        {Certificação em Vendas Consultivas}
+        {\url{https://www.fgv.br/educacao-executiva}}
+        {}
+        {}
+
+\cventry{jun. de 2021}
+        {Salesforce}
+        {Salesforce Certified Administrator}
+        {\url{https://trailhead.salesforce.com/credentials}}
+        {}
+        {}
+\section{Projetos}
+
+\cventry{mar. de 2022–nov. de 2023}
+        {Projeto de expansão comercial para a região Sul do Brasil com foco em clientes de médio e grande porte.}
+        {Programa de Expansão Sul}
+        {\url{https://www.technovasolucoes.com.br/cases}}
+        {}
+        {\begin{itemize}
+\item Estruturei plano de go-to-market com segmentação de carteira e definição de metas por vertical
+\item Contratei e treinei quatro novos executivos de vendas para atuação regional
+\item Resultado: crescimento de 28\% na receita da região e aumento de 15\% na cobertura de pipeline
+\end{itemize}
+\textbf{Palavras-chave}: Expansão Comercial, Go-to-Market, Região Sul}
+\section{Interesses}
+
+\cvline{Corrida}{Meia maratona, Treinos ao ar livre}
+\cvline{Fotografia}{Fotografia urbana, Retratos}
+\cvline{Voluntariado}{Mentoria, Educação}
+\section{Voluntariado}
+
+\cventry{abr. de 2019–Atual}
+        {Mentora de Carreira}
+        {Instituto Jovem Talento}
+        {\url{https://www.institutojovemtalento.org.br}}
+        {}
+        {\begin{itemize}
+\item Acompanho jovens em início de carreira na definição de objetivos profissionais e plano de desenvolvimento
+\item Conduzo workshops sobre comunicação, entrevistas e postura profissional
+\item Apoio na preparação de currículos e na conexão com oportunidades no mercado de trabalho
+\end{itemize}}
+    
+\end{document}

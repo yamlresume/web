@@ -1,0 +1,237 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for Dutch language
+% ref:
+% - https://latex3.github.io/babel/guides/locale-dutch.html
+\usepackage[dutch]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+}{}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{Lisa van den Berg}{}
+\title{Civiel Ingenieur | Waterbouw \& Infrastructuur}
+\phone[mobile]{+31 6 1234 5678}
+\email{lisa.vandenberg@example.nl}
+\homepage{https://lisavandenberg.nl}
+
+\address{Maliebaan 45, Utrecht, Utrecht, Nederland, 3581 CD}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/lisavandenberg}{@lisavandenberg} {} {} {} • {} {} {} 
+{\small \faTwitter}\ \href{https://twitter.com/lisavdberg}{@lisavdberg}}
+
+\begin{document}
+
+\maketitle
+
+\section{Basis Informatie}
+
+\cvline{}{\begin{itemize}
+\item Civiel ingenieur met 7+ jaar ervaring in waterbouw, infrastructuur en stedelijke ontwikkeling
+\item Sterk in het vertalen van complexe technische vraagstukken naar haalbare en duurzame ontwerpen
+\item Ervaren in projectmanagement, stakeholdermanagement en het aansturen van multidisciplinaire teams
+\item Gedreven door klimaatadaptatie, circulariteit en een leefbare openbare ruimte
+\end{itemize}}
+\section{Opleidingen}
+
+\cventry{sep 2014–jul 2016}
+        {Master, Civiele Techniek, Score: 8.3/10}
+        {Technische Universiteit Delft}
+        {\url{https://www.tudelft.nl}}
+        {}
+        {\begin{itemize}
+\item Afgestudeerd met specialisatie in waterbouw en kustwaterstaatkunde
+\item Afstudeeronderzoek naar de invloed van klimaatverandering op dijken langs het Markermeer
+\item Certificaten behaald voor Constructief Ontwerp en Projectmanagement
+\end{itemize}
+\textbf{Cursussen}: Waterbouwkunde, Constructief Ontwerp, Hydrologie, Geotechniek, Projectmanagement, Duurzame Infrastructuur}
+\section{Werkervaring}
+
+\cventry{jan 2021–Heden}
+        {Senior Civiel Ingenieur}
+        {Delta Infra Advies}
+        {\url{https://www.deltainfra.nl}}
+        {}
+        {\begin{itemize}
+\item Verantwoordelijk voor het ontwerp en de uitvoering van dijkversterkingsprojecten langs de Nederlandse kust
+\item Leidt multidisciplinaire projectteams van 8 tot 12 professionals en bewaakt planning, budget en kwaliteit
+\item Ontwikkelt duurzame oplossingen voor klimaatadaptatie en natuur-inclusieve waterbouw
+\item Onderhoudt contacten met Rijkswaterstaat, waterschappen en gemeenten
+\end{itemize}
+\textbf{Trefwoorden}: Waterbouw, Infrastructuur, Duurzaamheid, BIM}
+
+\cventry{sep 2016–dec 2020}
+        {Civiel Ingenieur}
+        {Gemeente Utrecht}
+        {\url{https://www.utrecht.nl}}
+        {}
+        {\begin{itemize}
+\item Ontwierp en begeleidde de herinrichting van openbare ruimte en stedelijke infrastructuur
+\item Voerde technische haalbaarheidsstudies uit voor bruggen, kades en rioleringssystemen
+\item Werkte samen met architecten, aannemers en bewoners aan integrale gebiedsontwikkeling
+\item Bewaakte vergunningen en zorgde voor naleving van veiligheids- en milieueisen
+\end{itemize}
+\textbf{Trefwoorden}: Stedelijke Inrichting, Wegenbouw, Riolering, Participatie}
+\section{Talen}
+
+\cvline{Nederlands}{Moedertaal of tweetalige vaardigheid}
+\cvline{Engels}{Volledige professionele vaardigheid \hfill \textbf{Trefwoorden}: TOEFL 105}
+\cvline{Duits}{Beperkte werkvaardigheid \hfill \textbf{Trefwoorden}: Goethe B1}
+\section{Vaardigheden}
+
+\cvline{Waterbouw}{Expert \hfill \textbf{Trefwoorden}: Dijkversterking, Kustwaterbouw, Hydraulica, Rivierkunde}
+\cvline{Constructief Ontwerp}{Geavanceerd \hfill \textbf{Trefwoorden}: Betonconstructies, Staalconstructies, SCIA Engineer, AutoCAD Civil 3D}
+\cvline{Projectmanagement}{Geavanceerd \hfill \textbf{Trefwoorden}: PRINCE2, Scrum, Stakeholdermanagement, Planning}
+\cvline{Data en Software}{Intermediair \hfill \textbf{Trefwoorden}: Python, GIS, QGIS, BIM}
+\section{Onderscheidingen}
+
+\cventry{jul 2016}
+        {Technische Universiteit Delft}
+        {Beste Afstudeerproject Waterbouw}
+        {}
+        {}
+        {Prijs voor het meest innovatieve afstudeeronderzoek naar duurzame dijkversterking en klimaatadaptatie.}
+\section{Certificaten}
+
+\cventry{mrt 2018}
+        {SSVV}
+        {VCA VOL}
+        {\url{https://www.ssvv.nl/certificering/vca}}
+        {}
+        {}
+
+\cventry{nov 2019}
+        {AXELOS}
+        {PRINCE2 Foundation}
+        {\url{https://www.axelos.com/certifications/prince2}}
+        {}
+        {}
+
+\cventry{feb 2020}
+        {BIM Loket}
+        {BIM Basis}
+        {\url{https://www.bimloket.nl}}
+        {}
+        {}
+\section{Publicaties}
+
+\cventry{okt 2021}
+        {Duurzame dijkversterking in de praktijk}
+        {OTAR}
+        {\url{https://www.otar.nl/publicaties/duurzame-dijkversterking}}
+        {}
+        {\begin{itemize}
+\item Artikel over natuur-inclusieve dijkversterking en de toepassing van circulaire materialen
+\item Gepresenteerd op het Nationaal Waterbouwkunde Congres 2021
+\end{itemize}}
+\section{Projecten}
+
+\cventry{feb 2022–nov 2023}
+        {Herinrichting van het stationsplein met meer ruimte voor voetgangers en groen.}
+        {Herinrichting Stationsplein Utrecht}
+        {\url{https://www.utrecht.nl/stationsplein}}
+        {}
+        {\begin{itemize}
+\item Ontwerp en uitvoering van een autoluw stationsplein met brede trottoirs en fietsvoorzieningen
+\item Integratie van regenwaterbuffering en groene zones voor klimaatadaptatie
+\item Samenwerking met ProRail, NS en bewonersplatforms
+\end{itemize}
+\textbf{Trefwoorden}: Stedelijke Inrichting, Duurzaamheid, Verkeerskunde}
+
+\cventry{mrt 2018–dec 2020}
+        {Versterking van een dijkvak langs het Markermeer.}
+        {Dijkversterking Markermeer}
+        {\url{https://www.deltainfra.nl/projecten/markermeer}}
+        {}
+        {\begin{itemize}
+\item Technisch ontwerp en uitvoeringsbegeleiding van een 4 kilometer lang dijkvak
+\item Toepassing van zandige oplossingen en natuur-inclusieve voorzieningen
+\item Risicoanalyse en veiligheidsbeoordeling volgens het Wettelijk Beoordelingsinstrumentarium
+\end{itemize}
+\textbf{Trefwoorden}: Waterbouw, Dijkversterking, Risicoanalyse}
+\section{Interesses}
+
+\cvline{Duurzaamheid}{Circulair Bouwen, Energietransitie, Klimaatadaptatie}
+\cvline{Sport}{Hardlopen, Wielrennen, Zeilen}
+\section{Vrijwilligerswerk}
+
+\cventry{sep 2019–Heden}
+        {Gastdocent}
+        {Stichting Techniekpromotie}
+        {\url{https://www.techniekpromotie.nl}}
+        {}
+        {\begin{itemize}
+\item Verzorgt gastlessen op middelbare scholen over civiele techniek en waterbouw
+\item Inspireert jongeren voor techniek en duurzame infrastructuur
+\end{itemize}}
+    
+\end{document}

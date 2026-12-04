@@ -1,0 +1,214 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for Norwegian language
+% ref:
+% - https://latex3.github.io/babel/guides/locale-norwegian.html
+\usepackage[norsk]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+}{}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{Ingrid Solberg}{}
+\title{Klinisk farmasøyt med mastergrad i farmasi}
+\phone[mobile]{+47 22 55 10 20}
+\email{ingrid.solberg@farmasi.no}
+\homepage{https://www.ingridsolberg.no}
+
+\address{Storgata 12, Oslo, Oslo, Norge, 0158}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/ingrid-solberg-farmasi}{@ingrid-solberg-farmasi}}
+
+\begin{document}
+
+\maketitle
+
+\section{Grunnleggende informasjon}
+
+\cvline{}{Erfaren farmasøyt med mastergrad i farmasi og seks års praksis fra apotek og primærhelsetjeneste. Spesialisert i klinisk farmasi, legemiddelsamstemming og pasientrådgivning.
+%
+\begin{itemize}
+\item Leder legemiddelgjennomganger og sikrer trygg og riktig legemiddelbruk for pasienter med sammensatte behov
+\item Sterk kompetanse på legemiddelhåndtering, kvalitetsforbedring og tverrfaglig samarbeid
+\item Opptatt av å formidle kompleks farmakologisk informasjon på en klar og forståelig måte
+\end{itemize}}
+\section{Utdanning}
+
+\cventry{aug. 2014–juni 2019}
+        {Master, Farmasi, Poeng: 3,9}
+        {Universitetet i Oslo}
+        {\url{https://www.uio.no}}
+        {}
+        {\begin{itemize}
+\item Fordypning i klinisk farmasi, farmakoterapi og legemiddelsikkerhet
+\item Gjennomførte praksisperioder ved sykehusapotek og offentlig apotek
+\item Masteroppgave om legemiddelsamstemming i primærhelsetjenesten
+\end{itemize}
+\textbf{Kurs}: Farmakognosi, Farmakologi, Legemiddelkjemi, Galenisk farmasi, Klinisk farmasi, Farmasøytisk lovgivning, Legemiddelanalytisk kjemi, Samfunnsfarmasi}
+\section{Arbeidserfaring}
+
+\cventry{jan. 2022–Nå}
+        {Klinisk farmasøyt}
+        {Apotek 1}
+        {\url{https://www.apotek1.no}}
+        {}
+        {\begin{itemize}
+\item Leder legemiddelgjennomganger for pasienter i samarbeid med fastleger og hjemmetjeneste
+\item Gir strukturert pasientrådgivning om dosering, interaksjoner og etterlevelse
+\item Utvikler og vedlikeholder lokale prosedyrer for legemiddelhåndtering og kvalitetskontroll
+\item Veileder farmasistudenter og nyansatte i faglige spørsmål og apotekrutiner
+\end{itemize}
+\textbf{Nøkkelord}: Klinisk farmasi, Legemiddelsamstemming, Pasientrådgivning, Kvalitetsforbedring}
+
+\cventry{sep. 2019–des. 2021}
+        {Farmasøyt}
+        {Vitusapotek}
+        {\url{https://www.vitusapotek.no}}
+        {}
+        {\begin{itemize}
+\item Utførte reseptekspedisjon og kontrollerte legemiddelbehandling mot dosering og interaksjoner
+\item Rådgav pasienter om egenbehandling, reseptfrie legemidler og riktig bruk av legemidler
+\item Bidro til svinnkontroll, vareopptelling og sikker håndtering av legemidler
+\item Deltok i opplæring av apotekteknikere og studenter
+\end{itemize}
+\textbf{Nøkkelord}: Reseptekspedisjon, Pasientveiledning, Legemiddelhåndtering, Apotekdrift}
+\section{Språk}
+
+\cvline{Norsk}{Morsmål eller tospråklig nivå \hfill \textbf{Nøkkelord}: Morsmål}
+\cvline{Engelsk}{Fullt profesjonelt nivå \hfill \textbf{Nøkkelord}: TOEFL 105, Faglig formidling}
+\cvline{Spansk}{Grunnleggende nivå \hfill \textbf{Nøkkelord}: Grunnleggende samtale}
+\section{Ferdigheter}
+
+\cvline{Klinisk farmasi}{Ekspert \hfill \textbf{Nøkkelord}: Farmakoterapi, Legemiddelsamstemming, Legemiddelgjennomgang, Pasientrådgivning}
+\cvline{Legemiddelhåndtering}{Avansert \hfill \textbf{Nøkkelord}: Reseptekspedisjon, Interaksjonskontroll, Dosering, Dokumentasjon}
+\cvline{Pasientkommunikasjon}{Ekspert \hfill \textbf{Nøkkelord}: Veiledning, Helsefremming, Tverrfaglig samarbeid}
+\cvline{Kvalitet og sikkerhet}{Avansert \hfill \textbf{Nøkkelord}: Kvalitetsforbedring, Legemiddelsikkerhet, Prosedyrearbeid, Avvikshåndtering}
+\section{Utmerkelser}
+
+\cventry{juni 2019}
+        {Universitetet i Oslo}
+        {Fagpris i farmasi}
+        {}
+        {}
+        {Tildelt for fremragende masteroppgave om legemiddelsamstemming i primærhelsetjenesten.}
+\section{Sertifikater}
+
+\cventry{juli 2019}
+        {Statens legemiddelverk}
+        {Autorisasjon som farmasøyt}
+        {\url{https://www.legemiddelverket.no}}
+        {}
+        {}
+\section{Publikasjoner}
+
+\cventry{mars 2023}
+        {Legemiddelsamstemming i hjemmetjenesten – en kvalitetsstudie}
+        {Norsk Farmaceutisk Tidsskrift}
+        {\url{https://www.farmatid.no}}
+        {}
+        {\begin{itemize}
+\item Presenterer erfaringer med strukturert legemiddelsamstemming hos hjemmeboende eldre
+\item Viser hvordan farmasøytisk oppfølging kan redusere uhensiktsmessig legemiddelbruk
+\item Diskuterer implementering i kommunale helsetjenester
+\end{itemize}}
+\section{Prosjekter}
+
+\cventry{jan. 2023–des. 2023}
+        {Tverrfaglig kvalitetsprosjekt for sikrere legemiddelbruk hos hjemmeboende eldre.}
+        {Trygg legemiddelbruk i hjemmetjenesten}
+        {\url{https://www.apotek1.no}}
+        {}
+        {\begin{itemize}
+\item Kartla legemiddellister og avdekket avvik i samarbeid med sykepleiere og fastleger
+\item Innførte sjekkliste for legemiddelsamstemming ved innleggelse og utskrivning
+\item Reduserte antall uavklarte legemiddelavvik i pilotenhetene
+\end{itemize}
+\textbf{Nøkkelord}: Legemiddelsamstemming, Kvalitetsforbedring, Tverrfaglig samarbeid}
+\section{Interesser}
+
+\cvline{Faglig utvikling}{Farmasihistorie, Kliniske retningslinjer, Fagartikler}
+\cvline{Friluftsliv}{Fjellturer, Skiturer, Padling}
+\cvline{Musikk}{Piano, Kor}
+\section{Frivillig arbeid}
+
+\cventry{sep. 2021–Nå}
+        {Faglig mentor}
+        {Norges Farmaceutiske Forening}
+        {\url{https://www.farmasiforbundet.no}}
+        {}
+        {\begin{itemize}
+\item Veileder nyutdannede farmasøyter i overgangen fra studier til apotekpraksis
+\item Bidrar i faglige nettverksmøter og arrangementer om klinisk farmasi
+\item Deler erfaringer om pasientsikkerhet og legemiddeloppfølging
+\end{itemize}}
+    
+\end{document}

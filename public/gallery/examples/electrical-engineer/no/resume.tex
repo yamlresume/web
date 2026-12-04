@@ -1,0 +1,232 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for Norwegian language
+% ref:
+% - https://latex3.github.io/babel/guides/locale-norwegian.html
+\usepackage[norsk]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+}{}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{Ingrid Solberg}{}
+\title{Senior elektroingeniør – kraftsystemer og automasjon}
+\phone[mobile]{+47 912 34 567}
+\email{ingrid.solberg@example.no}
+\homepage{https://www.ingridsolberg.no}
+
+\address{Storgata 42, Oslo, Oslo, Norge, 0182}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/ingrid-solberg}{@ingrid-solberg} {} {} {} • {} {} {} 
+{\small \faGithub}\ \href{https://github.com/ingridsolberg}{@ingridsolberg}}
+
+\begin{document}
+
+\maketitle
+
+\section{Grunnleggende informasjon}
+
+\cvline{}{Elektroingeniør med 8 års erfaring fra kraftforsyning, industriautomasjon og tekniske prosjekter. Sterk bakgrunn i høyspenningsanlegg, relébeskyttelse og systemdesign.
+%
+\begin{itemize}
+\item Prosjektledelse fra konseptfase til idriftsettelse
+\item Erfaring med NEK 400, IEC 61850 og risikovurderinger
+\item Gode samarbeids- og dokumentasjonsevner
+\end{itemize}}
+\section{Utdanning}
+
+\cventry{aug. 2011–juni 2016}
+        {Master, Elektrisk energiteknikk, Poeng: 3.9}
+        {NTNU – Norges teknisk-naturvitenskapelige universitet}
+        {\url{https://www.ntnu.no}}
+        {}
+        {\begin{itemize}
+\item Fordypning i kraftsystemer, beskyttelse og stasjonsteknikk
+\item Masteroppgave om modellering av relébeskyttelse i distribusjonsnett
+\item Gjennomførte laboratorieprosjekter med høyspenningskomponenter
+\end{itemize}
+\textbf{Kurs}: Kraftsystemanalyse, Høyspenningsteknikk, Elektriske maskiner, Reguleringsteknikk, Automatisering og industrielle nettverk, Prosjektledelse for teknologiprosjekter}
+\section{Arbeidserfaring}
+
+\cventry{jan. 2021–Nå}
+        {Senior elektroingeniør}
+        {Nordkraft Nett AS}
+        {\url{https://www.nordkraftnett.no}}
+        {}
+        {\begin{itemize}
+\item Ansvarlig for teknisk design og oppgradering av 132 kV transformatorstasjoner
+\item Ledet tverrfaglige prosjekter med entreprenører, drift og myndigheter
+\item Utviklet beskyttelses- og kontrollstrategier basert på IEC 61850
+\item Gjennomførte risikovurderinger, verifikasjoner og idriftsettelser
+\item Bidro til standardisering av tekniske krav og dokumentasjonsmaler
+\end{itemize}
+\textbf{Nøkkelord}: Høyspenning, IEC 61850, Relébeskyttelse, Prosjektledelse}
+
+\cventry{aug. 2016–des. 2020}
+        {Elektroingeniør}
+        {IndustriAutomasjon AS}
+        {\url{https://www.industriautomasjon.no}}
+        {}
+        {\begin{itemize}
+\item Prosjekterte elektriske anlegg og automasjonsløsninger for industrianlegg
+\item Programmerte PLC- og HMI-systemer for prosess- og produksjonslinjer
+\item Utførte feilsøking, testing og teknisk dokumentasjon ved idriftsettelse
+\item Samarbeidet med drift og vedlikehold om kontinuerlig forbedring
+\end{itemize}
+\textbf{Nøkkelord}: PLC, SCADA, HMI, Elektrisk prosjektering}
+\section{Språk}
+
+\cvline{Norsk}{Morsmål eller tospråklig nivå \hfill \textbf{Nøkkelord}: Morsmål, Teknisk formidling}
+\cvline{Engelsk}{Fullt profesjonelt nivå \hfill \textbf{Nøkkelord}: TOEFL 105, Teknisk dokumentasjon}
+\section{Ferdigheter}
+
+\cvline{Kraftsystemer}{Ekspert \hfill \textbf{Nøkkelord}: Høyspenning, Relébeskyttelse, IEC 61850, Lastflytanalyse, Jordfeil}
+\cvline{Automasjon}{Avansert \hfill \textbf{Nøkkelord}: PLC-programmering, SCADA, HMI-design, Modbus, Profibus}
+\cvline{Prosjektledelse}{Avansert \hfill \textbf{Nøkkelord}: Risikostyring, Idriftsettelse, Tverrfaglig samarbeid, Dokumentasjon, Tidligfase}
+\cvline{Tekniske verktøy}{Avansert \hfill \textbf{Nøkkelord}: AutoCAD Electrical, ETAP, MATLAB/Simulink, SAP, Microsoft Project}
+\section{Utmerkelser}
+
+\cventry{nov. 2023}
+        {Nordkraft Nett AS}
+        {Årets prosjektleder}
+        {}
+        {}
+        {Tildelt for vellykket modernisering av en kritisk transformatorstasjon med høy sikkerhet og god fremdrift.}
+\section{Sertifikater}
+
+\cventry{mars 2022}
+        {Project Management Institute}
+        {Project Management Professional (PMP)}
+        {\url{https://www.pmi.org/certifications/project-management-pmp}}
+        {}
+        {}
+
+\cventry{sep. 2019}
+        {Norsk Elektroteknisk Komité}
+        {NEK 400 – Elektriske lavspenningsinstallasjoner}
+        {\url{https://www.nek.no}}
+        {}
+        {}
+\section{Publikasjoner}
+
+\cventry{mai 2023}
+        {Tilstandsovervåking av transformatorer med digital tvilling}
+        {Norsk Elektroteknisk Forening}
+        {\url{https://www.nek.no/fagartikler}}
+        {}
+        {\begin{itemize}
+\item Beskriver praktisk bruk av sensordata og modellering for å oppdage avvik i transformatorstasjoner
+\item Diskuterer gevinstene ved prediktivt vedlikehold og sikrere drift
+\end{itemize}}
+\section{Prosjekter}
+
+\cventry{jan. 2022–nov. 2023}
+        {Modernisering av 132 kV stasjon med digital styring og overvåking}
+        {Fjernstyrt transformatorstasjon}
+        {\url{https://www.nordkraftnett.no/prosjekter/fjernstyrt-stasjon}}
+        {}
+        {\begin{itemize}
+\item Ledet prosjektering og idriftsettelse av ny kontroll- og beskyttelsesløsning
+\item Reduserte behovet for manuelle driftsinspeksjoner gjennom fjernstyring
+\item Sikret sporbarhet og dokumentasjon i tråd med interne og regulatoriske krav
+\end{itemize}
+\textbf{Nøkkelord}: Transformatorstasjon, Fjernstyring, IEC 61850}
+
+\cventry{mars 2024–okt. 2024}
+        {Prosjektering av 850 kWp solcelleanlegg for et produksjonsanlegg}
+        {Solcelleanlegg på industritak}
+        {}
+        {}
+        {\begin{itemize}
+\item Beregnet produksjon, dimensjonerte vekselrettere og planla nettilkobling
+\item Koordinerte leverandører og utførte verifikasjon før idriftsettelse
+\item Dokumenterte anlegget for drift, vedlikehold og sikkerhet
+\end{itemize}
+\textbf{Nøkkelord}: Solenergi, Nettilkobling, Prosjektering}
+\section{Interesser}
+
+\cvline{Friluftsliv}{Fjellturer, Langrenn, Kajakk}
+\cvline{Teknologi}{Åpen kildekode, 3D-printing, IoT}
+\section{Frivillig arbeid}
+
+\cventry{sep. 2018–Nå}
+        {Fagansvarlig for unge ingeniører}
+        {Norsk Elektroteknisk Forening}
+        {\url{https://www.nek.no}}
+        {}
+        {\begin{itemize}
+\item Bidro til faglige møter, kurs og nettverksarrangementer for unge ingeniører
+\item Veiledet studenter og nyutdannede innen elektrofag og prosjektarbeid
+\item Fremmet deling av kunnskap om kraftsystemer og automasjon
+\end{itemize}}
+    
+\end{document}

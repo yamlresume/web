@@ -1,0 +1,261 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for French language
+% ref:
+% - https://latex3.github.io/babel/guides/locale-french.html
+\usepackage[french]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+}{}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{Camille Lefèvre}{}
+\title{Pharmacienne d'officine spécialisée en pharmacie clinique}
+\phone[mobile]{+33 1 45 67 89 23}
+\email{camille.lefevre@pharmacie-vauban.fr}
+\homepage{https://www.pharmacie-vauban.fr/equipe/camille-lefevre}
+
+\address{18 rue Vauban, Lyon, Auvergne-Rhône-Alpes, France, 69006}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/camille-lefevre-pharmacie}{@camille-lefevre-pharmacie} {} {} {} • {} {} {} 
+{\small \faTwitter}\ \href{https://twitter.com/camille\_pharma}{@camille\_pharma}}
+
+\begin{document}
+
+\maketitle
+
+\section{Informations de base}
+
+\cvline{}{\begin{itemize}
+\item Pharmacienne diplômée d'État avec 8 ans d'expérience en officine et en pharmacie clinique.
+\item Spécialisée dans le suivi des patients chroniques, l'éducation thérapeutique et la sécurisation de la dispensation.
+\item Maîtrise des logiciels de gestion d'officine, de la pharmacovigilance et des entretiens pharmaceutiques.
+\item Reconnue pour son écoute, sa rigueur et son accompagnement bienveillant des équipes comme des patients.
+\end{itemize}}
+\section{Formation}
+
+\cventry{sept. 2015–juin 2016}
+        {Master, Pharmacie clinique et thérapeutique, Score : Mention bien}
+        {Université de Lyon}
+        {\url{https://www.universite-lyon.fr/}}
+        {}
+        {\begin{itemize}
+\item Formation centrée sur l'optimisation des traitements et la prévention des interactions médicamenteuses.
+\item Travaux pratiques en officine simulée et analyse de cas cliniques complexes.
+\end{itemize}
+\textbf{Cours} : Pharmacie clinique avancée, Thérapeutique et suivi des patients chroniques, Éducation thérapeutique du patient, Pharmacovigilance et pharmacoépidémiologie}
+
+\cventry{sept. 2010–juin 2016}
+        {Doctorat, Pharmacie, Score : Mention très bien}
+        {Université Claude Bernard Lyon 1}
+        {\url{https://www.univ-lyon1.fr/}}
+        {}
+        {\begin{itemize}
+\item Doctorat d'État en pharmacie avec parcours hospitalier et officinal.
+\item Mémoire consacrée à la sécurisation de la dispensation chez les patients polymédiqués.
+\end{itemize}
+\textbf{Cours} : Chimie pharmaceutique, Pharmacologie, Galénique, Toxicologie, Législation pharmaceutique}
+\section{Expérience professionnelle}
+
+\cventry{janv. 2020–Present}
+        {Pharmacienne titulaire adjointe}
+        {Pharmacie Vauban}
+        {\url{https://www.pharmacie-vauban.fr}}
+        {}
+        {\begin{itemize}
+\item Assure la dispensation, le conseil et le suivi des patients chroniques dans une officine de centre-ville.
+\item Développe les entretiens pharmaceutiques et les bilans de médication partagés avec les médecins traitants.
+\item Supervise une équipe de quatre préparateurs et organise les actions de formation interne.
+\item Pilote la gestion des stocks, des stupéfiants et des dispositifs médicaux en conformité avec la réglementation.
+\end{itemize}
+\textbf{Mots-clés} : Pharmacie clinique, Suivi des patients, Éducation thérapeutique, Pharmacovigilance, Dispensation, Conseil au comptoir, Gestion des stocks}
+
+\cventry{sept. 2017–déc. 2019}
+        {Pharmacienne d'officine}
+        {Pharmacie des Halles}
+        {\url{https://www.pharmacie-halles-lyon.fr}}
+        {}
+        {\begin{itemize}
+\item Réalise les entretiens pharmaceutiques pour les patients sous anticoagulants et les patients asthmatiques.
+\item Contribue à la mise en place d'un protocole de suivi des ordonnances et de repérage des interactions.
+\item Participe à la formation des stagiaires et à l'organisation des campagnes de prévention saisonnières.
+\item Assure une permanence téléphonique pour le conseil pharmaceutique et la pharmacovigilance.
+\end{itemize}
+\textbf{Mots-clés} : Entretiens pharmaceutiques, Anticoagulants, Prévention, Formation, Qualité, Travail en équipe}
+\section{Langues}
+
+\cvline{Français}{Niveau natif ou bilingue \hfill \textbf{Mots-clés} : Langue maternelle}
+\cvline{Anglais}{Niveau professionnel complet \hfill \textbf{Mots-clés} : TOEIC 920, Échanges professionnels}
+\cvline{Espagnol}{Niveau de travail limité \hfill \textbf{Mots-clés} : Conversation courante}
+\section{Compétences}
+
+\cvline{Pharmacie clinique}{Expert \hfill \textbf{Mots-clés} : Bilans de médication, Entretiens pharmaceutiques, Suivi des patients chroniques, Éducation thérapeutique}
+\cvline{Dispensation et réglementation}{Avancé \hfill \textbf{Mots-clés} : Dispensation, Pharmacovigilance, Stupéfiants, Matériel médical}
+\cvline{Gestion d'officine}{Avancé \hfill \textbf{Mots-clés} : Logiciel Winpharma, Gestion des stocks, Facturation, Téléconsultation}
+\cvline{Communication}{Avancé \hfill \textbf{Mots-clés} : Conseil patient, Travail en équipe, Formation, Qualité}
+\section{Récompenses}
+
+\cventry{juin 2019}
+        {Société Française de Pharmacie Clinique}
+        {Prix de la meilleure communication scientifique}
+        {}
+        {}
+        {Récompense attribuée pour une présentation sur la sécurisation des traitements anticoagulants en officine.}
+
+\cventry{juin 2016}
+        {Université Claude Bernard Lyon 1}
+        {Mention très bien au Doctorat d'État en pharmacie}
+        {}
+        {}
+        {Distinction obtenue pour l'excellence académique et la qualité du mémoire consacré aux patients polymédiqués.}
+\section{Certificats}
+
+\cventry{mars 2021}
+        {Ordre National des Pharmaciens}
+        {Certificat de formation à l'entretien pharmaceutique}
+        {\url{https://www.ordre.pharmacien.fr}}
+        {}
+        {}
+
+\cventry{sept. 2020}
+        {ANSM}
+        {Formation en pharmacovigilance}
+        {\url{https://www.ansm.sante.fr}}
+        {}
+        {}
+\section{Publications}
+
+\cventry{nov. 2021}
+        {Optimisation du suivi des patients sous anticoagulants en officine}
+        {Revue Française de Pharmacie Clinique}
+        {\url{https://www.rfpc.fr/article/optimisation-suivi-anticoagulants-officine}}
+        {}
+        {\begin{itemize}
+\item Présente un protocole d'entretien pharmaceutique destiné aux patients sous antivitamines K.
+\item Montre une amélioration de l'observance et de la compréhension des traitements après six mois.
+\item Propose des outils pratiques pour les officines de ville.
+\end{itemize}}
+\section{Projets}
+
+\cventry{sept. 2022–juin 2023}
+        {Atelier d'éducation thérapeutique destiné aux patients âgés polymédiqués.}
+        {Programme Médicaments et autonomie}
+        {}
+        {}
+        {\begin{itemize}
+\item Conception et animation de séances collectives sur la gestion des traitements au quotidien.
+\item Évaluation des connaissances et du risque iatrogène avant et après le programme.
+\item Coordination avec les médecins traitants et les infirmiers libéraux du quartier.
+\end{itemize}
+\textbf{Mots-clés} : Éducation thérapeutique, Patients âgés, Polymédication}
+
+\cventry{janv. 2020–mars 2020}
+        {Campagne locale de sensibilisation menée en officine.}
+        {Campagne Bien utiliser les antibiotiques}
+        {}
+        {}
+        {\begin{itemize}
+\item Création de supports d'information et d'un espace conseil dédié au bon usage des antibiotiques.
+\item Formation des équipes à la communication auprès des patients et des familles.
+\end{itemize}
+\textbf{Mots-clés} : Prévention, Antibiotiques, Santé publique}
+\section{Centres d'intérêt}
+
+\cvline{Randonnée}{Alpes, Sentiers, Nature}
+\cvline{Lecture}{Romans policiers, Essais scientifiques}
+\cvline{Cuisine}{Pâtisserie, Recettes de saison}
+\section{Bénévolat}
+
+\cventry{mai 2018–Present}
+        {Pharmacienne bénévole}
+        {Pharmaciens Sans Frontières}
+        {\url{https://www.psfci.org}}
+        {}
+        {\begin{itemize}
+\item Participe à des missions de formation sur le bon usage des médicaments auprès de professionnels locaux.
+\item Aide à la rédaction de fiches thérapeutiques adaptées aux contextes humanitaires.
+\item Contribue à la collecte et au tri de dons de médicaments non périmés.
+\end{itemize}}
+    
+
+\cventry{sept. 2019–déc. 2022}
+        {Formatrice en premiers secours}
+        {Croix-Rouge française}
+        {\url{https://www.croix-rouge.fr}}
+        {}
+        {\begin{itemize}
+\item Animatrice de sessions de sensibilisation aux gestes de premiers secours.
+\item Adaptation des supports pédagogiques aux publics débutants et aux seniors.
+\item Participation à des actions de prévention santé lors d'événements locaux.
+\end{itemize}}
+    
+\end{document}

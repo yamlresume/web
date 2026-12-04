@@ -1,0 +1,264 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for Italian language
+% ref:
+% - https://latex3.github.io/babel/guides/locale-italian.html
+\usepackage[italian]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+}{}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{Marta Bianchi}{}
+\title{Redattrice tecnica senior specializzata in documentazione software e docs-as-code}
+\phone[mobile]{+39 347 812 3456}
+\email{marta.bianchi@docswrite.it}
+\homepage{https://martabianchi.it}
+
+\address{Via Brera 12, Milano, Lombardia, Italia, 20121}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/marta-bianchi-docs}{@marta-bianchi-docs} {} {} {} • {} {} {} 
+{\small \faGithub}\ \href{https://github.com/martabianchi}{@martabianchi} {} {} {} • {} {} {} 
+{\small \faMedium}\ \href{https://medium.com/@martabianchi}{@martabianchi}}
+
+\begin{document}
+
+\maketitle
+
+\section{Informazioni personali}
+
+\cvline{}{Redattrice tecnica con oltre 8 anni di esperienza nella creazione e gestione di documentazione software per prodotti SaaS e API. Specializzata in approcci docs-as-code, standard DITA e localizzazione multilingue. Collaboro con team di sviluppo e product management per trasformare requisiti complessi in guide chiare, accurate e facili da mantenere.}
+\section{Formazione}
+
+\cventry{set 2014–lug 2016}
+        {Laurea magistrale, Traduzione Specialistica e Tecnologie del Linguaggio, Punteggio: 110/110 e lode}
+        {Università degli Studi di Milano}
+        {\url{https://www.unimi.it}}
+        {}
+        {\begin{itemize}
+\item Approfondimento delle metodologie di redazione tecnica e gestione terminologica
+\item Progetti di localizzazione di interfacce software e manuali utente
+\item Tesi sperimentale su standard DITA e documentazione modulare
+\end{itemize}
+\textbf{Corsi}: Terminologia e Documentazione Tecnica, Localizzazione Software, Linguistica Computazionale, Gestione della Qualità nella Traduzione, Editoria Digitale}
+
+\cventry{set 2011–lug 2014}
+        {Laurea triennale, Scienze della Comunicazione, Punteggio: 108/110}
+        {Università degli Studi di Bologna}
+        {\url{https://www.unibo.it}}
+        {}
+        {\begin{itemize}
+\item Basi di comunicazione scritta, analisi dei pubblici e progettazione editoriale
+\item Laboratori di scrittura documentale e usabilità dei testi
+\end{itemize}
+\textbf{Corsi}: Teorie della Comunicazione, Scrittura Professionale, Informatica Umanistica, Sociologia dei Media}
+\section{Esperienza professionale}
+
+\cventry{mar 2021–Presente}
+        {Redattrice Tecnica Senior}
+        {NexaDocs S.r.l.}
+        {\url{https://www.nexadocs.it}}
+        {}
+        {\begin{itemize}
+\item Responsabile della documentazione utente e API per una piattaforma SaaS con oltre 50.000 utenti attivi
+\item Progettazione e mantenimento di un sistema di documentazione modulare basato su DITA XML e pubblicazione automatizzata con CI/CD
+\item Collaborazione con team di prodotto, sviluppo e supporto per raccogliere requisiti e validare i contenuti
+\item Definizione di linee guida redazionali, template e checklist di qualità per tre linee di prodotto
+\item Mentoring di due redattori junior e coordinamento delle attività di localizzazione in inglese, tedesco e francese
+\end{itemize}
+\textbf{Parole chiave}: DITA XML, docs-as-code, API documentation, CI/CD, Localizzazione}
+
+\cventry{set 2018–feb 2021}
+        {Redattrice Tecnica}
+        {CloudWave Solutions S.p.A.}
+        {\url{https://www.cloudwave.it}}
+        {}
+        {\begin{itemize}
+\item Redazione di guide utente, release note e knowledge base per applicazioni cloud
+\item Migrazione di oltre 300 articoli da un CMS legacy a una piattaforma basata su Markdown e Git
+\item Creazione di tutorial passo-passo e video script per il team di customer success
+\item Collaborazione con QA per verificare l'accuratezza delle istruzioni e ridurre i ticket di supporto del 18\%
+\end{itemize}
+\textbf{Parole chiave}: Markdown, Knowledge base, Release note, Git, Customer success}
+
+\cventry{lug 2016–ago 2018}
+        {Redattrice Tecnica Junior}
+        {SoftLab Italia S.r.l.}
+        {\url{https://www.softlabitalia.it}}
+        {}
+        {\begin{itemize}
+\item Produzione di manuali di installazione, configurazione e amministrazione per software gestionali
+\item Aggiornamento della documentazione in base ai feedback del supporto tecnico e dei clienti
+\item Uso di FrameMaker e Oxygen XML per documenti strutturati e output PDF/HTML
+\item Partecipazione a revisioni editoriali e controlli terminologici
+\end{itemize}
+\textbf{Parole chiave}: FrameMaker, Oxygen XML, Manuali utente, PDF/HTML, Controllo qualità}
+\section{Lingue}
+
+\cvline{Italiano}{Madrelingua o bilingue \hfill \textbf{Parole chiave}: Madrelingua}
+\cvline{Inglese}{Competenza professionale completa \hfill \textbf{Parole chiave}: C1, TOEIC 950}
+\cvline{Francese}{Competenza professionale limitata \hfill \textbf{Parole chiave}: B1, DELF B1}
+\section{Competenze}
+
+\cvline{Documentazione Tecnica}{Esperto \hfill \textbf{Parole chiave}: DITA XML, Markdown, docs-as-code, API reference, Guide utente}
+\cvline{Strumenti di Authoring}{Avanzato \hfill \textbf{Parole chiave}: Oxygen XML, MadCap Flare, FrameMaker, Sphinx, Asciidoctor}
+\cvline{Localizzazione}{Avanzato \hfill \textbf{Parole chiave}: MemoQ, Trados Studio, QA linguistico, Terminologia, Unicode}
+\cvline{Gestione e Collaborazione}{Intermedio \hfill \textbf{Parole chiave}: Jira, Confluence, Scrum, Git, GitHub}
+\section{Premi}
+
+\cventry{ott 2023}
+        {Associazione Italiana Documentazione Tecnica}
+        {Premio Qualità Documentazione 2023}
+        {}
+        {}
+        {Riconoscimento per il progetto di documentazione self-service che ha ridotto del 30\% le richieste di assistenza di primo livello.}
+\section{Certificazioni}
+
+\cventry{giu 2022}
+        {Society for Technical Communication}
+        {Certificazione Professional Technical Communicator}
+        {\url{https://www.stc.org/certification/}}
+        {}
+        {}
+
+\cventry{mar 2021}
+        {Scrum Alliance}
+        {Certificazione Scrum Product Owner}
+        {\url{https://www.scrumalliance.org}}
+        {}
+        {}
+\section{Pubblicazioni}
+
+\cventry{mar 2023}
+        {Documentazione as Code: best practice per team distribuiti}
+        {Rivista Italiana di Documentazione Tecnica}
+        {\url{https://www.ridt.it/articoli/docs-as-code}}
+        {}
+        {\begin{itemize}
+\item Articolo su modelli di collaborazione tra redattori e sviluppatori
+\item Casi di studio di pipeline editoriali automatizzate
+\end{itemize}}
+
+\cventry{nov 2021}
+        {Glossari controllati per la localizzazione software}
+        {Lingua e Tecnologia}
+        {\url{https://www.linguatecnologia.it/glossari-controllati}}
+        {}
+        {\begin{itemize}
+\item Metodologie per la creazione e manutenzione di glossari multilingue
+\item Impatto della terminologia sulla qualità delle traduzioni
+\end{itemize}}
+\section{Progetti}
+
+\cventry{gen 2022–dic 2023}
+        {Portale unificato per guide utente, API e FAQ.}
+        {Portale di Documentazione Self-Service}
+        {\url{https://docs.nexadocs.it}}
+        {}
+        {\begin{itemize}
+\item Progettazione dell'architettura informativa e della tassonomia dei contenuti
+\item Implementazione di una pipeline docs-as-code con revisione tramite pull request
+\item Integrazione della ricerca full-text e dei feedback degli utenti
+\item Riduzione del 25\% dei ticket di supporto ricorrenti
+\end{itemize}
+\textbf{Parole chiave}: Docs-as-code, Architettura informativa, Ricerca full-text, Feedback utenti}
+
+\cventry{mar 2021–giu 2022}
+        {Manuale di stile interno per la redazione tecnica.}
+        {Linee Guida Editoriali NexaDocs}
+        {}
+        {}
+        {\begin{itemize}
+\item Definizione di regole di tono di voce, terminologia e formattazione
+\item Creazione di template riutilizzabili per guide, tutorial e release note
+\item Formazione del team di supporto all'uso delle linee guida
+\end{itemize}
+\textbf{Parole chiave}: Style guide, Template, Formazione, Terminologia}
+\section{Interessi}
+
+\cvline{Lettura}{Saggistica, Narrativa contemporanea, Manuali tecnici}
+\cvline{Escursionismo}{Alpi, Sentieri, Fotografia naturalistica}
+\cvline{Fotografia}{Fotografia urbana, Post-produzione}
+\section{Volontariato}
+
+\cventry{feb 2020–Presente}
+        {Mentor e relatrice}
+        {Associazione Italiana Documentazione Tecnica}
+        {\url{https://www.aidot.it}}
+        {}
+        {\begin{itemize}
+\item Mentoring per giovani redattori tecnici su portfolio, ricerca lavoro e competenze docs-as-code
+\item Organizzazione di workshop su DITA XML e documentazione API
+\item Interventi a convegni nazionali sulla qualità della documentazione
+\end{itemize}}
+    
+\end{document}

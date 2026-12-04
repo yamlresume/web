@@ -1,0 +1,243 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+% renew moderncv command to adapt for CJK colon
+\renewcommand*{\cvitem}[3][.25em]{%
+  \ifstrempty{#2}{}{\hintstyle{#2}：}{#3}%
+  \par\addvspace{#1}}
+
+\renewcommand*{\cvitemwithcomment}[4][.25em]{%
+  \savebox{\cvitemwithcommentmainbox}{\ifstrempty{#2}{}{\hintstyle{#2}：}#3}%
+  \setlength{\cvitemwithcommentmainlength}{\widthof{\usebox{\cvitemwithcommentmainbox}}}%
+  \setlength{\cvitemwithcommentcommentlength}{\maincolumnwidth-\separatorcolumnwidth-\cvitemwithcommentmainlength}%
+  \begin{minipage}[t]{\cvitemwithcommentmainlength}\usebox{\cvitemwithcommentmainbox}\end{minipage}%
+  \hfill% fill of \separatorcolumnwidth
+  \begin{minipage}[t]{\cvitemwithcommentcommentlength}\raggedleft\small\itshape#4\end{minipage}%
+  \par\addvspace{#1}}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for English language
+\usepackage[english]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=Lining, ItalicFont=Linux Libertine]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=Lining, ItalicFont=Linux Libertine O]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK JP}{
+  \setCJKmainfont{Noto Serif CJK JP}
+}{}
+\IfFontExistsTF{Noto Sans CJK JP}{
+  \setCJKsansfont{Noto Sans CJK JP}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{佐藤 美咲}{}
+\title{フルサイクルリクルーター / 人材採用スペシャリスト}
+\phone[mobile]{+81 90 1234 5678}
+\email{misaki.sato@example.jp}
+\homepage{https://example.com/misaki-sato}
+
+\address{日本、東京都、渋谷区、東京都渋谷区神南1-2-3、150-0001}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/misaki-sato-recruiter}{@misaki-sato-recruiter} {} {} {} • {} {} {} 
+{\small \faTwitter}\ \href{https://twitter.com/misaki\_recruits}{@misaki\_recruits}}
+
+\begin{document}
+
+\maketitle
+
+\section{基本情報}
+
+\cvline{}{\begin{itemize}
+\item IT・スタートアップ領域を中心に、エンジニア採用からコーポレート採用まで幅広く担当してきたフルサイクルリクルーター
+\item 採用戦略の立案、求人票の作成、ダイレクトソーシング、面接設計、候補者体験の改善まで一貫して対応
+\item 採用データの分析とATSの活用により、採用プロセスの効率化と採用品質の向上を実現
+\item 面接官トレーニングや採用チームの育成を通じて、組織全体の採用力を高めることに強み
+\end{itemize}}
+\section{学歴}
+
+\cventry{2012年4月～2016年3月}
+        {学士、経営学部 経営学科、成績：3.8/4.0}
+        {青山学院大学}
+        {\url{https://www.aoyama.ac.jp/}}
+        {}
+        {\begin{itemize}
+\item 人的資源管理を専攻し、採用・育成・組織開発に関する理論と実務を学ぶ
+\item ゼミでは企業の採用課題に関する調査研究を実施
+\item 学生団体の運営を通じてチームマネジメントと合意形成を経験
+\end{itemize}
+\textbf{コース}：組織行動論、人的資源管理、労働法、産業心理学、マーケティング論、統計学}
+\section{職歴}
+
+\cventry{2021年4月～現在}
+        {シニアリクルーター}
+        {株式会社テックブリッジ}
+        {\url{https://example.com/techbridge}}
+        {}
+        {\begin{itemize}
+\item IT企業向けにソフトウェアエンジニア、プロダクトマネージャー、デザイナーの採用を担当
+\item 年間30名以上の採用を達成し、採用コストを20\%削減
+\item 採用ブランディングと候補者体験の改善を主導
+\item 採用担当者の育成と面接官トレーニングを実施
+\item ATSと採用データ分析を活用した採用プロセスの最適化
+\end{itemize}
+\textbf{キーワード}：フルサイクル採用、エンジニア採用、採用戦略、候補者体験、データ分析、面接設計}
+
+\cventry{2018年4月～2021年3月}
+        {リクルーター}
+        {株式会社ピープルリンク}
+        {\url{https://example.com/peoplelink}}
+        {}
+        {\begin{itemize}
+\item 事業成長に伴う採用強化のため、年間20名規模の採用を担当
+\item 求人票作成、媒体選定、ダイレクトソーシング、面接調整まで一貫して対応
+\item 採用広報としてオウンドメディアの記事企画・執筆
+\item 入社後のオンボーディング改善に採用側から貢献
+\end{itemize}
+\textbf{キーワード}：ダイレクトソーシング、採用広報、オンボーディング、求人票作成、媒体運用}
+
+\cventry{2016年4月～2018年3月}
+        {採用アシスタント}
+        {株式会社キャリアステップ}
+        {\url{https://example.com/careerstep}}
+        {}
+        {\begin{itemize}
+\item 新卒採用と中途採用の採用事務を担当
+\item 説明会運営、面接日程調整、候補者データベース管理
+\item 採用担当者のサポートとして求人票の更新や応募者対応
+\end{itemize}
+\textbf{キーワード}：新卒採用、中途採用、採用事務、日程調整、データ管理}
+\section{言語}
+
+\cvline{日本語}{ネイティブ・母国語レベル \hfill \textbf{キーワード}：日本語母語}
+\cvline{英語}{完全な実務レベル \hfill \textbf{キーワード}：TOEIC 900、ビジネス英語}
+\cvline{中国語}{限定的な実務レベル \hfill \textbf{キーワード}：HSK 4}
+\section{スキル}
+
+\cvline{採用・人材獲得}{エキスパート \hfill \textbf{キーワード}：フルサイクル採用、ダイレクトソーシング、採用戦略、採用ブランディング、候補者体験}
+\cvline{面接・評価}{上級 \hfill \textbf{キーワード}：構造化面接、コンピテンシー面接、面接官トレーニング、採用評価設計}
+\cvline{採用ツール・データ}{上級 \hfill \textbf{キーワード}：ATS、LinkedIn Recruiter、採用データ分析、Excel、Google Workspace}
+\section{受賞・表彰}
+
+\cventry{2023年12月}
+        {株式会社テックブリッジ}
+        {年間最優秀採用担当者}
+        {}
+        {}
+        {\begin{itemize}
+\item 年間採用目標の達成と候補者体験の改善が評価され受賞
+\end{itemize}}
+\section{資格・免状}
+
+\cventry{2020年11月}
+        {厚生労働省}
+        {国家資格キャリアコンサルタント}
+        {\url{https://www.mhlw.go.jp/}}
+        {}
+        {}
+
+\cventry{2022年6月}
+        {LinkedIn}
+        {LinkedIn Recruiter Certification}
+        {\url{https://www.linkedin.com/learning/}}
+        {}
+        {}
+\section{出版・著作}
+
+\cventry{2023年8月}
+        {エンジニア採用における候補者体験の設計}
+        {PeopleTech Media}
+        {\url{https://note.com/misaki\_recruiter/n/abc123}}
+        {}
+        {\begin{itemize}
+\item 採用プロセスにおける候補者体験の重要性と改善手法を解説
+\end{itemize}}
+\section{プロジェクト}
+
+\cventry{2022年1月～2023年6月}
+        {エンジニア向け採用広報と候補者体験の改善プロジェクト}
+        {採用ブランディングプロジェクト}
+        {\url{https://example.com/projects/employer-branding}}
+        {}
+        {\begin{itemize}
+\item 採用広報の企画から運用までをリード
+\item 候補者アンケートをもとに選考体験を再設計
+\item 採用ページのリニューアルと技術ブログの強化を実施
+\end{itemize}
+\textbf{キーワード}：採用ブランディング、コンテンツマーケティング、候補者体験}
+\section{興味・関心}
+
+\cvline{人事・採用コミュニティ}{採用勉強会、人事交流会}
+\cvline{読書}{ビジネス書、組織論}
+\section{ボランティア活動}
+
+\cventry{2019年4月～2023年3月}
+        {キャリア教育ボランティア}
+        {一般社団法人キャリア教育支援協会}
+        {}
+        {}
+        {\begin{itemize}
+\item 大学生向けのキャリア形成ワークショップを企画・運営
+\item 履歴書添削や模擬面接を実施
+\end{itemize}}
+    
+\end{document}

@@ -1,0 +1,269 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+% renew moderncv command to adapt for CJK colon
+\renewcommand*{\cvitem}[3][.25em]{%
+  \ifstrempty{#2}{}{\hintstyle{#2}：}{#3}%
+  \par\addvspace{#1}}
+
+\renewcommand*{\cvitemwithcomment}[4][.25em]{%
+  \savebox{\cvitemwithcommentmainbox}{\ifstrempty{#2}{}{\hintstyle{#2}：}#3}%
+  \setlength{\cvitemwithcommentmainlength}{\widthof{\usebox{\cvitemwithcommentmainbox}}}%
+  \setlength{\cvitemwithcommentcommentlength}{\maincolumnwidth-\separatorcolumnwidth-\cvitemwithcommentmainlength}%
+  \begin{minipage}[t]{\cvitemwithcommentmainlength}\usebox{\cvitemwithcommentmainbox}\end{minipage}%
+  \hfill% fill of \separatorcolumnwidth
+  \begin{minipage}[t]{\cvitemwithcommentcommentlength}\raggedleft\small\itshape#4\end{minipage}%
+  \par\addvspace{#1}}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for English language
+\usepackage[english]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=Lining, ItalicFont=Linux Libertine]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=Lining, ItalicFont=Linux Libertine O]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK TC}{
+  \setCJKmainfont{Noto Serif CJK TC}
+}{}
+\IfFontExistsTF{Noto Sans CJK TC}{
+  \setCJKsansfont{Noto Sans CJK TC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{林雅婷}{}
+\title{資深會計師｜財務報表與稅務規劃}
+\phone[mobile]{+886 2 2345 6789}
+\email{yating.lin.cpa@gmail.com}
+\homepage{https://www.yatinglin-cpa.tw}
+
+\address{中國臺灣，大安區，台北市，台北市大安區信義路四段 123 號 5 樓，106}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/yating-lin-cpa}{@yating-lin-cpa} {} {} {} • {} {} {} 
+{\small \faMedium}\ \href{https://medium.com/@yatinglin-accounting}{@yatinglin-accounting}}
+
+\begin{document}
+
+\maketitle
+
+\section{簡介}
+
+\cvline{}{具備八年以上財務會計與稅務申報經驗，熟悉台灣會計準則、IFRS 及營利事業所得稅申報流程。
+%
+\begin{itemize}
+\item 擅長月度結帳、財務報表編製與差異分析，能獨立完成管理層報告
+\item 熟悉 ERP 系統與 Excel 自動化，提升結帳效率並降低錯誤率
+\item 具備跨部門溝通與稅務稽核應對經驗，能協助企業健全內控制度
+\end{itemize}}
+\section{教育背景}
+
+\cventry{2014年9月–2016年6月}
+        {碩士，會計學研究所，成績：4.0/4.0}
+        {國立臺灣大學}
+        {\url{https://www.ntu.edu.tw}}
+        {}
+        {\begin{itemize}
+\item 專研財務會計與審計理論，並以稅務規劃作為研究重點
+\item 參與企業個案分析，培養財務報表解讀與管理決策能力
+\item 透過分組報告與研討，累積跨領域溝通與簡報經驗
+\end{itemize}
+\textbf{課程}：高等財務會計、審計理論與實務、稅務規劃、管理會計、財務報表分析}
+
+\cventry{2010年9月–2014年6月}
+        {學士，會計學系，成績：3.9/4.0}
+        {國立政治大學}
+        {\url{https://www.nccu.edu.tw}}
+        {}
+        {\begin{itemize}
+\item 建立會計、審計與稅務法規的紮實基礎
+\item 曾獲書卷獎，學業成績名列前茅
+\item 積極參與系學會活動，培養團隊合作與活動規劃能力
+\end{itemize}
+\textbf{課程}：初級會計學、中級會計學、成本會計、審計學、稅務法規、經濟學、統計學}
+\section{工作經歷}
+
+\cventry{2021年1月至今}
+        {資深會計師}
+        {宏遠聯合會計師事務所}
+        {\url{https://www.hongyuan-cpa.com.tw}}
+        {}
+        {\begin{itemize}
+\item 負責中小企業客戶之財務報表編製、稅務申報與財務諮詢
+\item 協助客戶因應 IFRS 更新與內控制度建置，降低財報表達風險
+\item 帶領三名會計專員完成月度結帳與年度查核準備工作
+\item 與稅務機關溝通稽核事項，協助客戶完成補正與說明
+\end{itemize}
+\textbf{關鍵字}：財務報表、稅務申報、IFRS、內控制度、客戶溝通}
+
+\cventry{2017年3月–2020年12月}
+        {主辦會計}
+        {誠信科技股份有限公司}
+        {\url{https://www.chengxin-tech.com.tw}}
+        {}
+        {\begin{itemize}
+\item 統籌月度結帳、科目餘額分析與管理報表編製
+\item 負責營業稅、營利事業所得稅與各類扣繳申報作業
+\item 導入 ERP 憑證流程與費用報銷規範，提升作業效率與透明度
+\item 協助年度預算編列與實際差異分析，提供管理層決策參考
+\end{itemize}
+\textbf{關鍵字}：月結作業、成本會計、ERP、營業稅、營所稅}
+
+\cventry{2016年7月–2017年2月}
+        {會計查帳員}
+        {正德會計師事務所}
+        {\url{https://www.zhengde-cpa.com.tw}}
+        {}
+        {\begin{itemize}
+\item 執行財務報表查核程序，編製查核底稿與異常事項說明
+\item 協助客戶整理憑證與帳務資料，確保查核資料完整性
+\item 參與客戶訪談與盤點作業，累積審計實務經驗
+\end{itemize}
+\textbf{關鍵字}：查帳、查核底稿、財務報表、盤點}
+\section{語言}
+
+\cvline{普通話}{母語或雙語水平 \hfill \textbf{關鍵字}：母語、商業書信、口語溝通}
+\cvline{英語}{完全專業水平 \hfill \textbf{關鍵字}：TOEIC 920、英文財務報告、跨國溝通}
+\section{專業技能}
+
+\cvline{財務會計}{專家 \hfill \textbf{關鍵字}：財務報表編製、月結與年結、成本會計、差異分析、合併報表}
+\cvline{稅務與法規}{高級 \hfill \textbf{關鍵字}：營業稅申報、營利事業所得稅、扣繳申報、IFRS、台灣會計準則}
+\cvline{系統與工具}{高級 \hfill \textbf{關鍵字}：SAP ERP、Oracle NetSuite、Excel VBA、Power BI、鼎新 ERP}
+\cvline{審計與內控}{高級 \hfill \textbf{關鍵字}：內部控制、風險評估、查核底稿、流程改善}
+\section{榮譽}
+
+\cventry{2019年12月}
+        {誠信科技股份有限公司}
+        {年度最佳財務分析專案獎}
+        {}
+        {}
+        {表揚在年度預算差異分析與管理報表優化專案中的傑出表現，協助管理層即時掌握成本與費用變化。}
+
+\cventry{2013年6月}
+        {國立政治大學}
+        {會計學系書卷獎}
+        {}
+        {}
+        {學業成績名列前茅，獲系上所頒發之書卷獎肯定。}
+\section{證書}
+
+\cventry{2018年9月}
+        {考選部}
+        {專門職業及技術人員高等考試會計師}
+        {\url{https://www.moex.gov.tw}}
+        {}
+        {}
+
+\cventry{2015年3月}
+        {財政部}
+        {記帳士}
+        {\url{https://www.mof.gov.tw}}
+        {}
+        {}
+\section{出版刊物}
+
+\cventry{2020年8月}
+        {IFRS 15 收入認列實務解析}
+        {會計研究月刊}
+        {\url{https://www.accounting.org.tw}}
+        {}
+        {探討 IFRS 15 對台灣企業收入認列時點與揭露內容之影響，並整理常見實務爭議與因應做法。}
+\section{項目}
+
+\cventry{2021年3月–2022年11月}
+        {以 Excel VBA 與 ERP 資料串接自動產生月度管理報表}
+        {財務報表自動化專案}
+        {}
+        {}
+        {\begin{itemize}
+\item 整合 ERP 傳票與科目餘額資料，減少人工彙總時間約 60\%
+\item 建立異常科目檢核規則，提升月結準確率
+\item 設計管理層儀表板，支援毛利率與費用率分析
+\end{itemize}
+\textbf{關鍵字}：Excel VBA、ERP、管理報表、流程自動化}
+
+\cventry{2018年1月–2019年12月}
+        {建立營業稅與營所稅申報檢核清單與檔案管理規範}
+        {稅務申報流程標準化}
+        {}
+        {}
+        {\begin{itemize}
+\item 制定申報前檢核表，降低漏報與重複申報風險
+\item 統一憑證與申報檔案命名規則，提升稽核追溯效率
+\end{itemize}
+\textbf{關鍵字}：營業稅、營所稅、內控、標準作業流程}
+\section{興趣愛好}
+
+\cvline{專業進修}{IFRS 更新、稅務法規、財務分析、永續報導}
+\cvline{休閒活動}{馬拉松、閱讀、攝影、旅行}
+\section{志願服務}
+
+\cventry{2020年1月至今}
+        {稅務諮詢志工}
+        {台灣中小企業財務輔導協會}
+        {\url{https://www.twsme-finance.org.tw}}
+        {}
+        {\begin{itemize}
+\item 參與中小企業稅務諮詢服務，協助了解申報義務與常見錯誤
+\item 協助協會舉辦會計實務講座與新人培訓活動
+\end{itemize}}
+    
+\end{document}

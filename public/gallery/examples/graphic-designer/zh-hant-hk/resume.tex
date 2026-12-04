@@ -1,0 +1,278 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+% renew moderncv command to adapt for CJK colon
+\renewcommand*{\cvitem}[3][.25em]{%
+  \ifstrempty{#2}{}{\hintstyle{#2}：}{#3}%
+  \par\addvspace{#1}}
+
+\renewcommand*{\cvitemwithcomment}[4][.25em]{%
+  \savebox{\cvitemwithcommentmainbox}{\ifstrempty{#2}{}{\hintstyle{#2}：}#3}%
+  \setlength{\cvitemwithcommentmainlength}{\widthof{\usebox{\cvitemwithcommentmainbox}}}%
+  \setlength{\cvitemwithcommentcommentlength}{\maincolumnwidth-\separatorcolumnwidth-\cvitemwithcommentmainlength}%
+  \begin{minipage}[t]{\cvitemwithcommentmainlength}\usebox{\cvitemwithcommentmainbox}\end{minipage}%
+  \hfill% fill of \separatorcolumnwidth
+  \begin{minipage}[t]{\cvitemwithcommentcommentlength}\raggedleft\small\itshape#4\end{minipage}%
+  \par\addvspace{#1}}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for English language
+\usepackage[english]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=Lining, ItalicFont=Linux Libertine]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=Lining, ItalicFont=Linux Libertine O]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK HK}{
+  \setCJKmainfont{Noto Serif CJK HK}
+}{
+\IfFontExistsTF{Noto Serif CJK TC}{
+  \setCJKmainfont{Noto Serif CJK TC}
+}{}}
+\IfFontExistsTF{Noto Sans CJK HK}{
+  \setCJKsansfont{Noto Sans CJK HK}
+}{
+\IfFontExistsTF{Noto Sans CJK TC}{
+  \setCJKsansfont{Noto Sans CJK TC}
+}{}}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{陳樂怡}{}
+\title{資深平面設計師｜品牌視覺與數位體驗}
+\phone[mobile]{+852 9123 4567}
+\email{leeyee.chan@example.com}
+\homepage{https://www.leeyee.design}
+
+\address{中國香港，香港島，香港，香港中環皇后大道中99號}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/leeyeechan}{@leeyeechan} {} {} {} • {} {} {} 
+{\small \faBehance}\ \href{https://www.behance.net/leeyeechan}{@leeyeechan} {} {} {} • {} {} {} 
+{\small \faDribbble}\ \href{https://dribbble.com/leeyeechan}{@leeyeechan}}
+
+\begin{document}
+
+\maketitle
+
+\section{簡介}
+
+\cvline{}{具備 7 年品牌與平面設計經驗，專注於品牌識別、包裝設計及數位體驗。
+%
+\begin{itemize}
+\item 擅長將市場洞察轉化為清晰的視覺系統，提升品牌辨識度與商業成效
+\item 熟悉印刷製作、色彩管理及跨媒體設計流程，能獨立管理專案由概念至交付
+\item 與市場、產品及工程團隊緊密協作，確保設計方案兼具美感、可用性與落地性
+\item 重視細節與設計治理，擅長建立可擴展的設計規範與資產庫
+\end{itemize}}
+\section{教育背景}
+
+\cventry{2014年9月–2018年6月}
+        {學士，視覺傳意設計，成績：3.6/4.0}
+        {香港理工大學}
+        {\url{https://www.polyu.edu.hk/}}
+        {}
+        {\begin{itemize}
+\item 主修視覺傳意設計，畢業作品以社區品牌再造為題，獲學院年度優秀作品提名
+\item 曾赴倫敦藝術大學完成暑期交流，研習當代字體與編輯設計
+\item 擔任設計系學生會視覺統籌，負責活動海報、刊物及社交媒體視覺
+\end{itemize}
+\textbf{課程}：品牌識別與視覺系統、字體學與編排設計、包裝設計與印刷工藝、使用者介面與互動設計、設計研究方法、攝影與影像敘事}
+\section{工作經歷}
+
+\cventry{2021年3月至今}
+        {資深平面設計師}
+        {墨象品牌顧問有限公司}
+        {\url{https://www.moxiang-brand.com}}
+        {}
+        {\begin{itemize}
+\item 帶領 3 人視覺小組，為餐飲、零售及科技客戶建立品牌識別與跨媒體視覺系統
+\item 主導超過 20 個品牌重塑及包裝專案，協助客戶提升貨架辨識度與線上轉換率
+\item 建立品牌設計規範、資產庫及審核流程，將跨部門交付效率提升約 30\%
+\item 與策略、文案及開發團隊協作，將品牌語言延伸至網站、應用程式與門店體驗
+\end{itemize}
+\textbf{關鍵字}：品牌識別、視覺系統、包裝設計、設計規範、跨媒體設計}
+
+\cventry{2018年7月–2021年2月}
+        {平面設計師}
+        {香港數碼創意有限公司}
+        {\url{https://www.hkdigitalcreative.com}}
+        {}
+        {\begin{itemize}
+\item 負責客戶品牌宣傳品、社交媒體視覺及展覽物料設計，服務金融、教育及生活風格品牌
+\item 與客戶經理共同梳理需求，製作設計提案、視覺樣板及印刷完稿
+\item 管理印刷供應商及色彩校對，確保輸出品質與專案時程
+\item 參與比稿專案，協助團隊贏得 3 個年度品牌合作合約
+\end{itemize}
+\textbf{關鍵字}：宣傳設計、社交媒體視覺、印刷製作、展覽物料}
+
+\cventry{2017年7月–2018年6月}
+        {初級設計師}
+        {壹頁設計工作室}
+        {\url{https://www.onepage-studio.com}}
+        {}
+        {\begin{itemize}
+\item 協助資深設計師完成品牌手冊、菜單、海報及包裝標籤設計
+\item 負責圖片修飾、版面延伸及設計檔案整理，確保品牌視覺一致
+\item 支援現場活動佈置與印刷品驗收，累積完整製作流程經驗
+\end{itemize}
+\textbf{關鍵字}：版面設計、圖片修飾、品牌手冊、製作流程}
+\section{語言}
+
+\cvline{粵語}{母語或雙語水平 \hfill \textbf{關鍵字}：母語、粵語書面語}
+\cvline{英語}{完全專業水平 \hfill \textbf{關鍵字}：IELTS 7.5、商業提案與簡報}
+\cvline{普通話}{完全專業水平 \hfill \textbf{關鍵字}：商務溝通、跨地區協作}
+\section{專業技能}
+
+\cvline{品牌與視覺識別}{專家 \hfill \textbf{關鍵字}：品牌策略視覺化、標誌設計、視覺識別系統、品牌規範}
+\cvline{平面與排版設計}{高級 \hfill \textbf{關鍵字}：海報設計、編輯設計、字體排印、包裝結構、印刷工藝}
+\cvline{數位產品與介面}{高級 \hfill \textbf{關鍵字}：Figma、使用者介面設計、設計系統、原型製作、響應式版面}
+\cvline{創意工具與動態}{中級 \hfill \textbf{關鍵字}：Adobe Illustrator、Adobe Photoshop、Adobe InDesign、After Effects、Blender}
+\section{榮譽}
+
+\cventry{2022年11月}
+        {香港設計師協會}
+        {香港設計師協會環球設計大獎 — 品牌識別金獎}
+        {}
+        {}
+        {\begin{itemize}
+\item 以「茶語」本地茶飲品牌重塑專案獲品牌識別組金獎
+\item 評審肯定其將傳統茶文化轉化為現代視覺語言，並兼具零售落地性
+\end{itemize}}
+
+\cventry{2020年5月}
+        {D\&AD}
+        {D\&AD 木鉛筆獎 — 包裝設計}
+        {}
+        {}
+        {\begin{itemize}
+\item 與團隊共同為可持續生活品牌設計減量包裝，獲包裝設計類木鉛筆獎
+\item 專案採用單一材質結構，減少約 35\% 包裝材料用量
+\end{itemize}}
+\section{證書}
+
+\cventry{2021年3月}
+        {Adobe}
+        {Adobe 認證專家 — 平面設計與插畫}
+        {\url{https://www.adobe.com/certification.html}}
+        {}
+        {}
+
+\cventry{2022年8月}
+        {Google}
+        {Google UX 設計專業證書}
+        {\url{https://grow.google/certificates/ux-design/}}
+        {}
+        {}
+\section{出版刊物}
+
+\cventry{2023年8月}
+        {可持續包裝的視覺減法：從材質到品牌敘事}
+        {Design360° 設計雜誌}
+        {\url{https://design360.cn/article/sustainable-packaging-visual-language}}
+        {}
+        {\begin{itemize}
+\item 探討本地品牌如何以減量設計、單一材質及清楚資訊層級回應環保需求
+\item 以三個香港零售案例說明包裝視覺如何兼顧辨識度、成本與回收便利性
+\end{itemize}}
+\section{項目}
+
+\cventry{2022年2月–2022年6月}
+        {為本地茶飲品牌建立現代化的品牌識別、包裝與門店視覺系統}
+        {茶語品牌重塑與包裝系統}
+        {\url{https://www.behance.net/gallery/teayu-rebrand}}
+        {}
+        {\begin{itemize}
+\item 重新定義品牌定位，將傳統茶文化轉譯為簡潔、溫潤且具當代感的視覺語言
+\item 設計標誌、字體組合、色彩系統及 12 款零售包裝，統一線上與門店應用
+\item 專案上線後首季社交媒體互動率提升 45\%，包裝相關客訴下降 20\%
+\end{itemize}
+\textbf{關鍵字}：品牌重塑、包裝系統、視覺識別、零售設計}
+
+\cventry{2021年8月–2021年11月}
+        {為香港非物質文化遺產節設計主視覺、導視及社交媒體模板}
+        {香港非遺節視覺形象}
+        {\url{https://www.behance.net/gallery/hk-ich-festival}}
+        {}
+        {\begin{itemize}
+\item 以紙藝與節慶色彩為靈感，建立兼具文化厚度與年輕感的主視覺
+\item 延伸至海報、場刊、戶外橫幅、展場導視及 30 多個社交媒體版式
+\item 與策展及製作團隊協作，確保大型輸出與現場導視的品質一致
+\end{itemize}
+\textbf{關鍵字}：主視覺、導視系統、文化活動、社交媒體模板}
+\section{興趣愛好}
+
+\cvline{攝影}{街頭攝影、底片相機、城市觀察}
+\cvline{字體與印刷}{活字印刷、字體設計、獨立刊物}
+\cvline{戶外活動}{行山、露營、單車}
+\section{志願服務}
+
+\cventry{2020年1月–2023年12月}
+        {視覺統籌（義工）}
+        {香港設計青年協會}
+        {\url{https://www.hkyda.org}}
+        {}
+        {\begin{itemize}
+\item 為協會年度展覽及講座設計海報、場刊與社交媒體視覺
+\item 協助籌辦設計師分享會，連結本地年輕設計師與業界導師
+\item 建立可重用的活動視覺模板，降低義工團隊的製作時間
+\end{itemize}}
+    
+\end{document}

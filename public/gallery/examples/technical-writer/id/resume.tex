@@ -1,0 +1,254 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for Indonesian (Bahasa Indonesia) language
+% ref:
+% - https://latex3.github.io/babel/guides/locale-indonesian.html
+\usepackage[indonesian]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+}{}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{Aditya Pratama}{}
+\title{Penulis Teknis Senior | Dokumentasi API \& Panduan Pengguna}
+\phone[mobile]{+62 812 3456 7890}
+\email{aditya.pratama@example.com}
+\homepage{https://adityapratama.id}
+
+\address{Jl. Kemang Raya No. 18, Jakarta Selatan, DKI Jakarta, Indonesia, 12730}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/adityapratama}{@adityapratama} {} {} {} • {} {} {} 
+{\small \faGithub}\ \href{https://github.com/adityapratama}{@adityapratama} {} {} {} • {} {} {} 
+{\small \faMedium}\ \href{https://medium.com/@adityapratama}{@adityapratama}}
+
+\begin{document}
+
+\maketitle
+
+\section{Informasi Dasar}
+
+\cvline{}{Penulis teknis dengan pengalaman lebih dari tujuh tahun dalam menyusun dokumentasi API, panduan pengguna, dan pusat bantuan untuk produk SaaS dan fintech. Terampil mengubah informasi teknis yang kompleks menjadi konten yang jelas, ringkas, dan mudah ditindaklanjuti.
+%
+\begin{itemize}
+\item Mengelola siklus hidup dokumentasi dari perencanaan hingga publikasi dan pemeliharaan.
+\item Berkolaborasi dengan engineer, product manager, dan customer support untuk memastikan akurasi.
+\item Menggunakan Markdown, Git, OpenAPI, dan static site generator untuk alur kerja docs-as-code.
+\end{itemize}}
+\section{Pendidikan}
+
+\cventry{Agu 2013–Jul 2017}
+        {Sarjana, Ilmu Komputer, Nilai: 3.72}
+        {Universitas Indonesia}
+        {\url{https://www.ui.ac.id}}
+        {}
+        {\begin{itemize}
+\item Lulus dengan predikat cum laude dan fokus pada rekayasa perangkat lunak serta interaksi manusia dan komputer.
+\item Aktif dalam komunitas penulisan teknis kampus dan membantu mahasiswa baru memahami materi pemrograman.
+\item Menyelesaikan proyek akhir tentang perancangan antarmuka dokumentasi basis data untuk pengguna non-teknis.
+\end{itemize}
+\textbf{Mata Kuliah}: Struktur Data dan Algoritma, Basis Data, Rekayasa Perangkat Lunak, Interaksi Manusia dan Komputer, Jaringan Komputer, Sistem Operasi, Pemrograman Web}
+\section{Pengalaman Kerja}
+
+\cventry{Mar 2021–Sekarang}
+        {Penulis Teknis Senior}
+        {PT Solusi Digital Nusantara}
+        {\url{https://www.solusidigital.co.id}}
+        {}
+        {\begin{itemize}
+\item Memimpin tim yang terdiri dari tiga penulis teknis dan menetapkan standar gaya, templat, serta alur review dokumentasi.
+\item Merancang dan memelihara dokumentasi API untuk lebih dari 40 endpoint, termasuk referensi autentikasi, webhook, dan contoh kode.
+\item Mengimplementasikan alur kerja docs-as-code dengan Git, Markdown, dan Docusaurus sehingga waktu publikasi dokumentasi berkurang 35\%.
+\item Menurunkan tiket dukungan terkait dokumentasi sebesar 28\% melalui perbaikan pusat bantuan dan panduan pemecahan masalah.
+\item Berkolaborasi dengan tim produk dan engineer dalam sprint dua minggu untuk mendokumentasikan fitur baru sebelum rilis.
+\end{itemize}
+\textbf{Kata Kunci}: Dokumentasi API, Docs-as-code, OpenAPI, Docusaurus, Kepemimpinan}
+
+\cventry{Feb 2018–Feb 2021}
+        {Penulis Teknis}
+        {PT Fintech Cakrawala}
+        {\url{https://www.fintechcakrawala.co.id}}
+        {}
+        {\begin{itemize}
+\item Menyusun panduan pengguna dan pusat bantuan untuk aplikasi pembayaran digital yang digunakan lebih dari 500.000 pengguna.
+\item Bekerja sama dengan tim produk, kepatuhan, dan dukungan pelanggan untuk memastikan dokumentasi sesuai kebijakan dan kebutuhan pengguna.
+\item Mengelola terjemahan dan lokalisasi dokumentasi ke bahasa Inggris untuk ekspansi pasar regional.
+\item Membuat artikel pemecahan masalah dan FAQ yang mengurangi eskalasi tiket tingkat pertama sebesar 22\%.
+\end{itemize}
+\textbf{Kata Kunci}: Panduan Pengguna, Pusat Bantuan, Lokalisasi, Fintech}
+
+\cventry{Agu 2017–Jan 2018}
+        {Penulis Konten Teknis}
+        {CV Kreatif Media}
+        {\url{https://www.kreatifmedia.co.id}}
+        {}
+        {\begin{itemize}
+\item Menulis artikel teknis dan tutorial untuk blog perusahaan teknologi dengan fokus pada keterbacaan dan akurasi.
+\item Melakukan riset kata kunci dan menyusun struktur konten agar mudah ditemukan melalui mesin pencari.
+\item Berkoordinasi dengan desainer dan pengembang untuk menghasilkan konten visual pendukung.
+\end{itemize}
+\textbf{Kata Kunci}: SEO, Artikel Teknis, Riset Konten}
+\section{Bahasa}
+
+\cvline{Indonesia}{Bahasa Ibu / Bilingual \hfill \textbf{Kata Kunci}: Bahasa ibu}
+\cvline{Inggris}{Tingkat Profesional Penuh \hfill \textbf{Kata Kunci}: TOEFL iBT 108, IELTS 7.5}
+\section{Keahlian}
+
+\cvline{Dokumentasi Teknis}{Ahli \hfill \textbf{Kata Kunci}: Dokumentasi API, Panduan Pengguna, Pusat Bantuan, Standar Gaya, Review Dokumentasi}
+\cvline{Alat dan Teknologi}{Mahir \hfill \textbf{Kata Kunci}: Markdown, Git, OpenAPI, Swagger, Docusaurus, Postman, Confluence, Jira}
+\cvline{Penulisan dan Editing}{Mahir \hfill \textbf{Kata Kunci}: Penulisan Teknis, Editing, Proofreading, Arsitektur Informasi, Penulisan UX}
+\cvline{Kolaborasi}{Mahir \hfill \textbf{Kata Kunci}: Agile, Scrum, Komunikasi Lintas Fungsi, Manajemen Proyek}
+\section{Penghargaan}
+
+\cventry{Nov 2023}
+        {PT Solusi Digital Nusantara}
+        {Penulis Teknis Terbaik}
+        {}
+        {}
+        {Diberikan atas kontribusi dalam merancang ulang dokumentasi API perusahaan dan memimpin inisiatif docs-as-code yang meningkatkan efisiensi tim.}
+
+\cventry{Sep 2015}
+        {Universitas Indonesia}
+        {Beasiswa Prestasi Akademik}
+        {}
+        {}
+        {Beasiswa yang diberikan kepada mahasiswa dengan prestasi akademik tinggi dan keterlibatan aktif dalam kegiatan komunitas kampus.}
+\section{Sertifikat}
+
+\cventry{Jun 2022}
+        {Society for Technical Communication}
+        {Sertifikasi Penulisan Teknis Profesional}
+        {\url{https://www.stc.org/certification}}
+        {}
+        {}
+
+\cventry{Mar 2021}
+        {OpenAPI Initiative}
+        {OpenAPI Fundamentals}
+        {\url{https://www.openapis.org}}
+        {}
+        {}
+\section{Publikasi}
+
+\cventry{Agu 2023}
+        {Praktik Terbaik Dokumentasi API untuk Tim Produk di Indonesia}
+        {Medium}
+        {\url{https://medium.com/@adityapratama/praktik-terbaik-dokumentasi-api}}
+        {}
+        {\begin{itemize}
+\item Membahas cara menyusun dokumentasi API yang mudah dipahami oleh pengembang dan tim produk.
+\item Menjelaskan pentingnya contoh kode, status error yang jelas, dan alur autentikasi yang konsisten.
+\item Memberikan panduan praktis untuk menerapkan alur review dokumentasi dalam sprint Agile.
+\end{itemize}}
+\section{Proyek}
+
+\cventry{Jan 2020–Des 2020}
+        {Portal dokumentasi publik untuk API pembayaran.}
+        {Dokumentasi API CakrawalaPay}
+        {\url{https://docs.cakrawalapay.co.id}}
+        {}
+        {\begin{itemize}
+\item Merancang struktur informasi untuk referensi API, panduan integrasi, dan contoh kode dalam berbagai bahasa pemrograman.
+\item Menulis dokumentasi endpoint pembayaran, refund, dan settlement dengan contoh request dan response yang konsisten.
+\item Menambahkan panduan pemecahan masalah untuk error umum sehingga pengembang dapat menyelesaikan masalah secara mandiri.
+\end{itemize}
+\textbf{Kata Kunci}: API, Dokumentasi, OpenAPI, Pembayaran}
+
+\cventry{Mar 2018–Nov 2019}
+        {Panduan langkah demi langkah untuk merchant baru.}
+        {Panduan Onboarding Merchant}
+        {\url{https://help.cakrawalapay.co.id/merchant}}
+        {}
+        {\begin{itemize}
+\item Menyusun alur onboarding dari pendaftaran hingga verifikasi dokumen dan aktivasi akun.
+\item Bekerja sama dengan tim operasional untuk memetakan pertanyaan umum merchant dan menyusun FAQ yang relevan.
+\item Menguji panduan bersama pengguna internal dan memperbarui konten berdasarkan masukan.
+\end{itemize}
+\textbf{Kata Kunci}: Onboarding, Merchant, Panduan Pengguna}
+\section{Minat}
+
+\cvline{Penulisan Kreatif}{Cerita Pendek, Esai, Blog}
+\cvline{Teknologi Terbuka}{Open Source, Dokumentasi, Komunitas}
+\cvline{Fotografi}{Fotografi Jalanan, Editing Foto}
+\section{Kegiatan Sukarela}
+
+\cventry{Jan 2022–Sekarang}
+        {Mentor Dokumentasi}
+        {Komunitas Penulis Teknis Indonesia}
+        {\url{https://www.penulisteknis.id}}
+        {}
+        {\begin{itemize}
+\item Membimbing penulis teknis pemula dalam menyusun portofolio dan memahami standar dokumentasi.
+\item Menjadi pembicara dalam lokakarya tentang dokumentasi API dan alur kerja docs-as-code.
+\item Membantu menyusun panduan komunitas untuk review konten dan kolaborasi proyek terbuka.
+\end{itemize}}
+    
+\end{document}

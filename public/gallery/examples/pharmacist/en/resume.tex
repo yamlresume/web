@@ -1,0 +1,217 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for English language
+\usepackage[english]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+}{}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{Marcus Ellery Thompson}{}
+\title{Licensed Clinical Pharmacist}
+\phone[mobile]{(503) 555-0182}
+\email{marcus.thompson@example.com}
+\homepage{https://marcusthompson.example.com}
+
+\address{418 Alder Creek Lane, Portland, Oregon, United States, 97205}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/marcus-thompson-pharmd}{@marcus-thompson-pharmd} {} {} {} • {} {} {} 
+{\small \faTwitter}\ \href{https://twitter.com/mthompsonrph}{@mthompsonrph}}
+
+\begin{document}
+
+\maketitle
+
+\section{Basics}
+
+\cvline{}{\begin{itemize}
+\item Board-certified clinical pharmacist with 8+ years of experience across hospital and community pharmacy settings
+\item Skilled in medication therapy management, pharmacokinetic dosing, and antimicrobial stewardship
+\item Proven record of reducing adverse drug events through interdisciplinary rounding and patient counselling
+\item Detail-oriented, safety-focused, and committed to delivering evidence-based pharmaceutical care
+\end{itemize}}
+\section{Education}
+
+\cventry{Sep 2011–Jun 2015}
+        {Doctor, Pharmacy, Score: 3.9}
+        {University of Washington}
+        {\url{https://www.washington.edu}}
+        {}
+        {\begin{itemize}
+\item Completed advanced clinical rotations in internal medicine, oncology, and ambulatory care
+\item Conducted a capstone study on anticoagulation adherence in geriatric populations
+\item Served as treasurer of the student chapter of the American Pharmacists Association
+\end{itemize}
+\textbf{Courses}: Pharmacotherapy, Medicinal Chemistry, Pharmacokinetics, Pharmacology, Clinical Pharmacy Practice, Infectious Disease Therapeutics, Pharmacy Law and Ethics, Health Outcomes Research}
+\section{Work}
+
+\cventry{Mar 2018–Present}
+        {Clinical Pharmacist}
+        {Providence St. Vincent Medical Center}
+        {\url{https://www.providence.org}}
+        {}
+        {\begin{itemize}
+\item Lead clinical pharmacist for a 40-bed internal medicine unit, contributing to daily multidisciplinary rounds
+\item Implemented a pharmacokinetic dosing service for vancomycin and aminoglycosides, improving therapeutic target attainment
+\item Co-chaired the antimicrobial stewardship committee, reducing broad-spectrum antibiotic days of therapy
+\item Developed patient education materials and counselling protocols for high-risk medications
+\item Precepted pharmacy residents and students on clinical rotations
+\end{itemize}
+\textbf{Keywords}: Clinical Pharmacy, Antimicrobial Stewardship, Pharmacokinetics, Patient Safety}
+
+\cventry{Aug 2015–Feb 2018}
+        {Staff Pharmacist}
+        {Greenleaf Community Pharmacy}
+        {\url{https://www.greenleafpharmacy.example.com}}
+        {}
+        {\begin{itemize}
+\item Verified and dispensed prescriptions while ensuring compliance with state and federal regulations
+\item Delivered medication therapy management consultations to patients with chronic conditions
+\item Administered immunizations and managed vaccine inventory
+\item Trained pharmacy technicians on workflow, labeling, and inventory best practices
+\item Improved customer satisfaction scores through attentive counselling and follow-up
+\end{itemize}
+\textbf{Keywords}: Dispensing, MTM, Immunization, Inventory Management}
+\section{Languages}
+
+\cvline{English}{Native or Bilingual Proficiency}
+\cvline{Spanish}{Full Professional Proficiency \hfill \textbf{Keywords}: Patient Counselling, Medical Terminology}
+\section{Skills}
+
+\cvline{Clinical Practice}{Expert \hfill \textbf{Keywords}: Medication Therapy Management, Pharmacokinetic Dosing, Antimicrobial Stewardship, Anticoagulation}
+\cvline{Pharmacy Operations}{Advanced \hfill \textbf{Keywords}: Prescription Verification, Inventory Control, Regulatory Compliance, Immunization Delivery}
+\cvline{Tools and Systems}{Advanced \hfill \textbf{Keywords}: Epic Willow, Cerner Millennium, Omnicell, Pyxis}
+\section{Awards}
+
+\cventry{Dec 2021}
+        {Providence St. Vincent Medical Center}
+        {Pharmacist of the Year}
+        {}
+        {}
+        {Recognized for outstanding contributions to antimicrobial stewardship and patient safety initiatives across the internal medicine service line.}
+\section{Certificates}
+
+\cventry{Nov 2017}
+        {Board of Pharmacy Specialties}
+        {Board Certified Pharmacotherapy Specialist (BCPS)}
+        {\url{https://www.bpsweb.org}}
+        {}
+        {}
+
+\cventry{Jul 2015}
+        {Oregon Board of Pharmacy}
+        {Licensed Pharmacist, Oregon Board of Pharmacy}
+        {\url{https://www.oregon.gov/pharmacy}}
+        {}
+        {}
+\section{Publications}
+
+\cventry{Apr 2019}
+        {Improving Anticoagulation Adherence in Older Adults Through Structured Counselling}
+        {Journal of the American Pharmacists Association}
+        {\url{https://www.japha.org}}
+        {}
+        {\begin{itemize}
+\item Evaluated adherence outcomes for 180 geriatric patients following a structured pharmacist-led counselling program
+\item Demonstrated a measurable reduction in missed doses and adverse events
+\end{itemize}}
+\section{Projects}
+
+\cventry{Jan 2020–Aug 2020}
+        {An initiative to standardize medication reconciliation at hospital discharge}
+        {Medication Reconciliation Redesign}
+        {\url{https://www.providence.org}}
+        {}
+        {\begin{itemize}
+\item Mapped the existing discharge workflow and identified high-risk handoff gaps
+\item Introduced a pharmacist-led reconciliation checklist adopted by three inpatient units
+\item Reduced discharge medication discrepancies in a post-implementation audit
+\end{itemize}
+\textbf{Keywords}: Medication Reconciliation, Transitions of Care, Quality Improvement}
+\section{Interests}
+
+\cvline{Outdoor Activities}{Hiking, Trail Running, Kayaking}
+\cvline{Community Service}{Health Fairs, Vaccination Clinics}
+\section{Volunteer}
+
+\cventry{Jun 2016–Present}
+        {Volunteer Pharmacist}
+        {Oregon Health Literacy Coalition}
+        {\url{https://www.oregonhealthliteracy.example.com}}
+        {}
+        {\begin{itemize}
+\item Provided free medication reviews at community health fairs across the Portland metro area
+\item Educated seniors on safe medication storage, adherence, and drug interaction awareness
+\item Partnered with local clinics to support underserved populations with limited pharmacy access
+\end{itemize}}
+    
+\end{document}

@@ -1,0 +1,247 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for Brazilian Portuguese language
+% ref:
+% - https://latex3.github.io/babel/guides/locale-portuguese.html
+\usepackage[brazilian]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+}{}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{Mariana Costa Almeida}{}
+\title{Farmacêutica Clínica e Hospitalar | Atenção Farmacêutica}
+\phone[mobile]{+55 11 98765-4321}
+\email{mariana.almeida@farmaclinica.com.br}
+\homepage{https://www.linkedin.com/in/marianacalmeida}
+
+\address{Rua das Acácias, 245, São Paulo, São Paulo, Brasil, 04567-000}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/marianacalmeida}{@marianacalmeida} {} {} {} • {} {} {} 
+{\small \faInstagram}\ \href{https://www.instagram.com/farmaclinica.mariana}{@farmaclinica.mariana}}
+
+\begin{document}
+
+\maketitle
+
+\section{Informações Básicas}
+
+\cvline{}{\begin{itemize}
+\item Farmacêutica com mais de 10 anos de experiência em farmácia clínica, hospitalar e comunitária.
+\item Especialista em conciliação medicamentosa, acompanhamento farmacoterapêutico e segurança do paciente.
+\item Experiência na implantação de protocolos, treinamento de equipes multiprofissionais e indicadores de qualidade.
+\item Comprometida com o uso racional de medicamentos e a melhoria contínua dos cuidados ao paciente.
+\end{itemize}}
+\section{Formação}
+
+\cventry{fev. de 2010–dez. de 2014}
+        {Bacharelado, Farmácia, Nota: 8.9/10}
+        {Universidade de São Paulo}
+        {\url{https://www.usp.br}}
+        {}
+        {\begin{itemize}
+\item Formação sólida em farmacologia, farmacotécnica e atenção farmacêutica.
+\item Participação em projetos de extensão voltados à educação em saúde e uso racional de medicamentos.
+\item Iniciação científica na área de farmacovigilância e reações adversas.
+\end{itemize}
+\textbf{Cursos}: Farmacologia Clínica, Farmacotécnica, Química Farmacêutica, Microbiologia, Atenção Farmacêutica, Farmacovigilância, Saúde Pública, Bioestatística}
+
+\cventry{mar. de 2016–fev. de 2018}
+        {Mestrado, Farmácia Clínica}
+        {Universidade Federal de São Paulo}
+        {\url{https://www.unifesp.br}}
+        {}
+        {\begin{itemize}
+\item Especialização em farmácia clínica com foco em pacientes hospitalizados.
+\item Desenvolvimento de protocolos de conciliação medicamentosa e seguimento farmacoterapêutico.
+\item Pesquisa aplicada à segurança do paciente e otimização da farmacoterapia.
+\end{itemize}}
+\section{Experiência Profissional}
+
+\cventry{jan. de 2021–Atual}
+        {Farmacêutica Clínica Sênior}
+        {Hospital Santa Clara}
+        {\url{https://www.hospitalsantaclara.com.br}}
+        {}
+        {\begin{itemize}
+\item Realizo revisão da farmacoterapia e conciliação medicamentosa na admissão, transferência e alta hospitalar.
+\item Atuo em equipe multiprofissional na definição de condutas e prevenção de interações medicamentosas.
+\item Implantei indicadores de segurança do paciente e reduzi eventos adversos evitáveis em 28\%.
+\item Conduzo treinamentos para enfermagem e residentes sobre administração segura de medicamentos.
+\end{itemize}
+\textbf{Palavras-chave}: Farmácia Clínica, Segurança do Paciente, Conciliação Medicamentosa, Indicadores de Qualidade}
+
+\cventry{jan. de 2015–dez. de 2020}
+        {Farmacêutica Responsável}
+        {Drogaria Bem Viver}
+        {\url{https://www.drogariabemviver.com.br}}
+        {}
+        {\begin{itemize}
+\item Responsável técnica pela dispensação, orientação farmacêutica e cumprimento das normas sanitárias.
+\item Desenvolvi campanhas de uso racional de medicamentos e acompanhamento de pacientes crônicos.
+\item Gerenciei estoque, controle de validade e rastreabilidade de medicamentos controlados.
+\item Treinei equipe de balcão em boas práticas de atendimento e farmacovigilância.
+\end{itemize}
+\textbf{Palavras-chave}: Atenção Farmacêutica, Gestão de Estoque, Farmacovigilância, Atendimento ao Paciente}
+\section{Idiomas}
+
+\cvline{Português}{Nativo ou Bilíngue \hfill \textbf{Palavras-chave}: Comunicação clínica}
+\cvline{Inglês}{Proficiência Profissional Fluente \hfill \textbf{Palavras-chave}: Leitura de artigos científicos}
+\cvline{Espanhol}{Proficiência Profissional Limitada \hfill \textbf{Palavras-chave}: Atendimento ao paciente}
+\section{Competências}
+
+\cvline{Farmácia Clínica}{Especialista \hfill \textbf{Palavras-chave}: Conciliação Medicamentosa, Seguimento Farmacoterapêutico, Prescrição Farmacêutica, Interações Medicamentosas}
+\cvline{Segurança do Paciente}{Avançado \hfill \textbf{Palavras-chave}: Farmacovigilância, Notificação de Eventos Adversos, Protocolos Assistenciais, Indicadores de Qualidade}
+\cvline{Gestão Farmacêutica}{Avançado \hfill \textbf{Palavras-chave}: Gestão de Estoque, Auditoria de Prontuários, Treinamento de Equipes, Boas Práticas de Dispensação}
+\cvline{Pesquisa e Educação}{Intermediário \hfill \textbf{Palavras-chave}: Pesquisa Clínica, Educação em Saúde, Leitura de Artigos Científicos, Redação Científica}
+\section{Prêmios}
+
+\cventry{nov. de 2022}
+        {Hospital Santa Clara}
+        {Prêmio Excelência em Atenção Farmacêutica}
+        {}
+        {}
+        {\begin{itemize}
+\item Reconhecimento pelo impacto do programa de conciliação medicamentosa na redução de eventos adversos.
+\item Destaque pela liderança de equipes multiprofissionais e melhoria dos indicadores de segurança.
+\end{itemize}}
+\section{Certificados}
+
+\cventry{ago. de 2020}
+        {Sociedade Brasileira de Farmácia Hospitalar}
+        {Certificação em Farmacovigilância}
+        {\url{https://www.sbfh.org.br/certificacoes/farmacovigilancia}}
+        {}
+        {}
+
+\cventry{mai. de 2019}
+        {Conselho Federal de Farmácia}
+        {Curso de Prescrição Farmacêutica}
+        {\url{https://www.cff.org.br/cursos/prescricao-farmaceutica}}
+        {}
+        {}
+\section{Publicações}
+
+\cventry{jun. de 2022}
+        {Impacto da conciliação medicamentosa na redução de eventos adversos em pacientes idosos}
+        {Revista Brasileira de Farmácia Hospitalar}
+        {\url{https://www.rbfh.org.br/artigos/conciliacao-idosos}}
+        {}
+        {\begin{itemize}
+\item Estudo retrospectivo com 320 pacientes internados em hospital terciário.
+\item Observou-se redução de 31\% nas discrepâncias medicamentosas após implantação do protocolo.
+\item Resultados subsidiaram a padronização da conciliação medicamentosa na instituição.
+\end{itemize}}
+\section{Projetos}
+
+\cventry{mar. de 2021–Atual}
+        {Programa multiprofissional para revisar medicamentos na admissão, transferência e alta hospitalar.}
+        {Programa de Conciliação Medicamentosa}
+        {\url{https://www.hospitalsantaclara.com.br/programas/conciliacao}}
+        {}
+        {\begin{itemize}
+\item Estruturei fluxo de conciliação medicamentosa com enfermagem, medicina e farmácia.
+\item Desenvolvi formulário eletrônico e painel de indicadores para monitoramento.
+\item Reduzi discrepâncias medicamentosas não intencionais em 31\% no primeiro ano.
+\end{itemize}
+\textbf{Palavras-chave}: Conciliação Medicamentosa, Segurança do Paciente, Equipe Multiprofissional}
+
+\cventry{fev. de 2019–nov. de 2020}
+        {Iniciativa educativa para prescritores e equipe de enfermagem sobre uso racional de antibióticos.}
+        {Campanha de Uso Racional de Antibióticos}
+        {\url{https://www.drogariabemviver.com.br/campanhas/antibioticos}}
+        {}
+        {\begin{itemize}
+\item Elaborei materiais educativos e treinamentos sobre indicação e duração de antibióticos.
+\item Apoiei a revisão de prescrições e o monitoramento de dispensação de antimicrobianos.
+\item Promovi maior adesão às boas práticas de uso racional de antimicrobianos.
+\end{itemize}
+\textbf{Palavras-chave}: Uso Racional de Medicamentos, Antimicrobianos, Educação em Saúde}
+\section{Interesses}
+
+\cvline{Saúde Pública}{Prevenção de doenças, Educação em saúde}
+\cvline{Leitura Científica}{Farmacologia, Ensaios clínicos}
+\cvline{Corrida}{Maratonas, Bem-estar}
+\section{Voluntariado}
+
+\cventry{jan. de 2018–dez. de 2022}
+        {Farmacêutica Voluntária}
+        {Farmácia Solidária São Paulo}
+        {\url{https://www.farmaciasolidariasp.org.br}}
+        {}
+        {\begin{itemize}
+\item Prestei orientação farmacêutica a pacientes de baixa renda em regime ambulatorial.
+\item Apoiei a organização de estoque e a dispensação de medicamentos doados.
+\item Participei de ações educativas sobre adesão ao tratamento e descarte correto de medicamentos.
+\end{itemize}}
+    
+\end{document}

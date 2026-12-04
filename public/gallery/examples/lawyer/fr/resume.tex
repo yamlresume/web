@@ -1,0 +1,261 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for French language
+% ref:
+% - https://latex3.github.io/babel/guides/locale-french.html
+\usepackage[french]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+}{}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{Camille Moreau}{}
+\title{Avocate en droit des affaires et contentieux commercial}
+\phone[mobile]{+33 1 44 55 66 77}
+\email{camille.moreau@cabinet-laurent.fr}
+\homepage{https://www.cabinet-laurent.fr/equipe/camille-moreau}
+
+\address{18 rue de la Paix, Paris, Île-de-France, France, 75002}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/camille-moreau-avocate}{@camille-moreau-avocate} {} {} {} • {} {} {} 
+{\small \faTwitter}\ \href{https://twitter.com/camillemoreau\_av}{@camillemoreau\_av}}
+
+\begin{document}
+
+\maketitle
+
+\section{Informations de base}
+
+\cvline{}{\begin{itemize}
+\item Avocate inscrite au Barreau de Paris, spécialisée en droit des affaires, fusions-acquisitions et contentieux commercial
+\item Solide expérience en accompagnement de PME et groupes familiaux dans leurs opérations de croissance et de restructuration
+\item Maîtrise des procédures judiciaires et arbitrales, ainsi que de la rédaction d'actes et de la négociation contractuelle
+\item Approche pragmatique et orientée solutions, avec une forte capacité à coordonner des interlocuteurs pluridisciplinaires
+\end{itemize}}
+\section{Formation}
+
+\cventry{sept. 2014–juin 2016}
+        {Master, Droit des affaires, Score : Mention Très Bien}
+        {Université Panthéon-Assas (Paris II)}
+        {\url{https://www.u-paris2.fr}}
+        {}
+        {\begin{itemize}
+\item Spécialisation en droit des affaires avec un mémoire consacré aux clauses ESG dans les opérations de cession
+\item Formation approfondie à la négociation et à la rédaction des actes juridiques complexes
+\item Participation à des cliniques juridiques et à des simulations de procès
+\end{itemize}
+\textbf{Cours} : Droit des sociétés, Contrats d'affaires, Procédures collectives, Arbitrage commercial international, Fiscalité de l'entreprise, Droit de la concurrence}
+
+\cventry{sept. 2011–juin 2014}
+        {Licence, Droit, Score : Mention Bien}
+        {Université de Bordeaux}
+        {\url{https://www.u-bordeaux.fr}}
+        {}
+        {\begin{itemize}
+\item Formation généraliste solide en droit privé et droit public
+\item Acquisition des fondamentaux de la méthodologie juridique et de l'argumentation
+\item Premier stage d'observation au sein d'un tribunal de commerce
+\end{itemize}
+\textbf{Cours} : Droit civil, Droit commercial, Droit du travail, Droit constitutionnel, Introduction au droit pénal}
+\section{Expérience professionnelle}
+
+\cventry{janv. 2020–Present}
+        {Avocate associée}
+        {Cabinet Laurent \& Associés}
+        {\url{https://www.cabinet-laurent.fr}}
+        {}
+        {\begin{itemize}
+\item Pilotage d'un portefeuille de dossiers en droit des sociétés, fusions-acquisitions et contentieux commercial
+\item Rédaction et négociation de contrats stratégiques, pactes d'associés et accords de confidentialité
+\item Représentation des clients devant les tribunaux de commerce et les cours d'appel
+\item Encadrement de deux collaboratrices et d'un stagiaire, avec suivi de leur montée en compétences
+\item Développement de l'activité compliance ESG auprès de clients du secteur industriel
+\end{itemize}
+\textbf{Mots-clés} : Droit des sociétés, Fusions-acquisitions, Contentieux commercial, Compliance, Management}
+
+\cventry{sept. 2016–déc. 2019}
+        {Avocate collaboratrice}
+        {Cabinet Delcourt Avocats}
+        {\url{https://www.delcourt-avocats.fr}}
+        {}
+        {\begin{itemize}
+\item Traitement de dossiers contentieux devant les juridictions commerciales et sociales
+\item Assistance juridique aux entreprises dans leurs opérations courantes et leurs restructurations
+\item Participation à des audits de due diligence et à la rédaction de rapports d'analyse
+\item Suivi de dossiers d'arbitrage national et coordination avec les conseils étrangers
+\end{itemize}
+\textbf{Mots-clés} : Contentieux, Due diligence, Restructuration, Arbitrage}
+\section{Langues}
+
+\cvline{Français}{Niveau natif ou bilingue \hfill \textbf{Mots-clés} : Langue maternelle, Rédaction juridique}
+\cvline{Anglais}{Niveau professionnel complet \hfill \textbf{Mots-clés} : TOEIC 950, Legal English, Négociation}
+\cvline{Espagnol}{Niveau de travail limité \hfill \textbf{Mots-clés} : DELE B2}
+\section{Compétences}
+
+\cvline{Droit des sociétés}{Expert \hfill \textbf{Mots-clés} : Fusions-acquisitions, Gouvernance, Due diligence, Pactes d'associés, Restructuring}
+\cvline{Contentieux commercial}{Expert \hfill \textbf{Mots-clés} : Procédures judiciaires, Arbitrage, Médiation, Rédaction d'actes, Négociation}
+\cvline{Compliance}{Avancé \hfill \textbf{Mots-clés} : RGPD, AML/CFT, Conformité, Audit interne, Cartographie des risques}
+\section{Récompenses}
+
+\cventry{juin 2016}
+        {Université Panthéon-Assas (Paris II)}
+        {Prix du meilleur mémoire en droit des affaires}
+        {}
+        {}
+        {Distinction attribuée pour un mémoire portant sur l'intégration des critères ESG dans les contrats d'acquisition.}
+
+\cventry{nov. 2021}
+        {Droit \& Commerce}
+        {Jeune talent du droit des affaires}
+        {}
+        {}
+        {Reconnaissance professionnelle décernée à des avocats de moins de cinq ans d'exercice pour la qualité de leur pratique.}
+\section{Certificats}
+
+\cventry{janv. 2019}
+        {Barreau de Paris}
+        {Certificat de spécialisation en droit des affaires}
+        {\url{https://www.avocatparis.org}}
+        {}
+        {}
+
+\cventry{mars 2022}
+        {Association Française des Compliance Officers}
+        {Certification en conformité et éthique des affaires}
+        {\url{https://www.afco.fr}}
+        {}
+        {}
+\section{Publications}
+
+\cventry{déc. 2020}
+        {Les clauses ESG dans les contrats d'acquisition}
+        {Revue de droit des affaires internationales}
+        {\url{https://www.rdai.com}}
+        {}
+        {\begin{itemize}
+\item Analyse des pratiques contractuelles relatives aux engagements ESG
+\item Proposition d'une grille de rédaction pour sécuriser les opérations de cession
+\end{itemize}}
+
+\cventry{mai 2022}
+        {Le contentieux commercial post-Covid}
+        {Dalloz Affaires}
+        {\url{https://www.dalloz.fr}}
+        {}
+        {\begin{itemize}
+\item Étude des nouveaux motifs de litige liés aux ruptures de chaînes d'approvisionnement
+\item Recommandations pour la rédaction des clauses de force majeure et de renégociation
+\end{itemize}}
+\section{Projets}
+
+\cventry{janv. 2023–Present}
+        {Cartographie et analyse des clauses ESG dans les contrats d'affaires.}
+        {Observatoire des clauses ESG}
+        {\url{https://www.observatoire-esg.fr}}
+        {}
+        {\begin{itemize}
+\item Constitution d'une base de clauses ESG issues de contrats publics et privés
+\item Publication de notes trimestrielles à destination des directions juridiques
+\item Organisation d'ateliers de formation pour les équipes compliance
+\end{itemize}
+\textbf{Mots-clés} : ESG, Contrats, Formation}
+
+\cventry{mars 2021–déc. 2021}
+        {Rédaction d'un guide opérationnel destiné aux directions juridiques.}
+        {Guide pratique du contentieux commercial}
+        {\url{https://www.cabinet-laurent.fr/publications/guide-contentieux}}
+        {}
+        {\begin{itemize}
+\item Structuration d'un guide couvrant la phase précontentieuse, la procédure et l'exécution
+\item Intégration de checklists et de modèles d'actes
+\item Diffusion auprès de plus de cent entreprises clientes
+\end{itemize}
+\textbf{Mots-clés} : Contentieux, Guide pratique, Directions juridiques}
+\section{Centres d'intérêt}
+
+\cvline{Droit et société}{Éthique des affaires, Justice économique, Débats parlementaires}
+\cvline{Sport}{Course à pied, Yoga, Escalade}
+\cvline{Culture}{Littérature, Théâtre, Voyages}
+\section{Bénévolat}
+
+\cventry{sept. 2018–juil. 2023}
+        {Bénévole juridique}
+        {Association Droit comme un droit}
+        {\url{https://www.droitcommeundroit.org}}
+        {}
+        {\begin{itemize}
+\item Permanences juridiques auprès de personnes en situation de précarité
+\item Rédaction de courriers et de conclusions pour des litiges de consommation
+\item Participation à des ateliers de sensibilisation aux droits des salariés
+\end{itemize}}
+    
+\end{document}

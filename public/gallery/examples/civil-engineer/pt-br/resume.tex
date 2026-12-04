@@ -1,0 +1,267 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for Brazilian Portuguese language
+% ref:
+% - https://latex3.github.io/babel/guides/locale-portuguese.html
+\usepackage[brazilian]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+}{}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{Mariana Costa Almeida}{}
+\title{Engenheira Civil | Estruturas e Infraestrutura Urbana}
+\phone[mobile]{+55 11 98765-4321}
+\email{mariana.almeida@engenhariaexemplo.com.br}
+\homepage{https://www.marianacalmeida.eng.br}
+
+\address{Rua Engenheiro Fox, 120, São Paulo, São Paulo, Brasil, 05425-070}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/marianacalmeida}{@marianacalmeida} {} {} {} • {} {} {} 
+{\small \faGithub}\ \href{https://github.com/marianacalmeida}{@marianacalmeida}}
+
+\begin{document}
+
+\maketitle
+
+\section{Informações Básicas}
+
+\cvline{}{\begin{itemize}
+\item Engenheira civil com mais de 10 anos de experiência em projetos estruturais e obras de infraestrutura urbana.
+\item Especialista em concreto armado, fundações e coordenação de equipes multidisciplinares.
+\item Domínio de normas ABNT, metodologia BIM e ferramentas de análise estrutural.
+\item Histórico de entrega de obras dentro do prazo e do orçamento, com foco em segurança e sustentabilidade.
+\end{itemize}}
+\section{Formação}
+
+\cventry{fev. de 2008–dez. de 2012}
+        {Bacharelado, Engenharia Civil, Nota: 8,7/10}
+        {Universidade de São Paulo}
+        {\url{https://www.usp.br}}
+        {}
+        {\begin{itemize}
+\item Formação com ênfase em estruturas e infraestrutura urbana.
+\item Participação em projeto de extensão voltado à melhoria de calçadas e acessibilidade.
+\item Desenvolvimento de trabalho de conclusão sobre patologias em estruturas de concreto.
+\end{itemize}
+\textbf{Cursos}: Mecânica dos Sólidos, Análise Estrutural, Concreto Armado, Fundações, Hidráulica, Materiais de Construção, Gestão de Obras, Topografia}
+
+\cventry{mar. de 2013–fev. de 2015}
+        {Mestrado, Engenharia Estrutural, Nota: 9,1/10}
+        {Universidade Federal do Rio de Janeiro}
+        {\url{https://www.ufrj.br}}
+        {}
+        {\begin{itemize}
+\item Dissertação sobre reforço estrutural em pontes urbanas submetidas a cargas dinâmicas.
+\item Aprofundamento em modelagem numérica e análise de vibrações.
+\item Publicação de artigo técnico em revista especializada.
+\end{itemize}
+\textbf{Cursos}: Dinâmica das Estruturas, Métodos Numéricos, Concreto Protendido, Patologia das Construções}
+\section{Experiência Profissional}
+
+\cventry{mar. de 2021–Atual}
+        {Engenheira Civil Sênior}
+        {Construtora Horizonte Urbano}
+        {\url{https://www.horizonteurbano.com.br}}
+        {}
+        {\begin{itemize}
+\item Coordenação de equipe de 12 profissionais em obras de mobilidade urbana e saneamento.
+\item Gestão de cronogramas, orçamentos e contratos de R\$ 80 milhões.
+\item Interface com órgãos públicos e concessionárias para aprovações e licenciamentos.
+\item Implantação de metodologia BIM e controle de qualidade em todas as etapas.
+\end{itemize}
+\textbf{Palavras-chave}: Gestão de Obras, BIM, Saneamento, Mobilidade Urbana, Contratos}
+
+\cventry{jan. de 2017–fev. de 2021}
+        {Engenheira de Projetos}
+        {InfraVias Engenharia}
+        {\url{https://www.infravias.com.br}}
+        {}
+        {\begin{itemize}
+\item Desenvolvimento de projetos estruturais para pontes, viadutos e passarelas.
+\item Análise e dimensionamento de estruturas em concreto armado e protendido.
+\item Elaboração de memoriais de cálculo, desenhos executivos e especificações técnicas.
+\item Compatibilização de projetos com arquitetura, instalações e geotecnia.
+\end{itemize}
+\textbf{Palavras-chave}: Pontes, Concreto Protendido, SAP2000, AutoCAD, ABNT NBR 6118}
+
+\cventry{jan. de 2013–dez. de 2016}
+        {Engenheira Civil Júnior}
+        {Projetos \& Estruturas Consultoria}
+        {\url{https://www.projetosestruturas.com.br}}
+        {}
+        {\begin{itemize}
+\item Apoio técnico em projetos residenciais, comerciais e industriais.
+\item Levantamento de quantitativos e orçamentos de obras.
+\item Fiscalização de execução e ensaios de materiais.
+\item Atendimento a clientes e elaboração de relatórios técnicos.
+\end{itemize}
+\textbf{Palavras-chave}: Orçamentos, Fiscalização, Estruturas Metálicas, Concreto Armado}
+\section{Idiomas}
+
+\cvline{Português}{Nativo ou Bilíngue \hfill \textbf{Palavras-chave}: Redação técnica, Comunicação em obra}
+\cvline{Inglês}{Proficiência Profissional Fluente \hfill \textbf{Palavras-chave}: TOEFL iBT 105, Leitura de normas técnicas}
+\cvline{Espanhol}{Proficiência Profissional Limitada \hfill \textbf{Palavras-chave}: Reuniões com fornecedores}
+\section{Competências}
+
+\cvline{Estruturas de Concreto}{Especialista \hfill \textbf{Palavras-chave}: Concreto armado, Concreto protendido, Fundações, Patologia, Reforço estrutural}
+\cvline{Gestão de Obras}{Avançado \hfill \textbf{Palavras-chave}: Planejamento, Orçamento, Cronograma, Segurança do trabalho, Qualidade}
+\cvline{Infraestrutura Urbana}{Avançado \hfill \textbf{Palavras-chave}: Saneamento, Drenagem, Pavimentação, Mobilidade urbana}
+\cvline{Ferramentas Técnicas}{Avançado \hfill \textbf{Palavras-chave}: AutoCAD, Revit, SAP2000, MS Project, ABNT NBR 6118}
+\section{Prêmios}
+
+\cventry{nov. de 2022}
+        {Instituto de Engenharia de São Paulo}
+        {Prêmio de Excelência em Projeto Estrutural}
+        {}
+        {}
+        {Reconhecimento pelo projeto de reforço estrutural de uma passarela urbana com soluções de baixo impacto ambiental e alta durabilidade.}
+\section{Certificados}
+
+\cventry{jun. de 2023}
+        {Project Management Institute}
+        {PMP - Project Management Professional}
+        {\url{https://www.pmi.org/certifications/project-management-pmp}}
+        {}
+        {}
+
+\cventry{set. de 2021}
+        {BuildingSMART Brasil}
+        {Certificação BIM Manager}
+        {\url{https://www.buildingsmart.org.br/}}
+        {}
+        {}
+
+\cventry{mar. de 2019}
+        {Fundação Carlos Alberto Vanzolini}
+        {Segurança em Obras de Grande Porte}
+        {\url{https://www.vanzolini.org.br/}}
+        {}
+        {}
+\section{Publicações}
+
+\cventry{dez. de 2020}
+        {Análise de Reforço Estrutural em Pontes Urbanas}
+        {Revista Engenharia Civil}
+        {\url{https://www.revistaengenhariacivil.com.br/artigo/reforco-pontes}}
+        {}
+        {\begin{itemize}
+\item Estudo de caso sobre reforço de pontes com aumento de carga útil.
+\item Comparação de soluções em concreto protendido e estruturas mistas.
+\item Recomendações para inspeção e manutenção preventiva.
+\end{itemize}}
+\section{Projetos}
+
+\cventry{jan. de 2022–nov. de 2023}
+        {Projeto de requalificação urbana com foco em drenagem e mobilidade.}
+        {Revitalização da Avenida Central}
+        {\url{https://www.horizonteurbano.com.br/projetos/avenida-central}}
+        {}
+        {\begin{itemize}
+\item Coordenação de projeto executivo de drenagem e pavimentação.
+\item Implementação de faixas exclusivas para transporte público e ciclovias.
+\item Redução de 30\% no tempo de deslocamento no trecho.
+\item Atendimento a metas de acessibilidade e sustentabilidade.
+\end{itemize}
+\textbf{Palavras-chave}: Drenagem, Mobilidade, Acessibilidade, Pavimentação}
+
+\cventry{mar. de 2019–dez. de 2019}
+        {Passarela de 180 m para travessia segura de pedestres.}
+        {Passarela Metálica do Parque Norte}
+        {\url{https://www.infravias.com.br/projetos/passarela-parque-norte}}
+        {}
+        {\begin{itemize}
+\item Cálculo estrutural e detalhamento de passarela metálica.
+\item Verificação de vibrações e conforto do usuário.
+\item Compatibilização com iluminação pública e paisagismo.
+\item Aprovação junto ao órgão municipal de trânsito.
+\end{itemize}
+\textbf{Palavras-chave}: Estrutura Metálica, Vibrações, Acessibilidade, Pedestres}
+\section{Interesses}
+
+\cvline{Corrida de rua}{Meias maratonas, Treinos ao ar livre}
+\cvline{Fotografia urbana}{Arquitetura, Espaços públicos}
+\section{Voluntariado}
+
+\cventry{ago. de 2018–dez. de 2023}
+        {Voluntária em Projetos Comunitários}
+        {Engenheiros Sem Fronteiras - Núcleo São Paulo}
+        {\url{https://www.esf.org.br/}}
+        {}
+        {\begin{itemize}
+\item Participação em projeto de saneamento básico em comunidade vulnerável.
+\item Capacitação de moradores sobre uso seguro da água.
+\item Levantamento topográfico e elaboração de memorial descritivo.
+\item Articulação com parceiros locais para execução da obra.
+\end{itemize}}
+    
+\end{document}

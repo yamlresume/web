@@ -1,0 +1,253 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for German language
+% ref:
+% - https://latex3.github.io/babel/guides/locale-german.html
+\usepackage[ngerman]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+}{}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{Miriam Hoffmann}{}
+\title{Apothekerin mit Schwerpunkt klinische Pharmazie und Arzneimitteltherapiesicherheit}
+\phone[mobile]{+49 89 12345678}
+\email{miriam.hoffmann@example.de}
+\homepage{https://www.miriam-hoffmann-pharmazie.de}
+
+\address{Leopoldstraße 42, München, Bayern, Deutschland, 80802}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/miriam-hoffmann-pharmazie}{@miriam-hoffmann-pharmazie} {} {} {} • {} {} {} 
+{\small \faTwitter}\ \href{https://twitter.com/miriampharm}{@miriampharm}}
+
+\begin{document}
+
+\maketitle
+
+\section{Basisinformationen}
+
+\cvline{}{\begin{itemize}
+\item Approbierte Apothekerin mit mehr als fünf Jahren Erfahrung in Offizin, Klinik und Arzneimittelmanagement
+\item Schwerpunkt auf klinischer Pharmazie, Medikationsanalyse und Arzneimitteltherapiesicherheit
+\item Erfahrung in der Beratung multimorbider Patientinnen und Patienten sowie in der interprofessionellen Zusammenarbeit
+\item Sicher in Qualitätsmanagement, Dokumentation und der Anwendung pharmazeutischer Software
+\item Engagiert in Fortbildung, Fachpublikationen und ehrenamtlicher Projektarbeit
+\end{itemize}}
+\section{Ausbildung}
+
+\cventry{Okt. 2014–Sept. 2019}
+        {Master, Pharmazie, Punkte: 1,7}
+        {Ludwig-Maximilians-Universität München}
+        {\url{https://www.lmu.de}}
+        {}
+        {\begin{itemize}
+\item Fundierte Ausbildung in allen relevanten pharmazeutischen Disziplinen
+\item Praktische Erfahrungen in der Offizin und in der klinischen Pharmazie gesammelt
+\item Masterarbeit zur Optimierung der Medikationsanalyse bei multimorbiden Patientinnen und Patienten
+\end{itemize}
+\textbf{Kurse}: Pharmazeutische Chemie, Klinische Pharmazie, Pharmakologie und Toxikologie, Arzneimitteltherapiesicherheit, Pharmazeutische Analytik, Qualitätsmanagement}
+\section{Berufserfahrung}
+
+\cventry{Jan. 2022–Heute}
+        {Apothekerin und stellvertretende Filialleitung}
+        {Apotheke am Sendlinger Tor}
+        {\url{https://www.apotheke-sendlinger-tor.de}}
+        {}
+        {\begin{itemize}
+\item Verantwortung für die pharmazeutische Beratung, Medikationsanalyse und Arzneimittelabgabe
+\item Einführung eines strukturierten Medikationsmanagements für chronisch kranke Patientinnen und Patienten
+\item Koordination von Impfaktionen und Schulungen für das Apothekenteam
+\item Sicherstellung von Qualitätsstandards, Dokumentation und Hygienevorgaben
+\item Ansprechpartnerin für Ärztinnen, Ärzte und Pflegeeinrichtungen im Umkreis
+\end{itemize}
+\textbf{Schlüsselwörter}: Patientenberatung, Medikationsmanagement, Impfmanagement, Qualitätsmanagement}
+
+\cventry{März 2020–Dez. 2021}
+        {Apothekerin im Arzneimittelmanagement}
+        {Klinikum rechts der Isar – Klinische Pharmazie}
+        {\url{https://www.mri.tum.de}}
+        {}
+        {\begin{itemize}
+\item Bearbeitung von Arzneimittelanfragen und Therapieempfehlungen für klinische Stationen
+\item Mitwirkung an Visiten und interprofessionellen Fallkonferenzen
+\item Erstellung von Standard operating procedures und Schulungsunterlagen
+\item Analyse von Arzneimittelinteraktionen und unerwünschten Arzneimittelwirkungen
+\item Unterstützung bei der Einführung eines digitalen Medikationsplans
+\end{itemize}
+\textbf{Schlüsselwörter}: Klinische Pharmazie, AMTS, Interprofessionell, Dokumentation}
+
+\cventry{Okt. 2019–Feb. 2020}
+        {Apothekerin im praktischen Jahr}
+        {Stadt-Apotheke Freising}
+        {\url{https://www.stadt-apotheke-freising.de}}
+        {}
+        {\begin{itemize}
+\item Selbstständige Beratung von Kundinnen und Kunden zu rezeptfreien Arzneimitteln
+\item Unterstützung bei der Rezepturherstellung und Warenwirtschaft
+\item Durchführung von Blutdruck- und Blutzuckermessungen
+\item Vorbereitung und Begleitung von Fortbildungsveranstaltungen
+\end{itemize}
+\textbf{Schlüsselwörter}: Offizin, Beratung, Rezeptur, Warenwirtschaft}
+\section{Sprachen}
+
+\cvline{Deutsch}{Muttersprache oder zweisprachig \hfill \textbf{Schlüsselwörter}: Muttersprache}
+\cvline{Englisch}{Verhandlungssichere Kenntnisse \hfill \textbf{Schlüsselwörter}: Fachliteratur, internationale Projekte}
+\cvline{Spanisch}{Grundkenntnisse \hfill \textbf{Schlüsselwörter}: Grundkenntnisse}
+\section{Fähigkeiten}
+
+\cvline{Klinische Pharmazie}{Experte \hfill \textbf{Schlüsselwörter}: Medikationsanalyse, Arzneimitteltherapie, AMTS, Interaktionen}
+\cvline{Offizin und Beratung}{Experte \hfill \textbf{Schlüsselwörter}: Patientenberatung, Selbstmedikation, Impfberatung, Rezeptur}
+\cvline{Qualitätsmanagement}{Erfahren \hfill \textbf{Schlüsselwörter}: SOP-Erstellung, Hygiene, Dokumentation, Audits}
+\cvline{Pharmazeutische Analytik}{Fortgeschritten \hfill \textbf{Schlüsselwörter}: HPLC, Arzneimittelprüfung, Qualitätskontrolle}
+\cvline{Software und Dokumentation}{Erfahren \hfill \textbf{Schlüsselwörter}: Apothekensoftware, digitaler Medikationsplan, Excel, Statistik}
+\section{Auszeichnungen}
+
+\cventry{Nov. 2019}
+        {Ludwig-Maximilians-Universität München}
+        {Preis für herausragende Masterarbeit}
+        {}
+        {}
+        {Auszeichnung für die Arbeit zur Verbesserung der Medikationsanalyse bei multimorbiden Patientinnen und Patienten.}
+\section{Zertifikate}
+
+\cventry{Juni 2023}
+        {Bayerische Landesapothekerkammer}
+        {Fachapothekerin für Klinische Pharmazie}
+        {\url{https://www.blak.de}}
+        {}
+        {}
+
+\cventry{März 2022}
+        {Bayerische Landesapothekerkammer}
+        {GMP-Schulung für Apotheken und Kliniken}
+        {\url{https://www.blak.de}}
+        {}
+        {}
+\section{Veröffentlichungen}
+
+\cventry{März 2021}
+        {Arzneimitteltherapiesicherheit bei multimorbiden Patientinnen und Patienten}
+        {Deutsche Apotheker Zeitung}
+        {\url{https://www.deutsche-apotheker-zeitung.de}}
+        {}
+        {\begin{itemize}
+\item Beitrag zur strukturierten Erfassung von Arzneimittelinteraktionen in der Offizin
+\item Diskussion praxisnaher Maßnahmen zur Verbesserung der Therapieadhärenz
+\item Empfehlungen für die interprofessionelle Zusammenarbeit
+\end{itemize}}
+\section{Projekte}
+
+\cventry{März 2022–Dez. 2023}
+        {Digitales Tool zur strukturierten Medikationsanalyse in der Offizin}
+        {Medikationsanalyse 2.0}
+        {\url{https://www.apotheke-sendlinger-tor.de/projekte/medikationsanalyse}}
+        {}
+        {\begin{itemize}
+\item Entwicklung eines standardisierten Erfassungsbogens für Medikationsdaten
+\item Pilotierung mit 120 chronisch kranken Patientinnen und Patienten
+\item Reduktion potenzieller Arzneimittelinteraktionen durch gezielte Beratung
+\item Schulung des Apothekenteams zur Anwendung des Tools
+\end{itemize}
+\textbf{Schlüsselwörter}: Medikationsanalyse, Digitalisierung, Patientenberatung}
+
+\cventry{Jan. 2023–Dez. 2023}
+        {Beratungsangebot zu Impfungen und Reisemedizin}
+        {Impfberatung und Impfmanagement}
+        {\url{https://www.apotheke-sendlinger-tor.de/projekte/impfmanagement}}
+        {}
+        {\begin{itemize}
+\item Aufbau eines strukturierten Impfberatungsangebots in der Apotheke
+\item Erstellung von Informationsmaterialien für Patientinnen und Patienten
+\item Durchführung von Schulungen zu Impfempfehlungen und Dokumentation
+\item Enge Zusammenarbeit mit Hausarztpraxen im Stadtgebiet
+\end{itemize}
+\textbf{Schlüsselwörter}: Impfberatung, Reisemedizin, Prävention}
+\section{Interessen}
+
+\cvline{Wissenschaft und Fachliteratur}{Klinische Studien, Pharmazie, Fortbildungen}
+\cvline{Sport und Ausgleich}{Laufen, Wandern, Yoga}
+\cvline{Ehrenamt}{Gesundheitsbildung, Projektarbeit}
+\section{Ehrenamtliche Tätigkeiten}
+
+\cventry{Jan. 2021–Heute}
+        {Freiwillige Projektapothekerin}
+        {Apotheker ohne Grenzen}
+        {\url{https://www.apotheker-ohne-grenzen.de}}
+        {}
+        {\begin{itemize}
+\item Unterstützung bei der Prüfung und Dokumentation von Arzneimittelspenden
+\item Mitarbeit an Schulungsmaterialien für lokale Gesundheitsteams
+\item Beratung zu Lagerung, Qualität und sicherem Einsatz von Arzneimitteln
+\item Teilnahme an Projektworkshops und Evaluationen
+\end{itemize}}
+    
+\end{document}

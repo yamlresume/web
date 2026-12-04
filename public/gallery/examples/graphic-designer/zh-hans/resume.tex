@@ -1,0 +1,251 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+% renew moderncv command to adapt for CJK colon
+\renewcommand*{\cvitem}[3][.25em]{%
+  \ifstrempty{#2}{}{\hintstyle{#2}：}{#3}%
+  \par\addvspace{#1}}
+
+\renewcommand*{\cvitemwithcomment}[4][.25em]{%
+  \savebox{\cvitemwithcommentmainbox}{\ifstrempty{#2}{}{\hintstyle{#2}：}#3}%
+  \setlength{\cvitemwithcommentmainlength}{\widthof{\usebox{\cvitemwithcommentmainbox}}}%
+  \setlength{\cvitemwithcommentcommentlength}{\maincolumnwidth-\separatorcolumnwidth-\cvitemwithcommentmainlength}%
+  \begin{minipage}[t]{\cvitemwithcommentmainlength}\usebox{\cvitemwithcommentmainbox}\end{minipage}%
+  \hfill% fill of \separatorcolumnwidth
+  \begin{minipage}[t]{\cvitemwithcommentcommentlength}\raggedleft\small\itshape#4\end{minipage}%
+  \par\addvspace{#1}}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for English language
+\usepackage[english]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=Lining, ItalicFont=Linux Libertine]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=Lining, ItalicFont=Linux Libertine O]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+}{}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{陈思远}{}
+\title{资深平面设计师 / 品牌视觉顾问}
+\phone[mobile]{+86 138 1764 2098}
+\email{siyuan.chen@designmail.cn}
+\homepage{https://www.siyuanchen.design}
+
+\address{中国，上海市，上海，上海市静安区南京西路 1266 号，200040}{}{}
+
+\extrainfo{{\small \faBehance}\ \href{https://www.behance.net/siyuanchen}{@siyuanchen} {} {} {} • {} {} {} 
+{\small \faDribbble}\ \href{https://dribbble.com/siyuanchen}{@siyuanchen} {} {} {} • {} {} {} 
+{\small \faLinkedin}\ \href{https://www.linkedin.com/in/siyuanchen-design}{@siyuanchen-design}}
+
+\begin{document}
+
+\maketitle
+
+\section{简介}
+
+\cvline{}{\begin{itemize}
+\item 拥有 8 年品牌视觉与平面设计经验，擅长将商业策略转化为清晰、有辨识度的视觉语言
+\item 精通品牌识别系统、包装设计、活动主视觉与数字媒体设计，具备从概念到落地的完整项目经验
+\item 熟练使用 Adobe Creative Suite、Figma、Cinema 4D 等工具，熟悉印刷工艺与数字输出规范
+\item 注重细节与跨团队协作，能够高效管理多项目并行，并持续关注设计趋势与用户体验
+\end{itemize}}
+\section{教育背景}
+
+\cventry{2011年9月–2015年7月}
+        {学士，视觉传达设计，成绩：3.8/4.0}
+        {中国美术学院}
+        {\url{https://www.caa.edu.cn}}
+        {}
+        {\begin{itemize}
+\item 系统学习品牌视觉、字体排印、包装与数字媒体设计，奠定扎实的平面设计基础
+\item 毕业设计以城市文化品牌为主题，获得院级优秀毕业设计荣誉
+\item 通过课程项目与工作坊锻炼跨专业协作和提案表达能力
+\end{itemize}
+\textbf{课程}：品牌识别设计、字体排印学、包装结构与材料、信息可视化设计、广告创意与策划、数字媒体设计、摄影基础、设计史与设计理论}
+\section{工作经历}
+
+\cventry{2019年3月至今}
+        {资深平面设计师}
+        {上海未界品牌设计有限公司}
+        {\url{https://www.weijiebrand.com}}
+        {}
+        {\begin{itemize}
+\item 负责品牌识别系统、包装与整合传播物料的创意设计，服务快消、美妆与文化机构客户
+\item 主导 20 余个品牌升级项目，从策略梳理、视觉概念到完稿输出全程把控设计质量
+\item 与策略、文案及客户团队紧密协作，参与提案与评审，提升项目交付效率与客户满意度
+\item 建立团队设计规范与素材库，指导初级设计师并优化内部审稿流程
+\end{itemize}
+\textbf{关键字}：品牌识别、包装设计、整合传播、设计管理}
+
+\cventry{2015年7月–2019年2月}
+        {平面设计师}
+        {杭州纸间文化创意有限公司}
+        {\url{https://www.zhijian-creative.cn}}
+        {}
+        {\begin{itemize}
+\item 负责文化展览、出版物与文创产品的视觉设计，完成从版式、插画到印刷跟色的全流程工作
+\item 参与多个城市文化项目的视觉系统搭建，输出海报、导视、画册与线上宣传物料
+\item 与编辑、策展人和印刷供应商沟通，确保设计概念在预算与工艺条件下高质量落地
+\item 作品曾入选本地设计展览，并获客户与观众积极反馈
+\end{itemize}
+\textbf{关键字}：版式设计、出版物、文创产品、印刷工艺}
+\section{语言}
+
+\cvline{中文}{母语或双语水平 \hfill \textbf{关键字}：普通话、粤语基础}
+\cvline{英语}{完全专业水平 \hfill \textbf{关键字}：CET-6、商务沟通}
+\section{专业技能}
+
+\cvline{品牌与视觉识别}{专家 \hfill \textbf{关键字}：品牌策略、标志设计、视觉规范、包装系统}
+\cvline{平面与排版设计}{高级 \hfill \textbf{关键字}：版式设计、字体排印、画册设计、海报设计}
+\cvline{数字与动态设计}{中级 \hfill \textbf{关键字}：Figma、After Effects、Cinema 4D、动效设计}
+\cvline{印刷与制作}{高级 \hfill \textbf{关键字}：印前检查、专色印刷、纸张工艺、供应商沟通}
+\section{荣誉}
+
+\cventry{2021年11月}
+        {亚太设计协会}
+        {亚太品牌视觉设计奖 银奖}
+        {}
+        {}
+        {以茶饮品牌“山野间”视觉识别系统获奖，评审认可其在传统意象与现代排版之间的平衡。}
+
+\cventry{2018年8月}
+        {中国包装联合会}
+        {中国包装创意设计大赛 优秀奖}
+        {}
+        {}
+        {凭借文创礼盒包装项目获奖，作品注重可持续材料与开盒体验的结合。}
+\section{证书}
+
+\cventry{2020年6月}
+        {Adobe}
+        {Adobe Certified Professional - Graphic Design \& Illustration}
+        {\url{https://www.adobe.com/certification.html}}
+        {}
+        {}
+
+\cventry{2022年9月}
+        {Figma}
+        {Figma 高级界面设计认证}
+        {\url{https://www.figma.com/certification/}}
+        {}
+        {}
+\section{出版刊物}
+
+\cventry{2022年4月}
+        {品牌视觉中的东方叙事：从符号到系统}
+        {设计管理评论}
+        {\url{https://www.designmanagementreview.cn/articles/eastern-narrative}}
+        {}
+        {\begin{itemize}
+\item 探讨传统文化符号在现代品牌识别系统中的转化方法
+\item 结合茶饮与文创项目案例，分析视觉系统一致性与延展性的平衡
+\end{itemize}}
+\section{项目}
+
+\cventry{2021年5月–2021年10月}
+        {为新式茶饮品牌打造从标志到包装的完整视觉系统}
+        {山野间茶饮品牌视觉升级}
+        {\url{https://www.behance.net/gallery/siyuanchen/shan-yejian}}
+        {}
+        {\begin{itemize}
+\item 以山野、茶田与手作温度为核心概念，构建兼具东方气质与现代感的品牌识别
+\item 完成标志、字体、色彩、插画与包装系统设计，并输出门店物料与线上传播模板
+\item 项目上线后帮助品牌统一多渠道形象，首月社交媒体曝光提升约 35\%
+\end{itemize}
+\textbf{关键字}：品牌升级、茶饮、包装系统、插画}
+
+\cventry{2018年3月–2018年6月}
+        {为城市文化展览设计主视觉与导视系统}
+        {城市漫步文化展主视觉}
+        {\url{https://www.zhijian-creative.cn/projects/citywalk}}
+        {}
+        {\begin{itemize}
+\item 以街道纹理与步行路线为灵感，设计展览主海报、邀请函、导视与数字宣传物料
+\item 协调印刷与搭建供应商，确保大幅面输出与现场导视的视觉一致性
+\item 展览期间吸引超过 1.2 万名观众参观，主视觉获得主办方年度优秀项目奖
+\end{itemize}
+\textbf{关键字}：展览设计、主视觉、导视系统、文化项目}
+\section{兴趣爱好}
+
+\cvline{摄影}{街头摄影、胶片、建筑光影}
+\cvline{手作与材料}{装帧、纸张样本、丝网印刷}
+\cvline{城市文化}{展览、独立出版、咖啡文化}
+\section{志愿服务}
+
+\cventry{2020年1月至今}
+        {视觉设计志愿者}
+        {上海设计公益联盟}
+        {\url{https://www.designforgood.org.cn}}
+        {}
+        {\begin{itemize}
+\item 为社区文化活动和公益展览提供海报、手册与线上宣传设计支持
+\item 参与设计工作坊，帮助非营利组织提升基础视觉表达能力
+\item 与不同背景的志愿者协作，持续推动设计在社会议题中的实际应用
+\end{itemize}}
+    
+\end{document}

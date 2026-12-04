@@ -1,0 +1,248 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for French language
+% ref:
+% - https://latex3.github.io/babel/guides/locale-french.html
+\usepackage[french]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+}{}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{Camille Moreau}{}
+\title{Consultante en recrutement spécialisée en profils tech}
+\phone[mobile]{+33 6 45 78 12 34}
+\email{camille.moreau@example.com}
+\homepage{https://www.camillemoreau-rh.fr}
+
+\address{12 rue des Capucins, Lyon, Auvergne-Rhône-Alpes, France, 69001}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/camille-moreau-rh}{@camille-moreau-rh} {} {} {} • {} {} {} 
+{\small \faTwitter}\ \href{https://twitter.com/camille\_recrute}{@camille\_recrute}}
+
+\begin{document}
+
+\maketitle
+
+\section{Informations de base}
+
+\cvline{}{Consultante en recrutement avec 7 ans d'expérience dans l'acquisition de talents, spécialisée dans les profils tech et digitaux.
+%
+\begin{itemize}
+\item Gestion de cycles de recrutement complets, du brief au onboarding
+\item Sourcing multicanal et constitution de viviers de candidats
+\item Collaboration étroite avec les managers et les équipes RH
+\item Utilisation d'ATS et suivi d'indicateurs de performance
+\end{itemize}}
+\section{Formation}
+
+\cventry{sept. 2014–juin 2016}
+        {Master, Gestion des ressources humaines, Score : Mention Bien}
+        {Université Lyon 2}
+        {\url{https://www.univ-lyon2.fr}}
+        {}
+        {\begin{itemize}
+\item Formation solide en politiques RH, recrutement et développement des compétences
+\item Projets universitaires consacrés à l'expérience candidat et à la marque employeur
+\item Stage de fin d'études au sein d'un cabinet de conseil en ressources humaines
+\end{itemize}
+\textbf{Cours} : Gestion des talents, Droit du travail, Psychologie du travail, Systèmes d'information RH, Négociation sociale}
+\section{Expérience professionnelle}
+
+\cventry{mars 2020–Present}
+        {Consultante en recrutement senior}
+        {TalentSphere}
+        {\url{https://www.talentsphere.fr}}
+        {}
+        {\begin{itemize}
+\item Pilotage de recrutements tech pour des scale-ups et des grands comptes
+\item Définition des stratégies de sourcing et animation de viviers de candidats
+\item Accompagnement des managers dans la structuration des entretiens et la prise de décision
+\item Suivi des indicateurs clés : délais de recrutement, taux d'acceptation des offres, qualité d'embauche
+\item Mentorat de deux consultantes juniors sur les bonnes pratiques du recrutement
+\end{itemize}
+\textbf{Mots-clés} : Recrutement IT, Sourcing, ATS, Expérience candidat, Management}
+
+\cventry{janv. 2018–févr. 2020}
+        {Chargée de recrutement}
+        {Novacom}
+        {\url{https://www.novacom.fr}}
+        {}
+        {\begin{itemize}
+\item Gestion de 20 à 25 recrutements simultanés pour les équipes produit, data et engineering
+\item Rédaction d'annonces attractives et diffusion sur les canaux adaptés
+\item Conduite d'entretiens de préqualification et présentation de shortlists argumentées
+\item Amélioration du processus de retour candidat et réduction du délai moyen de recrutement de 18 \%
+\end{itemize}
+\textbf{Mots-clés} : Recrutement, Entretiens, Shortlist, Marque employeur}
+
+\cventry{sept. 2016–déc. 2017}
+        {Assistante recrutement}
+        {Groupe Altiva}
+        {\url{https://www.groupe-altiva.fr}}
+        {}
+        {\begin{itemize}
+\item Support administratif et logistique au cycle de recrutement
+\item Planification des entretiens et suivi des candidatures dans l'ATS
+\item Participation à des forums écoles et à des job datings
+\item Contribution à la mise à jour des fiches de poste et des supports de communication RH
+\end{itemize}
+\textbf{Mots-clés} : Administration RH, Planification, Forums écoles}
+\section{Langues}
+
+\cvline{Français}{Niveau natif ou bilingue \hfill \textbf{Mots-clés} : Langue maternelle}
+\cvline{Anglais}{Niveau professionnel complet \hfill \textbf{Mots-clés} : TOEIC 950, Recrutement international}
+\cvline{Espagnol}{Niveau de travail limité \hfill \textbf{Mots-clés} : Conversation professionnelle}
+\section{Compétences}
+
+\cvline{Recrutement et sourcing}{Expert \hfill \textbf{Mots-clés} : Chasse de têtes, Recrutement tech, Sourcing multicanal, Évaluation comportementale, Onboarding}
+\cvline{Outils RH}{Avancé \hfill \textbf{Mots-clés} : ATS, LinkedIn Recruiter, Welcome to the Jungle, Excel, Notion}
+\cvline{Communication}{Avancé \hfill \textbf{Mots-clés} : Entretiens, Négociation, Prise de parole, Rédaction d'offres}
+\section{Récompenses}
+
+\cventry{nov. 2023}
+        {TalentSphere}
+        {Prix du meilleur consultant en recrutement}
+        {}
+        {}
+        {Distinction remise pour la qualité de l'accompagnement des managers et les résultats obtenus sur des recrutements stratégiques.}
+\section{Certificats}
+
+\cventry{mars 2022}
+        {LinkedIn}
+        {Certification LinkedIn Recruiter}
+        {\url{https://www.linkedin.com/learning/certificates/recruiter}}
+        {}
+        {}
+
+\cventry{juin 2021}
+        {Assessio}
+        {Certification Assessio - Évaluation des compétences}
+        {\url{https://www.assessio.com}}
+        {}
+        {}
+\section{Publications}
+
+\cventry{janv. 2024}
+        {Recruter les profils tech en 2024 : bonnes pratiques}
+        {Blog TalentSphere}
+        {\url{https://www.talentsphere.fr/blog/recruter-profils-tech-2024}}
+        {}
+        {\begin{itemize}
+\item Article consacré aux attentes des développeurs et des profils data
+\item Analyse des leviers d'attractivité : flexibilité, transparence et qualité du processus
+\item Recommandations concrètes pour améliorer l'expérience candidat
+\end{itemize}}
+\section{Projets}
+
+\cventry{janv. 2023–déc. 2023}
+        {Initiative visant à diversifier les viviers de candidats}
+        {Programme de recrutement inclusif}
+        {}
+        {}
+        {\begin{itemize}
+\item Refonte des annonces pour réduire les biais de genre et de vocabulaire
+\item Formation des managers à l'entretien structuré et à l'évaluation objective
+\item Partenariats avec des associations favorisant l'insertion des femmes dans la tech
+\item Augmentation de 27 \% de candidatures issues de viviers sous-représentés
+\end{itemize}
+\textbf{Mots-clés} : Diversité, Inclusion, Sourcing, Marque employeur}
+
+\cventry{sept. 2020–nov. 2020}
+        {Événement de recrutement en ligne pour profils développeurs}
+        {Job dating virtuel tech}
+        {\url{https://www.talentsphere.fr/job-dating-tech}}
+        {}
+        {\begin{itemize}
+\item Organisation d'un événement de recrutement à distance réunissant 12 entreprises et 150 candidats
+\item Coordination des entretiens express et animation des sessions de présentation
+\item Recueil et analyse des retours candidats pour améliorer le format
+\end{itemize}
+\textbf{Mots-clés} : Job dating, Tech, Événementiel}
+\section{Centres d'intérêt}
+
+\cvline{Bénévolat}{Mentorat, Insertion professionnelle, Association}
+\cvline{Sport}{Course à pied, Yoga, Randonnée}
+\section{Bénévolat}
+
+\cventry{sept. 2021–Present}
+        {Mentore carrière}
+        {Association Elles en Tech}
+        {\url{https://www.ellesentech.fr}}
+        {}
+        {\begin{itemize}
+\item Accompagnement de jeunes femmes en reconversion vers les métiers du numérique
+\item Aide à la préparation d'entretiens et à la valorisation des compétences
+\item Participation à des ateliers collectifs sur la confiance en soi et le réseautage
+\end{itemize}}
+    
+\end{document}

@@ -1,0 +1,270 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+% renew moderncv command to adapt for CJK colon
+\renewcommand*{\cvitem}[3][.25em]{%
+  \ifstrempty{#2}{}{\hintstyle{#2}：}{#3}%
+  \par\addvspace{#1}}
+
+\renewcommand*{\cvitemwithcomment}[4][.25em]{%
+  \savebox{\cvitemwithcommentmainbox}{\ifstrempty{#2}{}{\hintstyle{#2}：}#3}%
+  \setlength{\cvitemwithcommentmainlength}{\widthof{\usebox{\cvitemwithcommentmainbox}}}%
+  \setlength{\cvitemwithcommentcommentlength}{\maincolumnwidth-\separatorcolumnwidth-\cvitemwithcommentmainlength}%
+  \begin{minipage}[t]{\cvitemwithcommentmainlength}\usebox{\cvitemwithcommentmainbox}\end{minipage}%
+  \hfill% fill of \separatorcolumnwidth
+  \begin{minipage}[t]{\cvitemwithcommentcommentlength}\raggedleft\small\itshape#4\end{minipage}%
+  \par\addvspace{#1}}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for English language
+\usepackage[english]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=Lining, ItalicFont=Linux Libertine]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=Lining, ItalicFont=Linux Libertine O]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK HK}{
+  \setCJKmainfont{Noto Serif CJK HK}
+}{
+\IfFontExistsTF{Noto Serif CJK TC}{
+  \setCJKmainfont{Noto Serif CJK TC}
+}{}}
+\IfFontExistsTF{Noto Sans CJK HK}{
+  \setCJKsansfont{Noto Sans CJK HK}
+}{
+\IfFontExistsTF{Noto Sans CJK TC}{
+  \setCJKsansfont{Noto Sans CJK TC}
+}{}}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{陳嘉文}{}
+\title{資深銷售經理 | 企業客戶拓展與團隊領導}
+\phone[mobile]{+852 9123 4567}
+\email{chankaman.sales@example.com}
+\homepage{https://www.chankaman-sales.com}
+
+\address{中國香港，香港島，香港，香港中環皇后大道中99號}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/chan-ka-man-sales}{@chan-ka-man-sales}}
+
+\begin{document}
+
+\maketitle
+
+\section{簡介}
+
+\cvline{}{\begin{itemize}
+\item 具備 10 年 B2B 銷售經驗，專注企業客戶開發、渠道管理及銷售團隊領導
+\item 曾帶領 8 人銷售團隊，連續三年超額完成年度收入目標
+\item 擅長建立高層客戶關係，推動複雜方案銷售與長期續約
+\item 熟悉香港及大灣區市場，能以粵語、英語及普通話進行商務談判
+\end{itemize}}
+\section{教育背景}
+
+\cventry{2011年9月–2015年6月}
+        {學士，工商管理學士（市場學），成績：3.6/4.0}
+        {香港中文大學}
+        {\url{https://www.cuhk.edu.hk}}
+        {}
+        {\begin{itemize}
+\item 主修市場學，成績優異，連續兩年獲院長嘉許名單
+\item 擔任市場學學會幹事，籌辦企業參訪與招聘活動
+\item 畢業專題研究香港中小企數碼營銷採用策略
+\end{itemize}
+\textbf{課程}：市場營銷管理、消費者行為、商業談判、銷售渠道管理、財務會計、商業數據分析}
+\section{工作經歷}
+
+\cventry{2021年4月至今}
+        {銷售經理}
+        {香港卓越企業方案有限公司}
+        {\url{https://www.excellence-solutions.hk}}
+        {}
+        {\begin{itemize}
+\item 領導 8 人企業銷售團隊，負責香港及大灣區客戶拓展
+\item 制定年度銷售策略與配額，連續三年超額完成收入目標 110\% 至 125\%
+\item 建立高層客戶關係，成功簽下 12 個百萬級企業方案
+\item 與產品、交付及市場團隊協作，縮短銷售週期 18\%
+\item 推行 CRM 銷售流程與每週預測機制，提升管道透明度
+\end{itemize}
+\textbf{關鍵字}：企業銷售、團隊領導、收入增長、客戶關係}
+
+\cventry{2018年1月–2021年3月}
+        {高級銷售主任}
+        {華信科技顧問有限公司}
+        {}
+        {}
+        {\begin{itemize}
+\item 負責金融及零售行業客戶，年均新簽合約額達 1,200 萬港元
+\item 開發 30 多個新企業客戶，並維持 92\% 客戶續約率
+\item 與方案顧問合作進行需求分析、提案簡報及合約談判
+\item 獲亞太區銷售卓越獎，表揚年度新客戶增長表現
+\end{itemize}
+\textbf{關鍵字}：新客戶開發、方案銷售、合約談判、續約管理}
+
+\cventry{2015年7月–2017年12月}
+        {銷售主任}
+        {駿達商業服務有限公司}
+        {}
+        {}
+        {\begin{itemize}
+\item 管理中小企客戶組合，推廣商業服務與年度訂閱方案
+\item 透過電話開發、展會及轉介建立銷售管道，季度達標率 105\%
+\item 整理客戶需求與市場反饋，協助優化產品定價與服務包裝
+\item 連續兩年獲部門最佳新晉銷售表現獎
+\end{itemize}
+\textbf{關鍵字}：中小企銷售、管道開發、客戶維護、市場反饋}
+\section{語言}
+
+\cvline{粵語}{母語或雙語水平 \hfill \textbf{關鍵字}：母語、粵語商業溝通}
+\cvline{英語}{完全專業水平 \hfill \textbf{關鍵字}：IELTS 7.5、商業簡報、合約談判}
+\cvline{普通話}{完全專業水平 \hfill \textbf{關鍵字}：普通話商業會話、跨境客戶溝通}
+\section{專業技能}
+
+\cvline{銷售策略與業務拓展}{專家 \hfill \textbf{關鍵字}：企業客戶開發、銷售管道管理、市場拓展、收入預測、商機管理}
+\cvline{客戶關係管理}{高級 \hfill \textbf{關鍵字}：關鍵客戶管理、客戶成功、續約談判、客戶生命週期、CRM 系統}
+\cvline{團隊領導與培訓}{高級 \hfill \textbf{關鍵字}：銷售團隊管理、績效輔導、招聘與培訓、目標設定、跨部門協作}
+\cvline{數據分析與報告}{中級 \hfill \textbf{關鍵字}：Power BI、Excel 樞紐分析、銷售儀表板、預測分析、市場洞察}
+\section{榮譽}
+
+\cventry{2023年11月}
+        {香港卓越企業方案有限公司}
+        {年度傑出銷售經理}
+        {}
+        {}
+        {表揚全年收入增長、團隊達標率及客戶滿意度均為部門第一。}
+
+\cventry{2020年2月}
+        {華信科技顧問有限公司}
+        {亞太區銷售卓越獎}
+        {}
+        {}
+        {表彰在新客戶開發及年度銷售增長方面的卓越表現。}
+\section{證書}
+
+\cventry{2021年9月}
+        {Salesforce}
+        {Salesforce 銷售雲認證}
+        {\url{https://trailhead.salesforce.com/credentials}}
+        {}
+        {}
+
+\cventry{2022年5月}
+        {Google}
+        {Google 數據分析專業證書}
+        {\url{https://grow.google/certificates/data-analytics/}}
+        {}
+        {}
+\section{出版刊物}
+
+\cventry{2023年6月}
+        {大灣區 B2B 銷售數碼化實務指南}
+        {香港管理專業協會}
+        {\url{https://www.hkma.org.hk}}
+        {}
+        {\begin{itemize}
+\item 分析大灣區企業客戶的採購行為與數碼渠道趨勢
+\item 提出銷售管道、CRM 數據與客戶成功團隊的整合框架
+\item 獲選為管理專業協會年度參考讀物
+\end{itemize}}
+\section{項目}
+
+\cventry{2022年1月–2022年12月}
+        {針對大灣區製造與物流企業的年度銷售拓展計劃}
+        {大灣區企業客戶拓展計劃}
+        {}
+        {}
+        {\begin{itemize}
+\item 建立 60 個目標客戶名單，完成 24 個高層拜訪
+\item 與市場團隊策劃三場行業研討會，帶來 18 個合格商機
+\item 年內簽下 6 個新企業客戶，合同總值超過 800 萬港元
+\end{itemize}
+\textbf{關鍵字}：大灣區、企業拓展、行業研討會}
+
+\cventry{2021年7月–2022年3月}
+        {重整銷售管道、預測與客戶跟進流程的內部項目}
+        {CRM 銷售流程數碼化}
+        {}
+        {}
+        {\begin{itemize}
+\item 設計銷售階段與必填欄位，統一團隊管道管理標準
+\item 建立每週銷售預測與轉化率儀表板，提升管理透明度
+\item 項目完成後，銷售週期平均縮短 18\%，預測準確率提升至 85\%
+\end{itemize}
+\textbf{關鍵字}：CRM、銷售流程、數據儀表板}
+\section{興趣愛好}
+
+\cvline{運動}{網球、高爾夫球、遠足}
+\cvline{專業社群}{香港銷售及市場學會、商業閱讀、行業研討會}
+\section{志願服務}
+
+\cventry{2019年9月–2024年6月}
+        {商業導師}
+        {香港青年商會}
+        {\url{https://www.jcihk.org}}
+        {}
+        {\begin{itemize}
+\item 為本地初創及中小企提供銷售策略與客戶開發指導
+\item 籌辦四屆商業提案工作坊，累計服務超過 120 位青年創業者
+\item 協助機構建立導師配對與成效評估流程
+\end{itemize}}
+    
+\end{document}

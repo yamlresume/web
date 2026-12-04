@@ -1,0 +1,261 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for French language
+% ref:
+% - https://latex3.github.io/babel/guides/locale-french.html
+\usepackage[french]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+}{}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{Camille Lefèvre}{}
+\title{Graphiste multimédia senior | Identité visuelle \& édition}
+\phone[mobile]{+33 6 12 34 56 78}
+\email{camille.lefevre@graphisme.fr}
+\homepage{https://www.camillelefevre.fr}
+
+\address{24 rue des Ateliers, Lyon, Auvergne-Rhône-Alpes, France, 69004}{}{}
+
+\extrainfo{{\small \faBehance}\ \href{https://www.behance.net/camillelefevre}{@camillelefevre} {} {} {} • {} {} {} 
+{\small \faLinkedin}\ \href{https://www.linkedin.com/in/camillelefevre}{@camillelefevre} {} {} {} • {} {} {} 
+{\small \faInstagram}\ \href{https://www.instagram.com/camillelefevre.design}{@camillelefevre.design}}
+
+\begin{document}
+
+\maketitle
+
+\section{Informations de base}
+
+\cvline{}{\begin{itemize}
+\item Graphiste multimédia avec 8 ans d'expérience en identité visuelle, édition et design d'interface
+\item Conception de chartes graphiques, supports imprimés et systèmes de design pour des marques culturelles et durable
+\item Maîtrise avancée d'InDesign, Illustrator, Photoshop, Figma et After Effects
+\item Collaboration étroite avec les équipes éditoriales, marketing et techniques pour garantir la cohérence des projets
+\item Sensibilité forte à la typographie, à l'accessibilité et à la direction artistique responsable
+\end{itemize}}
+\section{Formation}
+
+\cventry{sept. 2016–juin 2018}
+        {Master, Design graphique et identité visuelle, Score : Mention très bien}
+        {École supérieure d'art et design de Saint-Étienne}
+        {\url{https://www.esadse.fr}}
+        {}
+        {\begin{itemize}
+\item Formation approfondie à la conception d'identités visuelles cohérentes et durables
+\item Projets éditoriaux menés en partenariat avec des institutions culturelles lyonnaises
+\item Mémoire consacré à l'accessibilité des systèmes graphiques imprimés
+\end{itemize}
+\textbf{Cours} : Identité visuelle et branding, Typographie éditoriale, Direction artistique, Design d'interface, Sérigraphie et impression, Photographie appliquée}
+
+\cventry{sept. 2013–juin 2016}
+        {Licence, Arts appliqués et design}
+        {Université Lumière Lyon 2}
+        {\url{https://www.univ-lyon2.fr}}
+        {}
+        {\begin{itemize}
+\item Acquisition des fondamentaux de la composition, de la couleur et de la typographie
+\item Premiers projets de mise en page pour des associations étudiantes
+\end{itemize}
+\textbf{Cours} : Histoire du design, Couleur et composition, Dessin d'observation, PAO et mise en page}
+\section{Expérience professionnelle}
+
+\cventry{janv. 2021–Present}
+        {Graphiste senior / Directrice artistique adjointe}
+        {Atelier Nord}
+        {\url{https://www.ateliernord.fr}}
+        {}
+        {\begin{itemize}
+\item Pilotage d'identités visuelles pour des institutions culturelles, des maisons d'édition et des marques engagées
+\item Création de chartes graphiques complètes, déclinées sur supports imprimés, numériques et signalétiques
+\item Direction artistique de shootings photo et supervision des retouches pour les campagnes de communication
+\item Animation d'ateliers de cadrage avec les clients et coordination des prestataires externes
+\item Mise en place d'un système de design partagé sur Figma pour les équipes web et éditoriales
+\end{itemize}
+\textbf{Mots-clés} : Identité visuelle, Direction artistique, Édition, Packaging}
+
+\cventry{févr. 2018–déc. 2020}
+        {Graphiste multimédia}
+        {Studio Mirage}
+        {\url{https://www.studiomirage.fr}}
+        {}
+        {\begin{itemize}
+\item Conception de supports de communication print et web pour des clients culturels et touristiques
+\item Déclinaison de campagnes visuelles sur affiches, flyers, newsletters et réseaux sociaux
+\item Création de maquettes éditoriales pour des catalogues d'exposition et des rapports annuels
+\item Participation aux présentations clients et ajustement des propositions graphiques selon les retours
+\item Optimisation des fichiers et des gabarits InDesign pour faciliter la production interne
+\end{itemize}
+\textbf{Mots-clés} : Print, Édition, Web design, Campagnes}
+\section{Langues}
+
+\cvline{Français}{Niveau natif ou bilingue \hfill \textbf{Mots-clés} : Langue maternelle}
+\cvline{Anglais}{Niveau professionnel complet \hfill \textbf{Mots-clés} : TOEIC 920, Échanges clients}
+\cvline{Espagnol}{Niveau de travail limité \hfill \textbf{Mots-clés} : Conversation professionnelle}
+\section{Compétences}
+
+\cvline{Identité visuelle}{Expert \hfill \textbf{Mots-clés} : Logotype, Charte graphique, Branding, Typographie, Palette chromatique}
+\cvline{Édition}{Avancé \hfill \textbf{Mots-clés} : Mise en page, InDesign, Print, Catalogues, Livres d'art}
+\cvline{Design d'interface}{Avancé \hfill \textbf{Mots-clés} : Figma, Prototypage, UI design, Design system, Accessibilité}
+\cvline{Motion design}{Intermédiaire \hfill \textbf{Mots-clés} : After Effects, Animation, Storyboard, Vidéo, Habillage}
+\cvline{Retouche et illustration}{Avancé \hfill \textbf{Mots-clés} : Photoshop, Illustrator, Procreate, Illustration vectorielle, Photo}
+\section{Récompenses}
+
+\cventry{nov. 2019}
+        {Festival international de l'affiche de Chaumont}
+        {Prix Jeunes Talents du graphisme}
+        {}
+        {}
+        {\begin{itemize}
+\item Distinction remise à une jeune graphiste pour une série d'affiches consacrée aux bibliothèques publiques
+\item Projet remarqué pour sa typographie expressive et son usage raisonné de la couleur
+\end{itemize}}
+\section{Certificats}
+
+\cventry{mars 2022}
+        {Figma}
+        {Certification Figma Advanced}
+        {\url{https://www.figma.com/certification/}}
+        {}
+        {}
+
+\cventry{juin 2021}
+        {Google}
+        {Google UX Design Professional Certificate}
+        {\url{https://www.coursera.org/professional-certificates/google-ux-design}}
+        {}
+        {}
+\section{Publications}
+
+\cventry{avr. 2023}
+        {Identité visuelle responsable : repenser les marques de demain}
+        {Éditions Design \& Société}
+        {\url{https://www.editions-design-societe.fr/identite-visuelle-responsable}}
+        {}
+        {\begin{itemize}
+\item Article de fond sur les enjeux écologiques et sociaux de l'identité visuelle
+\item Présente des études de cas menées avec des institutions culturelles et des PME engagées
+\end{itemize}}
+\section{Références}
+
+\cventry{\emaillink[sophie.marchand@ateliernord.fr]{sophie.marchand@ateliernord.fr}}
+        {Directrice de création, Atelier Nord}
+        {Sophie Marchand}
+        {+33 4 72 00 11 22}
+        {}
+        {\begin{itemize}
+\item Camille allie exigence typographique, sens stratégique et grande autonomie dans la conduite de projets.
+\end{itemize}}
+\section{Projets}
+
+\cventry{mars 2022–juil. 2022}
+        {Refonte complète de l'identité visuelle et des supports imprimés.}
+        {Identité visuelle de la Maison de la Poésie}
+        {\url{https://www.camillelefevre.fr/projets/maison-poesie}}
+        {}
+        {\begin{itemize}
+\item Création d'un logotype modulaire inspiré des rythmes poétiques et de la typographie éditoriale
+\item Déclinaison sur programmes, affiches, marque-pages et signalétique intérieure
+\item Livraison d'un guide de marque de 40 pages et de gabarits InDesign pour l'équipe interne
+\end{itemize}
+\textbf{Mots-clés} : Identité visuelle, Édition, Signalétique}
+
+\cventry{janv. 2023–Present}
+        {Conception UI et design system pour une application de bien-être.}
+        {Application mobile Bloom}
+        {\url{https://www.camillelefevre.fr/projets/bloom}}
+        {}
+        {\begin{itemize}
+\item Définition de l'architecture visuelle et des composants d'interface sur Figma
+\item Création d'un design system accessible avec contrastes conformes et typographie adaptable
+\item Tests utilisateurs itératifs avec l'équipe produit pour affiner les parcours clés
+\end{itemize}
+\textbf{Mots-clés} : UI design, Design system, Prototypage}
+\section{Centres d'intérêt}
+
+\cvline{Céramique}{Tournage, Émaillage, Raku}
+\cvline{Photographie}{Argentique, Portrait, Paysage}
+\cvline{Voyages}{Italie, Japon, Portugal}
+\section{Bénévolat}
+
+\cventry{sept. 2019–juin 2022}
+        {Bénévole graphiste}
+        {La Friche des Créateurs}
+        {\url{https://www.lafriche.org}}
+        {}
+        {\begin{itemize}
+\item Création de supports de communication pour les expositions et ateliers ouverts au public
+\item Accompagnement de jeunes artistes dans la préparation de leurs dossiers visuels
+\item Participation à l'organisation de la programmation graphique annuelle du lieu
+\end{itemize}}
+    
+\end{document}

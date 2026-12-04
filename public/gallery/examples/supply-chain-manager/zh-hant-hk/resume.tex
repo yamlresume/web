@@ -1,0 +1,291 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+% renew moderncv command to adapt for CJK colon
+\renewcommand*{\cvitem}[3][.25em]{%
+  \ifstrempty{#2}{}{\hintstyle{#2}：}{#3}%
+  \par\addvspace{#1}}
+
+\renewcommand*{\cvitemwithcomment}[4][.25em]{%
+  \savebox{\cvitemwithcommentmainbox}{\ifstrempty{#2}{}{\hintstyle{#2}：}#3}%
+  \setlength{\cvitemwithcommentmainlength}{\widthof{\usebox{\cvitemwithcommentmainbox}}}%
+  \setlength{\cvitemwithcommentcommentlength}{\maincolumnwidth-\separatorcolumnwidth-\cvitemwithcommentmainlength}%
+  \begin{minipage}[t]{\cvitemwithcommentmainlength}\usebox{\cvitemwithcommentmainbox}\end{minipage}%
+  \hfill% fill of \separatorcolumnwidth
+  \begin{minipage}[t]{\cvitemwithcommentcommentlength}\raggedleft\small\itshape#4\end{minipage}%
+  \par\addvspace{#1}}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for English language
+\usepackage[english]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=Lining, ItalicFont=Linux Libertine]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=Lining, ItalicFont=Linux Libertine O]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK HK}{
+  \setCJKmainfont{Noto Serif CJK HK}
+}{
+\IfFontExistsTF{Noto Serif CJK TC}{
+  \setCJKmainfont{Noto Serif CJK TC}
+}{}}
+\IfFontExistsTF{Noto Sans CJK HK}{
+  \setCJKsansfont{Noto Sans CJK HK}
+}{
+\IfFontExistsTF{Noto Sans CJK TC}{
+  \setCJKsansfont{Noto Sans CJK TC}
+}{}}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{陳嘉朗}{}
+\title{供應鏈經理｜採購、物流與營運轉型}
+\phone[mobile]{+852 9123 4567}
+\email{chan.kalong@hkexample.com}
+\homepage{https://www.chan-kalong.com}
+
+\address{中國香港，九龍，香港，香港九龍尖沙咀廣東道 30 號}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/chan-ka-long}{@chan-ka-long}}
+
+\begin{document}
+
+\maketitle
+
+\section{簡介}
+
+\cvline{}{\begin{itemize}
+\item 具備 10 年以上供應鏈管理經驗，專注零售、電子製造與國際物流領域
+\item 擅長 S\&OP、需求預測、庫存優化、策略採購與 3PL 管理
+\item 曾帶領跨部門團隊推動 ERP 與數據儀表板落地，提升端到端透明度
+\item 以數據驅動決策，持續改善成本、交期、品質與供應韌性
+\item 具備香港、大灣區及東南亞區域協作與供應商談判經驗
+\end{itemize}}
+\section{教育背景}
+
+\cventry{2013年9月–2015年6月}
+        {碩士，供應鏈管理，成績：3.8}
+        {香港科技大學}
+        {\url{https://www.ust.hk}}
+        {}
+        {\begin{itemize}
+\item 主修供應鏈管理，聚焦亞太區採購策略、物流網絡與營運優化
+\item 以優異成績完成論文，研究香港跨境電商最後一哩配送成本
+\item 擔任供應鏈學會幹事，籌辦企業參訪與個案競賽
+\end{itemize}
+\textbf{課程}：全球採購與供應商管理、物流網絡設計、營運分析與決策模型、供應鏈風險管理、企業資源規劃}
+
+\cventry{2009年9月–2013年6月}
+        {學士，工商管理，成績：3.6}
+        {香港中文大學}
+        {\url{https://www.cuhk.edu.hk}}
+        {}
+        {\begin{itemize}
+\item 主修工商管理，建立營運、財務與商業分析基礎
+\item 曾參與本地零售企業庫存流程改善專題
+\item 獲選為交換生，於新加坡修讀國際物流課程
+\end{itemize}
+\textbf{課程}：營運管理、統計學、財務管理、市場學、商業法律}
+\section{工作經歷}
+
+\cventry{2021年1月至今}
+        {供應鏈經理}
+        {華港零售集團有限公司}
+        {\url{https://www.wagongretail.com}}
+        {}
+        {\begin{itemize}
+\item 統籌香港及大灣區逾 120 間門店與電商渠道的供應鏈營運，管理年度採購額逾港幣 8 億元
+\item 建立 S\&OP 與需求預測機制，將缺貨率由 7.8\% 降至 2.9\%，同時減少 18\% 安全庫存
+\item 主導 3PL 與倉儲網絡整合，重組兩個區域配送中心，準時交付率提升至 97.5\%
+\item 推動 SAP S/4HANA 與 Power BI 儀表板落地，提升採購、庫存與物流數據透明度
+\item 帶領 14 人跨部門團隊，涵蓋採購、計劃、倉儲與運輸，建立供應商績效季度評核
+\end{itemize}
+\textbf{關鍵字}：S\&OP、需求預測、庫存優化、3PL 管理、供應商績效}
+
+\cventry{2017年3月–2020年12月}
+        {高級採購主任}
+        {東亞電子製造有限公司}
+        {\url{https://www.eastasia-electronics.com}}
+        {}
+        {\begin{itemize}
+\item 負責電子元件與結構件策略採購，年度支出約港幣 2.3 億元，服務華南及東南亞生產基地
+\item 透過招標、價值工程與供應商整合，三年累計節省採購成本港幣 2,700 萬元
+\item 建立雙源與備援供應策略，將關鍵物料斷料風險事件減少 40\%
+\item 與研發及品質部門協作新產品導入，確保樣品、認證與量產物料按時到位
+\item 以 KPI 儀表板管理交期、品質與成本，季度供應商評分覆蓋率達 100\%
+\end{itemize}
+\textbf{關鍵字}：策略採購、成本節省、供應商開發、風險管理、新產品導入}
+
+\cventry{2015年7月–2017年2月}
+        {物流專員}
+        {迅達國際物流有限公司}
+        {\url{https://www.xunda-logistics.com}}
+        {}
+        {\begin{itemize}
+\item 協調海運、空運及本地配送，處理每月逾 450 票進出口貨運
+\item 優化路線規劃與承運商組合，將本地配送成本降低 12\%
+\item 負責報關文件、Incoterms 條款核對與異常貨件追蹤，維持 98\% 客戶回覆時效
+\item 參與倉庫搬遷項目，協助盤點、庫位規劃與系統資料切換
+\end{itemize}
+\textbf{關鍵字}：國際物流、報關、路線規劃、Incoterms}
+\section{語言}
+
+\cvline{粵語}{母語或雙語水平 \hfill \textbf{關鍵字}：母語、商務溝通}
+\cvline{英語}{完全專業水平 \hfill \textbf{關鍵字}：商務談判、報告撰寫、IELTS 7.5}
+\cvline{普通話}{完全專業水平 \hfill \textbf{關鍵字}：跨區協作、供應商會議}
+\section{專業技能}
+
+\cvline{供應鏈策略}{專家 \hfill \textbf{關鍵字}：S\&OP、需求預測、庫存優化、網絡規劃、營運轉型}
+\cvline{採購管理}{高級 \hfill \textbf{關鍵字}：策略採購、供應商管理、合約談判、成本控制、雙源策略}
+\cvline{物流與倉儲}{高級 \hfill \textbf{關鍵字}：3PL 管理、倉儲優化、運輸管理、Incoterms 2020、最後一哩配送}
+\cvline{數據與系統}{高級 \hfill \textbf{關鍵字}：SAP S/4HANA、Power BI、SQL、Excel VBA、流程自動化}
+\cvline{領導與協作}{高級 \hfill \textbf{關鍵字}：跨部門協作、團隊領導、變革管理、持份者溝通}
+\section{榮譽}
+
+\cventry{2023年12月}
+        {華港零售集團有限公司}
+        {年度卓越供應鏈獎}
+        {}
+        {}
+        {\begin{itemize}
+\item 表揚在庫存優化與配送網絡整合上的卓越表現
+\item 帶領團隊將缺貨率降至歷史新低，並提升門店補貨準確度
+\end{itemize}}
+
+\cventry{2019年11月}
+        {東亞電子製造有限公司}
+        {最佳成本優化項目獎}
+        {}
+        {}
+        {\begin{itemize}
+\item 肯定跨部門採購專案達成年度節省目標的 135\%
+\item 專案建立關鍵物料雙源策略，降低供應中斷風險
+\end{itemize}}
+\section{證書}
+
+\cventry{2018年8月}
+        {ASCM}
+        {Certified Supply Chain Professional (CSCP)}
+        {\url{https://www.ascm.org/certification}}
+        {}
+        {}
+
+\cventry{2016年5月}
+        {香港生產力促進局}
+        {Lean Six Sigma Green Belt}
+        {\url{https://www.hkpc.org}}
+        {}
+        {}
+\section{出版刊物}
+
+\cventry{2024年3月}
+        {粵港澳大灣區跨境冷鏈物流的機遇與挑戰}
+        {香港物流協會季刊}
+        {\url{https://www.hkla.org.hk}}
+        {}
+        {\begin{itemize}
+\item 分析大灣區冷鏈需求增長與跨境通關痛點
+\item 提出共同配送與溫控追蹤的實務建議
+\item 以案例說明香港作為區域冷鏈樞紐的角色
+\end{itemize}}
+\section{項目}
+
+\cventry{2022年2月–2023年11月}
+        {整合香港與華南配送中心以提升履約效率}
+        {亞太區倉儲網絡整合項目}
+        {\url{https://www.wagongretail.com/projects/warehouse-network}}
+        {}
+        {\begin{itemize}
+\item 重新規劃區域配送中心角色與庫存佈局，縮短平均配送距離 16\%
+\item 導入統一倉儲 KPI 與每日可視化看板，提升跨倉協同效率
+\item 與 3PL 重新談判服務水平協議，將訂單準時出貨率提升至 98\%
+\end{itemize}
+\textbf{關鍵字}：倉儲網絡、配送中心、3PL、KPI}
+
+\cventry{2022年5月–2023年2月}
+        {建立供應商交期、品質與財務風險的視覺化監控}
+        {供應商風險儀表板}
+        {\url{https://www.wagongretail.com/projects/supplier-risk}}
+        {}
+        {\begin{itemize}
+\item 整合 ERP 與問卷資料，定義 12 項供應商風險指標
+\item 以 Power BI 建立自動警示，讓採購團隊提前處理高風險供應商
+\item 試行半年內將關鍵物料延遲交貨事件減少 25\%
+\end{itemize}
+\textbf{關鍵字}：供應商風險、Power BI、數據可視化、採購分析}
+\section{興趣愛好}
+
+\cvline{供應鏈創新}{數位孿生、區塊鏈溯源、自動化倉儲}
+\cvline{戶外運動}{行山、單車、龍舟}
+\section{志願服務}
+
+\cventry{2019年9月至今}
+        {青年導師}
+        {香港供應鏈管理協會}
+        {\url{https://www.hkscm.org}}
+        {}
+        {\begin{itemize}
+\item 為大專學生提供供應鏈職涯指導與模擬面試
+\item 協助籌辦年度研討會及企業參訪活動
+\item 分享採購數字化與供應商風險管理實務
+\end{itemize}}
+    
+\end{document}

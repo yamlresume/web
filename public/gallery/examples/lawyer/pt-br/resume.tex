@@ -1,0 +1,244 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for Brazilian Portuguese language
+% ref:
+% - https://latex3.github.io/babel/guides/locale-portuguese.html
+\usepackage[brazilian]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+}{}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{Mariana Carvalho Almeida}{}
+\title{Advogada Corporativa Sênior | Contratos, Compliance e Governança}
+\phone[mobile]{+55 11 98765-4321}
+\email{mariana.almeida@carvalhoadvogados.com.br}
+\homepage{https://www.carvalhoadvogados.com.br/equipe/mariana-almeida}
+
+\address{Avenida Paulista, 1800, Conjunto 1204, São Paulo, São Paulo, Brasil, 01310-200}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/marianacarvalhoalmeida}{@marianacarvalhoalmeida}}
+
+\begin{document}
+
+\maketitle
+
+\section{Informações Básicas}
+
+\cvline{}{Advogada corporativa com mais de 8 anos de experiência em direito empresarial, contratos complexos e projetos de compliance para empresas nacionais e estrangeiras.
+%
+\begin{itemize}
+\item Atuação em operações societárias, due diligence jurídica e negociação de acordos comerciais de alta complexidade.
+\item Experiência na coordenação de equipes multidisciplinares e na interface com áreas de negócios, finanças e regulatório.
+\item Sólida formação em Direito Empresarial, com foco em governança corporativa, gestão de riscos e mitigação de contingências.
+\item Inscrita na OAB/SP, com inglês fluente e espanhol intermediário para negociações internacionais.
+\end{itemize}}
+\section{Formação}
+
+\cventry{fev. de 2012–dez. de 2016}
+        {Bacharelado, Direito, Nota: 8,7/10}
+        {Universidade de São Paulo}
+        {\url{https://www.usp.br}}
+        {}
+        {\begin{itemize}
+\item Formação generalista com ênfase em direito empresarial e relações comerciais.
+\item Participação em grupo de estudos sobre governança corporativa e mercado de capitais.
+\item Desenvolvimento de habilidades de argumentação, negociação e redação jurídica.
+\end{itemize}
+\textbf{Cursos}: Direito Societário, Contratos Empresariais, Direito Tributário, Direito Concorrencial, Arbitragem Comercial, Direito do Trabalho, Responsabilidade Civil}
+
+\cventry{mar. de 2017–dez. de 2019}
+        {Mestrado, Direito Empresarial, Nota: 9,1/10}
+        {Fundação Getulio Vargas}
+        {\url{https://www.fgv.br}}
+        {}
+        {\begin{itemize}
+\item Dissertação sobre responsabilidade de administradores em operações societárias.
+\item Aprofundamento em estruturação de contratos e gestão de riscos regulatórios.
+\end{itemize}
+\textbf{Cursos}: Governança Corporativa, Operações de M\&A, Compliance e Integridade, Contratos Internacionais, Regulação Econômica}
+\section{Experiência Profissional}
+
+\cventry{mar. de 2021–Atual}
+        {Advogada Sênior}
+        {Carvalho \& Almeida Advogados}
+        {\url{https://www.carvalhoadvogados.com.br}}
+        {}
+        {\begin{itemize}
+\item Coordenação da área de contratos empresariais, com atuação em negociações nacionais e internacionais.
+\item Estruturação jurídica de operações societárias, incluindo due diligence e elaboração de documentos transacionais.
+\item Implantação de programas de compliance e integridade para clientes de médio e grande porte.
+\item Gestão de equipe de advogados júniores e estagiários, com revisão técnica e desenvolvimento profissional.
+\item Interface com órgãos reguladores e apoio na definição de estratégias de mitigação de riscos.
+\end{itemize}
+\textbf{Palavras-chave}: Contratos, Compliance, Governança, Due Diligence, M\&A}
+
+\cventry{set. de 2017–fev. de 2021}
+        {Advogada Plena}
+        {Machado Vasconcelos Sociedade de Advogados}
+        {\url{https://www.machadovasconcelos.adv.br}}
+        {}
+        {\begin{itemize}
+\item Atuação em contencioso empresarial e negociações extrajudiciais de acordos comerciais.
+\item Elaboração e revisão de contratos de prestação de serviços, distribuição e fornecimento.
+\item Apoio em processos de fusão e aquisição, com análise de riscos e elaboração de pareceres jurídicos.
+\item Participação em audiências, mediações e reuniões com clientes e contrapartes.
+\end{itemize}
+\textbf{Palavras-chave}: Contencioso, Negociação, Contratos, Pareceres}
+
+\cventry{jan. de 2017–ago. de 2017}
+        {Advogada Júnior}
+        {Ribeiro Nogueira Advogados}
+        {\url{https://www.ribeironogueira.adv.br}}
+        {}
+        {\begin{itemize}
+\item Realização de pesquisas jurídicas e elaboração de minutas contratuais.
+\item Acompanhamento de processos administrativos e judiciais perante órgãos reguladores.
+\item Organização de dossiês jurídicos e apoio direto aos sócios da área empresarial.
+\end{itemize}
+\textbf{Palavras-chave}: Pesquisa Jurídica, Contratos, Regulatório}
+\section{Idiomas}
+
+\cvline{Português}{Nativo ou Bilíngue \hfill \textbf{Palavras-chave}: Língua materna}
+\cvline{Inglês}{Proficiência Profissional Fluente \hfill \textbf{Palavras-chave}: Cambridge C1, Negociação internacional}
+\cvline{Espanhol}{Proficiência Profissional Limitada \hfill \textbf{Palavras-chave}: Reuniões comerciais}
+\section{Competências}
+
+\cvline{Direito Societário e M\&A}{Especialista \hfill \textbf{Palavras-chave}: Due diligence, Operações societárias, Acordos de acionistas, Governança corporativa}
+\cvline{Contratos e Negociação}{Avançado \hfill \textbf{Palavras-chave}: Contratos comerciais, Negociação internacional, Redação jurídica, Gestão de riscos}
+\cvline{Compliance e Integridade}{Avançado \hfill \textbf{Palavras-chave}: Programas de integridade, Anticorrupção, Políticas internas, Treinamentos}
+\cvline{Resolução de Disputas}{Intermediário \hfill \textbf{Palavras-chave}: Mediação, Arbitragem comercial, Contencioso empresarial}
+\section{Prêmios}
+
+\cventry{nov. de 2016}
+        {Universidade de São Paulo}
+        {Prêmio de Melhor Monografia em Direito Empresarial}
+        {}
+        {}
+        {Reconhecimento acadêmico pela pesquisa sobre governança corporativa em empresas familiares.}
+\section{Certificados}
+
+\cventry{jun. de 2022}
+        {IBEF}
+        {Certificação em Compliance Anticorrupção}
+        {\url{https://www.ibef.com.br/certificacoes}}
+        {}
+        {}
+
+\cventry{out. de 2020}
+        {Fundação Getulio Vargas}
+        {Curso de Contratos Internacionais}
+        {\url{https://www.fgv.br/cursos/contratos-internacionais}}
+        {}
+        {}
+\section{Publicações}
+
+\cventry{ago. de 2020}
+        {A Responsabilidade dos Administradores na Lei das S.A.}
+        {Revista de Direito Empresarial}
+        {\url{https://www.revistadedireitoempresarial.com.br/artigos/responsabilidade-administradores}}
+        {}
+        {\begin{itemize}
+\item Análise dos deveres fiduciários de administradores em operações societárias.
+\item Discussão sobre padrões de governança e mitigação de riscos em companhias fechadas.
+\end{itemize}}
+\section{Projetos}
+
+\cventry{jan. de 2023–Atual}
+        {Consultoria pro bono em compliance para pequenas e médias empresas}
+        {Programa de Integridade para Pequenas e Médias Empresas}
+        {\url{https://www.carvalhoadvogados.com.br/projetos/integridade-pme}}
+        {}
+        {\begin{itemize}
+\item Desenvolvimento de cartilhas e políticas internas adaptadas à realidade de PMEs.
+\item Realização de workshops sobre anticorrupção, canais de denúncia e gestão de riscos.
+\item Acompanhamento de empresas participantes na implementação de controles internos.
+\end{itemize}
+\textbf{Palavras-chave}: Compliance, PMEs, Integridade, Pro Bono}
+\section{Interesses}
+
+\cvline{Direito e Economia}{Leitura, Análise de mercado, Política regulatória}
+\cvline{Bem-estar}{Corrida, Meditação, Vinhos}
+\section{Voluntariado}
+
+\cventry{mai. de 2018–Atual}
+        {Advogada Voluntária}
+        {Instituto Pro Bono}
+        {\url{https://www.institutoprobono.org.br}}
+        {}
+        {\begin{itemize}
+\item Prestação de assessoria jurídica voluntária a organizações da sociedade civil.
+\item Elaboração e revisão de contratos, estatutos e documentos institucionais.
+\item Participação em mutirões de orientação jurídica e capacitação de gestores sociais.
+\end{itemize}}
+    
+\end{document}

@@ -40,13 +40,15 @@ describe('GalleryExamplesList', () => {
       'Management',
       'Sales, Marketing & Customer Success',
       'Healthcare',
+      'Finance & Legal',
+      'Writing & Communications',
     ]
     const categoryHeadings = screen
       .getAllByRole('heading', { level: 2 })
       .map((heading) => heading.textContent)
 
     expect(categoryHeadings).toEqual(categoryNames)
-    expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(20)
+    expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(30)
   })
 
   it('uses the selected language without duplicating examples', () => {
@@ -79,7 +81,7 @@ describe('GalleryExamplesList', () => {
 
   it('paginates unique examples with crawlable links', async () => {
     const user = userEvent.setup()
-    const items = Array.from({ length: 25 }, (_, index) =>
+    const items = Array.from({ length: 31 }, (_, index) =>
       makeGalleryItem({
         id: `example-${index + 1}`,
         title: `Example ${String(index + 1).padStart(2, '0')}`,
@@ -88,7 +90,7 @@ describe('GalleryExamplesList', () => {
     render(<GalleryExamplesList items={items} language="en" />)
 
     expect(screen.getAllByRole('link', { name: /Example \d+/ })).toHaveLength(
-      24
+      30
     )
     const nextPage = screen.getByRole('link', { name: 'Next page' })
     expect(nextPage).toHaveAttribute('href', '/gallery/examples?page=2')
@@ -96,7 +98,7 @@ describe('GalleryExamplesList', () => {
     await user.click(nextPage)
 
     expect(window.location.search).toBe('?page=2')
-    expect(screen.getByRole('link', { name: /Example 25/ })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /Example 31/ })).toBeInTheDocument()
   })
 
   it('loads filters from props and persists them in the URL', () => {

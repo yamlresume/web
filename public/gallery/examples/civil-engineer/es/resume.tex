@@ -1,0 +1,269 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for Spanish language
+% \usepackage[spanish]{babel} has some conflicting issues with moderncv
+% so we have to use enable the following options to make it work
+%
+% ref:
+% - https://tex.stackexchange.com/a/140161/36007
+\usepackage[spanish,es-lcroman]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+}{}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{Lucía Fernández Ortega}{}
+\title{Ingeniera Civil Senior | Infraestructura Sostenible y Movilidad Urbana}
+\phone[mobile]{+34 612 345 678}
+\email{lucia.fernandez@luciafernandezcivil.es}
+\homepage{https://www.luciafernandezcivil.es}
+
+\address{Calle de Alcalá 45, 3ºB, Madrid, Comunidad de Madrid, España, 28014}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/lucia-fernandez-civil}{@lucia-fernandez-civil} {} {} {} • {} {} {} 
+{\small \faTwitter}\ \href{https://twitter.com/luciafcivil}{@luciafcivil}}
+
+\begin{document}
+
+\maketitle
+
+\section{Información básica}
+
+\cvline{}{\begin{itemize}
+\item Ingeniera Civil con más de ocho años de experiencia en el diseño, la dirección y la supervisión de proyectos de infraestructura urbana y transporte.
+\item Especializada en soluciones sostenibles, modelado BIM y coordinación de equipos multidisciplinares para obras públicas de gran escala.
+\item Sólida trayectoria en licitaciones, gestión presupuestaria y relación con administraciones y stakeholders locales.
+\item Comprometida con la innovación, la seguridad y la reducción del impacto ambiental en todas las fases del proyecto.
+\end{itemize}}
+\section{Educación}
+
+\cventry{sept 2015–jul 2017}
+        {Maestría, Ingeniería de Caminos, Canales y Puertos, Puntuación: 9,1/10}
+        {Universidad Politécnica de Madrid}
+        {\url{https://www.upm.es}}
+        {}
+        {\begin{itemize}
+\item Formación avanzada en proyectos de infraestructura lineal, estructuras y sistemas de transporte.
+\item Trabajo de fin de máster centrado en drenaje urbano sostenible y adaptación al cambio climático.
+\item Participación en talleres internacionales sobre diseño de ciudades resilientes.
+\end{itemize}
+\textbf{Cursos}: Puentes y Estructuras de Hormigón, Ingeniería Hidráulica y Ambiental, Planificación y Explotación de Infraestructuras, Geotecnia Avanzada, Movilidad Urbana Sostenible, Dirección de Proyectos}
+
+\cventry{sept 2011–jun 2015}
+        {Licenciatura, Ingeniería Civil, Puntuación: 8,7/10}
+        {Universidad de Sevilla}
+        {\url{https://www.us.es}}
+        {}
+        {\begin{itemize}
+\item Base sólida en cálculo estructural, hidráulica y gestión de obras.
+\item Prácticas de campo en levantamientos topográficos y control de ejecución.
+\end{itemize}
+\textbf{Cursos}: Resistencia de Materiales, Topografía y Geodesia, Hidráulica General, Construcción de Obras Civiles, Ingeniería del Terreno, Proyectos de Ingeniería Civil}
+\section{Experiencia laboral}
+
+\cventry{ene 2021 hasta la fecha}
+        {Ingeniera Civil Senior}
+        {Ayesa Ingeniería y Arquitectura}
+        {\url{https://www.ayesa.com}}
+        {}
+        {\begin{itemize}
+\item Dirección técnica de proyectos de infraestructura urbana, movilidad y espacio público para administraciones locales y regionales.
+\item Coordinación de equipos de ingeniería, arquitectura y consultoría ambiental, asegurando el cumplimiento de plazos y presupuestos.
+\item Redacción de pliegos técnicos, memorias y estudios de viabilidad para licitaciones públicas.
+\item Implementación de metodología BIM en la modelización y detección de interferencias de proyectos complejos.
+\item Supervisión de la reducción de huella de carbono mediante materiales de baja emisión y soluciones de drenaje sostenible.
+\end{itemize}
+\textbf{Palabras clave}: Infraestructura urbana, Modelo BIM, Gestión de equipos, Licitaciones, Sostenibilidad}
+
+\cventry{sept 2017–dic 2020}
+        {Ingeniera de Proyectos}
+        {Ferrovial Construcción}
+        {\url{https://www.ferrovial.com}}
+        {}
+        {\begin{itemize}
+\item Desarrollo de proyectos ejecutivos de viales, puentes y redes de saneamiento en entornos metropolitanos.
+\item Elaboración de presupuestos, mediciones y planificación de obra en coordinación con jefatura de producción.
+\item Seguimiento de la ejecución en campo, resolución de incidencias técnicas y control de calidad de materiales.
+\item Participación en reuniones con clientes institucionales y presentación de avances técnicos.
+\end{itemize}
+\textbf{Palabras clave}: Proyectos ejecutivos, Presupuestos, Control de calidad, Obra civil}
+
+\cventry{jul 2015–ago 2017}
+        {Ingeniera Junior de Obra}
+        {Acciona Infraestructuras}
+        {\url{https://www.acciona.com}}
+        {}
+        {\begin{itemize}
+\item Apoyo a la dirección facultativa en la ejecución de infraestructuras hidráulicas y viarias.
+\item Control de acopios, mediciones y documentación técnica de obra.
+\item Colaboración en la implantación de medidas preventivas y protocolos de seguridad en obra.
+\item Análisis de datos de producción para la mejora continua de procesos constructivos.
+\end{itemize}
+\textbf{Palabras clave}: Seguridad en obra, Mediciones, Infraestructura hidráulica, Producción}
+\section{Idiomas}
+
+\cvline{Español}{Competencia nativa o bilingüe \hfill \textbf{Palabras clave}: Nativo}
+\cvline{Inglés}{Competencia profesional plena \hfill \textbf{Palabras clave}: TOEIC 950, Inglés técnico}
+\cvline{Francés}{Competencia limitada de trabajo \hfill \textbf{Palabras clave}: DELF B1}
+\section{Competencias}
+
+\cvline{Gestión de proyectos de infraestructura}{Avanzado \hfill \textbf{Palabras clave}: Planificación, Presupuestos, Licitaciones, Gestión de riesgos}
+\cvline{Diseño estructural}{Experto \hfill \textbf{Palabras clave}: Hormigón armado, Acero estructural, Cimentaciones, Sismorresistencia}
+\cvline{Modelado BIM y CAD}{Avanzado \hfill \textbf{Palabras clave}: Revit, Civil 3D, AutoCAD, Navisworks}
+\cvline{Sostenibilidad y medio ambiente}{Avanzado \hfill \textbf{Palabras clave}: Huella de carbono, Drenaje sostenible, Economía circular}
+\section{Premios}
+
+\cventry{nov 2022}
+        {Colegio de Ingenieros de Caminos, Canales y Puertos}
+        {Premio a la Innovación en Infraestructura Urbana}
+        {}
+        {}
+        {Reconocimiento a un proyecto de regeneración urbana que integró movilidad activa, drenaje sostenible y participación ciudadana.}
+
+\cventry{sept 2015}
+        {Universidad Politécnica de Madrid}
+        {Beca de Excelencia Académica}
+        {}
+        {}
+        {Beca otorgada por el alto rendimiento académico durante los estudios de máster.}
+\section{Certificados}
+
+\cventry{mar 2023}
+        {Project Management Institute}
+        {Project Management Professional (PMP)}
+        {\url{https://www.pmi.org/certifications/project-management-pmp}}
+        {}
+        {}
+
+\cventry{jun 2021}
+        {Asociación Española de Ingeniería Sísmica}
+        {Certificado en Diseño Sísmico de Estructuras}
+        {\url{https://www.aeis.es/formacion}}
+        {}
+        {}
+\section{Publicaciones}
+
+\cventry{jun 2022}
+        {Guía práctica para la integración de infraestructura verde en ciudades mediterráneas}
+        {Revista de Obras Públicas}
+        {\url{https://www.revistadeobraspublicas.es}}
+        {}
+        {\begin{itemize}
+\item Artículo técnico sobre soluciones basadas en la naturaleza para la gestión de aguas pluviales.
+\item Incluye casos de estudio en entornos urbanos con alta densidad y clima mediterráneo.
+\item Propone criterios de diseño y mantenimiento para infraestructuras verdes multifuncionales.
+\end{itemize}}
+\section{Proyectos}
+
+\cventry{feb 2022–nov 2023}
+        {Diseño de un corredor urbano sostenible con carril bici, drenaje natural y zonas estanciales.}
+        {Corredor Verde Metropolitano}
+        {\url{https://www.ayesa.com}}
+        {}
+        {\begin{itemize}
+\item Coordinación del diseño multidisciplinar de un corredor de 6,5 km para movilidad activa y reverdecimiento urbano.
+\item Integración de pavimentos permeables, jardines de lluvia y arbolado de bajo consumo hídrico.
+\item Modelado BIM para la detección de interferencias con redes de servicios existentes.
+\item Proceso participativo con vecinos y asociaciones para validar soluciones de espacio público.
+\end{itemize}
+\textbf{Palabras clave}: Movilidad activa, Drenaje urbano, BIM, Participación ciudadana}
+
+\cventry{mar 2019–oct 2020}
+        {Rehabilitación estructural de un puente de hormigón con criterios de conservación patrimonial.}
+        {Refuerzo sísmico de puente histórico}
+        {\url{https://www.ferrovial.com}}
+        {}
+        {\begin{itemize}
+\item Análisis estructural y definición de soluciones de refuerzo compatibles con el valor patrimonial del puente.
+\item Coordinación con organismos de patrimonio y supervisión de la ejecución de los trabajos.
+\item Elaboración de estudios de vulnerabilidad sísmica y plan de instrumentación.
+\end{itemize}
+\textbf{Palabras clave}: Rehabilitación, Patrimonio, Análisis sísmico, Estructuras}
+\section{Intereses}
+
+\cvline{Movilidad urbana sostenible}{Ciclismo urbano, Transporte público, Urbanismo}
+\cvline{Fotografía de arquitectura}{Patrimonio, Estructuras, Paisaje urbano}
+\cvline{Senderismo}{Rutas de montaña, Geología}
+\section{Voluntariado}
+
+\cventry{sept 2019 hasta la fecha}
+        {Mentora de Ingeniería Civil}
+        {Fundación Ingeniería Solidaria}
+        {\url{https://www.ingenieriasolidaria.org}}
+        {}
+        {\begin{itemize}
+\item Acompañamiento a estudiantes de ingeniería en el desarrollo de proyectos técnicos con impacto social.
+\item Impartición de talleres sobre seguridad en obra, presupuestos y presentación de proyectos.
+\item Colaboración en la evaluación de propuestas de infraestructura comunitaria en zonas vulnerables.
+\end{itemize}}
+    
+\end{document}

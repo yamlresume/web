@@ -1,0 +1,220 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for Norwegian language
+% ref:
+% - https://latex3.github.io/babel/guides/locale-norwegian.html
+\usepackage[norsk]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+}{}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{Astrid Lunde}{}
+\title{Senior regnskapsfører og statsautorisert regnskapsfører}
+\phone[mobile]{+47 22 33 44 55}
+\email{astrid.lunde@example.no}
+\homepage{https://www.astridlunde.no}
+
+\address{Karl Johans gate 12, Oslo, Oslo, Norge, 0150}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/astridlunde}{@astridlunde}}
+
+\begin{document}
+
+\maketitle
+
+\section{Grunnleggende informasjon}
+
+\cvline{}{\begin{itemize}
+\item Erfaren regnskapsfører med over 8 års praksis fra revisjon og regnskapsføring for små og mellomstore bedrifter
+\item Sterk kompetanse innen årsoppgjør, månedsoppgjør, NGAAP, IFRS og skatterapportering
+\item Dokumentert evne til å forbedre prosesser, automatisere avstemminger og lede prosjektteam
+\item Opptatt av nøyaktighet, fristoverholdelse og god kommunikasjon med kunder og revisorer
+\end{itemize}}
+\section{Utdanning}
+
+\cventry{aug. 2014–juni 2016}
+        {Master, Regnskap og revisjon, Poeng: 3.8}
+        {Norges Handelshøyskole}
+        {\url{https://www.nhh.no}}
+        {}
+        {\begin{itemize}
+\item Fordypning i finansregnskap, revisjon og skatterett
+\item Skrev masteroppgave om intern kontroll i mellomstore foretak
+\item Gjennomførte casebaserte prosjekter i samarbeid med næringslivet
+\end{itemize}
+\textbf{Kurs}: Finansregnskap, Revisjonsteori, Skatterett, Bedriftsøkonomi, Konsernregnskap, Intern kontroll}
+\section{Arbeidserfaring}
+
+\cventry{mars 2020–Nå}
+        {Senior regnskapsfører}
+        {BDO Norge AS}
+        {\url{https://www.bdo.no}}
+        {}
+        {\begin{itemize}
+\item Ansvarlig for månedsoppgjør og årsoppgjør for en portefølje på 25 SMV-kunder
+\item Utarbeider årsregnskap, skattemelding og konsernrapportering etter NGAAP og IFRS
+\item Leder og kvalitetssikrer arbeidet til to juniorregnskapsførere
+\item Har initiert automatisering av avstemminger og rapportering i Power BI
+\item Fungerer som faglig kontaktperson mot revisorer og skattemyndigheter
+\end{itemize}
+\textbf{Nøkkelord}: Årsoppgjør, Månedsoppgjør, NGAAP, IFRS, Prosessforbedring}
+
+\cventry{aug. 2016–feb. 2020}
+        {Regnskapsfører}
+        {Grant Thornton Norge}
+        {\url{https://www.grantthornton.no}}
+        {}
+        {\begin{itemize}
+\item Bokførte løpende transaksjoner, avstemte bank- og leverandørreskontro og utarbeidet MVA-oppgjør
+\item Forberedte månedlige ledelsesrapporter og budsjettavviksanalyser for kunder
+\item Assisterte ved årsoppgjør og hadde tett samarbeid med revisor
+\item Bidro til å redusere gjennomsnittlig lukketid for månedsoppgjør fra 8 til 5 dager
+\end{itemize}
+\textbf{Nøkkelord}: Bokføring, MVA, Lønn, Rapportering}
+\section{Språk}
+
+\cvline{Norsk}{Morsmål eller tospråklig nivå \hfill \textbf{Nøkkelord}: Morsmål}
+\cvline{Engelsk}{Fullt profesjonelt nivå \hfill \textbf{Nøkkelord}: TOEFL 105, IELTS 7.5}
+\cvline{Tysk}{Begrenset arbeidskunnskap \hfill \textbf{Nøkkelord}: Forretningstysk}
+\section{Ferdigheter}
+
+\cvline{Regnskap og rapportering}{Ekspert \hfill \textbf{Nøkkelord}: Årsoppgjør, Månedsoppgjør, NGAAP, IFRS, Konsernregnskap}
+\cvline{Regnskapssystemer}{Avansert \hfill \textbf{Nøkkelord}: Visma Business, SAP Business One, Xledger, Excel, Power BI}
+\cvline{Analyse og compliance}{Avansert \hfill \textbf{Nøkkelord}: Intern kontroll, Skattemelding, MVA-oppgjør, Risikostyring, Prosessforbedring}
+\section{Utmerkelser}
+
+\cventry{des. 2022}
+        {BDO Norge AS}
+        {Årets regnskapsfører}
+        {}
+        {}
+        {\begin{itemize}
+\item Tildelt for fremragende faglig kvalitet, kundetilfredshet og bidrag til automatisering av regnskapsprosesser
+\end{itemize}}
+\section{Sertifikater}
+
+\cventry{juni 2019}
+        {Finanstilsynet}
+        {Statsautorisert regnskapsfører}
+        {\url{https://www.finanstilsynet.no}}
+        {}
+        {}
+
+\cventry{mai 2021}
+        {ICAEW}
+        {IFRS-sertifisering}
+        {\url{https://www.icaew.com}}
+        {}
+        {}
+\section{Publikasjoner}
+
+\cventry{nov. 2023}
+        {Digitalisering av månedsoppgjør i små og mellomstore bedrifter}
+        {Magma}
+        {\url{https://www.magma.no}}
+        {}
+        {\begin{itemize}
+\item Fagartikkel om hvordan automatisering og dataanalyse kan redusere lukketid og feil i månedsoppgjør
+\item Basert på erfaringer fra 20 norske SMV-kunder
+\end{itemize}}
+\section{Prosjekter}
+
+\cventry{jan. 2022–juni 2022}
+        {Internt prosjekt for å automatisere avstemminger og ledelsesrapportering.}
+        {Automatisert månedsoppgjør}
+        {\url{https://www.bdo.no}}
+        {}
+        {\begin{itemize}
+\item Kartla manuelle trinn i månedsoppgjøret og identifiserte flaskehalser
+\item Bygde Excel- og Power BI-maler for avstemming og avviksanalyse
+\item Reduserte manuelt arbeid med omtrent 30 prosent for pilotkundene
+\end{itemize}
+\textbf{Nøkkelord}: Automatisering, Power BI, Avstemming, Rapportering}
+\section{Interesser}
+
+\cvline{Friluftsliv}{Fjellturer, Ski, Padling}
+\cvline{Musikk}{Piano, Konserter}
+\section{Frivillig arbeid}
+
+\cventry{jan. 2018–Nå}
+        {Økonomiansvarlig}
+        {Oslo Røde Kors}
+        {\url{https://www.rodekors.no}}
+        {}
+        {\begin{itemize}
+\item Ansvarlig for budsjett, regnskap og rapportering for lokalforeningens aktiviteter
+\item Forbedret rutiner for bilagsbehandling og avstemming av bankkontoer
+\item Bidro til å sikre god økonomisk kontroll og åpenhet i frivillig arbeid
+\end{itemize}}
+    
+\end{document}

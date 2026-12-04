@@ -1,0 +1,248 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for French language
+% ref:
+% - https://latex3.github.io/babel/guides/locale-french.html
+\usepackage[french]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+}{}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{Marie-Claire Dubois}{}
+\title{Responsable Supply Chain et Logistique}
+\phone[mobile]{+33 6 12 34 56 78}
+\email{marie-claire.dubois@example.com}
+\homepage{https://marieclaire-dubois.fr}
+
+\address{18 rue des Ateliers, Lyon, Auvergne-Rhône-Alpes, France, 69003}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/marieclaire-dubois}{@marieclaire-dubois}}
+
+\begin{document}
+
+\maketitle
+
+\section{Informations de base}
+
+\cvline{}{\begin{itemize}
+\item Responsable de la chaîne d'approvisionnement avec 8 ans d'expérience dans l'industrie et la distribution.
+\item Expertise en planification de la demande, gestion des stocks, achats et logistique internationale.
+\item Pilote de projets d'optimisation des flux et de réduction des coûts, avec une approche data-driven.
+\item Manager d'équipes pluridisciplinaires, reconnu pour la conduite du changement et la qualité des relations fournisseurs.
+\end{itemize}}
+\section{Formation}
+
+\cventry{sept. 2014–juil. 2016}
+        {Master, Management de la chaîne d'approvisionnement et des achats, Score : Mention Très Bien}
+        {Université de Lyon - IAE Lyon School of Management}
+        {\url{https://iae.univ-lyon3.fr}}
+        {}
+        {\begin{itemize}
+\item Formation orientée vers la performance des chaînes d'approvisionnement et l'optimisation des coûts.
+\item Projet de fin d'études consacré à la réduction des stocks dans un réseau de distribution multi-sites.
+\item Expérience acquise en gestion de projet, négociation et analyse quantitative.
+\end{itemize}
+\textbf{Cours} : Gestion des opérations et de la production, Achats et négociation fournisseurs, Logistique internationale et transport, Systèmes d'information ERP, Management de projet, Analyse de données appliquée à la supply chain}
+
+\cventry{sept. 2011–juin 2014}
+        {Diplôme, Gestion industrielle et logistique, Score : Major de promotion}
+        {IUT de Grenoble}
+        {\url{https://www.iut-grenoble.fr}}
+        {}
+        {\begin{itemize}
+\item Bases solides en gestion industrielle, logistique et méthodes d'amélioration continue.
+\item Stage de fin d'études en entrepôt avec mission d'optimisation des emplacements de stockage.
+\end{itemize}
+\textbf{Cours} : Organisation industrielle, Gestion des stocks, Transport et distribution, Comptabilité analytique, Communication professionnelle}
+\section{Expérience professionnelle}
+
+\cventry{janv. 2022–Present}
+        {Responsable de la chaîne d'approvisionnement}
+        {Atelier Nordique}
+        {\url{https://www.ateliernordique.fr}}
+        {}
+        {\begin{itemize}
+\item Pilote la planification de la demande, le S\&OP et les approvisionnements pour trois sites industriels.
+\item A réduit les ruptures de stock de 22 \% et les coûts de transport de 11 \% en deux ans.
+\item Négocie les contrats-cadres avec les fournisseurs stratégiques et sécurise les approvisionnements critiques.
+\item Encadre une équipe de 6 personnes et déploie un tableau de bord mensuel des KPI supply chain.
+\end{itemize}
+\textbf{Mots-clés} : Planification, S\&OP, Négociation, ERP SAP, Management}
+
+\cventry{mars 2018–déc. 2021}
+        {Chef de projet logistique}
+        {Maison Verte Distribution}
+        {\url{https://www.maisonverte-distribution.fr}}
+        {}
+        {\begin{itemize}
+\item Coordonné la refonte du réseau de distribution pour 120 points de vente en France et en Belgique.
+\item Piloté les appels d'offres transport et réduit le coût au colis de 9 \%.
+\item Mis en place un processus de dédouanement simplifié pour les importations hors Union européenne.
+\item Animé le suivi des indicateurs de service, de stock et de qualité avec les équipes commerciales.
+\end{itemize}
+\textbf{Mots-clés} : Projet, Transport, Douane, KPI}
+
+\cventry{sept. 2016–févr. 2018}
+        {Analyste approvisionnements}
+        {Sélection Terroir}
+        {\url{https://www.selection-terroir.fr}}
+        {}
+        {\begin{itemize}
+\item Produit les prévisions de vente et les plans d'approvisionnement pour 450 références.
+\item Suivi les stocks, les délais fournisseurs et les écarts entre prévisions et réalisations.
+\item Automatisé les reportings hebdomadaires sous Excel et Power BI.
+\item Participé aux négociations annuelles et à l'évaluation de la performance fournisseurs.
+\end{itemize}
+\textbf{Mots-clés} : Prévisions, Stocks, Achats, Excel}
+\section{Langues}
+
+\cvline{Français}{Niveau natif ou bilingue \hfill \textbf{Mots-clés} : Langue maternelle, Rédaction professionnelle}
+\cvline{Anglais}{Niveau professionnel complet \hfill \textbf{Mots-clés} : TOEIC 950, Négociations internationales}
+\cvline{Allemand}{Niveau de travail limité \hfill \textbf{Mots-clés} : Niveau B1, Échanges fournisseurs}
+\section{Compétences}
+
+\cvline{Planification et prévisions}{Expert \hfill \textbf{Mots-clés} : S\&OP, Prévisions de la demande, Gestion des stocks, Réapprovisionnement}
+\cvline{Achats et négociation}{Avancé \hfill \textbf{Mots-clés} : Achats directs, Achats indirects, Appels d'offres, Contrats fournisseurs}
+\cvline{Logistique internationale}{Avancé \hfill \textbf{Mots-clés} : Incoterms 2020, Transport maritime, Douane, Import-export}
+\cvline{Systèmes et données}{Avancé \hfill \textbf{Mots-clés} : ERP SAP, Power BI, Excel avancé, Tableaux de bord}
+\cvline{Amélioration continue}{Avancé \hfill \textbf{Mots-clés} : Lean Six Sigma, Kaizen, Cartographie des flux, KPI}
+\cvline{Management d'équipe}{Expert \hfill \textbf{Mots-clés} : Encadrement, Coaching, Gestion du changement, Communication}
+\section{Récompenses}
+
+\cventry{nov. 2023}
+        {Association Française de Logistique}
+        {Prix de l'innovation logistique}
+        {}
+        {}
+        {\begin{itemize}
+\item Récompense décernée pour un projet ayant réduit les ruptures de 18 \% sur la gamme fraîche.
+\item Distinction pour la qualité de la collaboration avec les fournisseurs et les équipes commerciales.
+\end{itemize}}
+\section{Certificats}
+
+\cventry{juin 2021}
+        {APICS}
+        {Certified Supply Chain Professional (CSCP)}
+        {\url{https://www.ascm.org/credentials/cscp/}}
+        {}
+        {}
+
+\cventry{sept. 2019}
+        {Institut Lean France}
+        {Lean Six Sigma Green Belt}
+        {\url{https://www.institut-lean-france.fr/}}
+        {}
+        {}
+\section{Publications}
+
+\cventry{mars 2022}
+        {Réduire l'empreinte carbone des chaînes logistiques régionales}
+        {Revue Logistique et Management}
+        {\url{https://www.logistique-management.fr/article/empreinte-carbone-chaines-regionales}}
+        {}
+        {\begin{itemize}
+\item Article consacré aux leviers de mutualisation logistique entre PME régionales.
+\item Analyse des gains environnementaux et économiques observés sur trois ans.
+\end{itemize}}
+\section{Projets}
+
+\cventry{févr. 2023–oct. 2023}
+        {Projet d'harmonisation des approvisionnements sur trois sites industriels.}
+        {Refonte des flux multi-sites}
+        {\url{https://marieclaire-dubois.fr/projets/flux-multi-sites}}
+        {}
+        {\begin{itemize}
+\item Cartographie des flux et diagnostic des goulets d'étranglement sur trois sites.
+\item Déploiement d'un processus S\&OP commun et d'indicateurs partagés.
+\item Résultat : baisse de 15 \% des stocks de sécurité et amélioration du taux de service à 97 \%.
+\end{itemize}
+\textbf{Mots-clés} : S\&OP, Optimisation, Multi-sites, Conduite du changement}
+\section{Centres d'intérêt}
+
+\cvline{Randonnée}{Trail, Alpes, Bivouac}
+\cvline{Œnologie}{Dégustation, Vins de la Loire, Accords mets-vins}
+\cvline{Lecture}{Essais, Biographies, Romans policiers}
+\section{Bénévolat}
+
+\cventry{sept. 2019–Present}
+        {Mentor bénévole}
+        {Réseau Logistique Solidaire}
+        {\url{https://www.reseau-logistique-solidaire.fr}}
+        {}
+        {\begin{itemize}
+\item Accompagne des demandeurs d'emploi dans leur reconversion vers les métiers de la logistique.
+\item Anime des ateliers sur les bases de la gestion des stocks et de la préparation de commandes.
+\item Contribue à l'organisation d'événements de mise en relation avec des entreprises locales.
+\end{itemize}}
+    
+\end{document}

@@ -1,0 +1,228 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for Spanish language
+% \usepackage[spanish]{babel} has some conflicting issues with moderncv
+% so we have to use enable the following options to make it work
+%
+% ref:
+% - https://tex.stackexchange.com/a/140161/36007
+\usepackage[spanish,es-lcroman]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+}{}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{Lucía Ferrer}{}
+\title{Diseñadora Gráfica Senior}
+\phone[mobile]{+34 612 345 678}
+\email{lucia.ferrer@estudioaurea.es}
+\homepage{https://luciaferrer.design}
+
+\address{Calle de Alcalá 45, 3ºB, Madrid, Comunidad de Madrid, España, 28014}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/luciaferrer}{@luciaferrer} {} {} {} • {} {} {} 
+{\small \faBehance}\ \href{https://www.behance.net/luciaferrer}{@luciaferrer} {} {} {} • {} {} {} 
+{\small \faDribbble}\ \href{https://dribbble.com/luciaferrer}{@luciaferrer}}
+
+\begin{document}
+
+\maketitle
+
+\section{Información básica}
+
+\cvline{}{\begin{itemize}
+\item Diseñadora gráfica con más de 7 años de experiencia en identidad visual, diseño editorial y campañas digitales.
+\item Especializada en la creación de sistemas de marca coherentes y en la dirección de arte para proyectos impresos y digitales.
+\item Dominio avanzado de Adobe Creative Suite y Figma, con enfoque en diseño centrado en las personas y accesibilidad.
+\item Colaboradora habitual en equipos multidisciplinares, con capacidad para gestionar varios proyectos y cumplir plazos ajustados.
+\end{itemize}}
+\section{Educación}
+
+\cventry{sept 2014–jun 2018}
+        {Licenciatura, Diseño Gráfico y Comunicación Visual, Puntuación: 8.7/10}
+        {Universidad Complutense de Madrid}
+        {\url{https://www.ucm.es}}
+        {}
+        {\begin{itemize}
+\item Formación sólida en fundamentos del diseño, teoría del color y comunicación visual.
+\item Proyecto final centrado en la creación de una identidad de marca para una editorial independiente.
+\item Participación en talleres de serigrafía y encuadernación artesanal.
+\end{itemize}
+\textbf{Cursos}: Tipografía y composición, Diseño editorial, Identidad corporativa, Ilustración digital, Fotografía publicitaria, Diseño de interfaces}
+\section{Experiencia laboral}
+
+\cventry{ene 2021 hasta la fecha}
+        {Diseñadora Gráfica Senior}
+        {Estudio Visual Áurea}
+        {\url{https://www.estudioaurea.es}}
+        {}
+        {\begin{itemize}
+\item Dirijo proyectos de identidad visual para clientes de los sectores cultural, gastronómico y tecnológico.
+\item Desarrollo manuales de marca, sistemas tipográficos y aplicaciones digitales e impresas.
+\item Coordino un equipo de tres diseñadores junior y colaboro con copywriters y desarrolladores web.
+\item He optimizado el flujo de trabajo del estudio mediante plantillas de Figma y bibliotecas compartidas.
+\end{itemize}
+\textbf{Palabras clave}: Identidad visual, Dirección de arte, Branding, Figma}
+
+\cventry{mar 2018–dic 2020}
+        {Diseñadora Gráfica}
+        {Editorial Nexo}
+        {\url{https://www.editorialnexo.es}}
+        {}
+        {\begin{itemize}
+\item Diseñé cubiertas, maquetas interiores y material promocional para más de 60 títulos.
+\item Adapté colecciones completas a formatos digitales y preparé archivos para imprenta.
+\item Colaboré con ilustradores y autores para asegurar la coherencia visual de cada colección.
+\item Implementé una guía de estilo editorial que redujo los tiempos de revisión en un 20\%.
+\end{itemize}
+\textbf{Palabras clave}: Diseño editorial, Maquetación, InDesign, Preprensa}
+\section{Idiomas}
+
+\cvline{Español}{Competencia nativa o bilingüe \hfill \textbf{Palabras clave}: Lengua materna}
+\cvline{Inglés}{Competencia profesional plena \hfill \textbf{Palabras clave}: TOEFL 115, Certificado C1}
+\cvline{Francés}{Competencia limitada de trabajo \hfill \textbf{Palabras clave}: DELF B1}
+\section{Competencias}
+
+\cvline{Diseño de marca}{Experto \hfill \textbf{Palabras clave}: Identidad visual, Manuales de marca, Tipografía, Dirección de arte}
+\cvline{Herramientas Adobe}{Avanzado \hfill \textbf{Palabras clave}: Illustrator, Photoshop, InDesign, After Effects}
+\cvline{Diseño digital}{Avanzado \hfill \textbf{Palabras clave}: Figma, Prototipado, Diseño UX/UI, Accesibilidad}
+\cvline{Ilustración y fotografía}{Intermedio \hfill \textbf{Palabras clave}: Ilustración digital, Retoque fotográfico, Serigrafía}
+\section{Premios}
+
+\cventry{nov 2022}
+        {Ministerio de Cultura de España}
+        {Premio Nacional de Diseño Editorial}
+        {}
+        {}
+        {Reconocimiento a la colección «Voces del Mediterráneo» por su innovación tipográfica y cuidado en la maquetación.}
+\section{Certificados}
+
+\cventry{mar 2021}
+        {Adobe}
+        {Certificación Adobe en Diseño Gráfico}
+        {\url{https://www.adobe.com/certification}}
+        {}
+        {}
+\section{Publicaciones}
+
+\cventry{jun 2023}
+        {El papel de la tipografía en la identidad de marca contemporánea}
+        {Revista Diseño y Comunicación}
+        {\url{https://www.revistadiscom.es/articulos/tipografia-identidad-marca}}
+        {}
+        {\begin{itemize}
+\item Artículo sobre la relación entre tipografía, legibilidad y personalidad de marca.
+\item Incluye casos de estudio de proyectos editoriales y digitales desarrollados en España.
+\end{itemize}}
+\section{Proyectos}
+
+\cventry{feb 2023–may 2023}
+        {Identidad de marca para una tienda de plantas y talleres creativos.}
+        {Identidad visual para Casa Botánica}
+        {\url{https://www.behance.net/luciaferrer/casa-botanica}}
+        {}
+        {\begin{itemize}
+\item Creación de logotipo, paleta cromática, tipografía y aplicaciones para papelería y packaging.
+\item Diseño de señalética y materiales para talleres presenciales.
+\item Implementación de un sistema modular que facilita la producción local y sostenible.
+\end{itemize}
+\textbf{Palabras clave}: Branding, Packaging, Sostenibilidad}
+
+\cventry{sept 2021–nov 2021}
+        {Campaña gráfica para fomentar la lectura en bibliotecas públicas.}
+        {Campaña editorial «Leer en voz alta»}
+        {\url{https://www.behance.net/luciaferrer/leer-en-voz-alta}}
+        {}
+        {\begin{itemize}
+\item Desarrollo de carteles, folletos y piezas para redes sociales.
+\item Dirección de arte de una sesión fotográfica con usuarios reales de bibliotecas.
+\item Adaptación de la campaña a formatos impresos y digitales accesibles.
+\end{itemize}
+\textbf{Palabras clave}: Campaña, Editorial, Accesibilidad}
+\section{Intereses}
+
+\cvline{Tipografía}{Caligrafía, Diseño de letras, Historia del libro}
+\cvline{Fotografía}{Analógica, Retrato, Naturaleza}
+\section{Voluntariado}
+
+\cventry{sept 2019–jun 2023}
+        {Mentora de proyectos}
+        {Escuela de Diseño de Madrid}
+        {\url{https://www.escueladedisenomadrid.es}}
+        {}
+        {\begin{itemize}
+\item Acompañé a estudiantes de último curso en sus proyectos de fin de grado.
+\item Impartí talleres sobre presentación de portfolios y comunicación visual.
+\item Evalué propuestas de identidad y editorial, ofreciendo retroalimentación práctica.
+\end{itemize}}
+    
+\end{document}

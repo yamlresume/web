@@ -1,0 +1,243 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+% renew moderncv command to adapt for CJK colon
+\renewcommand*{\cvitem}[3][.25em]{%
+  \ifstrempty{#2}{}{\hintstyle{#2}：}{#3}%
+  \par\addvspace{#1}}
+
+\renewcommand*{\cvitemwithcomment}[4][.25em]{%
+  \savebox{\cvitemwithcommentmainbox}{\ifstrempty{#2}{}{\hintstyle{#2}：}#3}%
+  \setlength{\cvitemwithcommentmainlength}{\widthof{\usebox{\cvitemwithcommentmainbox}}}%
+  \setlength{\cvitemwithcommentcommentlength}{\maincolumnwidth-\separatorcolumnwidth-\cvitemwithcommentmainlength}%
+  \begin{minipage}[t]{\cvitemwithcommentmainlength}\usebox{\cvitemwithcommentmainbox}\end{minipage}%
+  \hfill% fill of \separatorcolumnwidth
+  \begin{minipage}[t]{\cvitemwithcommentcommentlength}\raggedleft\small\itshape#4\end{minipage}%
+  \par\addvspace{#1}}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for English language
+\usepackage[english]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=Lining, ItalicFont=Linux Libertine]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=Lining, ItalicFont=Linux Libertine O]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK JP}{
+  \setCJKmainfont{Noto Serif CJK JP}
+}{}
+\IfFontExistsTF{Noto Sans CJK JP}{
+  \setCJKsansfont{Noto Sans CJK JP}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{佐藤 美咲}{}
+\title{病院薬剤師・臨床薬学専門家}
+\phone[mobile]{+81 3-1234-5678}
+\email{misaki.sato@example.jp}
+\homepage{https://misaki-sato-pharm.example.jp}
+
+\address{日本、東京都、渋谷区、東京都渋谷区神南1-2-3、150-0041}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/misaki-sato-pharm}{@misaki-sato-pharm} {} {} {} • {} {} {} 
+{\small \faTwitter}\ \href{https://twitter.com/misaki\_pharm}{@misaki\_pharm}}
+
+\begin{document}
+
+\maketitle
+
+\section{基本情報}
+
+\cvline{}{\begin{itemize}
+\item 6年制薬学課程を修了し、薬剤師免許を取得した臨床志向の病院薬剤師
+\item 入院・外来・在宅医療を通じて、服薬指導、薬物療法管理、多職種連携を実践
+\item 抗がん剤無菌調製や副作用モニタリング、医薬品情報評価に強み
+\item 後進指導と医療安全研修の企画・運営経験を有し、チーム医療に貢献
+\end{itemize}}
+\section{学歴}
+
+\cventry{2008年4月～2014年3月}
+        {学士、薬学、成績：3.8/4.0}
+        {東京薬科大学}
+        {\url{https://www.toyaku.ac.jp}}
+        {}
+        {\begin{itemize}
+\item 薬物療法の基礎から臨床応用までを体系的に学習
+\item 学内実習および病院・薬局実務実習で調剤と服薬指導を経験
+\item 卒業研究では高齢者の多剤併用と服薬アドヒアランスを調査
+\end{itemize}
+\textbf{コース}：薬理学、薬物動態学、臨床薬学、病態生理学、医薬品情報学、製剤学、医療倫理学、感染症治療学}
+\section{職歴}
+
+\cventry{2014年4月～2019年3月}
+        {病院薬剤師}
+        {みなと中央総合病院}
+        {\url{https://www.minato-chuo-hp.example.jp}}
+        {}
+        {\begin{itemize}
+\item 入院・外来処方箋の調剤、監査、交付を担当し、調剤過誤の防止に貢献
+\item 入院患者への服薬指導や退院時指導を実施し、服薬アドヒアランスを支援
+\item 抗がん剤の無菌調製とレジメン監査に従事し、安全な薬物療法を推進
+\item 病棟薬剤業務で医師・看護師と連携し、副作用モニタリングと処方提案を実施
+\item 院内感染対策チームの抗菌薬適正使用ラウンドに参加
+\end{itemize}
+\textbf{キーワード}：入院調剤、服薬指導、抗がん剤調製、病棟薬剤業務、抗菌薬適正使用}
+
+\cventry{2019年4月～現在}
+        {管理薬剤師}
+        {さくら在宅クリニック}
+        {\url{https://www.sakura-zaitaku.example.jp}}
+        {}
+        {\begin{itemize}
+\item 在宅患者への訪問薬剤管理指導を実施し、服薬状況と副作用を継続的に評価
+\item 多職種カンファレンスで薬学的見解を提供し、処方変更や服薬支援策を提案
+\item 医療安全対策委員会を主導し、ヒヤリハット分析と再発防止研修を企画
+\item 後進薬剤師の実務指導および薬学生の実習指導を担当
+\item 地域薬剤師会との連携を通じて、災害時の医薬品供給体制整備に参画
+\end{itemize}
+\textbf{キーワード}：在宅医療、訪問薬剤管理指導、多職種連携、医療安全、後進育成}
+\section{言語}
+
+\cvline{日本語}{ネイティブ・母国語レベル \hfill \textbf{キーワード}：日本語母語、医療面接、文書作成}
+\cvline{英語}{完全な実務レベル \hfill \textbf{キーワード}：TOEFL iBT 105、医学英語論文読解、プレゼンテーション}
+\section{スキル}
+
+\cvline{臨床薬学}{エキスパート \hfill \textbf{キーワード}：服薬指導、薬物療法管理、副作用モニタリング、チーム医療}
+\cvline{調剤・製剤}{上級 \hfill \textbf{キーワード}：無菌調製、抗がん剤調製、一包化、監査}
+\cvline{在宅医療}{上級 \hfill \textbf{キーワード}：訪問薬剤管理指導、地域連携、医療安全、服薬支援}
+\cvline{医薬品情報}{上級 \hfill \textbf{キーワード}：文献検索、エビデンス評価、添付文書管理}
+\cvline{電子カルテ}{中級 \hfill \textbf{キーワード}：オーダー入力、薬歴管理、データ分析}
+\cvline{後進育成}{上級 \hfill \textbf{キーワード}：実習指導、研修企画、フィードバック}
+\section{受賞・表彰}
+
+\cventry{2021年11月}
+        {日本病院薬剤師会}
+        {日本病院薬剤師会 学術奨励賞}
+        {}
+        {}
+        {在宅高齢者の服薬支援と多職種連携に関する研究発表が評価され受賞。}
+\section{資格・免状}
+
+\cventry{2014年6月}
+        {厚生労働省}
+        {薬剤師免許}
+        {}
+        {}
+        {}
+
+\cventry{2019年4月}
+        {日本病院薬剤師会}
+        {日病薬病院薬学認定薬剤師}
+        {\url{https://www.jshp.or.jp/}}
+        {}
+        {}
+
+\cventry{2022年10月}
+        {日本病院薬剤師会}
+        {がん薬物療法専門薬剤師}
+        {\url{https://www.jshp.or.jp/}}
+        {}
+        {}
+\section{出版・著作}
+
+\cventry{2021年12月}
+        {在宅高齢者における多職種連携服薬支援の効果検証}
+        {日本病院薬剤師会雑誌}
+        {\url{https://www.jshp.or.jp/publication/}}
+        {}
+        {\begin{itemize}
+\item 訪問薬剤管理指導を受ける高齢者の服薬アドヒアランスと有害事象を後方視的に調査
+\item 多職種連携による服薬支援が入院回避とQOL向上に寄与する可能性を示唆
+\item 地域包括ケアにおける薬剤師の役割と課題を考察
+\end{itemize}}
+\section{プロジェクト}
+
+\cventry{2020年4月～2022年3月}
+        {在宅患者の服薬アドヒアランス向上を目指したアプリ導入}
+        {在宅服薬支援アプリ導入プロジェクト}
+        {\url{https://www.sakura-zaitaku.example.jp/project}}
+        {}
+        {\begin{itemize}
+\item 服薬提醒、症状記録、薬剤師への相談機能を備えたアプリを導入
+\item 患者・家族向けの操作研修と服薬指導資料を作成
+\item 導入前後で服薬忘れ件数と患者満足度を比較し、運用改善を実施
+\end{itemize}
+\textbf{キーワード}：在宅医療、服薬支援、デジタルヘルス}
+\section{興味・関心}
+
+\cvline{登山}{低山ハイキング、テント泊、山岳写真}
+\cvline{読書}{医療ノンフィクション、日本の近代文学、科学史}
+\cvline{料理}{発酵食品、減塩レシピ、お弁当}
+\section{ボランティア活動}
+
+\cventry{2018年5月～現在}
+        {災害医療支援ボランティア}
+        {渋谷区薬剤師会}
+        {\url{https://www.shibuya-yaku.or.jp/}}
+        {}
+        {\begin{itemize}
+\item 地域防災訓練で医薬品供給および服薬支援の模擬訓練を担当
+\item 災害時用医薬品リストの見直しと備蓄品管理を支援
+\item 住民向けの薬に関する相談会に参加し、健康リテラシー向上に貢献
+\end{itemize}}
+    
+\end{document}

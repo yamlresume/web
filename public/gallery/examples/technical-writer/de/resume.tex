@@ -1,0 +1,222 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for German language
+% ref:
+% - https://latex3.github.io/babel/guides/locale-german.html
+\usepackage[ngerman]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+}{}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{Lena Hartmann}{}
+\title{Senior Technischer Redakteur}
+\phone[mobile]{+49 30 12345678}
+\email{lena.hartmann@techdoc-berlin.de}
+\homepage{https://www.lena-hartmann.de}
+
+\address{Friedrichstraße 123, Berlin, Berlin, Deutschland, 10117}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/lena-hartmann}{@lena-hartmann} {} {} {} • {} {} {} 
+{\small \faGithub}\ \href{https://github.com/lhartmann}{@lhartmann}}
+
+\begin{document}
+
+\maketitle
+
+\section{Basisinformationen}
+
+\cvline{}{\begin{itemize}
+\item Technischer Redakteur mit über 9 Jahren Erfahrung in der Erstellung und Pflege komplexer technischer Dokumentationen
+\item Spezialisiert auf API-Dokumentation, Docs-as-Code und modulare Informationsarchitekturen
+\item Sicher im Umgang mit DITA, Markdown, AsciiDoc, Git und gängigen Redaktionssystemen
+\item Ausgeprägte Team- und Kommunikationsfähigkeiten, erfahren in der Führung von Dokumentationsteams und der Zusammenarbeit mit Entwicklern und Produktmanagern
+\end{itemize}}
+\section{Ausbildung}
+
+\cventry{Okt. 2012–Sept. 2014}
+        {Master, Technische Kommunikation, Punkte: 1.7}
+        {Technische Universität Berlin}
+        {\url{https://www.tu.berlin}}
+        {}
+        {\begin{itemize}
+\item Schwerpunkt auf Technischer Kommunikation, Informationsdesign und Sprachtechnologie
+\item Praktische Projekte zu modularen Dokumentationsarchitekturen und Usability von Online-Hilfen
+\item Abschlussarbeit zur Evaluierung von Docs-as-Code-Werkzeugen in der Industrie
+\end{itemize}
+\textbf{Kurse}: Technische Kommunikation, Informationsdesign, Sprachtechnologie, Dokumentationsmanagement, Usability Engineering, XML und DITA}
+\section{Berufserfahrung}
+
+\cventry{März 2020–Heute}
+        {Senior Technischer Redakteur}
+        {SAP SE}
+        {\url{https://www.sap.com}}
+        {}
+        {\begin{itemize}
+\item Leitung des Dokumentationsteams für SAP Business Technology Platform mit fünf technischen Redakteuren
+\item Einführung und kontinuierliche Weiterentwicklung eines Docs-as-Code-Workflows auf Basis von Git, Markdown und Sphinx
+\item Erstellung und Pflege von API-Referenzen, Tutorials und Release Notes für über 30 REST-APIs
+\item Enge Zusammenarbeit mit Entwicklungs-, Produkt- und Support-Teams zur Sicherstellung einer konsistenten Terminologie
+\item Definition von Styleguides und Informationsarchitekturen zur Verbesserung der Auffindbarkeit und Nutzerfreundlichkeit
+\end{itemize}
+\textbf{Schlüsselwörter}: API-Dokumentation, Docs-as-Code, Informationsarchitektur, Teamführung}
+
+\cventry{Jan. 2016–Feb. 2020}
+        {Technischer Redakteur}
+        {Bosch.IO GmbH}
+        {\url{https://www.bosch.io}}
+        {}
+        {\begin{itemize}
+\item Erstellung von Benutzerhandbüchern und Online-Hilfen für industrielle IoT-Plattformen
+\item Migration bestehender Dokumentation von Word nach DITA XML und Aufbau eines modularen Redaktionsprozesses
+\item Durchführung von Usability-Tests und Interviews zur kontinuierlichen Verbesserung der Dokumentationsqualität
+\item Schulung von Fachredakteuren in der Anwendung des neuen Redaktionssystems
+\end{itemize}
+\textbf{Schlüsselwörter}: DITA, IoT, Online-Hilfe, Usability}
+\section{Sprachen}
+
+\cvline{Deutsch}{Muttersprache oder zweisprachig \hfill \textbf{Schlüsselwörter}: Muttersprache}
+\cvline{Englisch}{Verhandlungssichere Kenntnisse \hfill \textbf{Schlüsselwörter}: TOEFL iBT 115, Business English}
+\cvline{Französisch}{Gute Kenntnisse \hfill \textbf{Schlüsselwörter}: DELF B2}
+\section{Fähigkeiten}
+
+\cvline{Technische Dokumentation}{Experte \hfill \textbf{Schlüsselwörter}: API-Referenzen, Benutzerhandbücher, Release Notes, Online-Hilfe}
+\cvline{Docs-as-Code}{Erfahren \hfill \textbf{Schlüsselwörter}: Git, Markdown, AsciiDoc, DITA, Sphinx}
+\cvline{Content-Strategie}{Erfahren \hfill \textbf{Schlüsselwörter}: Informationsarchitektur, Taxonomien, SEO, Content-Audit}
+\cvline{Redaktionswerkzeuge}{Erfahren \hfill \textbf{Schlüsselwörter}: Confluence, Jira, Oxygen XML, Figma, Snagit}
+\section{Auszeichnungen}
+
+\cventry{Nov. 2021}
+        {tekom Deutschland e.V.}
+        {Preis für herausragende Technische Dokumentation}
+        {}
+        {}
+        {Auszeichnung für das API-Portal der SAP Business Technology Platform, das durch seine nutzerzentrierte Informationsarchitektur und innovative Docs-as-Code-Umsetzung überzeugte.}
+\section{Zertifikate}
+
+\cventry{Mai 2019}
+        {tekom Deutschland e.V.}
+        {Certified Professional Technical Communicator (CPTC)}
+        {\url{https://www.tekom.de/zertifizierung/cptc}}
+        {}
+        {}
+
+\cventry{Aug. 2021}
+        {Udemy}
+        {OpenAPI-Dokumentation mit Swagger}
+        {\url{https://www.udemy.com/course/openapi}}
+        {}
+        {}
+\section{Veröffentlichungen}
+
+\cventry{Juni 2022}
+        {Modulare Dokumentation mit DITA}
+        {Technische Kommunikation Verlag}
+        {\url{https://www.technische-kommunikation.de/publikationen/dita}}
+        {}
+        {\begin{itemize}
+\item Praxisleitfaden zur Einführung modularer Dokumentationsarchitekturen mit DITA
+\item Fallstudien aus der Software- und Maschinenbauindustrie
+\item Checklisten und Vorlagen für die Migration bestehender Inhalte
+\end{itemize}}
+\section{Projekte}
+
+\cventry{Jan. 2021–Dez. 2022}
+        {Zentrale Dokumentationsplattform für REST-APIs}
+        {API-Portal für Entwickler}
+        {\url{https://api.sap.com}}
+        {}
+        {\begin{itemize}
+\item Aufbau einer zentralen Dokumentationsplattform für über 30 REST-APIs
+\item Implementierung eines automatisierten Build-Prozesses mit OpenAPI-Generatoren und Git-basierter Versionskontrolle
+\item Durchführung von Nutzerbefragungen zur kontinuierlichen Verbesserung der Developer Experience
+\item Redaktionelle Betreuung von Tutorials, Referenzen und interaktiven Beispielen
+\end{itemize}
+\textbf{Schlüsselwörter}: API, OpenAPI, Developer Experience}
+\section{Interessen}
+
+\cvline{Technik und Gesellschaft}{Open Source, Ethik der KI, Datenschutz}
+\cvline{Outdoor}{Wandern, Radfahren}
+\section{Ehrenamtliche Tätigkeiten}
+
+\cventry{Sept. 2018–Heute}
+        {Mentorin für Nachwuchsredakteure}
+        {Gesellschaft für Technische Kommunikation Berlin}
+        {\url{https://www.gtcb.de}}
+        {}
+        {\begin{itemize}
+\item Betreuung von Nachwuchskräften bei der Erstellung erster technischer Dokumentationen
+\item Organisation von Workshops zu Themen wie Informationsarchitektur, Terminologie und Docs-as-Code
+\item Mitwirkung an der jährlichen Fachtagung der Gesellschaft
+\end{itemize}}
+    
+\end{document}

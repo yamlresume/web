@@ -1,0 +1,276 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for French language
+% ref:
+% - https://latex3.github.io/babel/guides/locale-french.html
+\usepackage[french]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+}{}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{Julien Moreau}{}
+\title{Rédacteur technique senior | Documentation logicielle \& API}
+\phone[mobile]{+33 1 23 45 67 89}
+\email{julien.moreau@example.fr}
+\homepage{https://julienmoreau.fr}
+
+\address{24 rue de la Roquette, Paris, Île-de-France, France, 75011}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/julienmoreau}{@julienmoreau} {} {} {} • {} {} {} 
+{\small \faGithub}\ \href{https://github.com/julienmoreau}{@julienmoreau} {} {} {} • {} {} {} 
+{\small \faStackOverflow}\ \href{https://stackoverflow.com/users/1234567/julien-moreau}{@julien-moreau}}
+
+\begin{document}
+
+\maketitle
+
+\section{Informations de base}
+
+\cvline{}{\begin{itemize}
+\item Rédacteur technique senior avec plus de 8 ans d'expérience dans la documentation logicielle, les API et les produits SaaS.
+\item Spécialisé dans les approches docs-as-code, la structuration de l'information et la collaboration avec les équipes produit et ingénierie.
+\item Capacité à transformer des spécifications complexes en contenus clairs, accessibles et actionnables pour des publics techniques et non techniques.
+\item Expérience confirmée en création de portails de documentation, rédaction de références API et mise en place de processus éditoriaux durables.
+\item Sens de la pédagogie, rigueur rédactionnelle et goût pour l'amélioration continue de l'expérience utilisateur.
+\end{itemize}}
+\section{Formation}
+
+\cventry{sept. 2014–juil. 2016}
+        {Master, Documentation et communication technique, Score : Mention Très Bien}
+        {Université Sorbonne Paris Nord}
+        {\url{https://www.univ-spn.fr}}
+        {}
+        {\begin{itemize}
+\item Formation approfondie en conception, production et gouvernance de documentation technique.
+\item Projets pratiques autour de la structuration de contenus, de la qualité éditoriale et de l'accessibilité.
+\item Initiation aux méthodes de gestion de projet et à la collaboration avec des équipes pluridisciplinaires.
+\end{itemize}
+\textbf{Cours} : Ingénierie documentaire, Rédaction technique et vulgarisation, Gestion de projets éditoriaux, Architecture de l'information, Documentation logicielle et API, Normes et accessibilité numérique}
+
+\cventry{sept. 2011–juil. 2014}
+        {Licence, Information et communication, Score : Mention Bien}
+        {Université Lumière Lyon 2}
+        {\url{https://www.univ-lyon2.fr}}
+        {}
+        {\begin{itemize}
+\item Acquisition des fondamentaux de la communication écrite et de l'analyse des besoins d'information.
+\item Travaux collectifs sur des supports numériques et des dispositifs de médiation.
+\item Premiers projets de rédaction et de structuration de contenus pour le web.
+\end{itemize}
+\textbf{Cours} : Théories de l'information, Écriture professionnelle, Communication numérique, Analyse des publics, Gestion de l'information}
+\section{Expérience professionnelle}
+
+\cventry{janv. 2021–Present}
+        {Rédacteur technique senior}
+        {DocuTech Solutions}
+        {\url{https://www.docutech-solutions.fr}}
+        {}
+        {\begin{itemize}
+\item Piloter la stratégie documentaire des produits cloud et des API publiques de DocuTech Solutions.
+\item Rédiger et maintenir les guides d'utilisation, tutoriels, notes de version et références OpenAPI.
+\item Collaborer quotidiennement avec les équipes produit, ingénierie et support pour garantir l'exactitude et la clarté des contenus.
+\item Mettre en place une chaîne de publication docs-as-code avec Git, Markdown et intégration continue.
+\item Animer des ateliers de rédaction et accompagner les développeurs dans la contribution à la documentation.
+\item Suivre les indicateurs de qualité et d'usage afin de prioriser les améliorations documentaires.
+\end{itemize}
+\textbf{Mots-clés} : Documentation API, Docs-as-code, OpenAPI, Git, Markdown, Mentorat}
+
+\cventry{mars 2018–déc. 2020}
+        {Rédacteur technique}
+        {CloudNova}
+        {\url{https://www.cloudnova.fr}}
+        {}
+        {\begin{itemize}
+\item Rédigé la documentation utilisateur et administrateur de la plateforme SaaS.
+\item Créé des tutoriels pas à pas et des FAQ pour réduire le volume de tickets support.
+\item Participé à la migration vers un portail documentaire statique et à la définition des modèles de contenu.
+\item Collaboré avec les équipes produit lors des phases de conception pour intégrer la documentation dès le début.
+\item Assuré la relecture éditoriale et la cohérence terminologique des contenus.
+\end{itemize}
+\textbf{Mots-clés} : SaaS, FAQ, Portail documentaire, Modèles de contenu, Relecture}
+
+\cventry{sept. 2016–févr. 2018}
+        {Chargé de documentation}
+        {Atelier Numérique}
+        {\url{https://www.atelier-numerique.fr}}
+        {}
+        {\begin{itemize}
+\item Produit la documentation interne et les procédures d'exploitation.
+\item Structuré une base de connaissances pour les équipes techniques et support.
+\item Rédigé des guides d'installation, de configuration et de dépannage.
+\item Participé à la refonte de la charte éditoriale et des modèles de documents.
+\end{itemize}
+\textbf{Mots-clés} : Base de connaissances, Procédures, Guides techniques, Charte éditoriale}
+\section{Langues}
+
+\cvline{Français}{Niveau natif ou bilingue \hfill \textbf{Mots-clés} : Langue maternelle}
+\cvline{Anglais}{Niveau professionnel complet \hfill \textbf{Mots-clés} : TOEIC 950, Rédaction technique}
+\cvline{Espagnol}{Niveau de travail limité \hfill \textbf{Mots-clés} : Niveau B1}
+\section{Compétences}
+
+\cvline{Rédaction et structuration}{Expert \hfill \textbf{Mots-clés} : Documentation API, Guides utilisateur, Tutoriels, Notes de version, UX writing}
+\cvline{Outils et formats}{Avancé \hfill \textbf{Mots-clés} : Markdown, AsciiDoc, DITA, OpenAPI, Confluence, Jira}
+\cvline{Docs-as-code}{Avancé \hfill \textbf{Mots-clés} : Git, GitHub Actions, CI/CD, Static site generators, Revue de code}
+\cvline{Gestion de projet}{Intermédiaire \hfill \textbf{Mots-clés} : Scrum, Planification éditoriale, Coordination, Qualité documentaire}
+\section{Récompenses}
+
+\cventry{oct. 2022}
+        {Write the Docs France}
+        {Prix de la meilleure documentation API}
+        {}
+        {}
+        {\begin{itemize}
+\item Distinction remise pour la clarté, l'accessibilité et la qualité pédagogique du portail de documentation développeur.
+\end{itemize}}
+\section{Certificats}
+
+\cventry{mai 2021}
+        {Write the Docs}
+        {Certification en documentation d'API}
+        {\url{https://www.writethedocs.org/training/}}
+        {}
+        {}
+
+\cventry{mars 2019}
+        {Society for Technical Communication}
+        {Certified Professional Technical Communicator}
+        {\url{https://www.stc.org/certification/}}
+        {}
+        {}
+\section{Publications}
+
+\cventry{juin 2022}
+        {Concevoir une documentation API centrée sur l'utilisateur}
+        {Revue Communication Technique}
+        {\url{https://www.revue-communication-technique.fr/articles/api-centree-utilisateur}}
+        {}
+        {\begin{itemize}
+\item Article consacré aux bonnes pratiques de rédaction pour les équipes produit et ingénierie.
+\item Retour d'expérience sur la mise en place d'une documentation API centrée sur les besoins des développeurs.
+\item Présentation des outils et méthodes pour maintenir une documentation fiable et à jour.
+\end{itemize}}
+\section{Références}
+
+\cventry{\emaillink[claire.lambert@docutech-solutions.fr]{claire.lambert@docutech-solutions.fr}}
+        {Responsable documentation}
+        {Claire Lambert}
+        {+33 1 98 76 54 32}
+        {}
+        {Julien fait preuve d'une grande rigueur et d'une réelle capacité à vulgariser des sujets techniques complexes. Il a structuré notre documentation et amélioré durablement la qualité de nos contenus.}
+\section{Projets}
+
+\cventry{févr. 2021–nov. 2022}
+        {Portail unifié pour les guides, tutoriels et références d'API.}
+        {Portail de documentation développeur}
+        {\url{https://developers.docutech-solutions.fr}}
+        {}
+        {\begin{itemize}
+\item Conception de l'architecture de l'information et des parcours utilisateurs.
+\item Migration de contenus hétérogènes vers une source unique et versionnée.
+\item Intégration d'OpenAPI pour générer automatiquement la référence API.
+\item Mise en place de tests de liens, de validation syntaxique et de déploiement continu.
+\item Réduction de 40 \% du temps de recherche d'information pour les développeurs.
+\end{itemize}
+\textbf{Mots-clés} : Documentation API, OpenAPI, Docs-as-code, Expérience développeur}
+
+\cventry{avr. 2019–sept. 2020}
+        {Guide interne pour rédiger, réviser et publier la documentation.}
+        {Guide de contribution docs-as-code}
+        {\url{https://github.com/julienmoreau/docs-as-code-guide}}
+        {}
+        {\begin{itemize}
+\item Rédaction d'un guide complet pour les contributeurs occasionnels.
+\item Définition des conventions de style, des modèles et du processus de revue.
+\item Création de scripts de vérification pour garantir la qualité des contributions.
+\item Animation de sessions de formation et suivi des premières contributions.
+\end{itemize}
+\textbf{Mots-clés} : Contribution, Style éditorial, Revue, Formation}
+\section{Centres d'intérêt}
+
+\cvline{Veille technologique}{Documentation, Open source, Intelligence artificielle}
+\cvline{Photographie}{Portrait, Voyage}
+\cvline{Randonnée}{Alpes, Bretagne}
+\section{Bénévolat}
+
+\cventry{janv. 2019–Present}
+        {Mentor et organisateur}
+        {Write the Docs Paris}
+        {\url{https://www.writethedocs.org/conf/paris/}}
+        {}
+        {\begin{itemize}
+\item Accueil et accompagnement des nouveaux rédacteurs techniques lors des meetups.
+\item Organisation d'ateliers pratiques sur les outils docs-as-code et la rédaction d'API.
+\item Contribution à la communauté francophone de la documentation technique.
+\end{itemize}}
+    
+\end{document}

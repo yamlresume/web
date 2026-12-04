@@ -1,0 +1,225 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for Norwegian language
+% ref:
+% - https://latex3.github.io/babel/guides/locale-norwegian.html
+\usepackage[norsk]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+}{}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{Ingrid Solberg}{}
+\title{Advokat med spesialisering i entrepriserett og kontraktsrett}
+\phone[mobile]{+47 22 12 34 56}
+\email{ingrid.solberg@solbergadvokat.no}
+\homepage{https://www.solbergadvokat.no}
+
+\address{Karl Johans gate 12, Oslo, Oslo, Norge, 0158}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/ingrid-solberg}{@ingrid-solberg}}
+
+\begin{document}
+
+\maketitle
+
+\section{Grunnleggende informasjon}
+
+\cvline{}{\begin{itemize}
+\item Erfaren advokat med spesialisering i entrepriserett, kontraktsrett og tvisteløsning
+\item Dokumentert prosedyreerfaring fra tingrett og lagmannsrett, med fokus på kommersielle tvister
+\item Sterk forhandlingskompetanse og evne til å finne pragmatiske, forretningsorienterte løsninger
+\item Erfaren med compliance, due diligence og utarbeidelse av komplekse kontrakter
+\end{itemize}}
+\section{Utdanning}
+
+\cventry{aug. 2012–juni 2017}
+        {Master, Rettsvitenskap, Poeng: A-}
+        {Universitetet i Oslo}
+        {\url{https://www.uio.no}}
+        {}
+        {\begin{itemize}
+\item Fordypning i entrepriserett, kontraktsrett og tvisteløsning
+\item Skrev masteroppgave om kontraktsregulering i offentlige byggeprosjekter
+\item Deltok i studentdrevet rettshjelp og moot court-konkurranser
+\end{itemize}
+\textbf{Kurs}: Avtalerett, Entrepriserett, Tvisteløsning og sivilprosess, Selskapsrett, Arbeidsrett, Forvaltningsrett, Voldgift, Rettsøkonomi}
+\section{Arbeidserfaring}
+
+\cventry{mars 2021–Nå}
+        {Senioradvokat}
+        {Advokatfirmaet Norden AS}
+        {\url{https://www.nordenadvokat.no}}
+        {}
+        {\begin{itemize}
+\item Leder entreprise- og kontraktsteamet i komplekse bygge- og anleggsprosjekter
+\item Prosederer tvister for tingrett og lagmannsrett, med særlig vekt på entrepriserett
+\item Utarbeider og forhandler kontrakter etter NS 8405, NS 8406 og NS 8407
+\item Gjennomfører compliance- og due diligence-prosesser for nasjonale og internasjonale klienter
+\item Veileder yngre advokater og jurister i faglig utvikling og prosedyrearbeid
+\end{itemize}
+\textbf{Nøkkelord}: Entrepriserett, Prosedyre, Kontraktsrett, Compliance}
+
+\cventry{aug. 2018–feb. 2021}
+        {Advokatfullmektig}
+        {Berg \& Lund Advokatfirma DA}
+        {\url{https://www.berglund.no}}
+        {}
+        {\begin{itemize}
+\item Håndterte tvister innen entrepriserett, kjøpsrett og entrepriseforhold
+\item Bistod ved forhandlinger og utarbeidelse av kommersielle kontrakter
+\item Forberedte prosesskriv, stevninger og rettsmøter for tingretten
+\item Deltok i internasjonale voldgiftssaker med norsk og utenlandsk rett
+\end{itemize}
+\textbf{Nøkkelord}: Tvisteløsning, Voldgift, Kontraktsrett, Kjøpsrett}
+
+\cventry{aug. 2017–juli 2018}
+        {Jurist}
+        {Finansklagenemnda}
+        {\url{https://www.finkn.no}}
+        {}
+        {\begin{itemize}
+\item Vurderte klagesaker innen forsikring og bank
+\item Skrev innstillinger og juridiske vurderinger
+\item Bidro til å utvikle retningslinjer for saksbehandling
+\end{itemize}
+\textbf{Nøkkelord}: Forsikringsrett, Saksbehandling, Juss}
+\section{Språk}
+
+\cvline{Norsk}{Morsmål eller tospråklig nivå}
+\cvline{Engelsk}{Fullt profesjonelt nivå \hfill \textbf{Nøkkelord}: TOEFL 110}
+\cvline{Tysk}{Begrenset arbeidskunnskap \hfill \textbf{Nøkkelord}: TestDaF B2}
+\section{Ferdigheter}
+
+\cvline{Entrepriserett}{Ekspert \hfill \textbf{Nøkkelord}: NS 8405, NS 8406, NS 8407}
+\cvline{Kontraktsrett}{Ekspert \hfill \textbf{Nøkkelord}: Avtaletolkning, Kontraktsutforming, Forhandlinger}
+\cvline{Tvisteløsning}{Avansert \hfill \textbf{Nøkkelord}: Prosedyre, Voldgift, Tingrett, Lagmannsrett}
+\cvline{Compliance}{Avansert \hfill \textbf{Nøkkelord}: GDPR, Due diligence, Antikorrupsjon}
+\section{Utmerkelser}
+
+\cventry{juni 2020}
+        {Advokatforeningen}
+        {Årets advokatfullmektig}
+        {}
+        {}
+        {Tildelt for fremragende faglig arbeid og engasjement i entrepriserett.}
+\section{Sertifikater}
+
+\cventry{jan. 2019}
+        {Den Norske Advokatforening}
+        {Advokatbevilling}
+        {}
+        {}
+        {}
+\section{Publikasjoner}
+
+\cventry{des. 2022}
+        {Kontraktsregulering i offentlige byggeprosjekter}
+        {Tidsskrift for Rettsvitenskap}
+        {\url{https://www.idunn.no/tfr}}
+        {}
+        {\begin{itemize}
+\item Analyserer bruken av NS 8405 i offentlige anskaffelser
+\item Drøfter balansen mellom risiko og kontroll i entreprisekontrakter
+\item Foreslår konkrete kontraktsklausuler for bedre gjennomføring
+\end{itemize}}
+\section{Prosjekter}
+
+\cventry{sep. 2019–mars 2020}
+        {Digital veiledningsportal for forbrukere innen avtalerett}
+        {Klartale}
+        {\url{https://www.klartale.no}}
+        {}
+        {\begin{itemize}
+\item Utviklet juridiske maler og sjekklister for forbrukeravtaler
+\item Bidro med faglig kvalitetssikring av innholdet
+\item Holdt workshops for brukere om kontraktsforståelse
+\end{itemize}
+\textbf{Nøkkelord}: Avtalerett, Forbrukerrett, Jusformidling}
+\section{Interesser}
+
+\cvline{Friluftsliv}{Fjellturer, Langrenn, Fiske}
+\cvline{Litteratur}{Krim, Samfunnsdebatt}
+\section{Frivillig arbeid}
+
+\cventry{sep. 2014–juni 2017}
+        {Studentveileder}
+        {Jusshjelpa i Oslo}
+        {\url{https://www.jusshjelpa.no}}
+        {}
+        {\begin{itemize}
+\item Veiledet studenter i praktisk rettshjelp og saksbehandling
+\item Bidro med juridisk rådgivning til lavinntektsgrupper
+\item Organiserte fagkvelder om kontraktsrett og forbrukerrett
+\end{itemize}}
+    
+\end{document}

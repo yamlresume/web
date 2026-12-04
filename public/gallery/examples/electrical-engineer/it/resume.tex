@@ -1,0 +1,270 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for Italian language
+% ref:
+% - https://latex3.github.io/babel/guides/locale-italian.html
+\usepackage[italian]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+}{}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{Alessandro Riva}{}
+\title{Ingegnere Elettrico Senior | Sistemi di Potenza e Reti Intelligenti}
+\phone[mobile]{+39 02 555 0182}
+\email{a.riva@energiaverde.it}
+\homepage{https://www.alessandroriva-ingegneria.it}
+
+\address{Via Torino 45, Milano, Lombardia, Italia, 20123}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/alessandroriva}{@alessandroriva} {} {} {} • {} {} {} 
+{\small \faGithub}\ \href{https://github.com/alessandroriva}{@alessandroriva}}
+
+\begin{document}
+
+\maketitle
+
+\section{Informazioni personali}
+
+\cvline{}{\begin{itemize}
+\item Ingegnere elettrico con oltre 8 anni di esperienza nella progettazione, direzione lavori e collaudo di impianti elettrici industriali e civili. Specializzato in sistemi di potenza, cabine MT/BT, reti intelligenti e integrazione di fonti rinnovabili.
+\item Competenze solide nella redazione di schemi unifilari, calcoli di corto circuito, coordinamento delle protezioni e verifica della conformità normativa CEI.
+\item Gestione di progetti complessi dalla fase di fattibilità al collaudo, coordinando fornitori, team tecnici e clienti.
+\item Orientato all'efficienza energetica, alla sicurezza e all'innovazione, con esperienza in ambienti multi-disciplinari e scadenze serrate.
+\end{itemize}}
+\section{Formazione}
+
+\cventry{set 2013–lug 2016}
+        {Laurea magistrale, Ingegneria Elettrica - Sistemi di Potenza, Punteggio: 110/110 e lode}
+        {Politecnico di Milano}
+        {\url{https://www.polimi.it}}
+        {}
+        {\begin{itemize}
+\item Percorso focalizzato su analisi dei sistemi elettrici di potenza, macchine elettriche e conversioni statiche dell'energia.
+\item Esperienza pratica maturata tramite laboratori, progetti applicativi e tesi sperimentale sui sistemi di protezione.
+\end{itemize}
+\textbf{Corsi}: Sistemi elettrici per l'energia, Macchine elettriche, Elettronica di potenza, Controlli automatici, Impianti elettrici, Misure elettriche, Conversioni statiche dell'energia, Protezioni e automazione di rete}
+
+\cventry{set 2010–lug 2013}
+        {Laurea triennale, Ingegneria Elettrica, Punteggio: 104/110}
+        {Politecnico di Milano}
+        {\url{https://www.polimi.it}}
+        {}
+        {\begin{itemize}
+\item Solida preparazione di base nelle discipline elettriche, elettroniche e nei metodi di misura.
+\item Partecipazione a laboratori didattici e gruppi di lavoro per progetti impiantistici.
+\end{itemize}
+\textbf{Corsi}: Elettrotecnica, Fisica tecnica, Elettronica, Automatica, Macchine elettriche, Impianti elettrici, Disegno tecnico, Sistemi di misura}
+\section{Esperienza professionale}
+
+\cventry{gen 2021–Presente}
+        {Ingegnere Elettrico Senior}
+        {Energia Verde S.p.A.}
+        {\url{https://www.energiaverde.it}}
+        {}
+        {\begin{itemize}
+\item Responsabile della progettazione elettrica di impianti industriali fino a 15 MW, incluse cabine MT/BT e sistemi di distribuzione.
+\item Redazione di schemi unifilari, calcoli di corto circuito, coordinamento delle protezioni e studi di selettività.
+\item Direzione tecnica di progetti chiavi in mano, con coordinamento di un team di 6 persone e fornitori esterni.
+\item Gestione delle attività di collaudo e messa in servizio, garantendo conformità alle norme CEI e alle specifiche cliente.
+\item Implementazione di soluzioni per l'efficienza energetica e l'integrazione di impianti fotovoltaici e sistemi di accumulo.
+\end{itemize}
+\textbf{Parole chiave}: Cabine MT/BT, Protezioni elettriche, Collaudo, Reti intelligenti, Efficienza energetica, Direzione lavori}
+
+\cventry{mar 2017–dic 2020}
+        {Ingegnere Elettrico}
+        {ElettroImpianti Nord S.r.l.}
+        {\url{https://www.elettroimpiantinord.it}}
+        {}
+        {\begin{itemize}
+\item Progettazione di impianti elettrici civili e industriali, inclusi quadri di distribuzione, illuminazione e forza motrice.
+\item Esecuzione di calcoli illuminotecnici e dimensionamento di linee elettriche in bassa e media tensione.
+\item Redazione di relazioni tecniche e documentazione per la messa in servizio degli impianti.
+\item Supporto alla direzione lavori e alla verifica della sicurezza nei cantieri.
+\end{itemize}
+\textbf{Parole chiave}: Impianti elettrici, Illuminotecnica, BT/MT, Sicurezza cantieri, Documentazione tecnica}
+
+\cventry{set 2015–feb 2017}
+        {Ingegnere Elettrico Junior}
+        {Studio Tecnico Rinaldi}
+        {\url{https://www.studiorinaldi.it}}
+        {}
+        {\begin{itemize}
+\item Assistenza alla progettazione di impianti elettrici per edifici residenziali e commerciali.
+\item Esecuzione di sopralluoghi, rilievi e verifiche di conformità degli impianti esistenti.
+\item Preparazione di elaborati tecnici e pratiche per l'ottenimento delle autorizzazioni.
+\end{itemize}
+\textbf{Parole chiave}: Calcoli elettrici, Sopralluoghi, Pratiche edilizie}
+\section{Lingue}
+
+\cvline{Italiano}{Madrelingua o bilingue \hfill \textbf{Parole chiave}: Madrelingua, C2}
+\cvline{Inglese}{Competenza professionale completa \hfill \textbf{Parole chiave}: C1, IELTS 7.5}
+\cvline{Francese}{Competenza professionale limitata \hfill \textbf{Parole chiave}: B1}
+\section{Competenze}
+
+\cvline{Progettazione Elettrica}{Esperto \hfill \textbf{Parole chiave}: AutoCAD Electrical, EPLAN, Schemi unifilari, Quadri elettrici, Illuminotecnica}
+\cvline{Sistemi di Potenza}{Avanzato \hfill \textbf{Parole chiave}: Analisi di rete, PowerFactory, Protezioni elettriche, Cabine MT/BT, Reti intelligenti}
+\cvline{Automazione e Controllo}{Avanzato \hfill \textbf{Parole chiave}: PLC Siemens, SCADA, MATLAB/Simulink, IEC 61131-3, HMI}
+\cvline{Normativa e Sicurezza}{Esperto \hfill \textbf{Parole chiave}: CEI 0-21, CEI 64-8, D.Lgs. 81/08, Valutazione rischi, Collaudo}
+\cvline{Software Tecnico}{Avanzato \hfill \textbf{Parole chiave}: AutoCAD, EPLAN, MATLAB/Simulink, PowerFactory, SCADA}
+\section{Premi}
+
+\cventry{ott 2016}
+        {Politecnico di Milano}
+        {Premio di Laurea in Ingegneria Elettrica}
+        {}
+        {}
+        {Riconoscimento assegnato per una tesi sperimentale sull'ottimizzazione dei sistemi di protezione nelle reti di distribuzione.}
+
+\cventry{nov 2022}
+        {Energia Verde S.p.A.}
+        {Riconoscimento per l'innovazione tecnica}
+        {}
+        {}
+        {Premio interno per il contributo allo sviluppo di una soluzione integrata di monitoraggio energetico per impianti industriali.}
+\section{Certificazioni}
+
+\cventry{mar 2020}
+        {Comitato Elettrotecnico Italiano}
+        {Certificazione CEI 11-27 PES/PAV}
+        {\url{https://www.ceiweb.it}}
+        {}
+        {}
+
+\cventry{giu 2019}
+        {FIRE}
+        {Certificazione Energy Manager}
+        {\url{https://www.fire-italia.org}}
+        {}
+        {}
+
+\cventry{nov 2018}
+        {Autodesk}
+        {Autodesk Certified Professional: AutoCAD Electrical}
+        {\url{https://www.autodesk.it}}
+        {}
+        {}
+\section{Pubblicazioni}
+
+\cventry{set 2021}
+        {Ottimizzazione dei consumi energetici negli impianti industriali}
+        {AEIT}
+        {\url{https://www.aeit.it}}
+        {}
+        {\begin{itemize}
+\item Analisi di metodologie per la riduzione dei consumi elettrici in contesti produttivi.
+\item Presentazione di casi studio su rifasamento, monitoraggio e integrazione fotovoltaica.
+\end{itemize}}
+\section{Progetti}
+
+\cventry{gen 2022–dic 2023}
+        {Progetto integrato per la riduzione dei consumi e l'ammodernamento degli impianti elettrici.}
+        {Riqualificazione energetica stabilimento produttivo}
+        {\url{https://www.energiaverde.it/progetti/riqualificazione}}
+        {}
+        {\begin{itemize}
+\item Coordinamento della progettazione elettrica e del piano di efficientamento energetico.
+\item Installazione di cabina MT, impianto fotovoltaico e sistema di automazione degli edifici.
+\item Riduzione stimata dei consumi energetici del 22\% rispetto alla baseline.
+\end{itemize}
+\textbf{Parole chiave}: Efficienza energetica, Fotovoltaico, Cabina MT, Automazione edifici}
+
+\cventry{mar 2021–ott 2021}
+        {Sistema di acquisizione dati e monitoraggio remoto per un parco fotovoltaico da 2 MW.}
+        {Sistema di monitoraggio per parco fotovoltaico}
+        {\url{https://www.energiaverde.it/progetti/monitoraggio-fotovoltaico}}
+        {}
+        {\begin{itemize}
+\item Definizione dei requisiti tecnici e integrazione dei sensori di campo.
+\item Sviluppo della logica di acquisizione e configurazione della piattaforma SCADA.
+\item Test funzionali e messa in servizio del sistema di monitoraggio.
+\end{itemize}
+\textbf{Parole chiave}: Fotovoltaico, SCADA, Monitoraggio remoto, Sensori}
+\section{Interessi}
+
+\cvline{Sostenibilità ed energia}{Fotovoltaico, Mobilità elettrica, Economia circolare}
+\cvline{Musica}{Chitarra, Concerto}
+\cvline{Sport}{Ciclismo, Nuoto, Escursionismo}
+\section{Volontariato}
+
+\cventry{gen 2018–Presente}
+        {Volontario tecnico}
+        {Ingegneria Senza Frontiere - Milano}
+        {\url{https://www.isfmilano.org}}
+        {}
+        {\begin{itemize}
+\item Supporto alla progettazione di sistemi di elettrificazione rurale in contesti a bassa disponibilità energetica.
+\item Formazione sui temi della sicurezza elettrica e dell'uso efficiente dell'energia.
+\item Partecipazione a sopralluoghi e attività di coordinamento con partner locali.
+\end{itemize}}
+    
+\end{document}

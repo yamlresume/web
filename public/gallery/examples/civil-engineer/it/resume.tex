@@ -1,0 +1,284 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for Italian language
+% ref:
+% - https://latex3.github.io/babel/guides/locale-italian.html
+\usepackage[italian]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+}{}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{Lorenzo Bianchi}{}
+\title{Ingegnere Civile Senior – Progettazione Strutturale e Infrastrutture}
+\phone[mobile]{+39 06 4820 1937}
+\email{lorenzo.bianchi@example.it}
+\homepage{https://www.lorenzobianchi-ingegneria.it}
+
+\address{Via Giuseppe Mazzini 42, Milano, Lombardia, Italia, 20121}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/lorenzobianchi-ing}{@lorenzobianchi-ing} {} {} {} • {} {} {} 
+{\small \faGithub}\ \href{https://github.com/lorenzobianchi}{@lorenzobianchi}}
+
+\begin{document}
+
+\maketitle
+
+\section{Informazioni personali}
+
+\cvline{}{Ingegnere civile con oltre otto anni di esperienza nella progettazione strutturale e nella realizzazione di infrastrutture pubbliche e private.
+%
+\begin{itemize}
+\item Specializzato in calcolo strutturale, analisi sismica e modellazione BIM per edifici complessi e opere civili.
+\item Esperienza nella direzione lavori, nel coordinamento di squadre multidisciplinari e nella gestione di appalti pubblici.
+\item Orientato alla sostenibilità, all'efficienza dei materiali e all'integrazione tra progettazione e cantiere.
+\item Forte capacità di comunicazione tecnica con committenti, imprese e amministrazioni locali.
+\end{itemize}}
+\section{Formazione}
+
+\cventry{set 2013–lug 2018}
+        {Laurea magistrale, Ingegneria Civile, Punteggio: 110/110 con lode}
+        {Politecnico di Milano}
+        {\url{https://www.polimi.it}}
+        {}
+        {\begin{itemize}
+\item Tesi magistrale sull'ottimizzazione sismica di edifici in cemento armato con isolamento alla base
+\item Partecipazione a laboratori di modellazione strutturale e analisi agli elementi finiti
+\item Esperienza pratica in progetti multidisciplinari con studenti di architettura e ingegneria dei trasporti
+\end{itemize}
+\textbf{Corsi}: Scienza delle Costruzioni, Tecnica delle Costruzioni, Dinamica delle Strutture, Ingegneria Sismica, Progettazione di Ponti, Geotecnica, Idraulica, Gestione dei Progetti}
+
+\cventry{set 2010–lug 2013}
+        {Laurea triennale, Ingegneria Civile, Punteggio: 108/110}
+        {Università degli Studi di Bologna}
+        {\url{https://www.unibo.it}}
+        {}
+        {\begin{itemize}
+\item Solida preparazione di base nelle materie scientifiche e nella progettazione civile
+\item Tirocinio curriculare presso il Comune di Bologna nel settore Lavori Pubblici
+\end{itemize}
+\textbf{Corsi}: Analisi Matematica, Geometria, Meccanica Razionale, Fisica Generale, Topografia, Materiali da Costruzione, Disegno Tecnico}
+\section{Esperienza professionale}
+
+\cventry{gen 2021–Presente}
+        {Ingegnere Civile Senior}
+        {Studio Tecnico Ferretti \& Associati}
+        {\url{https://www.studioferretti.it}}
+        {}
+        {\begin{itemize}
+\item Responsabile della progettazione strutturale per edifici residenziali, commerciali e opere pubbliche, con budget complessivi superiori a 15 milioni di euro
+\item Coordinamento di un team di cinque ingegneri e architetti, dalla fase di fattibilità fino al collaudo finale
+\item Sviluppo di modelli BIM e verifica delle interferenze tra struttura, impianti e architettura
+\item Redazione di relazioni di calcolo, capitolati e documentazione tecnica per gare d'appalto
+\item Interfaccia con committenti pubblici, direzione lavori e imprese per garantire tempi e qualità
+\end{itemize}
+\textbf{Parole chiave}: Progettazione, Direzione lavori, BIM, Analisi sismica, Eurocodici}
+
+\cventry{set 2018–dic 2020}
+        {Ingegnere Strutturale}
+        {Progetti Infrastrutturali S.p.A.}
+        {\url{https://www.progettiinfrastrutturali.it}}
+        {}
+        {\begin{itemize}
+\item Progettazione di ponti, viadotti e opere di sostegno per reti stradali e ferroviarie
+\item Esecuzione di analisi strutturali avanzate con software agli elementi finiti e verifica secondo normative italiane ed europee
+\item Supporto alla direzione lavori in cantiere, con controllo dei materiali e della qualità esecutiva
+\item Partecipazione a gruppi di lavoro per l'ottimizzazione dei costi e la riduzione dell'impatto ambientale
+\end{itemize}
+\textbf{Parole chiave}: Ponti, Infrastrutture, Cemento armato, Acciaio, Collaudo}
+
+\cventry{giu 2017–ago 2017}
+        {Tirocinante Ingegnere Civile}
+        {Comune di Bologna – Settore Lavori Pubblici}
+        {\url{https://www.comune.bologna.it}}
+        {}
+        {\begin{itemize}
+\item Supporto alla verifica di progetti di riqualificazione urbana e manutenzione stradale
+\item Aggiornamento di elaborati tecnici e schede di sicurezza per cantieri pubblici
+\item Sopralluoghi in cantiere con i tecnici comunali per il controllo delle lavorazioni
+\end{itemize}
+\textbf{Parole chiave}: Lavori pubblici, Sicurezza, Riqualificazione urbana}
+\section{Lingue}
+
+\cvline{Italiano}{Madrelingua o bilingue}
+\cvline{Inglese}{Competenza professionale completa \hfill \textbf{Parole chiave}: IELTS 7.5, Scrittura tecnica}
+\cvline{Francese}{Competenza professionale limitata \hfill \textbf{Parole chiave}: DELF B2}
+\section{Competenze}
+
+\cvline{Progettazione strutturale}{Avanzato \hfill \textbf{Parole chiave}: Calcolo strutturale, Eurocodici, Cemento armato, Acciaio, Analisi sismica}
+\cvline{Modellazione BIM}{Esperto \hfill \textbf{Parole chiave}: Revit, Civil 3D, Navisworks, IFC}
+\cvline{Infrastrutture e trasporti}{Avanzato \hfill \textbf{Parole chiave}: Strade, Ponti, Fognature, Idraulica urbana}
+\cvline{Gestione progetti}{Intermedio \hfill \textbf{Parole chiave}: Pianificazione, Capitolati, Sicurezza cantieri, Collaudo}
+\section{Premi}
+
+\cventry{nov 2023}
+        {Ordine degli Ingegneri di Milano}
+        {Premio Giovane Ingegnere dell'Anno}
+        {}
+        {}
+        {Riconoscimento per il contributo innovativo nella progettazione strutturale sostenibile e per la capacità di integrare modellazione BIM e analisi sismica in progetti pubblici.}
+
+\cventry{feb 2022}
+        {buildingSMART Italia}
+        {Premio Innovazione BIM}
+        {}
+        {}
+        {Premio assegnato a un progetto di riqualificazione urbana per l'uso avanzato della modellazione informativa e della collaborazione digitale tra discipline.}
+\section{Certificazioni}
+
+\cventry{feb 2022}
+        {buildingSMART Italia}
+        {Certificazione BIM Specialist – Strutture}
+        {\url{https://www.buildingsmart.it}}
+        {}
+        {}
+
+\cventry{nov 2018}
+        {Politecnico di Milano}
+        {Abilitazione alla Professione di Ingegnere}
+        {\url{https://www.polimi.it}}
+        {}
+        {}
+
+\cventry{mar 2021}
+        {Ordine degli Ingegneri di Milano}
+        {Corso di Sicurezza nei Cantieri}
+        {\url{https://www.ordineingegneri.milano.it}}
+        {}
+        {}
+\section{Pubblicazioni}
+
+\cventry{mar 2020}
+        {Ottimizzazione delle prestazioni sismiche di edifici in cemento armato}
+        {Rivista Italiana di Ingegneria Strutturale}
+        {\url{https://www.riis.it}}
+        {}
+        {\begin{itemize}
+\item Articolo tecnico sull'uso di isolatori sismici e sistemi dissipativi in edifici esistenti
+\item Confronto tra modelli numerici e dati sperimentali per la valutazione della vulnerabilità sismica
+\item Linee guida per la progettazione di interventi di consolidamento economicamente sostenibili
+\end{itemize}}
+\section{Progetti}
+
+\cventry{mar 2022–nov 2023}
+        {Ponte pedonale in acciaio e legno per la mobilità dolce}
+        {Ponte pedonale sul Naviglio}
+        {\url{https://www.lorenzobianchi-ingegneria.it/progetti/ponte-naviglio}}
+        {}
+        {\begin{itemize}
+\item Progettazione strutturale e verifica sismica di un ponte pedonale con campata unica di 38 metri
+\item Integrazione di soluzioni in legno lamellare e acciaio per ridurre l'impatto ambientale
+\item Coordinamento con il committente e la direzione lavori per l'apertura anticipata al pubblico
+\end{itemize}
+\textbf{Parole chiave}: Ponti, Legno lamellare, Acciaio, Mobilità dolce}
+
+\cventry{gen 2021–set 2022}
+        {Spazio pubblico multimodale con aree verdi e percorsi ciclabili}
+        {Riqualificazione di Piazza della Stazione}
+        {\url{https://www.lorenzobianchi-ingegneria.it/progetti/piazza-stazione}}
+        {}
+        {\begin{itemize}
+\item Progettazione delle opere civili e della pavimentazione drenante per una piazza di 6.500 metri quadrati
+\item Coordinamento delle interferenze con sottoservizi, illuminazione pubblica e rete di trasporto
+\item Redazione del capitolato e supporto alla fase di appalto e collaudo
+\end{itemize}
+\textbf{Parole chiave}: Spazio pubblico, Drenaggio urbano, Mobilità sostenibile, Appalti}
+
+\cventry{apr 2019–ott 2020}
+        {Sistema di drenaggio sostenibile per un quartiere residenziale}
+        {Rete di drenaggio urbano sostenibile}
+        {\url{https://www.lorenzobianchi-ingegneria.it/progetti/drenaggio-urbano}}
+        {}
+        {\begin{itemize}
+\item Dimensionamento di bacini di laminazione, trincee drenanti e pavimentazioni permeabili
+\item Studio idraulico e verifica delle portate di progetto per eventi meteorici intensi
+\item Collaborazione con il gestore idrico e l'amministrazione locale per l'approvazione del progetto
+\end{itemize}
+\textbf{Parole chiave}: Drenaggio urbano, Idraulica, Sostenibilità, Laminazione}
+\section{Interessi}
+
+\cvline{Mobilità sostenibile}{Ciclismo urbano, Trasporti pubblici, Urbanistica}
+\cvline{Fotografia}{Paesaggio urbano, Architettura}
+\section{Volontariato}
+
+\cventry{set 2019–Presente}
+        {Mentore tecnico}
+        {Ordine degli Ingegneri di Milano – Commissione Giovani}
+        {\url{https://www.ordineingegneri.milano.it/commissioni/giovani}}
+        {}
+        {\begin{itemize}
+\item Mentoring di giovani ingegneri nella preparazione dell'esame di abilitazione e nella ricerca di opportunità professionali
+\item Organizzazione di seminari su BIM, sicurezza cantieri e progettazione sostenibile
+\item Partecipazione a iniziative di orientamento nelle scuole superiori e nelle università
+\end{itemize}}
+    
+\end{document}

@@ -1,0 +1,265 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+% renew moderncv command to adapt for CJK colon
+\renewcommand*{\cvitem}[3][.25em]{%
+  \ifstrempty{#2}{}{\hintstyle{#2}：}{#3}%
+  \par\addvspace{#1}}
+
+\renewcommand*{\cvitemwithcomment}[4][.25em]{%
+  \savebox{\cvitemwithcommentmainbox}{\ifstrempty{#2}{}{\hintstyle{#2}：}#3}%
+  \setlength{\cvitemwithcommentmainlength}{\widthof{\usebox{\cvitemwithcommentmainbox}}}%
+  \setlength{\cvitemwithcommentcommentlength}{\maincolumnwidth-\separatorcolumnwidth-\cvitemwithcommentmainlength}%
+  \begin{minipage}[t]{\cvitemwithcommentmainlength}\usebox{\cvitemwithcommentmainbox}\end{minipage}%
+  \hfill% fill of \separatorcolumnwidth
+  \begin{minipage}[t]{\cvitemwithcommentcommentlength}\raggedleft\small\itshape#4\end{minipage}%
+  \par\addvspace{#1}}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for English language
+\usepackage[english]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=Lining, ItalicFont=Linux Libertine]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=Lining, ItalicFont=Linux Libertine O]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK HK}{
+  \setCJKmainfont{Noto Serif CJK HK}
+}{
+\IfFontExistsTF{Noto Serif CJK TC}{
+  \setCJKmainfont{Noto Serif CJK TC}
+}{}}
+\IfFontExistsTF{Noto Sans CJK HK}{
+  \setCJKsansfont{Noto Sans CJK HK}
+}{
+\IfFontExistsTF{Noto Sans CJK TC}{
+  \setCJKsansfont{Noto Sans CJK TC}
+}{}}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{陳偉明}{}
+\title{資深招聘顧問 | 科技與金融人才招募}
+\phone[mobile]{+852 9123 4567}
+\email{waiming.chan@talentbridgehk.com}
+\homepage{https://www.talentbridgehk.com/consultants/waiming-chan}
+
+\address{中國香港，香港島，香港，中環皇后大道中 88 號 18 樓}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/chanwaiming}{@chanwaiming} {} {} {} • {} {} {} 
+{\small \faMedium}\ \href{https://medium.com/@chanwaiming}{@chanwaiming}}
+
+\begin{document}
+
+\maketitle
+
+\section{簡介}
+
+\cvline{}{具備十年以上科技與金融行業招聘經驗，專注於中高層人才搜尋、僱主品牌及人才市場分析。
+%
+\begin{itemize}
+\item 熟悉香港、大灣區及亞太區人才市場，能獨立管理由需求分析至入職跟進的完整招聘流程
+\item 擅長運用數據分析及人才地圖，為客戶制定具競爭力的人才策略
+\item 重視候選人體驗與長期關係，累積超過 500 位專業人士網絡
+\end{itemize}}
+\section{教育背景}
+
+\cventry{2012年9月–2014年6月}
+        {碩士，人力資源管理，成績：3.8}
+        {香港中文大學}
+        {\url{https://www.cuhk.edu.hk}}
+        {}
+        {\begin{itemize}
+\item 主修人力資源管理，深入研究人才策略、組織發展及薪酬制度設計
+\item 透過案例分析及企業項目，建立以數據支援人力資源決策的能力
+\item 畢業論文探討金融業人才留任因素，獲學院嘉許
+\end{itemize}
+\textbf{課程}：策略人力資源管理、組織行為與領導力、薪酬與績效管理、人才分析與人力規劃、僱傭法與合規}
+
+\cventry{2008年9月–2011年6月}
+        {學士，心理學，成績：3.6}
+        {香港大學}
+        {\url{https://www.hku.hk}}
+        {}
+        {\begin{itemize}
+\item 建立心理學研究及行為分析基礎，有助理解候選人動機與團隊適配度
+\item 曾參與校內職業輔導計劃，協助同學規劃實習及求職方向
+\end{itemize}
+\textbf{課程}：社會心理學、認知心理學、研究方法與統計、組織心理學、消費者行為}
+\section{工作經歷}
+
+\cventry{2020年1月至今}
+        {資深招聘顧問}
+        {博盛人才顧問有限公司}
+        {\url{https://www.boshengcareers.com.hk}}
+        {}
+        {\begin{itemize}
+\item 帶領三人招聘團隊，專責科技、金融及專業服務行業的中高層職位
+\item 與客戶管理層合作界定人才需求，設計搜尋策略及面試評估框架
+\item 每年完成超過 40 個中高層職位，候選人首年留任率達 92\%
+\item 建立亞太區人才地圖及候選人資料庫，縮短平均招聘週期 25\%
+\item 培訓初級顧問，制定標準化候選人體驗流程
+\end{itemize}
+\textbf{關鍵字}：高管搜尋、人才策略、客戶管理、團隊領導、招聘流程優化}
+
+\cventry{2015年3月–2019年12月}
+        {招聘顧問}
+        {寰宇人力資源顧問}
+        {\url{https://www.universalhr.com.hk}}
+        {}
+        {\begin{itemize}
+\item 負責香港及華南地區的科技及金融職位招聘，涵蓋產品、工程、風險及合規領域
+\item 主動發掘被動候選人，透過市場研究及人脈網絡建立人才管道
+\item 協助客戶優化職位描述及面試流程，提升 offer 接受率至 85\%
+\item 定期向客戶匯報市場薪酬趨勢及人才供需分析
+\end{itemize}
+\textbf{關鍵字}：人才搜尋、市場研究、薪酬分析、候選人評估、科技招聘}
+
+\cventry{2014年7月–2015年2月}
+        {人力資源助理}
+        {駿豐金融集團}
+        {\url{https://www.junfengfinancial.com.hk}}
+        {}
+        {\begin{itemize}
+\item 支援招聘行政工作，包括職位刊登、面試安排及候選人資料整理
+\item 協助校園招聘活動及實習生計劃，處理超過 300 份申請
+\item 維護人力資源系統資料，確保招聘紀錄準確及合規
+\end{itemize}
+\textbf{關鍵字}：招聘行政、校園招聘、人力資源系統}
+\section{語言}
+
+\cvline{粵語}{母語或雙語水平 \hfill \textbf{關鍵字}：母語}
+\cvline{英語}{完全專業水平 \hfill \textbf{關鍵字}：IELTS 8.0、商業寫作}
+\cvline{普通話}{完全專業水平 \hfill \textbf{關鍵字}：普通話水平測試二級甲等}
+\section{專業技能}
+
+\cvline{人才招募}{專家 \hfill \textbf{關鍵字}：全流程招聘、高管搜尋、被動候選人發掘、人才盤點、薪酬談判}
+\cvline{客戶與市場洞察}{高級 \hfill \textbf{關鍵字}：客戶關係管理、市場薪酬分析、人才地圖、僱主品牌、需求分析}
+\cvline{人力資源科技}{高級 \hfill \textbf{關鍵字}：申請人追蹤系統、人才搜尋平台、數據儀表板、客戶關係管理、招聘分析}
+\cvline{溝通與影響力}{專家 \hfill \textbf{關鍵字}：跨文化溝通、談判技巧、公開演講、導師指導}
+\section{榮譽}
+
+\cventry{2021年11月}
+        {香港人力資源管理學會}
+        {年度最佳招聘顧問}
+        {}
+        {}
+        {表揚在科技及金融行業中高層招聘的卓越表現，以及對候選人體驗和客戶服務的持續投入。}
+\section{證書}
+
+\cventry{2018年8月}
+        {人力資源認證協會}
+        {全球人力資源專業人士認證 (GPHR)}
+        {\url{https://www.hrci.org/certifications}}
+        {}
+        {}
+\section{出版刊物}
+
+\cventry{2023年3月}
+        {科技人才招聘的五大趨勢}
+        {香港人力資源雜誌}
+        {\url{https://www.hkhrjournal.com/insights/tech-talent-trends}}
+        {}
+        {\begin{itemize}
+\item 分析香港科技人才市場的供需變化及薪酬走勢
+\item 探討混合辦公、技能導向招聘及僱主品牌對人才吸引力的影響
+\item 提出企業建立長期人才管道的實務建議
+\end{itemize}}
+\section{引薦}
+
+\cventry{\emaillink[mlee@boshengcareers.com.hk]{mlee@boshengcareers.com.hk}}
+        {博盛人才顧問有限公司 董事總經理}
+        {李美玲}
+        {+852 9876 5432}
+        {}
+        {陳偉明具備出色的客戶洞察及人才判斷能力，能有效帶領團隊交付高質量招聘項目，是值得信賴的招聘夥伴。}
+\section{項目}
+
+\cventry{2022年2月–2022年11月}
+        {建立跨區域候選人資料庫，支援科技及金融客戶的長期招聘需求}
+        {粵港澳大灣區人才庫建置計劃}
+        {\url{https://www.boshengcareers.com.hk/projects/gba-talent-pool}}
+        {}
+        {\begin{itemize}
+\item 統籌大灣區六個城市的候選人 mapping，覆蓋軟件工程、數據及風險管理職能
+\item 設計候選人標籤及評分機制，提升職位與人才配對效率
+\item 與客戶人力資源團隊定期檢視人才庫健康度及招聘轉化率
+\item 項目完成後，客戶平均招聘週期縮短 20\%
+\end{itemize}
+\textbf{關鍵字}：大灣區、人才地圖、資料庫建置、招聘分析}
+\section{興趣愛好}
+
+\cvline{運動}{馬拉松、游泳、遠足}
+\cvline{攝影}{紀實攝影、城市景觀}
+\section{志願服務}
+
+\cventry{2017年9月至今}
+        {職涯規劃導師}
+        {香港青年協會}
+        {\url{https://www.hkfyg.org.hk}}
+        {}
+        {\begin{itemize}
+\item 為大專生及初職青年提供履歷指導、模擬面試及職涯規劃建議
+\item 協助舉辦行業分享會及招聘工作坊，每年服務超過 100 名青年
+\item 與社工及企業義工合作，設計針對基層青年的職場準備活動
+\end{itemize}}
+    
+\end{document}

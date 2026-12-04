@@ -1,0 +1,245 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for French language
+% ref:
+% - https://latex3.github.io/babel/guides/locale-french.html
+\usepackage[french]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+}{}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{Camille Moreau}{}
+\title{Ingénieure civile spécialisée en structures et infrastructures durables}
+\phone[mobile]{+33 1 23 45 67 89}
+\email{camille.moreau@example.com}
+\homepage{https://www.camille-moreau.fr}
+
+\address{12 rue des Bâtisseurs, Lyon, Auvergne-Rhône-Alpes, France, 69003}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/camille-moreau-genie-civil}{@camille-moreau-genie-civil} {} {} {} • {} {} {} 
+{\small \faTwitter}\ \href{https://twitter.com/camille\_moreau\_gc}{@camille\_moreau\_gc}}
+
+\begin{document}
+
+\maketitle
+
+\section{Informations de base}
+
+\cvline{}{Ingénieure civile avec cinq ans d'expérience en conception, dimensionnement et suivi de projets d'infrastructure. Solide maîtrise des Eurocodes, des outils BIM et de la coordination technique.
+%
+\begin{itemize}
+\item Conception et dimensionnement d'ouvrages en béton armé, acier et bois
+\item Gestion de projets urbains, hydrauliques et de voirie
+\item Animation de réunions techniques avec maîtres d'ouvrage et bureaux d'études
+\item Engagement pour des solutions constructives durables et bas carbone
+\end{itemize}}
+\section{Formation}
+
+\cventry{sept. 2016–juil. 2021}
+        {Master, Génie civil et urbanisme, Score : Mention bien}
+        {INSA Lyon}
+        {\url{https://www.insa-lyon.fr}}
+        {}
+        {\begin{itemize}
+\item Formation d'ingénieur généraliste orientée conception, calcul et gestion de projets
+\item Projets académiques en dimensionnement de structures et aménagement urbain
+\item Stage de fin d'études consacré au suivi d'ouvrages hydrauliques
+\end{itemize}
+\textbf{Cours} : Résistance des matériaux, Calcul des structures, Hydraulique urbaine, Géotechnique, Gestion de projet, Béton armé, Topographie, Développement durable}
+\section{Expérience professionnelle}
+
+\cventry{janv. 2022–Present}
+        {Ingénieure structures}
+        {Atelier d'Ingénierie Structurale Rhône}
+        {\url{https://www.atelier-structures-rhone.fr}}
+        {}
+        {\begin{itemize}
+\item Conception et dimensionnement de structures en béton armé et charpente métallique
+\item Rédaction de notes de calcul, plans d'exécution et documents techniques
+\item Coordination avec architectes, maîtres d'œuvre et entreprises de travaux
+\item Suivi de chantiers et contrôle de conformité aux normes Eurocodes
+\end{itemize}
+\textbf{Mots-clés} : Structures, BIM, Eurocodes, Coordination}
+
+\cventry{sept. 2021–déc. 2021}
+        {Ingénieure junior génie civil}
+        {Bureau d'études Bâtir Ensemble}
+        {\url{https://www.batir-ensemble.fr}}
+        {}
+        {\begin{itemize}
+\item Participation aux études techniques de bâtiments tertiaires et résidentiels
+\item Vérification de plans, métrés et documents d'appels d'offres
+\item Appui à la modélisation BIM et à la production de livrables
+\end{itemize}
+\textbf{Mots-clés} : Études techniques, Métrés, Appels d'offres}
+
+\cventry{févr. 2021–juil. 2021}
+        {Stagiaire génie civil}
+        {Nova Infrastructures}
+        {\url{https://www.nova-infrastructures.fr}}
+        {}
+        {\begin{itemize}
+\item Suivi de travaux de voirie et de réseaux urbains
+\item Relevés topographiques et mise à jour de plans d'exécution
+\item Préparation de comptes rendus de chantier et suivi qualité
+\end{itemize}
+\textbf{Mots-clés} : Voirie, Réseaux, Topographie}
+\section{Langues}
+
+\cvline{Français}{Niveau natif ou bilingue}
+\cvline{Anglais}{Niveau professionnel complet \hfill \textbf{Mots-clés} : TOEIC 920}
+\cvline{Espagnol}{Niveau de travail limité \hfill \textbf{Mots-clés} : Niveau B1}
+\section{Compétences}
+
+\cvline{Conception structurale}{Expert \hfill \textbf{Mots-clés} : Calcul Eurocodes, Béton armé, Charpente métallique, Modélisation BIM}
+\cvline{Gestion de projet}{Avancé \hfill \textbf{Mots-clés} : Planification, Suivi budgétaire, Coordination chantier, Appels d'offres}
+\cvline{Logiciels techniques}{Avancé \hfill \textbf{Mots-clés} : AutoCAD, Revit, Robot Structural Analysis, QGIS}
+\cvline{Hydraulique et VRD}{Intermédiaire \hfill \textbf{Mots-clés} : Réseaux urbains, Assainissement, Dimensionnement, Géotechnique}
+\section{Récompenses}
+
+\cventry{oct. 2020}
+        {Fondation Bâtir Durable}
+        {Prix de l'innovation urbaine}
+        {}
+        {}
+        {Récompense attribuée pour un projet étudiant de réaménagement urbain intégrant gestion des eaux pluviales et mobilités actives.}
+\section{Certificats}
+
+\cventry{mars 2023}
+        {buildingSMART France}
+        {Certification gestion BIM}
+        {\url{https://www.buildingsmart.fr}}
+        {}
+        {}
+
+\cventry{juin 2022}
+        {OPPBTP}
+        {Habilitation sécurité chantier}
+        {}
+        {}
+        {}
+\section{Publications}
+
+\cventry{juin 2023}
+        {Optimisation des structures en béton bas carbone}
+        {Revue Française de Génie Civil}
+        {\url{https://www.rfgc.fr/article/optimisation-beton-bas-carbone}}
+        {}
+        {\begin{itemize}
+\item Analyse comparative de solutions structurales à faible empreinte carbone
+\item Retour d'expérience sur un projet de passerelle piétonne
+\item Recommandations pour la prescription de bétons bas carbone
+\end{itemize}}
+\section{Projets}
+
+\cventry{janv. 2023–nov. 2023}
+        {Conception et suivi d'une passerelle piétonne en acier et béton bas carbone.}
+        {Passerelle piétonne des Docks}
+        {\url{https://www.atelier-structures-rhone.fr/projets/passerelle-docks}}
+        {}
+        {\begin{itemize}
+\item Dimensionnement des tabliers, appuis et fondations
+\item Coordination des études avec l'architecte et l'entreprise
+\item Suivi de l'exécution et contrôle qualité sur site
+\end{itemize}
+\textbf{Mots-clés} : Ouvrage d'art, Béton bas carbone, Acier, BIM}
+
+\cventry{mars 2022–déc. 2022}
+        {Étude hydraulique et aménagement paysager d'un tronçon urbain de 2 km.}
+        {Réaménagement des berges du Rhône}
+        {}
+        {}
+        {\begin{itemize}
+\item Modélisation hydraulique et dimensionnement des ouvrages de gestion des eaux
+\item Intégration des réseaux VRD et des cheminements doux
+\item Participation aux réunions de concertation avec les riverains
+\end{itemize}
+\textbf{Mots-clés} : Hydraulique urbaine, VRD, Paysage, Concertation}
+\section{Centres d'intérêt}
+
+\cvline{Mobilité durable}{Vélo urbain, Transports collectifs, Marche}
+\cvline{Construction responsable}{Matériaux biosourcés, Réemploi, Économie circulaire}
+\section{Bénévolat}
+
+\cventry{sept. 2021–Present}
+        {Bénévole expert eau et assainissement}
+        {Ingénieurs Sans Frontières France}
+        {\url{https://www.isf-france.org}}
+        {}
+        {\begin{itemize}
+\item Appui technique à des projets d'accès à l'eau et d'assainissement
+\item Analyse de dossiers et conseils sur le dimensionnement des ouvrages
+\item Sensibilisation aux enjeux de l'ingénierie durable
+\end{itemize}}
+    
+\end{document}

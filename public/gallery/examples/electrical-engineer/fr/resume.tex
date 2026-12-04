@@ -1,0 +1,232 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for French language
+% ref:
+% - https://latex3.github.io/babel/guides/locale-french.html
+\usepackage[french]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+}{}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{Camille Moreau}{}
+\title{Ingénieur électricien senior spécialisé en réseaux électriques}
+\phone[mobile]{+33 1 84 76 23 09}
+\email{camille.moreau@example.fr}
+\homepage{https://www.camillemoreau-ee.fr}
+
+\address{24 rue des Écoles, Lyon, Auvergne-Rhône-Alpes, France, 69005}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/camille-moreau-ee}{@camille-moreau-ee} {} {} {} • {} {} {} 
+{\small \faGithub}\ \href{https://github.com/camillemoreau}{@camillemoreau}}
+
+\begin{document}
+
+\maketitle
+
+\section{Informations de base}
+
+\cvline{}{Ingénieur électricien avec plus de sept ans d'expérience dans la conception, la protection et la supervision de réseaux électriques HTA et BT.
+%
+\begin{itemize}
+\item Expertise en dimensionnement, sélectivité et coordination des protections
+\item Maîtrise des normes IEC 60364 et des études de défauts
+\item Expérience terrain sur postes sources et installations industrielles
+\item Gestion de projets multidisciplinaires, du cadrage à la mise en service
+\item Communication technique en français et en anglais
+\end{itemize}}
+\section{Formation}
+
+\cventry{sept. 2013–juil. 2018}
+        {Master, Génie électrique, Score : Mention Bien}
+        {École Centrale de Lyon}
+        {\url{https://www.ec-lyon.fr}}
+        {}
+        {\begin{itemize}
+\item Formation d'ingénieur généraliste avec spécialisation en génie électrique
+\item Projets pratiques sur dimensionnement de réseaux BT et protection des équipements
+\item Stage de fin d'études consacré à la supervision d'un poste source
+\end{itemize}
+\textbf{Cours} : Réseaux électriques, Électrotechnique, Automatique et contrôle, Protection des installations, Machines électriques, Gestion de l'énergie}
+\section{Expérience professionnelle}
+
+\cventry{janv. 2021–Present}
+        {Ingénieur électricien senior}
+        {Voltaris Énergie}
+        {\url{https://www.voltaris-energie.fr}}
+        {}
+        {\begin{itemize}
+\item Conception et validation des schémas électriques HTA et BT pour sites industriels
+\item Réalisation d'études de défauts, de sélectivité et de coordination des protections
+\item Pilotage de la mise en service de postes de transformation et d'équipements de supervision
+\item Rédaction des dossiers techniques et accompagnement des équipes d'exploitation
+\item Contribution à l'amélioration des standards internes de sécurité électrique
+\end{itemize}
+\textbf{Mots-clés} : Réseaux HTA, Protection électrique, SCADA, IEC 60364}
+
+\cventry{sept. 2018–déc. 2020}
+        {Ingénieur études électriques}
+        {Atelier Électrotechnique Rhône}
+        {\url{https://www.aer-electrotechnique.fr}}
+        {}
+        {\begin{itemize}
+\item Études d'exécution pour installations électriques de bâtiments tertiaires
+\item Dimensionnement des câbles, tableaux et dispositifs de protection
+\item Préparation des plans sous AutoCAD Electrical et EPLAN
+\item Suivi des essais et réception des installations chez les clients
+\end{itemize}
+\textbf{Mots-clés} : Études d'exécution, Dimensionnement, EPLAN, Essais}
+\section{Langues}
+
+\cvline{Français}{Niveau natif ou bilingue}
+\cvline{Anglais}{Niveau professionnel complet \hfill \textbf{Mots-clés} : TOEIC 920, Anglais technique}
+\cvline{Espagnol}{Niveau de travail limité \hfill \textbf{Mots-clés} : Conversation professionnelle}
+\section{Compétences}
+
+\cvline{Conception électrique}{Expert \hfill \textbf{Mots-clés} : Schémas unifilaires, Dimensionnement, AutoCAD Electrical, EPLAN, IEC 60364}
+\cvline{Réseaux et protection}{Avancé \hfill \textbf{Mots-clés} : HTA/BT, Relais de protection, Calcul de défauts, Sélectivité}
+\cvline{Automatisation et supervision}{Avancé \hfill \textbf{Mots-clés} : SCADA, Automates Siemens, Modbus, Profibus}
+\cvline{Gestion de projet}{Intermédiaire \hfill \textbf{Mots-clés} : Planification, Coordination, Budget, Reporting}
+\section{Récompenses}
+
+\cventry{nov. 2022}
+        {Voltaris Énergie}
+        {Prix de l'innovation énergétique}
+        {}
+        {}
+        {Récompense décernée pour un projet de réduction des pertes sur un réseau HTA industriel.}
+\section{Certificats}
+
+\cventry{juin 2021}
+        {AFNOR}
+        {Certification IEC 60364 - Installations basse tension}
+        {\url{https://www.afnor.org}}
+        {}
+        {}
+
+\cventry{mars 2024}
+        {INRS}
+        {Habilitation électrique B2V - Essais et vérifications}
+        {\url{https://www.inrs.fr}}
+        {}
+        {}
+\section{Publications}
+
+\cventry{oct. 2023}
+        {Optimisation de la sélectivité des protections dans les réseaux HTA}
+        {Revue de l'Électricité et de l'Électronique}
+        {\url{https://www.afnor.org}}
+        {}
+        {Article technique présentant une méthode de réglage des relais de protection pour améliorer la continuité de service.}
+\section{Projets}
+
+\cventry{févr. 2022–juin 2023}
+        {Projet de modernisation de la supervision d'un poste source industriel.}
+        {Supervision d'un poste source 225 kV}
+        {\url{https://www.voltaris-energie.fr/projets/supervision-poste-source}}
+        {}
+        {\begin{itemize}
+\item Remplacement des automates et migration vers une architecture SCADA redondante
+\item Définition des listes de points et des alarmes de sécurité électrique
+\item Réalisation des essais à blanc et accompagnement de la mise en service
+\end{itemize}
+\textbf{Mots-clés} : SCADA, Poste source, Redondance, Essais}
+
+\cventry{mars 2019–nov. 2019}
+        {Audit des installations électriques et des consommations d'un site de production.}
+        {Audit énergétique d'un site industriel}
+        {\url{https://www.aer-electrotechnique.fr/references/audit-industriel}}
+        {}
+        {\begin{itemize}
+\item Relevé des tableaux électriques et analyse des profils de charge
+\item Identification des surdimensionnements et des pertes évitables
+\item Recommandations chiffrées pour réduire la facture énergétique
+\end{itemize}
+\textbf{Mots-clés} : Audit énergétique, Efficacité, Mesures}
+\section{Centres d'intérêt}
+
+\cvline{Énergies renouvelables}{Solaire, Éolien, Stockage, Réseaux intelligents}
+\cvline{Randonnée}{Alpes, Photographie}
+\section{Bénévolat}
+
+\cventry{sept. 2019–juin 2022}
+        {Bénévole technique}
+        {Ingénieurs Sans Frontières}
+        {\url{https://www.isf-france.org}}
+        {}
+        {\begin{itemize}
+\item Participation à des missions de conseil sur l'électrification rurale
+\item Vérification de la sécurité des installations et formation des équipes locales
+\item Sensibilisation aux bonnes pratiques de maintenance électrique
+\end{itemize}}
+    
+\end{document}

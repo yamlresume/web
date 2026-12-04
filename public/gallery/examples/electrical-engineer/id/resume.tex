@@ -1,0 +1,268 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for Indonesian (Bahasa Indonesia) language
+% ref:
+% - https://latex3.github.io/babel/guides/locale-indonesian.html
+\usepackage[indonesian]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+}{}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{Budi Santoso}{}
+\title{Insinyur Listrik Senior}
+\phone[mobile]{+62 812 3456 7890}
+\email{budi.santoso@example.co.id}
+\homepage{https://budi-santoso.id}
+
+\address{Jl. Gatot Subroto No. 88, Jakarta Selatan, DKI Jakarta, Indonesia, 12930}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/budisantoso-ee}{@budisantoso-ee} {} {} {} • {} {} {} 
+{\small \faGithub}\ \href{https://github.com/budisantoso}{@budisantoso}}
+
+\begin{document}
+
+\maketitle
+
+\section{Informasi Dasar}
+
+\cvline{}{Insinyur listrik dengan pengalaman lebih dari 8 tahun dalam perencanaan, desain, dan commissioning sistem tenaga listrik.
+%
+\begin{itemize}
+\item Berpengalaman dalam studi aliran daya, proteksi, dan optimasi distribusi tegangan menengah.
+\item Terbiasa memimpin tim teknis, mengelola anggaran proyek, dan memastikan kepatuhan terhadap standar K3 serta SNI.
+\item Kuat dalam penggunaan ETAP, DIgSILENT, AutoCAD Electrical, dan sistem SCADA.
+\end{itemize}}
+\section{Pendidikan}
+
+\cventry{Agu 2012–Jul 2016}
+        {Sarjana, Teknik Elektro, Nilai: 3.72}
+        {Institut Teknologi Bandung}
+        {\url{https://www.itb.ac.id}}
+        {}
+        {\begin{itemize}
+\item Fokus pada sistem tenaga listrik, mesin listrik, dan elektronika daya.
+\item Menyelesaikan tugas akhir tentang optimasi keandalan jaringan distribusi.
+\item Aktif dalam organisasi mahasiswa dan kompetisi desain teknik.
+\end{itemize}
+\textbf{Mata Kuliah}: Rangkaian Listrik, Mesin Listrik, Sistem Tenaga Listrik, Elektronika Daya, Sistem Kendali, Proteksi Sistem Tenaga, Instalasi Listrik, Manajemen Proyek Teknik}
+\section{Pengalaman Kerja}
+
+\cventry{Feb 2021–Sekarang}
+        {Insinyur Listrik Senior}
+        {PT Energi Nusantara}
+        {\url{https://www.energinusantara.co.id}}
+        {}
+        {\begin{itemize}
+\item Memimpin desain elektrikal untuk gardu induk 150 kV dan sistem distribusi 20 kV.
+\item Melakukan studi aliran daya, hubung singkat, dan koordinasi proteksi menggunakan ETAP.
+\item Mengawasi commissioning, pengujian relay, dan integrasi SCADA bersama tim vendor.
+\item Menyusun spesifikasi teknis, RAB, dan jadwal proyek untuk memastikan penyelesaian tepat waktu.
+\item Membimbing 4 insinyur junior dan menerapkan standar keselamatan kelistrikan.
+\end{itemize}
+\textbf{Kata Kunci}: Sistem Tenaga, Desain Elektrikal, Commissioning, Kepatuhan}
+
+\cventry{Mar 2017–Jan 2021}
+        {Insinyur Listrik}
+        {PT Sinar Daya Mandiri}
+        {\url{https://www.sinardayamandiri.co.id}}
+        {}
+        {\begin{itemize}
+\item Merancang panel distribusi MV/LV, single line diagram, dan tata letak kabel untuk proyek industri.
+\item Melakukan survei lokasi, perhitungan beban, dan studi kelayakan teknis.
+\item Berkoordinasi dengan kontraktor dan klien selama instalasi serta pengujian.
+\item Menyusun laporan as-built dan dokumentasi teknis.
+\end{itemize}
+\textbf{Kata Kunci}: Distribusi Tenaga, Panel Listrik, AutoCAD, Studi Kelayakan}
+
+\cventry{Agu 2016–Feb 2017}
+        {Insinyur Listrik Junior}
+        {PT Prima Teknik Elektrikal}
+        {\url{https://www.primateknik.co.id}}
+        {}
+        {\begin{itemize}
+\item Mendukung senior engineer dalam perhitungan beban dan pemilihan peralatan listrik.
+\item Membantu proses pengujian panel dan instalasi penerangan.
+\item Menyiapkan gambar kerja AutoCAD dan bill of quantity.
+\end{itemize}
+\textbf{Kata Kunci}: Instalasi Listrik, Gambar Kerja, Bill of Quantity}
+\section{Bahasa}
+
+\cvline{Indonesia}{Bahasa Ibu / Bilingual \hfill \textbf{Kata Kunci}: Bahasa ibu, Penulisan teknis}
+\cvline{Inggris}{Tingkat Profesional Penuh \hfill \textbf{Kata Kunci}: TOEFL 105, Presentasi teknis}
+\cvline{Mandarin}{Tingkat Dasar \hfill \textbf{Kata Kunci}: HSK 2}
+\section{Keahlian}
+
+\cvline{Sistem Tenaga Listrik}{Ahli \hfill \textbf{Kata Kunci}: Perencanaan Distribusi, Analisis Aliran Daya, Proteksi Sistem, ETAP, DIgSILENT}
+\cvline{Desain Elektrikal}{Mahir \hfill \textbf{Kata Kunci}: AutoCAD Electrical, Panel MV/LV, Single Line Diagram, Kabel dan Trafo}
+\cvline{Otomasi dan Kontrol}{Mahir \hfill \textbf{Kata Kunci}: PLC Siemens, SCADA, HMI, Inverter}
+\cvline{Manajemen Proyek}{Menengah \hfill \textbf{Kata Kunci}: Microsoft Project, QA/QC, K3 Listrik, Anggaran}
+\section{Penghargaan}
+
+\cventry{Des 2023}
+        {PT Energi Nusantara}
+        {Penghargaan Proyek Terbaik}
+        {}
+        {}
+        {Diberikan atas kontribusi dalam menyelesaikan modernisasi gardu induk 150 kV dengan tingkat keandalan di atas target.}
+
+\cventry{Nov 2019}
+        {Persatuan Insinyur Indonesia}
+        {Insinyur Muda Berprestasi}
+        {}
+        {}
+        {Penghargaan untuk insinyur muda yang menunjukkan kinerja teknis dan kepemimpinan proyek yang menonjol.}
+\section{Sertifikat}
+
+\cventry{Jun 2018}
+        {Persatuan Insinyur Indonesia}
+        {Insinyur Listrik Bersertifikat}
+        {\url{https://www.pii.or.id}}
+        {}
+        {}
+
+\cventry{Mar 2020}
+        {Kementerian Ketenagakerjaan Republik Indonesia}
+        {Ahli K3 Listrik}
+        {\url{https://kemnaker.go.id}}
+        {}
+        {}
+
+\cventry{Sep 2022}
+        {Kementerian ESDM}
+        {Manajer Energi Bersertifikat}
+        {\url{https://www.esdm.go.id}}
+        {}
+        {}
+\section{Publikasi}
+
+\cventry{Okt 2021}
+        {Optimasi Penempatan Kapasitor untuk Perbaikan Tegangan pada Jaringan Distribusi 20 kV}
+        {Jurnal Teknik Elektro Indonesia}
+        {\url{https://jurnal.ft.undip.ac.id/index.php/transmisi}}
+        {}
+        {\begin{itemize}
+\item Membahas metode penempatan kapasitor shunt untuk memperbaiki profil tegangan.
+\item Menggunakan simulasi ETAP dan data beban penyulang 20 kV.
+\item Diterbitkan pada jurnal nasional terakreditasi.
+\end{itemize}}
+\section{Referensi}
+
+\cventry{\emaillink[siti.rahmawati@itb.ac.id]{siti.rahmawati@itb.ac.id}}
+        {Dosen Teknik Elektro}
+        {Dr. Ir. Siti Rahmawati, M.T.}
+        {+62 22 250 1234}
+        {}
+        {Budi Santoso memiliki kemampuan analisis teknis yang kuat, kepemimpinan proyek yang baik, dan komitmen tinggi terhadap keselamatan kerja. Ia layak menjadi bagian dari tim engineering yang menuntut keandalan tinggi.}
+\section{Proyek}
+
+\cventry{Jan 2022–Nov 2023}
+        {Modernisasi sistem proteksi dan SCADA pada gardu induk 150 kV.}
+        {Modernisasi Gardu Induk 150 kV}
+        {\url{https://www.energinusantara.co.id/proyek/gardu-induk-150-kv}}
+        {}
+        {\begin{itemize}
+\item Meningkatkan keandalan pasokan listrik melalui penggantian relay proteksi dan integrasi SCADA.
+\item Mengoordinasikan commissioning tanpa gangguan operasional.
+\item Mengurangi waktu pemulihan gangguan sebesar 25\%.
+\end{itemize}
+\textbf{Kata Kunci}: Gardu Induk, SCADA, Relay Proteksi, Commissioning}
+
+\cventry{Mar 2020–Des 2020}
+        {Implementasi monitoring energi berbasis IoT untuk pabrik manufaktur.}
+        {Sistem Monitoring Energi Pabrik}
+        {\url{https://www.sinardayamandiri.co.id/proyek/monitoring-energi}}
+        {}
+        {\begin{itemize}
+\item Mengembangkan dashboard monitoring konsumsi energi untuk tiga lini produksi.
+\item Mengintegrasikan sensor daya dan gateway IoT dengan sistem pelaporan.
+\item Mengidentifikasi peluang penghematan energi hingga 12\%.
+\end{itemize}
+\textbf{Kata Kunci}: IoT, Energi, Dashboard}
+\section{Minat}
+
+\cvline{Energi Terbarukan}{PLTS, PLTB, Transisi Energi}
+\cvline{Sepeda}{Gowes, Perawatan Sepeda}
+\section{Kegiatan Sukarela}
+
+\cventry{Jan 2018–Des 2022}
+        {Mentor Teknis}
+        {Masyarakat Insinyur Listrik Indonesia}
+        {\url{https://www.miei.or.id}}
+        {}
+        {\begin{itemize}
+\item Menjadi mentor teknis bagi mahasiswa dan lulusan baru di bidang teknik elektro.
+\item Membantu menyelenggarakan pelatihan ETAP, K3 listrik, dan persiapan sertifikasi.
+\item Berkontribusi pada program pengabdian masyarakat instalasi listrik sekolah.
+\end{itemize}}
+    
+\end{document}

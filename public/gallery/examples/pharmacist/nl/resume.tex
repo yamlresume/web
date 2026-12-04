@@ -1,0 +1,233 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for Dutch language
+% ref:
+% - https://latex3.github.io/babel/guides/locale-dutch.html
+\usepackage[dutch]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+}{}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{Sanne de Vries}{}
+\title{Openbaar apotheker met focus op patiëntveiligheid en kwaliteitszorg}
+\phone[mobile]{+31 20 555 0148}
+\email{sanne.devries@apotheekzuid.nl}
+\homepage{https://www.apotheekzuid.nl/team/sanne-de-vries}
+
+\address{Prinsengracht 412, Amsterdam, Noord-Holland, Nederland, 1016 JC}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/sanne-de-vries-farmacie}{@sanne-de-vries-farmacie}}
+
+\begin{document}
+
+\maketitle
+
+\section{Basis Informatie}
+
+\cvline{}{\begin{itemize}
+\item Ervaren openbaar apotheker met een master in de farmacie en ruime kennis van farmacotherapie, medicatiebeoordeling en patiëntenvoorlichting.
+\item Sterk in het signaleren en voorkomen van medicatiefouten, het opzetten van kwaliteitsverbeteringen en het samenwerken met huisartsen en specialisten.
+\item Combineert analytisch denken met heldere communicatie; weet complexe farmacologische informatie begrijpelijk over te brengen aan patiënten en zorgverleners.
+\item Gemotiveerd om de toegankelijkheid en veiligheid van farmaceutische zorg in de eerste lijn te verbeteren.
+\end{itemize}}
+\section{Opleidingen}
+
+\cventry{sep 2015–jul 2021}
+        {Master, Farmacie, Score: 8,2}
+        {Universiteit Utrecht}
+        {\url{https://www.uu.nl}}
+        {}
+        {\begin{itemize}
+\item Afgestudeerd met specialisatie in farmacotherapie en eerstelijnszorg.
+\item Onderzoek gedaan naar medicatiebeoordeling bij ouderen met polyfarmacie.
+\item Stages gelopen in een openbare apotheek en een ziekenhuisapotheek.
+\end{itemize}
+\textbf{Cursussen}: Farmacotherapie, Klinische farmacie, Medicatiebewaking, Patiëntenvoorlichting, Farmaco-epidemiologie, Kwaliteitszorg in de farmacie}
+
+\cventry{sep 2012–jun 2015}
+        {Bachelor, Farmaceutische Wetenschappen, Score: 7,9}
+        {Rijksuniversiteit Groningen}
+        {\url{https://www.rug.nl}}
+        {}
+        {\begin{itemize}
+\item Brede basis gelegd in de farmaceutische wetenschappen en geneesmiddelenontwikkeling.
+\item Praktijkervaring opgedaan in laboratoriumonderzoek en farmacologische analyse.
+\end{itemize}
+\textbf{Cursussen}: Organische chemie, Fysiologie, Farmacologie, Analytische chemie}
+\section{Werkervaring}
+
+\cventry{sep 2021–Heden}
+        {Openbaar apotheker}
+        {Apotheek Zuid}
+        {\url{https://www.apotheekzuid.nl}}
+        {}
+        {\begin{itemize}
+\item Verantwoordelijk voor farmaceutische zorg, medicatiebewaking en patiëntenvoorlichting in een drukke stedelijke apotheek.
+\item Voert gestructureerde medicatiebeoordelingen uit bij chronisch zieken en ouderen met polyfarmacie.
+\item Werkt samen met huisartsen, praktijkondersteuners en specialisten aan veilige en effectieve farmacotherapie.
+\item Begeleidt apothekersassistenten en stagiairs bij complexe medicatievragen en kwaliteitsprocedures.
+\item Draagt bij aan het opstellen en monitoren van kwaliteitsindicatoren en veiligheidsmeldingen.
+\end{itemize}
+\textbf{Trefwoorden}: Medicatiebeoordeling, Patiëntveiligheid, Farmacotherapie, Kwaliteitszorg}
+
+\cventry{mrt 2018–aug 2019}
+        {Farmaceutisch consulent}
+        {Apotheek De Boei}
+        {\url{https://www.apotheekdeboei.nl}}
+        {}
+        {\begin{itemize}
+\item Adviseerde patiënten over correct gebruik van geneesmiddelen en hulpmiddelen.
+\item Ondersteunde bij medicatiebewaking, voorraadbeheer en het afhandelen van recepten.
+\item Ontwikkelde voorlichtingsmateriaal over antibioticagebruik en therapietrouw.
+\end{itemize}
+\textbf{Trefwoorden}: Voorlichting, Therapietrouw, Medicatiebewaking}
+\section{Talen}
+
+\cvline{Nederlands}{Moedertaal of tweetalige vaardigheid}
+\cvline{Engels}{Volledige professionele vaardigheid \hfill \textbf{Trefwoorden}: TOEFL 112}
+\cvline{Duits}{Beperkte werkvaardigheid \hfill \textbf{Trefwoorden}: Basiskennis}
+\section{Vaardigheden}
+
+\cvline{Farmacotherapie}{Expert \hfill \textbf{Trefwoorden}: Medicatiebeoordeling, Polyfarmacie, Nierfunctie, Interacties, Chronische zorg}
+\cvline{Patiëntenzorg}{Geavanceerd \hfill \textbf{Trefwoorden}: Voorlichting, Therapietrouw, Samen beslissen, Ouderenzorg}
+\cvline{Kwaliteitszorg}{Geavanceerd \hfill \textbf{Trefwoorden}: FMEA, Veiligheidsmeldingen, Indicatoren, Audits}
+\cvline{Apotheekautomatisering}{Geavanceerd \hfill \textbf{Trefwoorden}: AIS, Zorgdomein, EPD, Robotsysteem}
+\section{Onderscheidingen}
+
+\cventry{nov 2023}
+        {Amsterdamse Apothekers Vereniging}
+        {Publieksprijs Patiëntveiligheid}
+        {}
+        {}
+        {\begin{itemize}
+\item Ontvangen voor het project Medicatiecheck Thuis, waarmee medicatiefouten bij thuiswonende ouderen werden teruggedrongen.
+\item Erkend voor heldere patiëntcommunicatie en structurele samenwerking met huisartsenpraktijken.
+\end{itemize}}
+\section{Certificaten}
+
+\cventry{mei 2022}
+        {KNMP}
+        {Kwaliteitsfunctionaris Openbare Farmacie}
+        {\url{https://www.knmp.nl}}
+        {}
+        {}
+
+\cventry{feb 2023}
+        {Stichting Centraal Farma}
+        {Farmacotherapie bij Ouderen}
+        {\url{https://www.centraalfarma.nl}}
+        {}
+        {}
+\section{Publicaties}
+
+\cventry{mrt 2023}
+        {Patiëntgerichte medicatiebeoordeling bij polyfarmacie in de eerste lijn}
+        {Nederlands Farmaceutisch Tijdschrift}
+        {\url{https://www.nft.nl}}
+        {}
+        {\begin{itemize}
+\item Beschrijft een praktijkonderzoek naar gestructureerde medicatiebeoordelingen bij ouderen.
+\item Laat zien dat samenwerking tussen apotheker en huisarts leidt tot minder potentieel ongeschikte medicatie.
+\end{itemize}}
+\section{Projecten}
+
+\cventry{jan 2022–dec 2023}
+        {Digitaal hulpmiddel voor gestructureerde medicatiebeoordeling aan huis.}
+        {Medicatiecheck Thuis}
+        {\url{https://www.apotheekzuid.nl/projecten/medicatiecheck-thuis}}
+        {}
+        {\begin{itemize}
+\item Ontwikkelde een checklist en gespreksprotocol voor apothekers en assistenten.
+\item Implementeerde de aanpak in drie Amsterdamse apotheken.
+\item Leidde tot 28\% minder potentieel ongeschikte medicatie bij deelnemende patiënten.
+\end{itemize}
+\textbf{Trefwoorden}: Medicatiebeoordeling, Ouderenzorg, Patiëntveiligheid}
+\section{Interesses}
+
+\cvline{Hardlopen}{Halve marathon, Trailrunning}
+\cvline{Koken}{Mediterraan, Vegetarisch}
+\cvline{Vrijwilligerswerk}{Gezondheidsvoorlichting, Ouderen}
+\section{Vrijwilligerswerk}
+
+\cventry{jan 2022–Heden}
+        {Vrijwilliger medicatievoorlichting}
+        {Stichting Gezondheid Amsterdam}
+        {\url{https://www.stichtinggezondheidamsterdam.nl}}
+        {}
+        {\begin{itemize}
+\item Geeft voorlichtingsbijeenkomsten over veilig medicatiegebruik aan ouderen en mantelzorgers.
+\item Ontwikkelt begrijpelijke folders en beantwoordt vragen tijdens gezondheidsmarkten.
+\item Werkt samen met wijkcentra en huisartsenpraktijken om laagdrempelige voorlichting te bieden.
+\end{itemize}}
+    
+\end{document}

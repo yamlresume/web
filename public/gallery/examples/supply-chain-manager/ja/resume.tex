@@ -1,0 +1,261 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+% renew moderncv command to adapt for CJK colon
+\renewcommand*{\cvitem}[3][.25em]{%
+  \ifstrempty{#2}{}{\hintstyle{#2}：}{#3}%
+  \par\addvspace{#1}}
+
+\renewcommand*{\cvitemwithcomment}[4][.25em]{%
+  \savebox{\cvitemwithcommentmainbox}{\ifstrempty{#2}{}{\hintstyle{#2}：}#3}%
+  \setlength{\cvitemwithcommentmainlength}{\widthof{\usebox{\cvitemwithcommentmainbox}}}%
+  \setlength{\cvitemwithcommentcommentlength}{\maincolumnwidth-\separatorcolumnwidth-\cvitemwithcommentmainlength}%
+  \begin{minipage}[t]{\cvitemwithcommentmainlength}\usebox{\cvitemwithcommentmainbox}\end{minipage}%
+  \hfill% fill of \separatorcolumnwidth
+  \begin{minipage}[t]{\cvitemwithcommentcommentlength}\raggedleft\small\itshape#4\end{minipage}%
+  \par\addvspace{#1}}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for English language
+\usepackage[english]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=Lining, ItalicFont=Linux Libertine]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=Lining, ItalicFont=Linux Libertine O]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK JP}{
+  \setCJKmainfont{Noto Serif CJK JP}
+}{}
+\IfFontExistsTF{Noto Sans CJK JP}{
+  \setCJKsansfont{Noto Sans CJK JP}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{佐藤 健一}{}
+\title{グローバルサプライチェーンマネージャー／調達・物流最適化}
+\phone[mobile]{+81 3 1234 5678}
+\email{kenichi.sato@example.com}
+\homepage{https://www.kenichi-sato-scm.jp}
+
+\address{日本、東京都、千代田区、東京都千代田区丸の内2-4-1、100-0005}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/kenichi-sato-scm}{@kenichi-sato-scm}}
+
+\begin{document}
+
+\maketitle
+
+\section{基本情報}
+
+\cvline{}{グローバル製造業と物流サービス業で12年以上の経験を持つサプライチェーン管理の専門家。調達、生産計画、在庫管理、輸送、倉庫運営までエンドツーエンドのSCMを統括し、コスト削減とサービス品質向上を両立させてきました。
+%
+\begin{itemize}
+\item グローバル調達戦略の立案・実行により、年間調達コストを12\%削減
+\item S\&OPプロセスの導入と定着を通じて、在庫回転率を25\%改善
+\item SAP S/4HANAや需要予測AIを活用したSCMデジタル化をリード
+\item アジア・欧米のサプライヤーや物流事業者との交渉・関係構築に強み
+\end{itemize}}
+\section{学歴}
+
+\cventry{2009年4月～2011年3月}
+        {修士、経営システム工学、成績：3.8/4.0}
+        {早稲田大学}
+        {\url{https://www.waseda.jp}}
+        {}
+        {\begin{itemize}
+\item 生産・物流・調達を統合的に最適化する手法を研究
+\item 企業との共同研究で在庫配分モデルの実証分析を実施
+\item 修士論文ではグローバルSCMのリスク評価手法を提案
+\end{itemize}
+\textbf{コース}：サプライチェーン管理論、オペレーションズリサーチ、生産管理システム、物流システム設計、データ分析と意思決定、グローバル調達戦略}
+\section{職歴}
+
+\cventry{2020年1月～現在}
+        {サプライチェーンマネージャー}
+        {株式会社グローバル・サプライチェーン・ソリューションズ}
+        {\url{https://www.gscp-solutions.co.jp}}
+        {}
+        {\begin{itemize}
+\item 年間売上500億円規模の製造業クライアントに対し、調達から配送までのエンドツーエンドSCMを統括
+\item グローバルサプライヤー120社の評価・選定基準を再構築し、調達コストを12\%削減
+\item S\&OPプロセスを導入し、在庫回転率を25\%改善、欠品率を3\%以下に低減
+\item SAP S/4HANAと需要予測AIの導入をリードし、リードタイムを平均18日短縮
+\item 物流子会社と連携し、海上・航空輸送の最適化で年間物流費を8\%削減
+\end{itemize}
+\textbf{キーワード}：グローバル調達、S\&OP、在庫最適化、SAP S/4HANA、物流費削減}
+
+\cventry{2014年4月～2019年12月}
+        {シニア調達スペシャリスト}
+        {株式会社東都精密機器}
+        {\url{https://www.toto-seimitsu.co.jp}}
+        {}
+        {\begin{itemize}
+\item 電子部品・精密部品のグローバル調達を担当し、年間80億円の購買予算を管理
+\item アジア新興国サプライヤーの開拓により、調達コストを9\%削減
+\item サプライヤー監査と品質改善プログラムを主導し、納入不良率を40\%低減
+\item 需要変動に応じた発注点・安全在庫の見直しを実施し、在庫金額を15\%圧縮
+\end{itemize}
+\textbf{キーワード}：電子部品調達、サプライヤー開拓、品質監査、安全在庫}
+
+\cventry{2011年4月～2014年3月}
+        {物流企画担当}
+        {株式会社三栄物流}
+        {\url{https://www.sanei-logistics.co.jp}}
+        {}
+        {\begin{itemize}
+\item 国内3PLセンターの運営改善と輸配送ネットワークの再設計を担当
+\item 共同配送の導入により、年間輸送コストを7\%削減
+\item WMS更新プロジェクトに参画し、入出庫作業の生産性を20\%向上
+\item 荷主向けに物流KPIレポートを整備し、月次改善会議を運営
+\end{itemize}
+\textbf{キーワード}：3PL、共同配送、WMS、物流KPI}
+\section{言語}
+
+\cvline{日本語}{ネイティブ・母国語レベル \hfill \textbf{キーワード}：ビジネス文書、プレゼンテーション}
+\cvline{英語}{完全な実務レベル \hfill \textbf{キーワード}：TOEIC 950、国際交渉}
+\cvline{中国語}{限定的な実務レベル \hfill \textbf{キーワード}：日常会話、出張対応}
+\section{スキル}
+
+\cvline{サプライチェーン戦略}{エキスパート \hfill \textbf{キーワード}：SCM設計、S\&OP、需要予測、在庫最適化、リスク管理}
+\cvline{調達・購買}{エキスパート \hfill \textbf{キーワード}：グローバル調達、サプライヤー評価、コスト交渉、契約管理}
+\cvline{物流・倉庫管理}{上級 \hfill \textbf{キーワード}：3PL管理、輸送最適化、倉庫運営、ラストマイル}
+\cvline{データ分析・システム}{上級 \hfill \textbf{キーワード}：SAP S/4HANA、Power BI、SQL、需要予測AI、Excel}
+\section{受賞・表彰}
+
+\cventry{2023年3月}
+        {日本物流団体連合会}
+        {全日本物流合理化推進賞 優秀賞}
+        {}
+        {}
+        {\begin{itemize}
+\item 製造業クライアントとの共同物流最適化プロジェクトが評価
+\item 海上輸送の混載率向上と在庫拠点集約により年間物流費を8\%削減
+\end{itemize}}
+\section{資格・免状}
+
+\cventry{2022年3月}
+        {ASCM}
+        {CSCP（Certified Supply Chain Professional）}
+        {\url{https://www.ascm.org/certification/cscp/}}
+        {}
+        {}
+
+\cventry{2018年11月}
+        {日本物流団体連合会}
+        {物流管理士}
+        {\url{https://www.jmf.or.jp/}}
+        {}
+        {}
+\section{出版・著作}
+
+\cventry{2021年6月}
+        {グローバルSCMにおけるレジリエンス強化の実践}
+        {日本ロジスティクスシステム学会}
+        {\url{https://www.jlsa.jp/journal/}}
+        {}
+        {\begin{itemize}
+\item サプライヤー分散と在庫バッファ設計による供給リスク低減策を考察
+\item アジア地域の物流ネットワーク再構築事例を交えて実務的示唆を提示
+\end{itemize}}
+\section{プロジェクト}
+
+\cventry{2021年2月～2022年11月}
+        {需要予測から在庫配分までを統合するクラウドSCM基盤の導入}
+        {SCMデジタル化プロジェクト}
+        {\url{https://www.gscp-solutions.co.jp/projects/scm-digital}}
+        {}
+        {\begin{itemize}
+\item 需要予測AIとSAP S/4HANAを連携し、計画策定サイクルを月次から週次へ短縮
+\item 在庫可視化ダッシュボードを整備し、拠点間の在庫偏在を解消
+\item プロジェクトメンバー15名を統括し、予算内・予定通りに本番稼働を実現
+\end{itemize}
+\textbf{キーワード}：SCMデジタル化、需要予測AI、SAP S/4HANA、在庫可視化}
+
+\cventry{2019年5月～2019年12月}
+        {東南アジア5カ国を対象とした物流拠点の統廃合と輸送ルート最適化}
+        {アジア物流ネットワーク再構築}
+        {}
+        {}
+        {\begin{itemize}
+\item 拠点配置と輸送モードのシミュレーションを実施し、年間物流費を6\%削減
+\item 現地3PLの再入札により、リードタイムを平均5日短縮
+\item 災害時の代替輸送ルートを策定し、サプライチェーンの強靭性を向上
+\end{itemize}
+\textbf{キーワード}：アジア物流、拠点統廃合、輸送最適化、BCP}
+\section{興味・関心}
+
+\cvline{スポーツ}{マラソン、サイクリング、登山}
+\cvline{読書}{経済史、サプライチェーン、経営戦略}
+\section{ボランティア活動}
+
+\cventry{2020年4月～2023年3月}
+        {物流アドバイザー}
+        {特定非営利活動法人 地域物流支援ネットワーク}
+        {\url{https://www.chiiki-logi.net}}
+        {}
+        {\begin{itemize}
+\item 地域の中小事業者向けに物流コスト削減と共同配送の導入支援を実施
+\item 災害時の支援物資輸送計画の策定に参画
+\item 若手物流担当者向けの勉強会でSCM基礎講座を担当
+\end{itemize}}
+    
+\end{document}

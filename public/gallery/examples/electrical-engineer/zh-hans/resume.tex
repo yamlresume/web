@@ -1,0 +1,252 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+% renew moderncv command to adapt for CJK colon
+\renewcommand*{\cvitem}[3][.25em]{%
+  \ifstrempty{#2}{}{\hintstyle{#2}：}{#3}%
+  \par\addvspace{#1}}
+
+\renewcommand*{\cvitemwithcomment}[4][.25em]{%
+  \savebox{\cvitemwithcommentmainbox}{\ifstrempty{#2}{}{\hintstyle{#2}：}#3}%
+  \setlength{\cvitemwithcommentmainlength}{\widthof{\usebox{\cvitemwithcommentmainbox}}}%
+  \setlength{\cvitemwithcommentcommentlength}{\maincolumnwidth-\separatorcolumnwidth-\cvitemwithcommentmainlength}%
+  \begin{minipage}[t]{\cvitemwithcommentmainlength}\usebox{\cvitemwithcommentmainbox}\end{minipage}%
+  \hfill% fill of \separatorcolumnwidth
+  \begin{minipage}[t]{\cvitemwithcommentcommentlength}\raggedleft\small\itshape#4\end{minipage}%
+  \par\addvspace{#1}}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for English language
+\usepackage[english]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=Lining, ItalicFont=Linux Libertine]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=Lining, ItalicFont=Linux Libertine O]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+}{}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{陈志远}{}
+\title{高级电气工程师 | 电力系统与新能源并网}
+\phone[mobile]{+86 21 5555 0136}
+\email{chen.zhiyuan@example.com}
+\homepage{https://www.zhiyuanchen-ee.com}
+
+\address{中国，上海市，上海，上海市浦东新区世纪大道 1200 号，200120}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/zhiyuan-chen-ee}{@zhiyuan-chen-ee} {} {} {} • {} {} {} 
+{\small \faGithub}\ \href{https://github.com/zhiyuanchen-ee}{@zhiyuanchen-ee} {} {} {} • {} {} {} 
+{\small \faZhihu}\ \href{https://www.zhihu.com/people/zhiyuan-ee}{@zhiyuan-ee}}
+
+\begin{document}
+
+\maketitle
+
+\section{简介}
+
+\cvline{}{高级电气工程师，专注 110kV 及以下供配电系统规划、继电保护整定与新能源并网分析，具备 8 年电力工程设计与现场调试经验。
+%
+\begin{itemize}
+\item 主导多个园区智能配电网与储能接入项目，熟悉从可研、初设到并网验收的全流程
+\item 熟练使用 ETAP、PSCAD、MATLAB/Simulink 及 EPLAN，能够完成潮流、短路、稳定与保护配合计算
+\item 持有注册电气工程师（供配电）证书，注重安全规范、跨专业协同与工程交付质量
+\end{itemize}}
+\section{教育背景}
+
+\cventry{2014年9月–2017年6月}
+        {硕士，电气工程，成绩：3.8/4.0}
+        {上海交通大学}
+        {\url{https://www.sjtu.edu.cn}}
+        {}
+        {\begin{itemize}
+\item 主修电力系统分析、电机学、电力电子技术与高电压工程，硕士课题聚焦新能源并网稳定性
+\item 参与实验室 35kV 微电网平台搭建，完成逆变器控制与故障穿越策略仿真验证
+\item 获校级优秀研究生奖学金，发表 EI 会议论文 1 篇
+\end{itemize}
+\textbf{课程}：电力系统分析、电力电子技术、高电压工程、新能源发电与并网、继电保护原理、电机学}
+
+\cventry{2010年9月–2014年6月}
+        {学士，电气工程及其自动化，成绩：3.7/4.0}
+        {华中科技大学}
+        {\url{https://www.hust.edu.cn}}
+        {}
+        {\begin{itemize}
+\item 系统学习电气工程基础理论，完成发电厂电气部分课程设计与变电站认识实习
+\item 担任班级学习委员，组织课程复习与技术交流活动
+\end{itemize}
+\textbf{课程}：电路理论、电磁场与电磁波、自动控制原理、电力系统继电保护、发电厂电气部分}
+\section{工作经历}
+
+\cventry{2020年1月至今}
+        {高级电气工程师}
+        {国网上海市电力公司}
+        {\url{https://www.sh.sgcc.com.cn}}
+        {}
+        {\begin{itemize}
+\item 负责浦东新区 110kV 及以下配电网规划与改造方案审核，累计完成 20 余项可研与初设评审
+\item 主导智能配电网示范项目，协调调度、运检与施工单位完成自动化终端接入和故障自愈策略验证
+\item 建立继电保护整定复核流程，缩短保护定值校核周期 30\%，降低误整定风险
+\item 参与新能源并网接入评审，完成光伏、储能项目的短路电流与电能质量评估
+\end{itemize}
+\textbf{关键字}：配电网规划、继电保护、新能源并网、项目管理}
+
+\cventry{2017年7月–2019年12月}
+        {电气工程师}
+        {远景能源科技有限公司}
+        {\url{https://www.envision-group.com}}
+        {}
+        {\begin{itemize}
+\item 负责风电场电气一次系统设计与并网仿真，完成 3 个 50MW 级项目的电气计算书
+\item 使用 PSCAD 开展低电压穿越、谐波与无功补偿分析，支撑并网检测一次通过
+\item 与主机、塔筒及施工单位协同，解决升压站设备选型与电缆敷设冲突问题
+\item 编写技术规范书和调试方案，参与现场送电与故障消缺
+\end{itemize}
+\textbf{关键字}：风电场、电气一次、PSCAD、并网检测}
+\section{语言}
+
+\cvline{中文}{母语或双语水平 \hfill \textbf{关键字}：普通话二级甲等}
+\cvline{英语}{完全专业水平 \hfill \textbf{关键字}：大学英语六级、雅思 7.0}
+\section{专业技能}
+
+\cvline{电力系统分析}{专家 \hfill \textbf{关键字}：潮流计算、短路计算、稳定分析、继电保护整定、ETAP、PSCAD}
+\cvline{新能源并网}{高级 \hfill \textbf{关键字}：光伏并网、风电并网、储能接入、低电压穿越、电能质量、MATLAB/Simulink}
+\cvline{电气设计}{高级 \hfill \textbf{关键字}：AutoCAD Electrical、EPLAN、配电系统、防雷接地、IEC标准}
+\cvline{项目管理}{中级 \hfill \textbf{关键字}：可研评审、进度控制、跨部门协作、技术文档、风险管理}
+\section{荣誉}
+
+\cventry{2022年10月}
+        {上海市电力行业协会}
+        {上海市电力行业技术创新二等奖}
+        {}
+        {}
+        {面向高可靠性园区的智能配电网自愈控制方案，已在浦东新区两个园区试点应用。}
+\section{证书}
+
+\cventry{2019年6月}
+        {中国住房和城乡建设部}
+        {注册电气工程师（供配电）}
+        {\url{https://www.mohurd.gov.cn}}
+        {}
+        {}
+
+\cventry{2021年3月}
+        {项目管理协会（PMI）}
+        {PMP 项目管理专业人士}
+        {\url{https://www.pmi.org}}
+        {}
+        {}
+\section{出版刊物}
+
+\cventry{2021年5月}
+        {基于改进粒子群算法的配电网无功优化}
+        {电力系统自动化}
+        {\url{https://www.aeps-info.com}}
+        {}
+        {针对高比例分布式光伏接入场景，提出改进粒子群算法求解无功优化模型，降低网损并改善电压分布。}
+\section{项目}
+
+\cventry{2021年3月–2022年11月}
+        {面向高可靠性园区的智能配电网规划、自动化改造与自愈控制示范建设。}
+        {浦东新区智能配电网示范项目}
+        {\url{https://www.sh.sgcc.com.cn}}
+        {}
+        {\begin{itemize}
+\item 负责 10kV 环网柜自动化改造与故障自愈策略设计，覆盖 6 个开关站
+\item 组织保护定值复核与闭环测试，将故障隔离时间由分钟级缩短至秒级
+\item 协调调度、运检和厂家完成终端联调，形成可复制的园区配电网建设方案
+\end{itemize}
+\textbf{关键字}：智能配电网、故障自愈、配电自动化、园区供电}
+
+\cventry{2018年9月–2019年6月}
+        {针对海上风电经柔直送出场景的并网稳定性与无功协调控制研究。}
+        {海上风电场并网稳定性研究}
+        {\url{https://www.envision-group.com}}
+        {}
+        {\begin{itemize}
+\item 搭建 PSCAD 电磁暂态模型，分析不同风速与故障工况下的暂态响应
+\item 提出无功补偿与风机控制协同策略，改善并网点电压支撑能力
+\item 研究成果用于项目并网方案论证，支撑并网检测顺利通过
+\end{itemize}
+\textbf{关键字}：海上风电、柔直送出、暂态稳定、无功控制}
+\section{兴趣爱好}
+
+\cvline{运动}{马拉松、羽毛球、徒步}
+\cvline{阅读}{电力史、科技管理、能源政策}
+\section{志愿服务}
+
+\cventry{2018年9月至今}
+        {科普志愿者}
+        {上海市电机工程学会青年工作委员会}
+        {\url{https://www.ssees.org.cn}}
+        {}
+        {\begin{itemize}
+\item 参与“电力安全进社区”科普活动，面向居民讲解家庭用电与新能源安全知识
+\item 协助组织青年工程师技术沙龙，负责议题策划与嘉宾联络
+\item 累计志愿服务 60 余小时，获学会年度优秀志愿者称号
+\end{itemize}}
+    
+\end{document}

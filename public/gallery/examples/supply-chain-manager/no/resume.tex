@@ -1,0 +1,259 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for Norwegian language
+% ref:
+% - https://latex3.github.io/babel/guides/locale-norwegian.html
+\usepackage[norsk]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+}{}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{Ingrid Solberg}{}
+\title{Supply Chain Manager med erfaring fra nordisk logistikk og innkjøp}
+\phone[mobile]{+47 22 45 67 89}
+\email{ingrid.solberg@nordviklogistikk.no}
+\homepage{https://www.ingridsolberg.no}
+
+\address{Karl Johans gate 12, Oslo, Oslo, Norge, 0150}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/ingrid-solberg}{@ingrid-solberg}}
+
+\begin{document}
+
+\maketitle
+
+\section{Grunnleggende informasjon}
+
+\cvline{}{\begin{itemize}
+\item Erfaren supply chain manager med ansvar for ende-til-ende-planlegging, innkjøp og logistikk i Norden
+\item Dokumenterte resultater innen S\&OP, leverandørstyring, lageroptimalisering og bærekraftige forsyningskjeder
+\item Sterk på tverrfaglig samarbeid, endringsledelse og datadrevet beslutningsstøtte
+\item Erfaren med ERP-systemer, Lean-metodikk og utvikling av høyt presterende team
+\end{itemize}}
+\section{Utdanning}
+
+\cventry{aug. 2010–juni 2012}
+        {Master, Strategisk innkjøp og logistikk, Poeng: 3.9}
+        {Norges Handelshøyskole}
+        {\url{https://www.nhh.no}}
+        {}
+        {\begin{itemize}
+\item Fordypning i strategisk innkjøp, forsyningskjedestyring og operativ logistikk
+\item Masteroppgave om leverandørrisiko og resiliens i nordiske forsyningskjeder
+\item Gjennomførte flere caseprosjekter i samarbeid med norske industri- og handelsbedrifter
+\end{itemize}
+\textbf{Kurs}: Strategisk innkjøp, Logistikk og distribusjon, Supply chain planning, Driftsøkonomi, Prosjektledelse, Bærekraftig forretningsdrift}
+
+\cventry{aug. 2007–juni 2010}
+        {Bachelor, Økonomi og administrasjon, Poeng: 3.7}
+        {Universitetet i Agder}
+        {\url{https://www.uia.no}}
+        {}
+        {\begin{itemize}
+\item Grunnleggende kompetanse i økonomi, analyse og virksomhetsstyring
+\item Prosjektarbeid innen lagerstyring og kostnadsanalyse
+\end{itemize}
+\textbf{Kurs}: Bedriftsøkonomi, Statistikk, Innkjøpsledelse, Operasjonsanalyse}
+\section{Arbeidserfaring}
+
+\cventry{jan. 2021–Nå}
+        {Supply Chain Manager}
+        {Nordvik Logistikk AS}
+        {\url{https://www.nordviklogistikk.no}}
+        {}
+        {\begin{itemize}
+\item Leder et team på 12 personer med ansvar for demand planning, innkjøp, lager og distribusjon i Norden
+\item Etablerte en felles S\&OP-prosess som forbedret prognosenøyaktigheten med 23 prosent og reduserte restordrer med 31 prosent
+\item Utviklet leverandørstrategi og kontraktsmodell som ga årlige besparelser på 18 millioner kroner
+\item Innførte KPI-styring og Power BI-dashbord for lager, leveringspresisjon og leverandørytelse
+\item Ledet bærekraftsinitiativ som reduserte transportutslipp med 15 prosent gjennom ruteoptimalisering og samlasting
+\end{itemize}
+\textbf{Nøkkelord}: S\&OP, Innkjøp, Leverandørstyring, Lagerstyring, Bærekraft}
+
+\cventry{aug. 2016–des. 2020}
+        {Innkjøpsleder}
+        {Fjordvik Handel AS}
+        {\url{https://www.fjordvikhandel.no}}
+        {}
+        {\begin{itemize}
+\item Ansvarlig for innkjøp av varer og tjenester med en årlig innkjøpsvolum på 420 millioner kroner
+\item Forhandlet frem nye rammeavtaler som reduserte innkjøpskostnadene med 12 prosent over tre år
+\item Bygget opp en leverandørportefølje med tydelige risikovurderinger, evalueringer og utviklingsplaner
+\item Implementerte kategoristyring og innkjøpsanalyse som grunnlag for strategiske beslutninger
+\item Samarbeidet tett med salg, drift og finans om prognoser, lagerplanlegging og leveringssikkerhet
+\end{itemize}
+\textbf{Nøkkelord}: Kategoristyring, Forhandlinger, Rammeavtaler, Innkjøpsanalyse}
+
+\cventry{aug. 2012–juli 2016}
+        {Logistikkkoordinator}
+        {Havblikk Distribusjon AS}
+        {\url{https://www.havblikkdistribusjon.no}}
+        {}
+        {\begin{itemize}
+\item Koordinerte daglig transport- og lagerdrift for 14 distribusjonspunkter i Sør-Norge
+\item Optimaliserte ruteplanlegging og bemanning, noe som reduserte transportkostnadene med 9 prosent
+\item Fulgt opp leveringspresisjon, avvik og forbedringstiltak i samarbeid med transportører
+\item Deltok i innføring av nytt WMS-system og opplæring av operative brukere
+\end{itemize}
+\textbf{Nøkkelord}: Transport, Lagerdrift, Ruteoptimalisering, WMS}
+\section{Språk}
+
+\cvline{Norsk}{Morsmål eller tospråklig nivå \hfill \textbf{Nøkkelord}: Morsmål}
+\cvline{Engelsk}{Fullt profesjonelt nivå \hfill \textbf{Nøkkelord}: Forretningsforhandlinger, TOEFL 110}
+\cvline{Tysk}{Begrenset arbeidskunnskap \hfill \textbf{Nøkkelord}: Grunnleggende kommunikasjon}
+\section{Ferdigheter}
+
+\cvline{Supply Chain Planning}{Ekspert \hfill \textbf{Nøkkelord}: S\&OP, Demand planning, Capacity planning, MRP}
+\cvline{Innkjøp og leverandørstyring}{Avansert \hfill \textbf{Nøkkelord}: Kontraktsforhandling, Supplier relationship, Innkjøpsanalyse, Kategoristyring}
+\cvline{Logistikk og lager}{Avansert \hfill \textbf{Nøkkelord}: Lageroptimalisering, Transportstyring, WMS, ERP}
+\cvline{Prosjektledelse}{Avansert \hfill \textbf{Nøkkelord}: Lean Six Sigma, Endringsledelse, Risikostyring, Gevinstrealisering}
+\cvline{Forretningssystemer}{Avansert \hfill \textbf{Nøkkelord}: SAP, Power BI, Excel, Ariba}
+\section{Utmerkelser}
+
+\cventry{nov. 2019}
+        {Norsk Innkjøpsforum}
+        {Årets innkjøpsleder}
+        {}
+        {}
+        {\begin{itemize}
+\item Tildelt for strategisk leverandørarbeid og dokumenterte besparelser i Fjordvik Handel AS
+\end{itemize}}
+\section{Sertifikater}
+
+\cventry{mars 2022}
+        {ASCM}
+        {Certified Supply Chain Professional}
+        {\url{https://www.ascm.org}}
+        {}
+        {}
+
+\cventry{sep. 2018}
+        {Norsk Lean Forum}
+        {Lean Six Sigma Green Belt}
+        {\url{https://www.leanforum.no}}
+        {}
+        {}
+\section{Publikasjoner}
+
+\cventry{apr. 2023}
+        {Bærekraftige forsyningskjeder i Norden}
+        {Magma}
+        {\url{https://www.magma.no}}
+        {}
+        {\begin{itemize}
+\item Fagartikkel om hvordan nordiske virksomheter kan kombinere kostnadseffektivitet med lavere utslipp
+\item Presenterer erfaringer med leverandørdialog, transportoptimalisering og sirkulære innkjøp
+\end{itemize}}
+\section{Prosjekter}
+
+\cventry{jan. 2021–des. 2022}
+        {Innføring av felles S\&OP-prosess for alle nordiske enheter}
+        {Nordisk S\&OP-innføring}
+        {}
+        {}
+        {\begin{itemize}
+\item Ledet tverrfaglig prosjekt med deltakere fra salg, drift, innkjøp og finans
+\item Etablerte felles prognoseprosess, møtestruktur og KPI-er for hele Norden
+\item Oppnådde bedre leveringspresisjon og lavere kapitalbinding i lager
+\end{itemize}
+\textbf{Nøkkelord}: S\&OP, Prosessforbedring, Norden}
+
+\cventry{mars 2019–nov. 2020}
+        {Risikokartlegging av kritiske leverandører og innkjøpskategorier}
+        {Leverandørrisiko og resiliens}
+        {}
+        {}
+        {\begin{itemize}
+\item Utviklet rammeverk for leverandørrisiko med vurdering av kapasitet, geografi og økonomisk stabilitet
+\item Laget beredskapsplaner for kritiske innsatsvarer og alternative leverandørkilder
+\item Reduserte avhengigheten av enkeltleverandører i tre prioriterte kategorier
+\end{itemize}
+\textbf{Nøkkelord}: Leverandørrisiko, Resiliens, Beredskap}
+\section{Interesser}
+
+\cvline{Friluftsliv}{Fjellturer, Langrenn, Padling}
+\cvline{Litteratur}{Fagbøker, Samfunnsdebatt}
+\section{Frivillig arbeid}
+
+\cventry{jan. 2020–Nå}
+        {Mentor for unge logistikere}
+        {Norsk Logistikkforening}
+        {\url{https://www.logistikkforeningen.no}}
+        {}
+        {\begin{itemize}
+\item Veileder unge fagpersoner innen logistikk, innkjøp og forsyningskjedestyring
+\item Bidrar med faglige innlegg og nettverksarrangementer for foreningens medlemmer
+\item Fremmer kunnskapsdeling om bærekraft, digitalisering og fremtidens forsyningskjeder
+\end{itemize}}
+    
+\end{document}

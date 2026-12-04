@@ -1,0 +1,247 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+% renew moderncv command to adapt for CJK colon
+\renewcommand*{\cvitem}[3][.25em]{%
+  \ifstrempty{#2}{}{\hintstyle{#2}：}{#3}%
+  \par\addvspace{#1}}
+
+\renewcommand*{\cvitemwithcomment}[4][.25em]{%
+  \savebox{\cvitemwithcommentmainbox}{\ifstrempty{#2}{}{\hintstyle{#2}：}#3}%
+  \setlength{\cvitemwithcommentmainlength}{\widthof{\usebox{\cvitemwithcommentmainbox}}}%
+  \setlength{\cvitemwithcommentcommentlength}{\maincolumnwidth-\separatorcolumnwidth-\cvitemwithcommentmainlength}%
+  \begin{minipage}[t]{\cvitemwithcommentmainlength}\usebox{\cvitemwithcommentmainbox}\end{minipage}%
+  \hfill% fill of \separatorcolumnwidth
+  \begin{minipage}[t]{\cvitemwithcommentcommentlength}\raggedleft\small\itshape#4\end{minipage}%
+  \par\addvspace{#1}}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for English language
+\usepackage[english]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=Lining, ItalicFont=Linux Libertine]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=Lining, ItalicFont=Linux Libertine O]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK JP}{
+  \setCJKmainfont{Noto Serif CJK JP}
+}{}
+\IfFontExistsTF{Noto Sans CJK JP}{
+  \setCJKsansfont{Noto Sans CJK JP}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{佐藤 美咲}{}
+\title{テクニカルライター / ドキュメントエンジニア}
+\phone[mobile]{+81 90-1234-5678}
+\email{misaki.sato@example.jp}
+\homepage{https://misaki-sato.example.jp}
+
+\address{日本、東京都、渋谷区、東京都渋谷区神宮前1-2-3、150-0001}{}{}
+
+\extrainfo{{\small \faGithub}\ \href{https://github.com/misaki-sato-docs}{@misaki-sato-docs} {} {} {} • {} {} {} 
+{\small \faLinkedin}\ \href{https://www.linkedin.com/in/misaki-sato-docs}{@misaki-sato-docs} {} {} {} • {} {} {} 
+{\small \faTwitter}\ \href{https://twitter.com/misaki\_docs}{@misaki\_docs}}
+
+\begin{document}
+
+\maketitle
+
+\section{基本情報}
+
+\cvline{}{\begin{itemize}
+\item ソフトウェア製品のユーザーガイド、APIリファレンス、リリースノートを一貫して作成してきたテクニカルライターです。
+\item エンジニアと協働し、複雑な技術情報を読み手に寄り添った明確なドキュメントへ変換します。
+\item Docs-as-Code、Markdown、DITA、CI/CDを活用したドキュメント公開プロセスに強みがあります。
+\item 日本語ネイティブで、英語での技術取材とレビューにも対応できます。
+\end{itemize}}
+\section{学歴}
+
+\cventry{2012年4月～2016年3月}
+        {学士、英語英文学、成績：3.7}
+        {東京外国語大学}
+        {\url{https://www.tufs.ac.jp/}}
+        {}
+        {\begin{itemize}
+\item 英語による技術文書の読解と翻訳を中心に学び、科学技術英語の表現を体系的に習得
+\item 卒業研究では、ソフトウェアマニュアルの平易化に関する事例研究を実施
+\end{itemize}
+\textbf{コース}：英語文献講読、言語学概論、科学技術英語、情報リテラシー、メディア翻訳演習}
+\section{職歴}
+
+\cventry{2022年4月～現在}
+        {シニアテクニカルライター}
+        {株式会社クラウドスケール}
+        {}
+        {}
+        {\begin{itemize}
+\item SaaS製品の管理者ガイド、APIリファレンス、チュートリアルを企画・執筆し、月間10万PVのヘルプセンターを運用
+\item プロダクトマネージャー、エンジニア、カスタマーサポートと連携し、リリースごとのドキュメント要件を定義
+\item Markdownと静的サイトジェネレーターを導入し、レビューと公開のリードタイムを40\%短縮
+\item 用語集とスタイルガイドを整備し、執筆品質の標準化と新人ライターの育成を担当
+\end{itemize}
+\textbf{キーワード}：テクニカルライティング、APIドキュメント、Docs-as-Code、スタイルガイド}
+
+\cventry{2018年4月～2022年3月}
+        {テクニカルライター}
+        {株式会社データブリッジ}
+        {}
+        {}
+        {\begin{itemize}
+\item 業務用データ分析ツールの操作マニュアル、FAQ、リリースノートを日本語・英語で作成
+\item 海外拠点のエンジニアと英語で仕様確認を行い、翻訳ベンダーへの指示と品質チェックを担当
+\item DITA XMLへの移行プロジェクトに参加し、トピック再利用による翻訳コスト削減に貢献
+\end{itemize}
+\textbf{キーワード}：DITA、英語執筆、リリースノート、翻訳管理}
+
+\cventry{2016年4月～2018年3月}
+        {編集アシスタント}
+        {株式会社メディアリンク}
+        {}
+        {}
+        {\begin{itemize}
+\item 技術書の編集補助として、著者・翻訳者との連絡調整、原稿整理、校正を担当
+\item 図版や表の作成、索引作成を通じて出版物の品質向上に貢献
+\end{itemize}
+\textbf{キーワード}：編集、校正、技術書}
+\section{言語}
+
+\cvline{日本語}{ネイティブ・母国語レベル \hfill \textbf{キーワード}：ビジネス文書}
+\cvline{英語}{完全な実務レベル \hfill \textbf{キーワード}：TOEIC 950、技術取材、英語執筆}
+\section{スキル}
+
+\cvline{テクニカルライティング}{エキスパート \hfill \textbf{キーワード}：ユーザーガイド、APIリファレンス、チュートリアル、リリースノート、用語集}
+\cvline{ドキュメントツール}{上級 \hfill \textbf{キーワード}：Markdown、DITA、Sphinx、MkDocs、Git}
+\cvline{プログラミング / 自動化}{中級 \hfill \textbf{キーワード}：Python、Shell、GitHub Actions、HTML、CSS}
+\cvline{翻訳・ローカリゼーション}{上級 \hfill \textbf{キーワード}：英語、翻訳管理、用語管理、スタイルガイド}
+\section{受賞・表彰}
+
+\cventry{2023年11月}
+        {一般社団法人日本テクニカルコミュニケーター協会}
+        {テクニカルコミュニケーション賞}
+        {}
+        {}
+        {ユーザー中心のドキュメント設計とヘルプセンター改善の功績により受賞。}
+
+\cventry{2021年12月}
+        {株式会社データブリッジ}
+        {社内ベストドキュメント賞}
+        {}
+        {}
+        {四半期ごとに優れたドキュメントを表彰する制度において、API移行ガイドが選出。}
+\section{資格・免状}
+
+\cventry{2019年6月}
+        {日本テクニカルコミュニケーション協会}
+        {テクニカルライティング基礎資格}
+        {\url{https://www.jtca.example.org/certification}}
+        {}
+        {}
+
+\cventry{2020年3月}
+        {IIBC}
+        {TOEIC Listening \& Reading 950}
+        {\url{https://www.iibc-global.org/toeic.html}}
+        {}
+        {}
+\section{出版・著作}
+
+\cventry{2023年8月}
+        {クラウドAPI設計のためのドキュメント実践ガイド}
+        {技術出版サクラ}
+        {\url{https://example.jp/books/api-docs-guide}}
+        {}
+        {\begin{itemize}
+\item APIドキュメントの構造化、サンプルコードの管理、レビュー体制を解説
+\item エンジニアとライターの協働プロセスを実例とともに紹介
+\end{itemize}}
+\section{プロジェクト}
+
+\cventry{2023年1月～2023年9月}
+        {サポート記事の検索体験を改善するポータル刷新プロジェクト}
+        {ヘルプセンターポータル刷新}
+        {\url{https://help.example.jp}}
+        {}
+        {\begin{itemize}
+\item 記事のタグ設計と検索キーワードを見直し、検索成功率を25\%向上
+\item 静的サイトジェネレーターとGitHub Actionsによる自動公開を導入
+\item カスタマーサポートと協働し、問い合わせの多い上位50記事を優先的に改善
+\end{itemize}
+\textbf{キーワード}：ヘルプセンター、情報設計、静的サイト、SEO}
+\section{興味・関心}
+
+\cvline{読書}{技術書、科学ノンフィクション、海外SF}
+\cvline{旅行}{温泉、歴史散策、写真}
+\cvline{コミュニティ}{Write the Docs、勉強会運営}
+\section{ボランティア活動}
+
+\cventry{2019年5月～現在}
+        {勉強会スタッフ}
+        {Write the Docs Japan コミュニティ}
+        {\url{https://www.writethedocs.org/}}
+        {}
+        {\begin{itemize}
+\item ドキュメントに関心を持つ人々向けの勉強会を企画・運営
+\item 登壇者の調整、会場交渉、広報を担当し、毎回50名以上を集客
+\end{itemize}}
+    
+\end{document}

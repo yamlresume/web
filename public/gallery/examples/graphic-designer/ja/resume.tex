@@ -1,0 +1,246 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+% renew moderncv command to adapt for CJK colon
+\renewcommand*{\cvitem}[3][.25em]{%
+  \ifstrempty{#2}{}{\hintstyle{#2}：}{#3}%
+  \par\addvspace{#1}}
+
+\renewcommand*{\cvitemwithcomment}[4][.25em]{%
+  \savebox{\cvitemwithcommentmainbox}{\ifstrempty{#2}{}{\hintstyle{#2}：}#3}%
+  \setlength{\cvitemwithcommentmainlength}{\widthof{\usebox{\cvitemwithcommentmainbox}}}%
+  \setlength{\cvitemwithcommentcommentlength}{\maincolumnwidth-\separatorcolumnwidth-\cvitemwithcommentmainlength}%
+  \begin{minipage}[t]{\cvitemwithcommentmainlength}\usebox{\cvitemwithcommentmainbox}\end{minipage}%
+  \hfill% fill of \separatorcolumnwidth
+  \begin{minipage}[t]{\cvitemwithcommentcommentlength}\raggedleft\small\itshape#4\end{minipage}%
+  \par\addvspace{#1}}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for English language
+\usepackage[english]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=Lining, ItalicFont=Linux Libertine]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=Lining, ItalicFont=Linux Libertine O]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK JP}{
+  \setCJKmainfont{Noto Serif CJK JP}
+}{}
+\IfFontExistsTF{Noto Sans CJK JP}{
+  \setCJKsansfont{Noto Sans CJK JP}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{佐藤 美咲}{}
+\title{グラフィックデザイナー / アートディレクター}
+\phone[mobile]{+81 90-1234-5678}
+\email{misaki.sato@example.com}
+\homepage{https://misaki-sato.design}
+
+\address{日本、東京都、渋谷区、東京都渋谷区神南1-2-3 サンプルビル5F、150-0001}{}{}
+
+\extrainfo{{\small \faBehance}\ \href{https://www.behance.net/misaki\_sato}{@misaki\_sato} {} {} {} • {} {} {} 
+{\small \faDribbble}\ \href{https://dribbble.com/misaki\_sato}{@misaki\_sato} {} {} {} • {} {} {} 
+{\small \faLinkedin}\ \href{https://www.linkedin.com/in/misaki-sato-design}{@misaki-sato-design}}
+
+\begin{document}
+
+\maketitle
+
+\section{基本情報}
+
+\cvline{}{ブランドの価値を視覚的に伝えるグラフィックデザイナーとして8年以上の経験があります。ロゴ、パッケージ、エディトリアル、デジタルキャンペーンまで幅広く手がけ、企画から制作、印刷・納品まで一貫して対応してきました。
+%
+クライアントの課題を丁寧にヒアリングし、コンセプト設計からアートディレクションまで主導できます。日本語と英語でのコミュニケーションに対応し、多国籍チームや外部パートナーとの協働経験も豊富です。}
+\section{学歴}
+
+\cventry{2014年4月～2018年3月}
+        {学士、グラフィックデザイン、成績：3.7/4.0}
+        {多摩美術大学}
+        {\url{https://www.tamabi.ac.jp/}}
+        {}
+        {\begin{itemize}
+\item タイポグラフィとグリッドシステムを中心に、視覚伝達の基礎を体系的に学習
+\item 卒業制作では地域ブランドのVI計画を提案し、学内優秀作品に選出
+\item 印刷・製本・デジタル制作の実習を通じて、メディア横断の制作プロセスを習得
+\end{itemize}
+\textbf{コース}：タイポグラフィ、エディトリアルデザイン、ブランディング、パッケージデザイン、色彩学、デジタルイメージング、広告表現、デザイン史}
+\section{職歴}
+
+\cventry{2021年4月～現在}
+        {シニアグラフィックデザイナー}
+        {株式会社アトリエ・ルミエール}
+        {\url{https://www.atelier-lumiere.co.jp}}
+        {}
+        {\begin{itemize}
+\item 大手消費財メーカーのブランドリニューアルを担当し、ロゴ・パッケージ・店頭ツールを統合的にデザイン
+\item 年次キャンペーンのアートディレクションを主導し、SNS広告のクリエイティブCTRを前年比18\%改善
+\item デザイナー3名のレビューと育成を担当し、制作フローの標準化と品質向上に貢献
+\item 印刷会社・撮影チーム・コピーライターとの進行管理を担い、納期遵守率98\%を維持
+\end{itemize}
+\textbf{キーワード}：ブランドデザイン、パッケージデザイン、アートディレクション、印刷進行、デジタル広告}
+
+\cventry{2018年4月～2021年3月}
+        {グラフィックデザイナー}
+        {デザインスタジオ コトノハ}
+        {\url{https://www.kotonoha-design.jp}}
+        {}
+        {\begin{itemize}
+\item 飲食・美容・教育業界のクライアント向けに、ロゴ、名刺、販促物、Webバナーを制作
+\item ブランドガイドラインを整備し、複数媒体での一貫したトーン\&マナーを実現
+\item クライアントへの企画提案から入稿データ作成、校正までを担当
+\item 社内勉強会でタイポグラフィとレイアウトの知見を共有
+\end{itemize}
+\textbf{キーワード}：ロゴデザイン、販促物、ブランドガイドライン、入稿データ、クライアント提案}
+\section{言語}
+
+\cvline{日本語}{ネイティブ・母国語レベル \hfill \textbf{キーワード}：日本語母語}
+\cvline{英語}{完全な実務レベル \hfill \textbf{キーワード}：TOEIC 910、ビジネス文書、海外クライアント対応}
+\cvline{フランス語}{初級レベル \hfill \textbf{キーワード}：日常会話}
+\section{スキル}
+
+\cvline{グラフィックデザイン}{エキスパート \hfill \textbf{キーワード}：Adobe Illustrator、Adobe Photoshop、Adobe InDesign、Figma、タイポグラフィ}
+\cvline{ブランディング}{上級 \hfill \textbf{キーワード}：VI計画、ロゴデザイン、ブランドガイドライン、コンセプト設計}
+\cvline{デジタルデザイン}{上級 \hfill \textbf{キーワード}：バナー広告、SNSクリエイティブ、Webデザイン、After Effects}
+\cvline{プロジェクト管理}{中級 \hfill \textbf{キーワード}：進行管理、クライアント対応、チームレビュー、外注ディレクション}
+\section{受賞・表彰}
+
+\cventry{2022年12月}
+        {株式会社アトリエ・ルミエール}
+        {年度優秀デザイン賞}
+        {}
+        {}
+        {ブランドリニューアル案件において、戦略から表現までの一貫したデザイン品質が評価され受賞。}
+
+\cventry{2017年11月}
+        {日本グラフィックデザイン協会}
+        {学生デザインコンペ 佳作}
+        {}
+        {}
+        {地域の伝統工芸を題材にしたポスターシリーズで佳作入選。}
+\section{資格・免状}
+
+\cventry{2020年8月}
+        {Adobe}
+        {Adobe Certified Professional in Graphic Design \& Illustration Using Adobe Illustrator}
+        {\url{https://www.adobe.com/certification.html}}
+        {}
+        {}
+
+\cventry{2019年2月}
+        {一般社団法人色彩検定協会}
+        {色彩検定1級}
+        {\url{https://www.aft.or.jp/}}
+        {}
+        {}
+\section{出版・著作}
+
+\cventry{2023年6月}
+        {地域ブランドを支えるパッケージデザインの実践}
+        {月刊デザインジャーナル}
+        {\url{https://www.designjournal.jp/articles/package-design}}
+        {}
+        {地域産品のブランディング事例を中心に、コンセプト設計から印刷仕様までの実践手法を寄稿。}
+\section{プロジェクト}
+
+\cventry{2023年1月～2023年6月}
+        {静岡県の茶葉ブランド向けパッケージとブランドツールのデザイン}
+        {茶葉ブランド「KUMO」パッケージデザイン}
+        {\url{https://www.behance.net/gallery/123456789/KUMO}}
+        {}
+        {\begin{itemize}
+\item 手摘み茶葉の繊細さを表現するため、和紙の質感と余白を活かしたパッケージを設計
+\item 店頭販売用・ギフト用・EC用の3展開を展開し、ブランドの世界観を統一
+\item 発売後3か月でギフト販売数が前年比25\%増加
+\end{itemize}
+\textbf{キーワード}：パッケージ、ブランディング、印刷}
+
+\cventry{2022年9月～2023年3月}
+        {地域の文化施設における年間プログラムの広告ビジュアル制作}
+        {文化施設の年間キャンペーンビジュアル}
+        {\url{https://www.behance.net/gallery/987654321/Annual-Campaign}}
+        {}
+        {\begin{itemize}
+\item 展覧会・ワークショップ・舞台公演を横断するキービジュアルを制作
+\item ポスター、チラシ、Webバナー、館内サイネージまで一貫したデザインを展開
+\item 来場者アンケートで広告認知度が前年度比12ポイント向上
+\end{itemize}
+\textbf{キーワード}：キービジュアル、エディトリアル、広告}
+\section{興味・関心}
+
+\cvline{写真}{フィルムカメラ、街歩き、構図研究}
+\cvline{タイポグラフィ}{書体観察、活版印刷、文字組み}
+\cvline{旅行}{美術館巡り、地域文化}
+\section{ボランティア活動}
+
+\cventry{2019年5月～2023年11月}
+        {デザインリード}
+        {渋谷アートフェスティバル実行委員会}
+        {\url{https://www.shibuya-artfes.jp/}}
+        {}
+        {\begin{itemize}
+\item 地域アートフェスティバルの広報物を統括し、ポスター・フライヤー・SNS素材を制作
+\item ボランティアデザイナー5名の進行とレビューを担当
+\item 来場者数前年比15\%増に貢献
+\end{itemize}}
+    
+\end{document}

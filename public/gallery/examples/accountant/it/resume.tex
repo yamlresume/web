@@ -1,0 +1,236 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for Italian language
+% ref:
+% - https://latex3.github.io/babel/guides/locale-italian.html
+\usepackage[italian]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+}{}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{Giulia Bianchi}{}
+\title{Contabile Senior | Contabilità generale e bilancio}
+\phone[mobile]{+39 02 8765 4321}
+\email{giulia.bianchi@example.it}
+\homepage{https://www.giuliabianchi-contabile.it}
+
+\address{Via Giuseppe Mazzini 24, Milano, Lombardia, Italia, 20121}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/giulia-bianchi-contabile}{@giulia-bianchi-contabile}}
+
+\begin{document}
+
+\maketitle
+
+\section{Informazioni personali}
+
+\cvline{}{Contabile senior con oltre otto anni di esperienza nella gestione della contabilità generale, nella redazione del bilancio e negli adempimenti fiscali per PMI e studi professionali.
+%
+\begin{itemize}
+\item Solida conoscenza dei principi contabili nazionali e delle procedure di chiusura mensile e annuale
+\item Esperienza nella gestione IVA, F24, dichiarazioni dei redditi e rapporti con l'Agenzia delle Entrate
+\item Utilizzo quotidiano di gestionali come Zucchetti, TeamSystem e SAP FI, con Excel avanzato
+\item Attitudine al controllo di gestione, alla reportistica direzionale e al miglioramento dei processi amministrativi
+\end{itemize}}
+\section{Formazione}
+
+\cventry{set 2014–lug 2016}
+        {Laurea magistrale, Amministrazione, Finanza e Controllo, Punteggio: 110/110 e lode}
+        {Università Bocconi}
+        {\url{https://www.unibocconi.it}}
+        {}
+        {\begin{itemize}
+\item Approfondimento dei principi contabili nazionali e internazionali
+\item Partecipazione a laboratori di analisi di bilancio e valutazione d'azienda
+\item Tesi sperimentale sulla digitalizzazione dei processi amministrativi nelle PMI
+\end{itemize}
+\textbf{Corsi}: Contabilità e bilancio, Diritto tributario, Controllo di gestione, Revisione aziendale, Finanza aziendale, Sistemi informativi aziendali}
+
+\cventry{set 2011–lug 2014}
+        {Laurea triennale, Economia Aziendale, Punteggio: 108/110}
+        {Università degli Studi di Padova}
+        {\url{https://www.unipd.it}}
+        {}
+        {\begin{itemize}
+\item Formazione di base in contabilità, bilancio e diritto d'impresa
+\item Esperienza di stage presso uno studio contabile locale
+\item Sviluppo di competenze analitiche e di problem solving
+\end{itemize}
+\textbf{Corsi}: Ragioneria generale ed applicata, Economia aziendale, Diritto commerciale, Statistica, Matematica finanziaria}
+\section{Esperienza professionale}
+
+\cventry{gen 2020–Presente}
+        {Contabile Senior}
+        {Studio Fiscale Marchetti \& Associati}
+        {\url{https://www.studiomarchetti.it}}
+        {}
+        {\begin{itemize}
+\item Gestione autonoma della contabilità generale di circa 25 clienti PMI, con chiusure mensili e annuali
+\item Redazione del bilancio d'esercizio e dei relativi allegati, nel rispetto dei principi contabili nazionali
+\item Predisposizione di liquidazioni IVA, F24, dichiarazioni dei redditi e comunicazioni all'Agenzia delle Entrate
+\item Supporto al controllo di gestione mediante report periodici su costi, ricavi e marginalità
+\item Coordinamento di due collaboratori junior e revisione delle loro registrazioni contabili
+\end{itemize}
+\textbf{Parole chiave}: Contabilità generale, Bilancio d'esercizio, Fiscalità, Controllo di gestione, Coordinamento}
+
+\cventry{set 2016–dic 2019}
+        {Contabile}
+        {Tessitura Lombarda S.p.A.}
+        {\url{https://www.tessituralombarda.it}}
+        {}
+        {\begin{itemize}
+\item Registrazione di fatture attive e passive, prima nota e riconciliazioni bancarie
+\item Gestione del ciclo passivo e rapporti con fornitori italiani ed esteri
+\item Predisposizione di report mensili per la direzione amministrativa
+\item Supporto alla chiusura del bilancio e agli adempimenti fiscali periodici
+\item Collaborazione con il revisore esterno durante le verifiche annuali
+\end{itemize}
+\textbf{Parole chiave}: Prima nota, Riconciliazioni bancarie, Ciclo passivo, IVA, Reportistica}
+\section{Lingue}
+
+\cvline{Italiano}{Madrelingua o bilingue \hfill \textbf{Parole chiave}: Madrelingua}
+\cvline{Inglese}{Competenza professionale completa \hfill \textbf{Parole chiave}: Business English, IELTS 7.5}
+\cvline{Francese}{Competenza professionale limitata \hfill \textbf{Parole chiave}: Conversazione tecnica}
+\section{Competenze}
+
+\cvline{Contabilità e bilancio}{Esperto \hfill \textbf{Parole chiave}: Contabilità generale, Bilancio d'esercizio, Chiusure mensili, Partita doppia}
+\cvline{Fiscalità e adempimenti}{Avanzato \hfill \textbf{Parole chiave}: IVA, F24, Dichiarazioni dei redditi, Liquidazioni periodiche}
+\cvline{Software gestionali}{Avanzato \hfill \textbf{Parole chiave}: Zucchetti, TeamSystem, SAP FI, Excel avanzato}
+\cvline{Analisi e controllo}{Intermedio \hfill \textbf{Parole chiave}: Budget e previsioni, Controllo di gestione, Reportistica, Analisi degli scostamenti}
+\section{Premi}
+
+\cventry{ott 2016}
+        {Università Bocconi}
+        {Premio Eccellenza Accademica}
+        {}
+        {}
+        {Riconoscimento assegnato agli studenti con media particolarmente elevata e risultati eccellenti nel percorso di laurea magistrale.}
+\section{Certificazioni}
+
+\cventry{nov 2018}
+        {Ordine dei Dottori Commercialisti e degli Esperti Contabili di Milano}
+        {Abilitazione alla professione di Dottore Commercialista}
+        {\url{https://www.odcec.mi.it}}
+        {}
+        {}
+
+\cventry{feb 2019}
+        {Microsoft}
+        {Certificazione Excel Avanzato}
+        {\url{https://learn.microsoft.com}}
+        {}
+        {}
+\section{Pubblicazioni}
+
+\cventry{giu 2022}
+        {La digitalizzazione della contabilità nelle PMI italiane}
+        {Rivista dei Dottori Commercialisti}
+        {\url{https://www.odcec.mi.it/rivista}}
+        {}
+        {\begin{itemize}
+\item Analisi dei benefici della digitalizzazione nel ciclo contabile delle PMI
+\item Approfondimento su strumenti gestionali, controllo interno e conformità fiscale
+\item Casi studio di aziende manifatturiere lombarde
+\end{itemize}}
+\section{Progetti}
+
+\cventry{mar 2021–set 2021}
+        {Progetto di digitalizzazione della contabilità fornitori e del ciclo passivo}
+        {Digitalizzazione del ciclo passivo}
+        {\url{https://www.studiomarchetti.it/progetti}}
+        {}
+        {\begin{itemize}
+\item Mappatura dei processi amministrativi e individuazione delle attività a maggior rischio di errore
+\item Introduzione di flussi digitali per la registrazione e l'approvazione delle fatture passive
+\item Riduzione dei tempi di registrazione e miglioramento della tracciabilità documentale
+\item Formazione del personale amministrativo sulle nuove procedure
+\end{itemize}
+\textbf{Parole chiave}: Digitalizzazione, Ciclo passivo, Processi, Formazione}
+\section{Interessi}
+
+\cvline{Finanza personale}{Investimenti, Risparmio, Mercati finanziari}
+\cvline{Sport}{Running, Sci, Escursionismo}
+\section{Volontariato}
+
+\cventry{set 2021–Presente}
+        {Mentor fiscale}
+        {Associazione Italiana Giovani Commercialisti}
+        {\url{https://www.aigc.it}}
+        {}
+        {\begin{itemize}
+\item Supporto a giovani professionisti nella preparazione all'esame di abilitazione
+\item Organizzazione di incontri formativi su contabilità, bilancio e adempimenti fiscali
+\item Orientamento su strumenti digitali e buone pratiche amministrative
+\end{itemize}}
+    
+\end{document}

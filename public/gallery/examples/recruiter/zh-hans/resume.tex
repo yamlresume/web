@@ -1,0 +1,239 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+% renew moderncv command to adapt for CJK colon
+\renewcommand*{\cvitem}[3][.25em]{%
+  \ifstrempty{#2}{}{\hintstyle{#2}：}{#3}%
+  \par\addvspace{#1}}
+
+\renewcommand*{\cvitemwithcomment}[4][.25em]{%
+  \savebox{\cvitemwithcommentmainbox}{\ifstrempty{#2}{}{\hintstyle{#2}：}#3}%
+  \setlength{\cvitemwithcommentmainlength}{\widthof{\usebox{\cvitemwithcommentmainbox}}}%
+  \setlength{\cvitemwithcommentcommentlength}{\maincolumnwidth-\separatorcolumnwidth-\cvitemwithcommentmainlength}%
+  \begin{minipage}[t]{\cvitemwithcommentmainlength}\usebox{\cvitemwithcommentmainbox}\end{minipage}%
+  \hfill% fill of \separatorcolumnwidth
+  \begin{minipage}[t]{\cvitemwithcommentcommentlength}\raggedleft\small\itshape#4\end{minipage}%
+  \par\addvspace{#1}}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for English language
+\usepackage[english]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=Lining, ItalicFont=Linux Libertine]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=Lining, ItalicFont=Linux Libertine O]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+}{}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{张思远}{}
+\title{资深招聘专员}
+\phone[mobile]{+86 138 0013 8000}
+\email{siyuan.zhang@example.com}
+\homepage{https://www.linkedin.com/in/siyuanzhang}
+
+\address{中国，北京市，北京，朝阳区建国路88号，100022}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/siyuanzhang}{@siyuanzhang} {} {} {} • {} {} {} 
+{\small \faWeixin}\ \href{https://weixin.qq.com}{@siyuan\_zhang}}
+
+\begin{document}
+
+\maketitle
+
+\section{简介}
+
+\cvline{}{\begin{itemize}
+\item 拥有6年互联网及人力资源服务行业招聘经验，擅长技术、产品、运营等岗位的全流程招聘
+\item 熟悉校园招聘、社会招聘及猎头合作，累计完成200+中高端职位交付
+\item 熟练使用主流招聘系统及数据分析工具，善于通过数据驱动招聘效率提升
+\item 具备优秀的沟通协调能力，能够与业务部门建立紧密合作关系
+\end{itemize}}
+\section{教育背景}
+
+\cventry{2012年9月–2016年7月}
+        {学士，心理学，成绩：3.8}
+        {北京大学}
+        {\url{https://www.pku.edu.cn}}
+        {}
+        {\begin{itemize}
+\item 主修心理学，系统学习组织行为与人力资源管理相关课程
+\item 参与多项校园招聘调研项目，积累了人才测评与面试的实践经验
+\item 担任学院职业发展协会干事，组织多场企业宣讲与模拟面试活动
+\end{itemize}
+\textbf{课程}：组织行为学、人力资源开发、心理测量、社会心理学、劳动法、统计学}
+\section{工作经历}
+
+\cventry{2020年12月至今}
+        {高级招聘专员}
+        {云创科技有限公司}
+        {\url{https://www.yunchuang-tech.com}}
+        {}
+        {\begin{itemize}
+\item 负责技术中心（研发、算法、测试）及产品运营团队的全流程招聘工作
+\item 与业务负责人密切沟通，梳理岗位画像，制定招聘策略并推动落地
+\item 开拓并维护招聘渠道，包括猎头、内推、招聘平台及校园渠道
+\item 优化面试流程与候选人体验，将平均招聘周期缩短20\%
+\item 定期输出招聘数据分析报告，为人才决策提供支持
+\end{itemize}
+\textbf{关键字}：技术招聘、全流程招聘、招聘渠道、数据分析}
+
+\cventry{2016年7月–2020年11月}
+        {招聘顾问}
+        {北京人才咨询有限公司}
+        {\url{https://www.bjrc.com}}
+        {}
+        {\begin{itemize}
+\item 为互联网、金融等行业客户提供中高端人才寻访服务
+\item 独立完成职位分析、人才地图绘制、候选人筛选及面试推荐
+\item 维护候选人数据库，建立长期人才关系网络
+\item 协助团队完成年度校园招聘项目，覆盖北京地区10余所高校
+\end{itemize}
+\textbf{关键字}：人才寻访、客户对接、校园招聘、人才库}
+\section{语言}
+
+\cvline{中文}{母语或双语水平 \hfill \textbf{关键字}：普通话二级甲等}
+\cvline{英语}{完全专业水平 \hfill \textbf{关键字}：CET-6、商务英语}
+\section{专业技能}
+
+\cvline{招聘与选拔}{专家 \hfill \textbf{关键字}：职位分析、面试技巧、人才测评、薪酬谈判}
+\cvline{人力资源系统}{高级 \hfill \textbf{关键字}：Workday、SAP SuccessFactors、北森、智联招聘}
+\cvline{数据分析}{中级 \hfill \textbf{关键字}：Excel、SQL、Tableau}
+\cvline{项目管理}{中级 \hfill \textbf{关键字}：敏捷、跨部门协作、时间管理}
+\section{荣誉}
+
+\cventry{2022年12月}
+        {云创科技有限公司}
+        {年度优秀员工}
+        {}
+        {}
+        {因在技术团队招聘中超额完成年度目标，并显著缩短招聘周期而获奖。}
+
+\cventry{2019年9月}
+        {北京人才咨询有限公司}
+        {校园招聘最佳项目奖}
+        {}
+        {}
+        {作为核心成员参与北京地区校园招聘项目，覆盖10余所高校，入职转化率提升15\%。}
+\section{证书}
+
+\cventry{2018年5月}
+        {人力资源和社会保障部}
+        {人力资源管理师（二级）}
+        {}
+        {}
+        {}
+
+\cventry{2021年3月}
+        {LinkedIn}
+        {LinkedIn Recruiter Certification}
+        {\url{https://www.linkedin.com/learning/certificates/recruiter-certification}}
+        {}
+        {}
+\section{项目}
+
+\cventry{2021年8月–2021年12月}
+        {面向重点高校的技术人才校园招聘专项}
+        {技术人才校园招聘项目}
+        {\url{https://www.yunchuang-tech.com/campus}}
+        {}
+        {\begin{itemize}
+\item 统筹北京、上海、杭州三地高校宣讲会及笔试面试安排
+\item 设计并实施技术笔试与群面流程，提升候选人匹配度
+\item 项目共收到简历2000+份，最终入职60余人
+\end{itemize}
+\textbf{关键字}：校园招聘、技术人才、项目管理}
+
+\cventry{2022年3月–2022年9月}
+        {招聘流程线上化与数据看板建设}
+        {招聘流程数字化优化}
+        {\url{https://www.yunchuang-tech.com/hr-digital}}
+        {}
+        {\begin{itemize}
+\item 推动招聘系统与内部HR系统对接，实现简历自动解析与流程流转
+\item 搭建招聘数据看板，实时监控渠道转化率与招聘周期
+\item 流程上线后招聘事务性工作量减少30\%
+\end{itemize}
+\textbf{关键字}：数字化、流程优化、数据看板}
+\section{兴趣爱好}
+
+\cvline{阅读}{心理学、人力资源管理、传记}
+\cvline{户外运动}{徒步、骑行、羽毛球}
+\section{志愿服务}
+
+\cventry{2014年9月–2016年6月}
+        {职业发展志愿者}
+        {高校职业发展协会}
+        {\url{https://www.pku.edu.cn/career}}
+        {}
+        {\begin{itemize}
+\item 为在校学生提供简历修改与面试技巧辅导
+\item 协助组织企业宣讲会与行业分享活动
+\item 参与编写《大学生求职指南》手册
+\end{itemize}}
+    
+\end{document}

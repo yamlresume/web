@@ -1,0 +1,252 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for Italian language
+% ref:
+% - https://latex3.github.io/babel/guides/locale-italian.html
+\usepackage[italian]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+}{}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{Giulia Moretti}{}
+\title{Avvocato civilista e consulente legale d'impresa}
+\phone[mobile]{+39 347 882 4519}
+\email{giulia.moretti@studiolegalemoretti.it}
+\homepage{https://www.studiolegalemoretti.it}
+
+\address{Via Giuseppe Verdi 24, Milano, Lombardia, Italia, 20121}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/giulia-moretti-avvocato}{@giulia-moretti-avvocato} {} {} {} • {} {} {} 
+{\small \faTwitter}\ \href{https://twitter.com/giuliamoretti\_leg}{@giuliamoretti\_leg}}
+
+\begin{document}
+
+\maketitle
+
+\section{Informazioni personali}
+
+\cvline{}{Avvocato civilista con oltre 12 anni di esperienza nella consulenza e nel contenzioso per imprese, PMI e privati.
+%
+\begin{itemize}
+\item Specializzata in diritto societario, contrattualistica commerciale, compliance e operazioni straordinarie, con focus su M\&A e due diligence legale.
+\item Gestione di controversie civili e commerciali dinanzi al Tribunale e alle Corti d'Appello, con solida esperienza in mediazione e negoziazione assistita.
+\item Iscritta all'Ordine degli Avvocati di Milano e abilitata al patrocinio in Cassazione.
+\item Approccio orientato al risultato, con capacità di coordinare team multidisciplinari e rapporti con clienti nazionali e internazionali.
+\end{itemize}}
+\section{Formazione}
+
+\cventry{ott 2006–lug 2011}
+        {Laurea magistrale, Giurisprudenza, Punteggio: 110/110 con lode}
+        {Università degli Studi di Milano}
+        {\url{https://www.unimi.it}}
+        {}
+        {\begin{itemize}
+\item Formazione giuridica completa con approfondimento del diritto civile, commerciale e processuale.
+\item Tesi in diritto societario dedicata alla responsabilità degli amministratori nelle società di capitali.
+\item Partecipazione a moot court e attività di ricerca presso il dipartimento di diritto privato.
+\end{itemize}
+\textbf{Corsi}: Diritto privato, Diritto commerciale, Diritto processuale civile, Diritto amministrativo, Diritto del lavoro, Diritto internazionale privato}
+
+\cventry{set 2012–giu 2013}
+        {Laurea magistrale, Diritto Societario e d'Impresa, Punteggio: 70/70}
+        {Università Commerciale Luigi Bocconi}
+        {\url{https://www.unibocconi.it}}
+        {}
+        {\begin{itemize}
+\item Specializzazione post-laurea orientata alla consulenza legale d'impresa.
+\item Approfondimento delle operazioni di acquisizione, fusione e ristrutturazione societaria.
+\item Analisi di casi pratici su patti parasociali, assemblee e organi sociali.
+\end{itemize}
+\textbf{Corsi}: Operazioni straordinarie e M\&A, Governance societaria, Diritto dei contratti internazionali, Compliance e responsabilità d'impresa}
+\section{Esperienza professionale}
+
+\cventry{gen 2018–Presente}
+        {Avvocato Fondatore}
+        {Studio Legale Moretti \& Associati}
+        {\url{https://www.studiolegalemoretti.it}}
+        {}
+        {\begin{itemize}
+\item Fondazione e direzione di uno studio legale boutique dedicato alla consulenza d'impresa e al contenzioso civile e commerciale.
+\item Assistenza continuativa a PMI, società di capitali e gruppi familiari su contratti, governance, compliance e operazioni straordinarie.
+\item Coordinamento di un team di tre collaboratori e gestione diretta delle relazioni con clienti nazionali e internazionali.
+\item Redazione e negoziazione di contratti commerciali, accordi di partnership, patti parasociali e documentazione societaria.
+\item Gestione di procedure di mediazione e negoziazione assistita con esito favorevole in oltre il 70\% dei casi.
+\end{itemize}
+\textbf{Parole chiave}: Contratti commerciali, Diritto societario, Compliance, M\&A, Mediazione, Negoziazione}
+
+\cventry{set 2013–dic 2017}
+        {Avvocato Senior}
+        {Studio Legale Bianchi e Partners}
+        {\url{https://www.studiolegalbianchi.it}}
+        {}
+        {\begin{itemize}
+\item Consulenza legale per imprese manifatturiere e società di servizi su contrattualistica, diritto societario e compliance.
+\item Gestione di contenziosi civili e commerciali, con redazione di atti giudiziari e assistenza in udienza.
+\item Partecipazione a due diligence legali per operazioni di acquisizione e cessione di partecipazioni societarie.
+\item Supporto alla redazione di modelli organizzativi 231 e adeguamento alla normativa privacy.
+\item Formazione interna rivolta a clienti aziendali su contratti, responsabilità e gestione del rischio legale.
+\end{itemize}
+\textbf{Parole chiave}: Contenzioso civile, Due diligence, Operazioni straordinarie, Diritto d'impresa, Pareri legali, Società di capitali}
+
+\cventry{set 2011–ago 2013}
+        {Praticante Avvocato}
+        {Tribunale di Milano}
+        {}
+        {}
+        {\begin{itemize}
+\item Pratica forense presso la cancelleria civile e affiancamento a magistrati nella gestione del ruolo.
+\item Studio di fascicoli processuali, redazione di bozze di provvedimenti e ricerca giurisprudenziale.
+\item Assistenza alle udienze civili e supporto nella redazione di atti difensivi.
+\item Approfondimento delle dinamiche del processo civile e delle tecniche di redazione degli atti.
+\end{itemize}
+\textbf{Parole chiave}: Processo civile, Ricerca giurisprudenziale, Redazione atti, Udienze civili}
+\section{Lingue}
+
+\cvline{Italiano}{Madrelingua o bilingue}
+\cvline{Inglese}{Competenza professionale completa \hfill \textbf{Parole chiave}: IELTS 8.0}
+\cvline{Francese}{Competenza professionale limitata \hfill \textbf{Parole chiave}: DELF B2}
+\section{Competenze}
+
+\cvline{Diritto civile e contrattuale}{Esperto \hfill \textbf{Parole chiave}: Contratti commerciali, Responsabilità civile, Recupero crediti, Contenzioso civile}
+\cvline{Diritto societario}{Esperto \hfill \textbf{Parole chiave}: Governance societaria, Operazioni M\&A, Due diligence legale, Patti parasociali}
+\cvline{Compliance e protezione dati}{Avanzato \hfill \textbf{Parole chiave}: GDPR, Modello 231, Antiriciclaggio, Compliance aziendale}
+\cvline{Negoziazione e mediazione}{Avanzato \hfill \textbf{Parole chiave}: Mediazione civile, Negoziazione assistita, Gestione delle crisi}
+\cvline{Strumenti informatici}{Intermedio \hfill \textbf{Parole chiave}: LexisNexis, Microsoft Office, LegalTech}
+\section{Premi}
+
+\cventry{nov 2022}
+        {Associazione Italiana Giuristi d'Impresa}
+        {Premio Avvocato dell'Anno - Diritto d'Impresa}
+        {}
+        {}
+        {Riconoscimento conferito per l'attività di consulenza legale a supporto di PMI e società di capitali, con particolare riguardo alla contrattualistica commerciale e alla governance societaria.}
+\section{Certificazioni}
+
+\cventry{mar 2019}
+        {Ministero della Giustizia}
+        {Certificazione UNI 11639 - Mediatore Civile e Commerciale}
+        {\url{https://www.giustizia.it}}
+        {}
+        {}
+
+\cventry{giu 2014}
+        {Università Bocconi}
+        {Corso di Alta Formazione in Diritto dei Contratti Internazionali}
+        {\url{https://www.unibocconi.it}}
+        {}
+        {}
+\section{Pubblicazioni}
+
+\cventry{mag 2020}
+        {La responsabilità degli amministratori nelle società di capitali}
+        {Giuffrè Editore}
+        {\url{https://www.giuffre.it}}
+        {}
+        {\begin{itemize}
+\item Analisi della responsabilità civile e penale degli amministratori nelle società di capitali.
+\item Approfondimento degli obblighi di vigilanza e dei rapporti con gli organi sociali.
+\item Esame della giurisprudenza nazionale e delle implicazioni pratiche per imprese e consulenti.
+\end{itemize}}
+\section{Progetti}
+
+\cventry{gen 2021–dic 2022}
+        {Piattaforma digitale per la gestione contrattuale e la compliance aziendale}
+        {LexLab - LegalTech per le PMI}
+        {\url{https://www.lexlab.it}}
+        {}
+        {\begin{itemize}
+\item Ideazione e sviluppo di una piattaforma digitale per supportare le PMI nella gestione dei contratti e degli adempimenti di compliance.
+\item Definizione dei flussi legali, dei modelli contrattuali e delle checklist di due diligence.
+\item Collaborazione con sviluppatori e consulenti per la creazione di un repository documentale sicuro e tracciabile.
+\item Riduzione stimata del 30\% dei tempi di gestione contrattuale per i clienti pilota.
+\end{itemize}
+\textbf{Parole chiave}: LegalTech, Contratti, Compliance, Automazione}
+\section{Interessi}
+
+\cvline{Sostenibilità e ESG}{Diritto ambientale, Reporting ESG, Economia circolare}
+\cvline{Vela}{Regate, Navigazione costiera}
+\section{Volontariato}
+
+\cventry{mar 2015–Presente}
+        {Volontario}
+        {Sportello Legale di Quartiere}
+        {\url{https://www.sportellolegalequartiere.it}}
+        {}
+        {\begin{itemize}
+\item Offerta di consulenza legale gratuita a persone e famiglie in condizioni di fragilità.
+\item Orientamento su diritto di famiglia, contratti di locazione e recupero crediti.
+\item Partecipazione a incontri pubblici di educazione legale sul territorio.
+\item Collaborazione con associazioni locali per la tutela dei diritti dei consumatori.
+\end{itemize}}
+    
+\end{document}

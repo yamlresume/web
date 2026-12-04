@@ -1,0 +1,276 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+% renew moderncv command to adapt for CJK colon
+\renewcommand*{\cvitem}[3][.25em]{%
+  \ifstrempty{#2}{}{\hintstyle{#2}：}{#3}%
+  \par\addvspace{#1}}
+
+\renewcommand*{\cvitemwithcomment}[4][.25em]{%
+  \savebox{\cvitemwithcommentmainbox}{\ifstrempty{#2}{}{\hintstyle{#2}：}#3}%
+  \setlength{\cvitemwithcommentmainlength}{\widthof{\usebox{\cvitemwithcommentmainbox}}}%
+  \setlength{\cvitemwithcommentcommentlength}{\maincolumnwidth-\separatorcolumnwidth-\cvitemwithcommentmainlength}%
+  \begin{minipage}[t]{\cvitemwithcommentmainlength}\usebox{\cvitemwithcommentmainbox}\end{minipage}%
+  \hfill% fill of \separatorcolumnwidth
+  \begin{minipage}[t]{\cvitemwithcommentcommentlength}\raggedleft\small\itshape#4\end{minipage}%
+  \par\addvspace{#1}}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for English language
+\usepackage[english]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=Lining, ItalicFont=Linux Libertine]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=Lining, ItalicFont=Linux Libertine O]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK TC}{
+  \setCJKmainfont{Noto Serif CJK TC}
+}{}
+\IfFontExistsTF{Noto Sans CJK TC}{
+  \setCJKsansfont{Noto Sans CJK TC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{林雅婷}{}
+\title{資深技術文件工程師｜API 與開發者文件專家}
+\phone[mobile]{+886 912 345 678}
+\email{yating.lin@docslab.tw}
+\homepage{https://yatinglin.dev}
+
+\address{中國臺灣，台北市，台北市，台北市大安區復興南路一段 123 號 5 樓，106}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/yatinglin-tw}{@yatinglin-tw} {} {} {} • {} {} {} 
+{\small \faGithub}\ \href{https://github.com/yatinglin-docs}{@yatinglin-docs}}
+
+\begin{document}
+
+\maketitle
+
+\section{簡介}
+
+\cvline{}{\begin{itemize}
+\item 8 年技術寫作經驗，專注於 API 參考文件、開發者指南與產品教學內容。
+\item 擅長將複雜工程概念轉化為清晰、可維護的繁體中文文件，並建立文件品質標準。
+\item 熟悉 docs-as-code 流程，能與工程、產品與本地化團隊協作交付多語文件。
+\item 具備資訊架構、術語管理與內容策略規劃能力，持續改善開發者體驗。
+\end{itemize}}
+\section{教育背景}
+
+\cventry{2010年9月–2014年6月}
+        {學士，圖書資訊學系，成績：3.9/4.0}
+        {國立臺灣大學}
+        {\url{https://www.ntu.edu.tw/}}
+        {}
+        {\begin{itemize}
+\item 主修資訊組織與使用者研究，奠定文件分類、檢索與資訊架構基礎。
+\item 選修技術寫作與編輯課程，完成 API 教學文件與使用者手冊專題。
+\item 擔任系上刊物編輯，負責採訪、撰稿與版面校對。
+\end{itemize}
+\textbf{課程}：資訊組織、使用者研究、技術寫作與編輯、資料庫系統、網頁資訊架構、多媒體內容設計}
+\section{工作經歷}
+
+\cventry{2021年3月至今}
+        {資深技術文件工程師}
+        {雲端智慧科技股份有限公司}
+        {\url{https://www.cloudwise.com.tw}}
+        {}
+        {\begin{itemize}
+\item 主導開發者文件平台改版，重整 API 參考文件、快速入門與錯誤碼說明，提升文件搜尋命中率 35\%。
+\item 建立 OpenAPI 規格驅動的文件流程，讓工程師提交規格後自動產生參考文件雛形。
+\item 與產品、工程與支援團隊合作，規劃版本更新說明與遷移指南，降低客服重複問題。
+\item 制定繁體中文文件風格指南與術語表，培訓 3 位兼職文件編輯。
+\end{itemize}
+\textbf{關鍵字}：API 文件、開發者體驗、OpenAPI、Docs-as-code、資訊架構}
+
+\cventry{2017年7月–2021年2月}
+        {技術文件工程師}
+        {行動支付科技股份有限公司}
+        {\url{https://www.mobilepay-tech.tw}}
+        {}
+        {\begin{itemize}
+\item 撰寫商戶端與開發者端文件，涵蓋支付 API、Webhook、對帳流程與 SDK 整合指南。
+\item 將既有 Word 文件遷移至 Git 與 Markdown 架構，建立版本控制與審閱流程。
+\item 與本地化團隊協作維護繁體中文、英文與日文文件，確保術語一致。
+\item 分析客服工單與文件搜尋紀錄，優先補強高頻問題與常見錯誤排除步驟。
+\end{itemize}
+\textbf{關鍵字}：支付 API、Webhook、SDK 文件、版本控制、本地化}
+
+\cventry{2014年9月–2017年6月}
+        {文件專員}
+        {飛騰軟體顧問股份有限公司}
+        {\url{https://www.feiteng-consulting.tw}}
+        {}
+        {\begin{itemize}
+\item 負責企業軟體使用者手冊、教育訓練教材與線上說明中心內容。
+\item 與導入顧問合作訪談客戶流程，將操作步驟轉化為圖文教學。
+\item 維護文件範本與截圖資產，改善跨專案文件交付效率。
+\end{itemize}
+\textbf{關鍵字}：使用者手冊、教育訓練、線上說明、文件範本}
+\section{語言}
+
+\cvline{中文}{母語或雙語水平 \hfill \textbf{關鍵字}：繁體中文母語、技術文件撰寫}
+\cvline{英語}{完全專業水平 \hfill \textbf{關鍵字}：TOEIC 950、英語技術編輯}
+\cvline{日語}{初級水平 \hfill \textbf{關鍵字}：JLPT N3}
+\section{專業技能}
+
+\cvline{技術寫作}{專家 \hfill \textbf{關鍵字}：API 參考文件、使用者手冊、教學指南、編輯審閱}
+\cvline{文件工具鏈}{高級 \hfill \textbf{關鍵字}：Markdown、Git、Sphinx、MkDocs、Docusaurus、OpenAPI}
+\cvline{資訊架構}{高級 \hfill \textbf{關鍵字}：內容策略、術語管理、搜尋優化、文件導覽}
+\cvline{本地化}{中級 \hfill \textbf{關鍵字}：Crowdin、繁體中文在地化、多語術語一致、翻譯審閱}
+\section{榮譽}
+
+\cventry{2023年12月}
+        {台灣技術傳播學會}
+        {年度傑出技術文件獎}
+        {}
+        {}
+        {表彰在 API 文件品質、文件流程自動化與開發者體驗改善上的卓越貢獻。}
+\section{證書}
+
+\cventry{2022年3月}
+        {Google}
+        {Google 技術寫作專業證書}
+        {\url{https://developers.google.com/tech-writing}}
+        {}
+        {}
+
+\cventry{2021年8月}
+        {OpenAPI Initiative}
+        {OpenAPI 文件實作證書}
+        {\url{https://www.openapis.org/}}
+        {}
+        {}
+\section{出版刊物}
+
+\cventry{2024年5月}
+        {API 文件設計模式：從規格到可維護的開發者文件}
+        {TechDoc Taiwan}
+        {\url{https://techdoc.tw/articles/api-doc-patterns}}
+        {}
+        {\begin{itemize}
+\item 探討 OpenAPI 規格驅動的文件產生流程與版本策略。
+\item 分享術語表、範例程式碼與錯誤碼說明的撰寫原則。
+\end{itemize}}
+\section{引薦}
+
+\cventry{\emaillink[chihao.chen@cloudwise.com.tw]{chihao.chen@cloudwise.com.tw}}
+        {前任產品經理}
+        {陳志豪}
+        {+886 2 2345 6789}
+        {}
+        {林雅婷能將複雜的 API 與系統流程轉化為清晰文件，並主動協調工程與產品團隊，是推動文件品質提升的關鍵角色。}
+\section{項目}
+
+\cventry{2022年1月–2023年11月}
+        {重整開發者文件入口網站與 API 參考文件架構}
+        {開發者文件入口網站改版}
+        {\url{https://docs.cloudwise.com.tw}}
+        {}
+        {\begin{itemize}
+\item 重新設計資訊架構與導覽，讓開發者能在 3 次點擊內找到主要 API 資源。
+\item 導入 OpenAPI 自動產生參考文件，減少手動維護落差。
+\item 建立文件貢獻指南與審閱檢查表，提升跨團隊協作效率。
+\end{itemize}
+\textbf{關鍵字}：資訊架構、OpenAPI、文件平台}
+
+\cventry{2020年3月–2021年8月}
+        {建立跨產品一致的繁體中文技術術語與風格指南}
+        {繁體中文技術術語表}
+        {\url{https://github.com/yatinglin-docs/zh-tw-glossary}}
+        {}
+        {\begin{itemize}
+\item 彙整 500 組以上 API、支付與雲端服務術語的繁體中文譯法。
+\item 制定用語選擇、範例格式與錯誤訊息撰寫規則。
+\item 與本地化團隊合作導入術語檢查流程。
+\end{itemize}
+\textbf{關鍵字}：術語管理、風格指南、本地化}
+
+\cventry{2023年6月–2023年12月}
+        {為新加入的開發者設計端到端整合教學}
+        {開發者快速入門指南}
+        {\url{https://docs.cloudwise.com.tw/quickstart}}
+        {}
+        {\begin{itemize}
+\item 以任務導向結構規劃註冊、驗證、API 呼叫與錯誤排除步驟。
+\item 加入可複製的程式碼範例與 Postman 集合。
+\item 上線後將首次整合完成時間縮短 25\%。
+\end{itemize}
+\textbf{關鍵字}：快速入門、程式碼範例、開發者體驗}
+\section{興趣愛好}
+
+\cvline{閱讀與寫作}{科普閱讀、散文寫作、編輯校對}
+\cvline{戶外活動}{登山、健行、攝影}
+\cvline{開源社群}{文件貢獻、社群共筆}
+\section{志願服務}
+
+\cventry{2019年1月–2023年12月}
+        {文件義工與講者}
+        {台灣技術傳播學會}
+        {\url{https://www.tw-stc.org/}}
+        {}
+        {\begin{itemize}
+\item 參與技術寫作工作坊，分享 API 文件與 docs-as-code 實務。
+\item 協助審閱社群成員的作品集與履歷，提供文件結構與寫作建議。
+\item 擔任年度研討會文件組義工，負責議程資料校對。
+\end{itemize}}
+    
+\end{document}

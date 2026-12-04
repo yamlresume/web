@@ -1,0 +1,245 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for French language
+% ref:
+% - https://latex3.github.io/babel/guides/locale-french.html
+\usepackage[french]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+}{}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{Camille Laurent}{}
+\title{Responsable des ventes B2B orienté croissance et performance}
+\phone[mobile]{+33 6 12 34 56 78}
+\email{camille.laurent@example.com}
+\homepage{https://www.camille-laurent.fr}
+
+\address{24 rue des Vignes, Lyon, Auvergne-Rhône-Alpes, France, 69002}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/camille-laurent-ventes}{@camille-laurent-ventes} {} {} {} • {} {} {} 
+{\small \faTwitter}\ \href{https://twitter.com/camillelaurent}{@camillelaurent}}
+
+\begin{document}
+
+\maketitle
+
+\section{Informations de base}
+
+\cvline{}{Responsable des ventes avec plus de 8 ans d'expérience dans la vente B2B et le management d'équipes commerciales.
+%
+\begin{itemize}
+\item Pilotage d'un portefeuille de 4 M€ de chiffre d'affaires annuel
+\item Management d'une équipe de 6 commerciaux et ingénieurs d'affaires
+\item Déploiement de stratégies de prospection et de fidélisation orientées résultats
+\item Maîtrise des CRM Salesforce et HubSpot, de l'analyse de pipeline et des prévisions de vente
+\end{itemize}}
+\section{Formation}
+
+\cventry{sept. 2013–juin 2015}
+        {Master, Management commercial et marketing, Score : 3.8/4}
+        {EM Lyon Business School}
+        {\url{https://em-lyon.com}}
+        {}
+        {\begin{itemize}
+\item Formation orientée développement commercial, négociation et pilotage de la performance
+\item Projets pratiques sur l'élaboration de plans d'action commerciale et l'analyse de marché
+\end{itemize}
+\textbf{Cours} : Stratégie commerciale, Négociation B2B, Marketing relationnel, Analyse financière, Management d'équipe}
+
+\cventry{sept. 2010–juin 2013}
+        {Licence, Économie et gestion, Score : Mention bien}
+        {Université Lyon 2}
+        {\url{https://www.univ-lyon2.fr}}
+        {}
+        {\begin{itemize}
+\item Acquisition des fondamentaux en économie, gestion et relation client
+\item Premiers projets de prospection et d'analyse commerciale
+\end{itemize}
+\textbf{Cours} : Économie générale, Comptabilité, Droit des affaires, Techniques de vente}
+\section{Expérience professionnelle}
+
+\cventry{janv. 2021–Present}
+        {Responsable des ventes}
+        {Novatech Solutions}
+        {\url{https://www.novatech-solutions.fr}}
+        {}
+        {\begin{itemize}
+\item Management d'une équipe de 6 commerciaux et définition du plan d'action commercial annuel
+\item Pilotage d'un portefeuille de 4 M€ de chiffre d'affaires sur le marché B2B
+\item Croissance de 28 \% du chiffre d'affaires en deux ans grâce à une nouvelle stratégie de prospection
+\item Mise en place de rituels de suivi, de tableaux de bord et de prévisions de vente fiables
+\item Négociation de contrats-cadres avec des grands comptes et développement de partenariats stratégiques
+\end{itemize}
+\textbf{Mots-clés} : Développement commercial, Management d'équipe, Négociation, CRM, KPI}
+
+\cventry{janv. 2017–déc. 2020}
+        {Ingénieur d'affaires}
+        {Groupe Alizé}
+        {\url{https://www.groupe-alize.fr}}
+        {}
+        {\begin{itemize}
+\item Développement d'un portefeuille de 120 clients PME et ETI dans le secteur des services
+\item Réalisation de 2,3 M€ de chiffre d'affaires cumulé sur trois exercices
+\item Conduite d'avant-vente, de la qualification au closing, avec un taux de transformation de 22 \%
+\item Animation d'ateliers de découverte client et construction d'offres sur mesure
+\end{itemize}
+\textbf{Mots-clés} : Prospection téléphonique, Gestion de pipeline, Relation client, Avant-vente}
+
+\cventry{sept. 2015–déc. 2016}
+        {Chargé de clientèle professionnelle}
+        {Banque Rhône}
+        {\url{https://www.banque-rhone.fr}}
+        {}
+        {\begin{itemize}
+\item Gestion et développement d'un portefeuille de 80 professionnels et artisans
+\item Vente de solutions de financement, d'épargne et d'assurance
+\item Analyse des besoins clients et suivi rigoureux des dossiers de crédit
+\end{itemize}
+\textbf{Mots-clés} : Banque, Financement, Conseil, Fidélisation}
+\section{Langues}
+
+\cvline{Français}{Niveau natif ou bilingue \hfill \textbf{Mots-clés} : Langue maternelle}
+\cvline{Anglais}{Niveau professionnel complet \hfill \textbf{Mots-clés} : TOEIC 950, Négociation internationale}
+\cvline{Espagnol}{Niveau de travail limité \hfill \textbf{Mots-clés} : Échanges professionnels}
+\section{Compétences}
+
+\cvline{Vente B2B}{Expert \hfill \textbf{Mots-clés} : Prospection, Négociation, Closing, Grands comptes, Avant-vente}
+\cvline{Management commercial}{Avancé \hfill \textbf{Mots-clés} : Recrutement, Coaching, Animation d'équipe, Objectifs, Plan d'action}
+\cvline{Analyse et CRM}{Avancé \hfill \textbf{Mots-clés} : Salesforce, HubSpot, Power BI, Excel, Prévisions de vente}
+\cvline{Marketing relationnel}{Intermédiaire \hfill \textbf{Mots-clés} : Segmentation, Fidélisation, Campagnes, Étude de marché}
+\section{Récompenses}
+
+\cventry{nov. 2023}
+        {Novatech Solutions}
+        {Meilleur responsable commercial}
+        {}
+        {}
+        {Récompense attribuée pour la croissance du chiffre d'affaires et la structuration de l'équipe commerciale.}
+\section{Certificats}
+
+\cventry{mars 2022}
+        {Salesforce}
+        {Certification Salesforce Sales Cloud}
+        {\url{https://www.salesforce.com/training/certification/}}
+        {}
+        {}
+
+\cventry{juin 2019}
+        {Cegos}
+        {Certification Négociation complexe}
+        {\url{https://www.cegos.fr}}
+        {}
+        {}
+\section{Projets}
+
+\cventry{mars 2022–nov. 2023}
+        {Programme structuré de fidélisation et de développement des comptes stratégiques}
+        {Programme de fidélisation grands comptes}
+        {\url{https://www.novatech-solutions.fr/programme-fidelisation}}
+        {}
+        {\begin{itemize}
+\item Segmentation des grands comptes selon le potentiel et le risque d'attrition
+\item Définition de plans de compte et de rituels de suivi trimestriels
+\item Augmentation de 18 \% du taux de renouvellement sur le segment concerné
+\end{itemize}
+\textbf{Mots-clés} : Fidélisation, Grands comptes, Plans de compte}
+
+\cventry{janv. 2021–sept. 2022}
+        {Modernisation du processus de prospection et de qualification des opportunités}
+        {Refonte du processus de prospection}
+        {\url{https://www.novatech-solutions.fr/processus-prospection}}
+        {}
+        {\begin{itemize}
+\item Cartographie du parcours client et identification des points de friction
+\item Déploiement de séquences multicanales et de critères de qualification partagés
+\item Amélioration du taux de conversion des rendez-vous qualifiés de 12 points
+\end{itemize}
+\textbf{Mots-clés} : Prospection, Processus, Multicanal}
+\section{Centres d'intérêt}
+
+\cvline{Sports}{Randonnée, Course à pied, Vélo}
+\cvline{Culture}{Photographie, Œnologie, Lecture}
+\section{Bénévolat}
+
+\cventry{sept. 2020–Present}
+        {Mentor commercial}
+        {Réseau Entreprendre Rhône}
+        {\url{https://www.reseau-entreprendre.org}}
+        {}
+        {\begin{itemize}
+\item Accompagnement bénévole de jeunes dirigeants sur leurs enjeux de développement commercial
+\item Animation d'ateliers collectifs sur la prospection, la négociation et la fidélisation
+\item Aide à la structuration de plans d'action commerciaux et de tableaux de bord
+\end{itemize}}
+    
+\end{document}

@@ -1,0 +1,220 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for Indonesian (Bahasa Indonesia) language
+% ref:
+% - https://latex3.github.io/babel/guides/locale-indonesian.html
+\usepackage[indonesian]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+}{}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{Ratna Puspitasari}{}
+\title{Akuntan Senior | Pelaporan Keuangan \& Perpajakan}
+\phone[mobile]{+62 812 3456 7890}
+\email{ratna.puspitasari@example.co.id}
+\homepage{https://ratnapuspitasari.id}
+
+\address{Jl. Jenderal Sudirman Kav. 52-53, Jakarta, DKI Jakarta, Indonesia, 12190}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/ratnapuspitasari}{@ratnapuspitasari}}
+
+\begin{document}
+
+\maketitle
+
+\section{Informasi Dasar}
+
+\cvline{}{Akuntan profesional dengan pengalaman lebih dari 8 tahun dalam pelaporan keuangan, perpajakan, dan audit internal untuk perusahaan manufaktur dan ritel. Terbiasa menyusun laporan keuangan konsolidasi sesuai PSAK, mengelola kepatuhan pajak, serta meningkatkan efisiensi proses tutup buku bulanan.
+%
+\begin{itemize}
+\item Menguasai penyusunan laporan keuangan, rekonsiliasi, dan analisis varians.
+\item Berpengalaman memimpin tim kecil dan berkoordinasi dengan auditor eksternal.
+\item Teliti, berorientasi pada tenggat waktu, dan komunikatif dalam menjelaskan data keuangan kepada manajemen.
+\end{itemize}}
+\section{Pendidikan}
+
+\cventry{Sep 2012–Jul 2016}
+        {Sarjana, Akuntansi, Nilai: 3.72}
+        {Universitas Indonesia}
+        {\url{https://www.ui.ac.id}}
+        {}
+        {\begin{itemize}
+\item Menyelesaikan studi dengan predikat cum laude dan fokus pada akuntansi keuangan serta perpajakan.
+\item Aktif dalam organisasi kemahasiswaan bidang akuntansi dan kegiatan pelatihan penyusunan laporan keuangan.
+\item Mengembangkan keterampilan analisis data keuangan melalui tugas akhir tentang pengendalian internal.
+\end{itemize}
+\textbf{Mata Kuliah}: Akuntansi Keuangan Menengah, Akuntansi Keuangan Lanjutan, Akuntansi Biaya, Perpajakan, Audit, Sistem Informasi Akuntansi, Manajemen Keuangan, Ekonomi Mikro dan Makro}
+\section{Pengalaman Kerja}
+
+\cventry{Jan 2021–Sekarang}
+        {Akuntan Senior}
+        {PT Sinar Nusantara Finansial}
+        {\url{https://www.sinarfin.co.id}}
+        {}
+        {\begin{itemize}
+\item Menyusun dan meninjau laporan keuangan bulanan serta laporan konsolidasi sesuai PSAK.
+\item Mengelola proses tutup buku, rekonsiliasi akun, dan analisis varians untuk manajemen.
+\item Memimpin tim berisi tiga staf akuntansi dalam penyelesaian laporan dan kepatuhan pajak.
+\item Berkoordinasi dengan auditor eksternal dan memastikan temuan audit ditindaklanjuti tepat waktu.
+\item Meningkatkan efisiensi rekonsiliasi bank melalui otomasi template dan kontrol internal.
+\end{itemize}
+\textbf{Kata Kunci}: Pelaporan Keuangan, Konsolidasi, Audit Internal, Perpajakan}
+
+\cventry{Agu 2016–Des 2020}
+        {Akuntan}
+        {PT Cahaya Mandiri Retail}
+        {\url{https://www.cahayamandiri.co.id}}
+        {}
+        {\begin{itemize}
+\item Menyiapkan jurnal, buku besar, dan laporan keuangan bulanan untuk lima cabang ritel.
+\item Menangani rekonsiliasi piutang, utang, persediaan, dan kas serta memantau selisih transaksi.
+\item Menyusun SPT PPh dan PPN, menerbitkan e-Faktur, dan memastikan kepatuhan administrasi pajak.
+\item Membantu proses audit tahunan dan penyusunan dokumentasi pendukung laporan keuangan.
+\end{itemize}
+\textbf{Kata Kunci}: Rekonsiliasi, PPh, PPN, e-Faktur}
+\section{Bahasa}
+
+\cvline{Indonesia}{Bahasa Ibu / Bilingual \hfill \textbf{Kata Kunci}: Bahasa Ibu}
+\cvline{Inggris}{Tingkat Profesional Penuh \hfill \textbf{Kata Kunci}: TOEFL 620, Komunikasi Bisnis}
+\section{Keahlian}
+
+\cvline{Akuntansi Keuangan}{Ahli \hfill \textbf{Kata Kunci}: Standar Akuntansi Keuangan, PSAK, Konsolidasi, Laporan Keuangan}
+\cvline{Perpajakan}{Mahir \hfill \textbf{Kata Kunci}: PPh, PPN, SPT, e-Faktur}
+\cvline{Audit dan Pengendalian}{Mahir \hfill \textbf{Kata Kunci}: Audit Internal, Pengendalian Internal, Manajemen Risiko}
+\cvline{Perangkat Lunak Akuntansi}{Mahir \hfill \textbf{Kata Kunci}: SAP, Accurate, Microsoft Excel, Xero}
+\section{Penghargaan}
+
+\cventry{Des 2022}
+        {PT Sinar Nusantara Finansial}
+        {Penghargaan Kinerja Terbaik}
+        {}
+        {}
+        {Diberikan atas kontribusi dalam mempercepat proses tutup buku bulanan dan meningkatkan akurasi laporan keuangan konsolidasi.}
+\section{Sertifikat}
+
+\cventry{Mar 2018}
+        {Ikatan Akuntan Indonesia}
+        {Brevet A \& B}
+        {\url{https://www.iaiglobal.or.id}}
+        {}
+        {}
+
+\cventry{Agu 2019}
+        {LKPP}
+        {Sertifikasi Pengadaan Barang dan Jasa}
+        {\url{https://www.lkpp.go.id}}
+        {}
+        {}
+\section{Publikasi}
+
+\cventry{Apr 2023}
+        {Praktik Rekonsiliasi Pajak untuk Perusahaan Ritel}
+        {Jurnal Akuntansi Indonesia}
+        {\url{https://www.jurnalakuntansiindonesia.id/artikel/rekonsiliasi-pajak-ritel}}
+        {}
+        {\begin{itemize}
+\item Membahas langkah praktis rekonsiliasi antara laporan keuangan komersial dan fiskal.
+\item Memberikan contoh kontrol internal untuk mengurangi selisih pajak pada transaksi ritel.
+\item Menjelaskan pentingnya dokumentasi pendukung dalam menghadapi pemeriksaan pajak.
+\end{itemize}}
+\section{Proyek}
+
+\cventry{Feb 2022–Nov 2023}
+        {Inisiatif internal untuk mengotomatisasi rekonsiliasi bank bulanan.}
+        {Otomasi Rekonsiliasi Bank}
+        {}
+        {}
+        {\begin{itemize}
+\item Merancang template otomatis untuk mencocokkan mutasi bank dengan buku besar.
+\item Mengurangi waktu rekonsiliasi bulanan hingga 40 persen.
+\item Meningkatkan akurasi pencatatan kas dan mempermudah audit internal.
+\end{itemize}
+\textbf{Kata Kunci}: Otomasi, Rekonsiliasi, Efisiensi}
+\section{Minat}
+
+\cvline{Keuangan Pribadi}{Perencanaan Investasi, Anggaran Rumah Tangga}
+\cvline{Olahraga}{Lari, Bersepeda}
+\section{Kegiatan Sukarela}
+
+\cventry{Jan 2019–Des 2023}
+        {Relawan Pengajar Akuntansi}
+        {Ikatan Akuntan Indonesia}
+        {\url{https://www.iaiglobal.or.id}}
+        {}
+        {\begin{itemize}
+\item Mengajar dasar akuntansi dan penyusunan laporan keuangan bagi pelaku usaha kecil.
+\item Menyusun modul pelatihan sederhana tentang pencatatan transaksi dan pengelolaan kas.
+\item Membantu peserta memahami kewajiban perpajakan dasar secara praktis.
+\end{itemize}}
+    
+\end{document}

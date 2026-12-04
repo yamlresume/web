@@ -1,0 +1,292 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+% renew moderncv command to adapt for CJK colon
+\renewcommand*{\cvitem}[3][.25em]{%
+  \ifstrempty{#2}{}{\hintstyle{#2}：}{#3}%
+  \par\addvspace{#1}}
+
+\renewcommand*{\cvitemwithcomment}[4][.25em]{%
+  \savebox{\cvitemwithcommentmainbox}{\ifstrempty{#2}{}{\hintstyle{#2}：}#3}%
+  \setlength{\cvitemwithcommentmainlength}{\widthof{\usebox{\cvitemwithcommentmainbox}}}%
+  \setlength{\cvitemwithcommentcommentlength}{\maincolumnwidth-\separatorcolumnwidth-\cvitemwithcommentmainlength}%
+  \begin{minipage}[t]{\cvitemwithcommentmainlength}\usebox{\cvitemwithcommentmainbox}\end{minipage}%
+  \hfill% fill of \separatorcolumnwidth
+  \begin{minipage}[t]{\cvitemwithcommentcommentlength}\raggedleft\small\itshape#4\end{minipage}%
+  \par\addvspace{#1}}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for English language
+\usepackage[english]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=Lining, ItalicFont=Linux Libertine]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=Lining, ItalicFont=Linux Libertine O]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK TC}{
+  \setCJKmainfont{Noto Serif CJK TC}
+}{}
+\IfFontExistsTF{Noto Sans CJK TC}{
+  \setCJKsansfont{Noto Sans CJK TC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{林冠宇}{}
+\title{資深供應鏈經理 | 需求規劃與物流轉型}
+\phone[mobile]{+886 912 345 678}
+\email{kuanyu.lin@outlook.com}
+\homepage{https://www.kuanyulin.tw}
+
+\address{中國臺灣，信義區，台北市，松高路88號12樓，110}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/kuanyu-lin}{@kuanyu-lin} {} {} {} • {} {} {} 
+{\small \faGithub}\ \href{https://github.com/kuanyulin}{@kuanyulin}}
+
+\begin{document}
+
+\maketitle
+
+\section{簡介}
+
+\cvline{}{\begin{itemize}
+\item 擁有 10 年以上供應鏈管理經驗，專精需求預測、S\&OP、採購與物流配送優化。
+\item 曾帶領跨國團隊完成 ERP 與 APS 系統導入，將庫存周轉率提升 28\%，缺貨率降低至 2\% 以下。
+\item 擅長以數據分析驅動決策，熟悉 SAP、Power BI、Python 與進階 Excel。
+\item 具備跨部門溝通與供應商談判能力，能在高變動環境中平衡成本、服務與風險。
+\end{itemize}}
+\section{教育背景}
+
+\cventry{2005年9月–2009年6月}
+        {學士，企業管理學系，成績：3.9/4.0}
+        {國立政治大學}
+        {\url{https://www.nccu.edu.tw}}
+        {}
+        {\begin{itemize}
+\item 主修企業管理，並選修供應鏈管理與商業數據分析相關課程。
+\item 透過專題研究建立需求預測、流程改善與成本分析基礎。
+\item 擔任系學會活動幹部，累積跨組協作與專案執行經驗。
+\end{itemize}
+\textbf{課程}：統計學、作業管理、供應鏈管理、財務管理、資訊管理、國際貿易實務、管理科學、商業數據分析}
+\section{工作經歷}
+
+\cventry{2020年1月至今}
+        {供應鏈經理}
+        {台灣智鏈科技股份有限公司}
+        {\url{https://www.smartchain-tech.tw}}
+        {}
+        {\begin{itemize}
+\item 帶領 8 人供應鏈團隊，負責需求規劃、採購、倉儲與進出口作業。
+\item 建立月度 S\&OP 流程，整合業務、製造與採購預測，將預測準確率提升 18\%。
+\item 主导 ERP 與 APS 系統導入，串接訂單、庫存與產能資料，縮短排程作業時間 35\%。
+\item 重整供應商分級與交期管理機制，降低關鍵物料缺料風險並改善現金流。
+\item 與財務及營運團隊協作，年度物流與倉儲成本降低 12\%。
+\end{itemize}
+\textbf{關鍵字}：S\&OP、需求預測、庫存優化、ERP 導入、供應商管理}
+
+\cventry{2015年3月–2019年12月}
+        {資深供應鏈專員}
+        {宏亞國際物流股份有限公司}
+        {\url{https://www.hongya-logistics.com.tw}}
+        {}
+        {\begin{itemize}
+\item 負責亞太區倉儲網路規劃與運輸配送優化，服務電子零件與消費性產品客戶。
+\item 分析各倉庫吞吐量與運輸成本，提出網路重整方案，每年節省約新台幣 1,200 萬元。
+\item 建立供應商交期與異常追蹤看板，將延遲交貨案件降低 25\%。
+\item 協調報關行、承運商與海外倉庫，確保進出口作業符合法規與時效要求。
+\end{itemize}
+\textbf{關鍵字}：倉儲網路、運輸優化、進出口作業、成本分析、交期管理}
+
+\cventry{2009年7月–2015年2月}
+        {採購專員}
+        {大豐電子股份有限公司}
+        {\url{https://www.dafong-electronics.com.tw}}
+        {}
+        {\begin{itemize}
+\item 負責電子零組件與包裝材料採購，管理 60 餘家國內外供應商。
+\item 執行詢價、比價與合約談判，透過集中採購與替代料評估降低採購成本 9\%。
+\item 與研發及品保團隊合作處理供應商異常，建立來料品質與交期改善紀錄。
+\item 協助導入採購電子化作業，提升請購與訂單處理效率。
+\end{itemize}
+\textbf{關鍵字}：策略採購、合約談判、替代料評估、供應商評鑑、成本控制}
+\section{語言}
+
+\cvline{中文}{母語或雙語水平 \hfill \textbf{關鍵字}：母語、商業書信}
+\cvline{英語}{完全專業水平 \hfill \textbf{關鍵字}：TOEIC 920、跨國會議}
+\cvline{日語}{有限工作水平 \hfill \textbf{關鍵字}：JLPT N3}
+\section{專業技能}
+
+\cvline{供應鏈規劃}{專家 \hfill \textbf{關鍵字}：S\&OP、需求預測、庫存優化、產能規劃、主生產排程}
+\cvline{採購與供應商管理}{高級 \hfill \textbf{關鍵字}：策略採購、合約談判、供應商評鑑、風險管理、成本控制}
+\cvline{物流與倉儲}{高級 \hfill \textbf{關鍵字}：倉儲管理、運輸規劃、進出口作業、冷鏈物流、配送優化}
+\cvline{數據分析與系統}{高級 \hfill \textbf{關鍵字}：SAP、Power BI、Python、SQL、進階 Excel}
+\cvline{領導與跨部門協作}{專家 \hfill \textbf{關鍵字}：團隊領導、跨部門溝通、變革管理、專案管理、教練指導}
+\section{榮譽}
+
+\cventry{2023年11月}
+        {台灣智鏈科技股份有限公司}
+        {年度供應鏈卓越獎}
+        {}
+        {}
+        {\begin{itemize}
+\item 表揚在 S\&OP 流程建置、庫存優化與跨部門協作上的卓越貢獻。
+\item 專案成果使庫存周轉率提升 28\%，並有效降低缺貨與呆滯料風險。
+\end{itemize}}
+
+\cventry{2018年12月}
+        {宏亞國際物流股份有限公司}
+        {最佳流程改善獎}
+        {}
+        {}
+        {\begin{itemize}
+\item 肯定亞太倉儲網路重整專案在成本控制與服務效率上的顯著改善。
+\item 透過數據分析與跨單位協調，建立可複製的物流優化方法。
+\end{itemize}}
+\section{證書}
+
+\cventry{2018年8月}
+        {APICS}
+        {CSCP 供應鏈專業認證}
+        {\url{https://www.ascm.org/credentials/certifications/cscp/}}
+        {}
+        {}
+
+\cventry{2021年5月}
+        {國際專案管理學會}
+        {PMP 國際專案管理師}
+        {\url{https://www.pmi.org/certifications/project-management-pmp}}
+        {}
+        {}
+\section{出版刊物}
+
+\cventry{2022年3月}
+        {以預測分析優化台灣電子業庫存策略}
+        {現代物流管理月刊}
+        {\url{https://www.logistics-monthly.tw/articles/predictive-inventory}}
+        {}
+        {\begin{itemize}
+\item 探討需求預測模型如何應用於電子零組件庫存管理。
+\item 提出結合 S\&OP 與數據視覺化的實務做法，協助企業降低缺貨與超儲風險。
+\end{itemize}}
+
+\cventry{2021年9月}
+        {供應鏈韌性下的供應商分級管理}
+        {產業管理評論}
+        {\url{https://www.industry-review.tw/articles/supplier-segmentation}}
+        {}
+        {\begin{itemize}
+\item 分析供應商分級管理在風險控管與交期穩定上的關鍵角色。
+\item 提供製造業建立供應商績效指標與備援機制的參考架構。
+\end{itemize}}
+\section{項目}
+
+\cventry{2021年1月–2022年12月}
+        {導入 APS 與 Power BI 戰情室，整合需求、採購與庫存資料。}
+        {供應鏈數位轉型專案}
+        {\url{https://www.smartchain-tech.tw/projects/sc-digital}}
+        {}
+        {\begin{itemize}
+\item 主導需求、採購、倉儲與製造資料整合，建立單一供應鏈數據來源。
+\item 導入 APS 排程與 Power BI 管理看板，提升排程透明度與異常反應速度。
+\item 專案上線後，排程作業時間縮短 35\%，庫存周轉率提升 28\%。
+\end{itemize}
+\textbf{關鍵字}：數位轉型、APS、Power BI、流程優化}
+
+\cventry{2017年3月–2018年11月}
+        {重新規劃亞太區 6 個倉庫與運輸路線，降低整體物流成本。}
+        {亞太倉儲網路重整}
+        {\url{https://www.hongya-logistics.com.tw/projects/apac-warehouse}}
+        {}
+        {\begin{itemize}
+\item 分析各倉庫吞吐量、服務水準與運輸成本，提出倉庫整併與路線調整方案。
+\item 協調客戶、承運商與海外營運團隊，分階段完成搬遷與作業移轉。
+\item 每年節省約新台幣 1,200 萬元物流成本，並維持訂單準時交付率。
+\end{itemize}
+\textbf{關鍵字}：倉儲網路、運輸優化、成本降低}
+\section{興趣愛好}
+
+\cvline{戶外運動}{登山、馬拉松、自行車}
+\cvline{閱讀}{供應鏈管理、商業策略、歷史}
+\cvline{語言學習}{日文、英文}
+\section{志願服務}
+
+\cventry{2021年3月至今}
+        {產業講師}
+        {台灣供應鏈管理協會}
+        {\url{https://www.tsca.org.tw}}
+        {}
+        {\begin{itemize}
+\item 定期分享 S\&OP、庫存管理與供應鏈數位轉型實務案例。
+\item 協助協會規劃專業工作坊，促進產業經驗交流。
+\end{itemize}}
+    
+
+\cventry{2016年1月–2019年12月}
+        {物流志工}
+        {天下希望關懷協會}
+        {\url{https://www.hopecare.org.tw}}
+        {}
+        {\begin{itemize}
+\item 協助物資整理、分類與配送安排，支援偏鄉關懷活動。
+\item 運用物流規劃經驗改善物資調度流程，提升配送效率。
+\end{itemize}}
+    
+\end{document}

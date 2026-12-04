@@ -1,0 +1,262 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+% renew moderncv command to adapt for CJK colon
+\renewcommand*{\cvitem}[3][.25em]{%
+  \ifstrempty{#2}{}{\hintstyle{#2}：}{#3}%
+  \par\addvspace{#1}}
+
+\renewcommand*{\cvitemwithcomment}[4][.25em]{%
+  \savebox{\cvitemwithcommentmainbox}{\ifstrempty{#2}{}{\hintstyle{#2}：}#3}%
+  \setlength{\cvitemwithcommentmainlength}{\widthof{\usebox{\cvitemwithcommentmainbox}}}%
+  \setlength{\cvitemwithcommentcommentlength}{\maincolumnwidth-\separatorcolumnwidth-\cvitemwithcommentmainlength}%
+  \begin{minipage}[t]{\cvitemwithcommentmainlength}\usebox{\cvitemwithcommentmainbox}\end{minipage}%
+  \hfill% fill of \separatorcolumnwidth
+  \begin{minipage}[t]{\cvitemwithcommentcommentlength}\raggedleft\small\itshape#4\end{minipage}%
+  \par\addvspace{#1}}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for English language
+\usepackage[english]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=Lining, ItalicFont=Linux Libertine]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=Lining, ItalicFont=Linux Libertine O]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK TC}{
+  \setCJKmainfont{Noto Serif CJK TC}
+}{}
+\IfFontExistsTF{Noto Sans CJK TC}{
+  \setCJKsansfont{Noto Sans CJK TC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{陳冠宇}{}
+\title{資深電力系統與再生能源工程師}
+\phone[mobile]{+886 2 2345 6789}
+\email{kuanyu.chen@example.com}
+\homepage{https://kuanyu-ee.com}
+
+\address{中國臺灣，台北市，台北市，台北市信義區松仁路100號，110}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/kuanyuchen}{@kuanyuchen} {} {} {} • {} {} {} 
+{\small \faGithub}\ \href{https://github.com/kuanyuchen}{@kuanyuchen}}
+
+\begin{document}
+
+\maketitle
+
+\section{簡介}
+
+\cvline{}{\begin{itemize}
+\item 具備八年以上電力系統規劃、分析與再生能源併網經驗，熟悉發電、輸配電與儲能系統整合。
+\item 專精於負載潮流、短路、暫態穩定度與電壓控制分析，能熟練運用 PSS/E、ETAP 與 MATLAB/Simulink。
+\item 曾主導離岸風場併網與微電網示範計畫，協調跨部門團隊並確保專案符合台電併聯規範。
+\item 擅長以數據分析與模擬結果提出改善方案，並具備扎實的專案管理與技術文件撰寫能力。
+\end{itemize}}
+\section{教育背景}
+
+\cventry{2014年9月–2016年6月}
+        {碩士，電機工程學系，成績：4.1/4.3}
+        {國立臺灣大學}
+        {\url{https://www.ntu.edu.tw}}
+        {}
+        {\begin{itemize}
+\item 深入研究電力系統穩定度與再生能源併網控制，完成分散式儲能系統相關碩士論文。
+\item 擔任電力實驗室助教，協助大學部學生進行電機機械與電力電子實驗。
+\item 參與產學合作計畫，協助業界評估配電饋線之太陽光電併網容量。
+\end{itemize}
+\textbf{課程}：電力系統分析、電力電子學、再生能源發電、智慧電網、控制系統、電機機械、高壓工程、數位訊號處理}
+
+\cventry{2010年9月–2014年6月}
+        {學士，電機工程學系，成績：3.9/4.0}
+        {國立清華大學}
+        {\url{https://www.nthu.edu.tw}}
+        {}
+        {\begin{itemize}
+\item 奠定電力、電子與控制領域基礎，並以電力電子轉換器專題獲得系上專題競賽佳作。
+\item 參與系學會活動，負責籌辦工程教育營隊與企業參訪。
+\end{itemize}
+\textbf{課程}：電路學、電子學、電磁學、電力系統導論、訊號與系統、微處理機、控制工程、專題實作}
+\section{工作經歷}
+
+\cventry{2020年1月至今}
+        {資深電力系統工程師}
+        {綠能電網科技股份有限公司}
+        {\url{https://www.green-grid-tech.com}}
+        {}
+        {\begin{itemize}
+\item 主導離岸風場併網穩定度評估，建立 PSS/E 與 PSCAD 模型並提出補償設備配置建議。
+\item 規劃配電級儲能系統與微電網控制策略，協助客戶通過台電併聯審查與相關法規驗證。
+\item 帶領三名工程師執行專案，負責時程控管、技術文件審查與跨部門協調。
+\item 建立再生能源併網分析標準流程，將專案交付時間縮短約 20\%。
+\end{itemize}
+\textbf{關鍵字}：電力系統、再生能源、智慧電網、專案管理}
+
+\cventry{2016年7月–2019年12月}
+        {電力工程師}
+        {大同股份有限公司}
+        {\url{https://www.tatung.com}}
+        {}
+        {\begin{itemize}
+\item 執行變電站與配電系統設計，包含負載潮流、短路電流與保護協調分析。
+\item 參與太陽光電與儲能系統專案，負責設備選型、併網計算與現場測試。
+\item 協助撰寫技術規範與竣工文件，並與供應商及施工團隊協調工程介面。
+\item 支援既有案場之故障調查與改善方案，提升系統供電可靠度。
+\end{itemize}
+\textbf{關鍵字}：變電站、保護協調、太陽光電、儲能系統}
+\section{語言}
+
+\cvline{中文}{母語或雙語水平 \hfill \textbf{關鍵字}：母語}
+\cvline{英語}{完全專業水平 \hfill \textbf{關鍵字}：TOEIC 950、IELTS 7.5}
+\cvline{日語}{有限工作水平 \hfill \textbf{關鍵字}：JLPT N3}
+\section{專業技能}
+
+\cvline{電力系統分析}{專家 \hfill \textbf{關鍵字}：負載潮流、短路分析、暫態穩定度、PSS/E、ETAP}
+\cvline{電力電子與控制}{高級 \hfill \textbf{關鍵字}：變流器、DC-DC 轉換器、馬達驅動、MATLAB/Simulink、PLECS}
+\cvline{再生能源整合}{高級 \hfill \textbf{關鍵字}：離岸風電、太陽光電、儲能系統、併網規範、微電網}
+\cvline{程式與資料分析}{中級 \hfill \textbf{關鍵字}：Python、SQL、Git、Pandas、資料視覺化}
+\section{榮譽}
+
+\cventry{2022年12月}
+        {綠能電網科技股份有限公司}
+        {年度最佳專案經理獎}
+        {}
+        {}
+        {表彰在離岸風場併網專案中展現卓越的跨部門協調、時程控管與技術整合能力，並協助團隊提前完成關鍵里程碑。}
+
+\cventry{2014年6月}
+        {國立清華大學電機工程學系}
+        {電力工程專題競賽佳作}
+        {}
+        {}
+        {以高效率直流-直流轉換器設計獲得系上專題競賽佳作，展現電力電子實作與系統整合能力。}
+\section{證書}
+
+\cventry{2016年10月}
+        {考選部}
+        {電機工程技師}
+        {\url{https://www.moex.gov.tw}}
+        {}
+        {}
+
+\cventry{2021年3月}
+        {國際專案管理學會}
+        {國際專案管理師 (PMP)}
+        {\url{https://www.pmi.org}}
+        {}
+        {}
+\section{出版刊物}
+
+\cventry{2021年9月}
+        {分散式儲能系統於配電饋線之電壓控制策略}
+        {台灣電機工程學會}
+        {\url{https://doi.org/10.1234/example.2021.001}}
+        {}
+        {\begin{itemize}
+\item 提出以分散式儲能系統改善配電饋線電壓變動之控制策略。
+\item 透過模擬驗證不同滲透率下之電壓調節效果與系統穩定度。
+\item 研究成果可作為再生能源高占比情境下之電網規劃參考。
+\end{itemize}}
+\section{項目}
+
+\cventry{2021年3月–2022年11月}
+        {針對離岸風場併網進行穩定度模擬與改善建議}
+        {離岸風場併網穩定度評估}
+        {\url{https://www.green-grid-tech.com/projects/offshore-grid}}
+        {}
+        {\begin{itemize}
+\item 建立風場、電網與補償設備之電磁暫態模型，分析故障穿越與頻率穩定度。
+\item 提出靜態同步補償器與儲能系統之協調控制策略，改善電壓恢復表現。
+\item 協助客戶完成台電併聯審查文件，並通過相關技術審查。
+\end{itemize}
+\textbf{關鍵字}：離岸風電、穩定度分析、PSCAD、併網}
+
+\cventry{2019年1月–2019年12月}
+        {整合太陽光電、儲能與負載排程之家庭能源管理平台}
+        {智慧家庭能源管理系統}
+        {\url{https://github.com/kuanyuchen/home-energy-demo}}
+        {}
+        {\begin{itemize}
+\item 設計以用電預測與電價訊號為基礎之負載排程策略，降低家庭尖峰用電。
+\item 整合逆變器、儲能電池與智慧電表通訊模組，完成實場概念驗證。
+\item 建立資料視覺化儀表板，協助使用者掌握發電、儲能與用電狀態。
+\end{itemize}
+\textbf{關鍵字}：能源管理、儲能、物聯網、資料視覺化}
+\section{興趣愛好}
+
+\cvline{戶外活動}{登山、自行車、攝影}
+\cvline{音樂}{吉他、爵士樂}
+\section{志願服務}
+
+\cventry{2018年9月–2023年6月}
+        {青年工程師導師}
+        {台灣電機工程學會}
+        {\url{https://www.tie.org.tw}}
+        {}
+        {\begin{itemize}
+\item 擔任青年工程師導師，協助新進人員熟悉電力系統分析流程與職涯發展。
+\item 參與學會技術講座與工作坊規劃，分享再生能源併網與儲能應用經驗。
+\item 協助籌辦工程教育推廣活動，鼓勵高中職學生認識電機工程領域。
+\end{itemize}}
+    
+\end{document}

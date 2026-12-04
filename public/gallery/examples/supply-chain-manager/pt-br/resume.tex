@@ -1,0 +1,272 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for Brazilian Portuguese language
+% ref:
+% - https://latex3.github.io/babel/guides/locale-portuguese.html
+\usepackage[brazilian]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+}{}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{Mariana Costa Almeida}{}
+\title{Gerente de Cadeia de Suprimentos Sênior}
+\phone[mobile]{+55 11 98765-4321}
+\email{mariana.almeida@exemplo.com.br}
+\homepage{https://marianaalmeida.com.br}
+
+\address{Av. Paulista, 1578, Bela Vista, São Paulo, São Paulo, Brasil, 01310-200}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/marianaalmeida}{@marianaalmeida} {} {} {} • {} {} {} 
+{\small \faMedium}\ \href{https://medium.com/@marianaalmeida}{@marianaalmeida}}
+
+\begin{document}
+
+\maketitle
+
+\section{Informações Básicas}
+
+\cvline{}{Gerente de cadeia de suprimentos com mais de 12 anos de experiência em planejamento, compras, logística e melhoria contínua. Atuação em empresas de distribuição, transporte e varejo, liderando equipes multidisciplinares e projetos de transformação operacional.
+%
+\begin{itemize}
+\item Redução de custos logísticos em 18\% por meio de redesenho de malha e negociação com transportadoras.
+\item Implantação de S\&OP e torre de controle, elevando o OTIF de 88\% para 96\%.
+\item Gestão de orçamento anual de R\$ 120 milhões e desenvolvimento de fornecedores estratégicos.
+\item Forte domínio de ERP SAP, Power BI, Lean Six Sigma e análise de indicadores.
+\end{itemize}}
+\section{Formação}
+
+\cventry{mar. de 2006–dez. de 2010}
+        {Bacharelado, Engenharia de Produção, Nota: 8.7/10}
+        {Universidade de São Paulo}
+        {\url{https://www.usp.br}}
+        {}
+        {\begin{itemize}
+\item Formação sólida em otimização de processos, análise quantitativa e gestão de operações.
+\item Desenvolvimento de projetos aplicados em logística, previsão de demanda e melhoria de produtividade.
+\item Participação em equipes multidisciplinares com foco em resultados e resolução de problemas complexos.
+\end{itemize}
+\textbf{Cursos}: Gestão de Operações, Logística Empresarial, Pesquisa Operacional, Engenharia Econômica, Gestão da Qualidade, Planejamento e Controle da Produção, Simulação de Sistemas, Gestão de Projetos}
+
+\cventry{fev. de 2014–dez. de 2016}
+        {Mestrado, Administração de Empresas, Nota: 9.1/10}
+        {Fundação Getulio Vargas}
+        {\url{https://www.fgv.br}}
+        {}
+        {\begin{itemize}
+\item Especialização em gestão de operações e cadeia de suprimentos com abordagem estratégica.
+\item Trabalho de conclusão sobre integração de S\&OP e indicadores de desempenho logístico.
+\item Aperfeiçoamento em negociação, liderança e gestão financeira aplicada à logística.
+\end{itemize}
+\textbf{Cursos}: Gestão de Operações, Logística Empresarial, Compras e Suprimentos, Análise de Decisão, Gestão de Projetos, Finanças Corporativas}
+\section{Experiência Profissional}
+
+\cventry{jan. de 2021–Atual}
+        {Gerente de Cadeia de Suprimentos Sênior}
+        {Nexo Logística Integrada}
+        {\url{https://www.nexolog.com.br}}
+        {}
+        {\begin{itemize}
+\item Liderança da área de cadeia de suprimentos, com equipes de planejamento, compras, armazenagem e transporte.
+\item Implantação de processo de S\&OP corporativo, integrando vendas, operações e finanças para decisões mais assertivas.
+\item Redesenho da malha logística nacional, reduzindo custo total em 18\% e melhorando o nível de serviço.
+\item Gestão de orçamento anual de R\$ 120 milhões, com acompanhamento mensal de KPIs e planos de ação corretivos.
+\item Desenvolvimento de fornecedores estratégicos e implantação de contratos de longo prazo com ganhos de produtividade.
+\end{itemize}
+\textbf{Palavras-chave}: S\&OP, Redução de Custos, Gestão de Estoques, Logística Nacional, KPIs Logísticos}
+
+\cventry{jan. de 2016–dez. de 2020}
+        {Coordenador de Logística e Suprimentos}
+        {Grupo Andrade Distribuição}
+        {\url{https://www.grupoandrade.com.br}}
+        {}
+        {\begin{itemize}
+\item Coordenação de equipes de planejamento de demanda, compras e operações logísticas em cinco centros de distribuição.
+\item Reestruturação do processo de previsão de vendas, reduzindo rupturas em 22\% e excesso de estoque em 15\%.
+\item Negociação com transportadoras e operadores logísticos, gerando economia anual de R\$ 8,5 milhões.
+\item Implantação de rotinas de acuracidade de estoque e inventário cíclico, elevando o índice de acuracidade para 99,2\%.
+\item Participação em projeto de integração de ERP e automação de relatórios gerenciais.
+\end{itemize}
+\textbf{Palavras-chave}: Previsão de Vendas, Gestão de Estoques, Negociação, Transporte, Acuracidade}
+
+\cventry{abr. de 2010–dez. de 2015}
+        {Analista de Logística Sênior}
+        {Transportes Sul Brasil}
+        {\url{https://www.transportessulbrasil.com.br}}
+        {}
+        {\begin{itemize}
+\item Planejamento e monitoramento de rotas de distribuição regional, com foco em prazo, custo e segurança.
+\item Análise de indicadores operacionais e proposição de melhorias para redução de avarias e atrasos.
+\item Apoio à implantação de sistema de rastreamento e torre de controle para cargas em trânsito.
+\item Interface com clientes, transportadoras e centros de distribuição para resolução de ocorrências.
+\end{itemize}
+\textbf{Palavras-chave}: Roteirização, Indicadores, Distribuição, Atendimento ao Cliente, Rastreamento}
+\section{Idiomas}
+
+\cvline{Português}{Nativo ou Bilíngue \hfill \textbf{Palavras-chave}: Nativo}
+\cvline{Inglês}{Proficiência Profissional Fluente \hfill \textbf{Palavras-chave}: TOEIC 950, Negociação internacional}
+\cvline{Espanhol}{Proficiência Profissional Limitada \hfill \textbf{Palavras-chave}: Reuniões de negócios}
+\section{Competências}
+
+\cvline{Cadeia de Suprimentos}{Especialista \hfill \textbf{Palavras-chave}: Planejamento de Demanda, S\&OP, Gestão de Estoques, Previsão de Vendas, Cadeia de Suprimentos}
+\cvline{Operações e Logística}{Avançado \hfill \textbf{Palavras-chave}: Logística Internacional, Transporte e Armazenagem, Roteirização, Redução de Custos, KPIs Logísticos}
+\cvline{Compras e Fornecedores}{Avançado \hfill \textbf{Palavras-chave}: Compras Estratégicas, Negociação com Fornecedores, Gestão de Riscos, Contratos, Homologação}
+\cvline{Tecnologia e Análise}{Avançado \hfill \textbf{Palavras-chave}: ERP SAP, Power BI, Excel Avançado, Lean Six Sigma, Análise de Dados}
+\section{Prêmios}
+
+\cventry{nov. de 2023}
+        {Associação Brasileira de Logística}
+        {Prêmio de Excelência em Logística}
+        {}
+        {}
+        {Reconhecimento pela implantação de torre de controle e S\&OP integrado, com melhoria significativa de nível de serviço e redução de custos.}
+
+\cventry{dez. de 2019}
+        {Grupo Andrade Distribuição}
+        {Reconhecimento por Redução de Custos}
+        {}
+        {}
+        {Premiação interna pelos resultados obtidos na renegociação de contratos logísticos e otimização da rede de distribuição.}
+\section{Certificados}
+
+\cventry{jun. de 2022}
+        {ASCM}
+        {Certified Supply Chain Professional (CSCP)}
+        {\url{https://www.ascm.org/credentials/cscp/}}
+        {}
+        {}
+
+\cventry{ago. de 2019}
+        {Instituto Lean Brasil}
+        {Lean Six Sigma Green Belt}
+        {\url{https://www.leanseisigmabrasil.com.br}}
+        {}
+        {}
+
+\cventry{mar. de 2021}
+        {SAP}
+        {SAP S/4HANA Supply Chain}
+        {\url{https://www.sap.com/products/erp/s4hana.html}}
+        {}
+        {}
+\section{Publicações}
+
+\cventry{set. de 2023}
+        {Torre de Controle - visibilidade ponta a ponta na cadeia de suprimentos}
+        {Revista Tecnologística}
+        {\url{https://www.revistatecnologistica.com.br/artigos/torre-controle}}
+        {}
+        {Artigo sobre a implantação de torres de controle logísticas, com práticas para integrar dados, elevar a visibilidade e melhorar a tomada de decisão na cadeia de suprimentos.}
+\section{Projetos}
+
+\cventry{mar. de 2022–jun. de 2023}
+        {Projeto de visibilidade end-to-end para operações multimodais.}
+        {Implantação de Torre de Controle Logística}
+        {\url{https://www.nexolog.com.br/projetos/torre-controle}}
+        {}
+        {\begin{itemize}
+\item Estruturação de torre de controle com integração de dados de transporte, armazenagem e estoque.
+\item Definição de KPIs em tempo real e rotinas de exceção para cargas críticas.
+\item Ganhos de 12\% em produtividade operacional e melhoria do OTIF de 88\% para 96\%.
+\end{itemize}
+\textbf{Palavras-chave}: Torre de Controle, Visibilidade, Multimodal, KPIs}
+
+\cventry{fev. de 2018–nov. de 2019}
+        {Otimização da rede de centros de distribuição e rotas.}
+        {Redesenho da Malha de Distribuição}
+        {\url{https://www.grupoandrade.com.br/projetos/malha}}
+        {}
+        {\begin{itemize}
+\item Análise de demanda regional e simulação de cenários para redistribuição de estoques.
+\item Redução de 15\% no custo de transferência entre centros de distribuição.
+\item Melhoria no prazo de entrega em regiões com maior criticidade operacional.
+\end{itemize}
+\textbf{Palavras-chave}: Malha Logística, Otimização, Centro de Distribuição, Custos}
+\section{Interesses}
+
+\cvline{Logística Humanitária}{Voluntariado, Gestão de Doações, Resposta a Desastres}
+\cvline{Esportes}{Corrida de Rua, Ciclismo, Trilhas}
+\cvline{Leitura}{Gestão, Biografias, Economia}
+\section{Voluntariado}
+
+\cventry{abr. de 2021–Atual}
+        {Mentor em Gestão de Suprimentos}
+        {Instituto Logística Solidária}
+        {\url{https://www.logisticasolidaria.org.br}}
+        {}
+        {\begin{itemize}
+\item Mentoria para pequenas organizações sociais em planejamento de compras, estoques e distribuição de doações.
+\item Apoio na estruturação de rotinas de controle e indicadores para operações humanitárias.
+\item Participação em campanhas de arrecadação e logística de resposta a emergências.
+\end{itemize}}
+    
+\end{document}

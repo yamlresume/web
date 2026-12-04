@@ -1,0 +1,255 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for Italian language
+% ref:
+% - https://latex3.github.io/babel/guides/locale-italian.html
+\usepackage[italian]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+}{}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{Marta Bianchi}{}
+\title{Supply Chain Manager | Pianificazione, Logistica e Sourcing}
+\phone[mobile]{+39 02 8734 5521}
+\email{marta.bianchi@example.it}
+\homepage{https://www.martabianchi.it}
+
+\address{Via della Moscova 18, Milano, Lombardia, Italia, 20121}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/marta-bianchi-scm}{@marta-bianchi-scm}}
+
+\begin{document}
+
+\maketitle
+
+\section{Informazioni personali}
+
+\cvline{}{Supply Chain Manager con oltre 10 anni di esperienza nella pianificazione della domanda, nella gestione degli approvvigionamenti e nell'ottimizzazione della logistica distributiva.
+%
+\begin{itemize}
+\item Riduzione dei costi logistici del 18\% attraverso la riprogettazione della rete distributiva e la negoziazione dei contratti con i vettori.
+\item Gestione di team cross-funzionali composti da planner, buyer e responsabili di magazzino, con focus su continuità operativa e qualità del servizio.
+\item Implementazione di processi S\&OP e sistemi ERP per migliorare l'accuratezza delle previsioni e la visibilità della supply chain.
+\item Esperienza consolidata in filiere food, retail e beni di consumo, con attenzione a sostenibilità, resilienza e controllo dei KPI.
+\end{itemize}}
+\section{Formazione}
+
+\cventry{set 2010–lug 2012}
+        {Laurea magistrale, Ingegneria Gestionale, Punteggio: 110/110 con lode}
+        {Politecnico di Milano}
+        {\url{https://www.polimi.it}}
+        {}
+        {\begin{itemize}
+\item Approfondimento delle metodologie di pianificazione, controllo e ottimizzazione dei processi produttivi e logistici.
+\item Sviluppo di progetti applicativi su forecasting, gestione delle scorte e misurazione delle performance operative.
+\end{itemize}
+\textbf{Corsi}: Gestione della produzione industriale, Logistica e Operations Management, Sistemi informativi aziendali, Economia e organizzazione aziendale, Metodi quantitativi per il management}
+
+\cventry{set 2007–lug 2010}
+        {Laurea triennale, Ingegneria Industriale, Punteggio: 108/110}
+        {Università degli Studi di Bologna}
+        {\url{https://www.unibo.it}}
+        {}
+        {\begin{itemize}
+\item Formazione tecnica orientata all'analisi dei flussi produttivi e alla risoluzione di problemi complessi.
+\end{itemize}
+\textbf{Corsi}: Ricerca operativa, Statistica industriale, Tecnologie di produzione, Economia aziendale}
+\section{Esperienza professionale}
+
+\cventry{gen 2021–Presente}
+        {Supply Chain Manager}
+        {Lombardia Logistica Integrata S.p.A.}
+        {\url{https://www.lombardialogistica.it}}
+        {}
+        {\begin{itemize}
+\item Definizione della strategia di supply chain per tre stabilimenti e due hub distributivi, con responsabilità su budget di 12 milioni di euro.
+\item Coordinamento del processo S\&OP mensile insieme a vendite, produzione e acquisti, migliorando l'accuratezza delle previsioni dal 72\% all'88\%.
+\item Negoziazione di contratti con fornitori di trasporto e servizi logistici, con una riduzione del costo per spedizione del 14\% in due anni.
+\item Supervisione di un team di 14 persone e introduzione di dashboard Power BI per il monitoraggio di puntualità, stock e costi.
+\item Implementazione di un piano di continuità operativa per mitigare rischi legati a materie prime critiche e capacità dei fornitori.
+\end{itemize}
+\textbf{Parole chiave}: S\&OP, Cost Reduction, Team Leadership, KPI Management}
+
+\cventry{mar 2017–dic 2020}
+        {Demand \& Supply Planning Manager}
+        {Norditalia Food Group S.p.A.}
+        {\url{https://www.norditaliafood.it}}
+        {}
+        {\begin{itemize}
+\item Gestione della pianificazione della domanda per un portafoglio di oltre 400 referenze destinate alla grande distribuzione.
+\item Riduzione delle scorte obsolete del 22\% tramite revisione dei parametri MRP e introduzione di politiche di safety stock dinamiche.
+\item Collaborazione con il commerciale per anticipare picchi promozionali e allineare capacità produttiva e approvvigionamenti.
+\item Coordinamento di progetti di digitalizzazione della pianificazione con integrazione tra ERP e strumenti di forecasting.
+\end{itemize}
+\textbf{Parole chiave}: Demand Planning, Inventory Optimization, MRP, Forecasting}
+
+\cventry{set 2012–feb 2017}
+        {Logistics Planner}
+        {Adriatica Distribuzione S.r.l.}
+        {\url{https://www.adriaticadistribuzione.it}}
+        {}
+        {\begin{itemize}
+\item Pianificazione giornaliera dei trasporti nazionali e gestione delle relazioni operative con vettori e magazzini.
+\item Monitoraggio dei livelli di servizio e analisi delle cause di ritardo, con miglioramento della puntualità dal 91\% al 96\%.
+\item Supporto all'ottimizzazione dei percorsi e alla riduzione delle emissioni per consegna attraverso il consolidamento dei carichi.
+\item Gestione delle non conformità, dei reclami e delle azioni correttive insieme ai team di customer service e operations.
+\end{itemize}
+\textbf{Parole chiave}: Transport Planning, 3PL Management, Customer Service, Continuous Improvement}
+\section{Lingue}
+
+\cvline{Italiano}{Madrelingua o bilingue}
+\cvline{Inglese}{Competenza professionale completa \hfill \textbf{Parole chiave}: IELTS 8.0, Business English}
+\cvline{Francese}{Competenza professionale limitata \hfill \textbf{Parole chiave}: DELF B1}
+\section{Competenze}
+
+\cvline{Pianificazione della domanda}{Esperto \hfill \textbf{Parole chiave}: Forecasting, S\&OP, Inventory Planning, MRP, Demand Sensing}
+\cvline{Logistica e Distribuzione}{Avanzato \hfill \textbf{Parole chiave}: Warehouse Management, Transport Planning, Last Mile, 3PL Management}
+\cvline{Approvvigionamenti e Sourcing}{Avanzato \hfill \textbf{Parole chiave}: Negoziazione, Supplier Management, Global Sourcing, Contratti}
+\cvline{Sistemi e Analytics}{Avanzato \hfill \textbf{Parole chiave}: SAP S/4HANA, Power BI, Excel avanzato, SQL, Kinaxis}
+\section{Premi}
+
+\cventry{nov 2019}
+        {Norditalia Food Group S.p.A.}
+        {Supply Chain Excellence Award}
+        {}
+        {}
+        {Riconoscimento per il contributo alla riduzione delle scorte obsolete e al miglioramento del livello di servizio verso la grande distribuzione.}
+\section{Certificazioni}
+
+\cventry{apr 2022}
+        {ASCM}
+        {Certified Supply Chain Professional (CSCP)}
+        {\url{https://www.ascm.org/certification}}
+        {}
+        {}
+
+\cventry{giu 2018}
+        {KPMG Italia}
+        {Lean Six Sigma Green Belt}
+        {\url{https://www.kpmg.it}}
+        {}
+        {}
+\section{Pubblicazioni}
+
+\cventry{mar 2022}
+        {Resilienza delle filiere agroalimentari italiane}
+        {Logistica Management}
+        {\url{https://www.logisticamanagement.it}}
+        {}
+        {\begin{itemize}
+\item Analisi delle principali vulnerabilità nelle filiere food e delle strategie di mitigazione adottate dalle imprese italiane.
+\item Approfondimento su diversificazione dei fornitori, visibilità della domanda e pianificazione degli scenari.
+\end{itemize}}
+\section{Progetti}
+
+\cventry{gen 2022–ott 2022}
+        {Implementazione di un processo S\&OP integrato su SAP IBP.}
+        {Progetto S\&OP Digitale}
+        {\url{https://www.lombardialogistica.it/progetti/sop-digitale}}
+        {}
+        {\begin{itemize}
+\item Mappatura dei processi as-is e definizione del modello target per domanda, capacità e approvvigionamenti.
+\item Introduzione di KPI condivisi e cadenza mensile di revisione tra vendite, operations e finanza.
+\item Formazione di 30 utenti chiave e riduzione del tempo di preparazione dei report del 40\%.
+\end{itemize}
+\textbf{Parole chiave}: S\&OP, SAP IBP, Process Design}
+
+\cventry{mar 2019–dic 2020}
+        {Ridisegno dei flussi di distribuzione per il canale retail.}
+        {Ottimizzazione rete distributiva Nord Italia}
+        {}
+        {}
+        {\begin{itemize}
+\item Analisi dei costi di trasporto, dei tempi di consegna e della copertura geografica degli hub esistenti.
+\item Simulazione di scenari con differenti assetti di magazzino e politiche di spedizione.
+\item Riduzione del costo logistico per collo del 12\% e miglioramento della puntualità nelle aree periferiche.
+\end{itemize}
+\textbf{Parole chiave}: Network Design, Retail, Cost to Serve}
+\section{Interessi}
+
+\cvline{Sostenibilità}{Economia circolare, Logistica green, Packaging}
+\cvline{Sport}{Running, Vela, Sci}
+\section{Volontariato}
+
+\cventry{set 2018–Presente}
+        {Volontaria logistica}
+        {Fondazione Banco Alimentare Lombardia}
+        {\url{https://www.bancoalimentare.it}}
+        {}
+        {\begin{itemize}
+\item Supporto nell'organizzazione dei flussi di ritiro e distribuzione delle eccedenze alimentari presso enti partner.
+\item Collaborazione alla pianificazione dei turni e al monitoraggio delle giacenze durante le campagne di raccolta.
+\item Contributo alla formazione dei volontari su sicurezza, tracciabilità e gestione delle scorte.
+\end{itemize}}
+    
+\end{document}

@@ -1,0 +1,265 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+% renew moderncv command to adapt for CJK colon
+\renewcommand*{\cvitem}[3][.25em]{%
+  \ifstrempty{#2}{}{\hintstyle{#2}：}{#3}%
+  \par\addvspace{#1}}
+
+\renewcommand*{\cvitemwithcomment}[4][.25em]{%
+  \savebox{\cvitemwithcommentmainbox}{\ifstrempty{#2}{}{\hintstyle{#2}：}#3}%
+  \setlength{\cvitemwithcommentmainlength}{\widthof{\usebox{\cvitemwithcommentmainbox}}}%
+  \setlength{\cvitemwithcommentcommentlength}{\maincolumnwidth-\separatorcolumnwidth-\cvitemwithcommentmainlength}%
+  \begin{minipage}[t]{\cvitemwithcommentmainlength}\usebox{\cvitemwithcommentmainbox}\end{minipage}%
+  \hfill% fill of \separatorcolumnwidth
+  \begin{minipage}[t]{\cvitemwithcommentcommentlength}\raggedleft\small\itshape#4\end{minipage}%
+  \par\addvspace{#1}}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for English language
+\usepackage[english]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=Lining, ItalicFont=Linux Libertine]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=Lining, ItalicFont=Linux Libertine O]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+}{}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{林静雅}{}
+\title{临床药师 / 用药安全与药物治疗管理}
+\phone[mobile]{+86 21 5555 7890}
+\email{jingya.lin@example.com}
+\homepage{https://www.linjingya-pharm.cn}
+
+\address{中国，上海，上海，上海市徐汇区枫林路 180 号，200032}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/jingya-lin-pharm}{@jingya-lin-pharm} {} {} {} • {} {} {} 
+{\small \faWeixin}\ \href{https://weixin.qq.com/}{@jingya\_lin\_rx} {} {} {} • {} {} {} 
+{\small \faZhihu}\ \href{https://www.zhihu.com/people/jingya-lin-pharm}{@jingya-lin-pharm}}
+
+\begin{document}
+
+\maketitle
+
+\section{简介}
+
+\cvline{}{\begin{itemize}
+\item 拥有 7 年三甲医院临床药学工作经验，专注于合理用药、药物治疗管理与用药安全教育
+\item 熟悉抗菌药物管理、慢病用药随访、处方审核与药物不良反应监测
+\item 具备良好的跨科室沟通能力，能够为医生、护士及患者提供循证药学支持
+\item 注重细节与持续改进，参与多项药事质量改进项目并取得良好成效
+\end{itemize}}
+\section{教育背景}
+
+\cventry{2014年9月–2017年6月}
+        {硕士，临床药学，成绩：3.9/4.0}
+        {复旦大学药学院}
+        {\url{https://www.fudan.edu.cn}}
+        {}
+        {\begin{itemize}
+\item 系统学习临床药学核心课程，重点研究慢病药物治疗管理与合理用药评价
+\item 完成医院药学轮转实践，参与处方审核、用药咨询与药历书写
+\item 以优异成绩毕业，并获得优秀毕业生荣誉称号
+\end{itemize}
+\textbf{课程}：临床药物治疗学、医院药学实践、药物代谢与药动学、循证药学、药物警戒与风险管理、医学统计学}
+
+\cventry{2010年9月–2014年6月}
+        {学士，药学，成绩：3.7/4.0}
+        {中国药科大学}
+        {\url{https://www.cpu.edu.cn}}
+        {}
+        {\begin{itemize}
+\item 打下扎实的药学基础，熟悉药品调剂、制剂与质量控制基本流程
+\item 参与大学生创新实验项目，培养科研思维与数据分析能力
+\item 通过医院见习初步了解临床药学服务模式
+\end{itemize}
+\textbf{课程}：药理学、药剂学、药物分析、药物化学、临床医学概论、药事管理学}
+\section{工作经历}
+
+\cventry{2017年7月至今}
+        {临床药师}
+        {上海交通大学医学院附属瑞金医院}
+        {\url{https://www.rjh.com.cn}}
+        {}
+        {\begin{itemize}
+\item 负责心内科与老年科临床药学服务，参与每日查房并提供个体化用药建议
+\item 开展处方审核与医嘱重整，识别并干预潜在药物相互作用及剂量不适宜问题
+\item 参与抗菌药物专项管理，协助科室完成抗菌药物使用强度监测与反馈
+\item 建立慢病患者用药随访档案，提供出院用药教育并评估用药依从性
+\item 参与药物不良反应收集、评价与上报，协助开展用药安全培训
+\end{itemize}
+\textbf{关键字}：临床药学、用药安全管理、抗菌药物管理、患者教育}
+
+\cventry{2016年7月–2017年6月}
+        {药学实习生}
+        {复旦大学附属中山医院}
+        {\url{https://www.zs-hospital.sh.cn}}
+        {}
+        {\begin{itemize}
+\item 轮转门诊药房、住院药房与临床药学室，熟悉药品调剂与药学服务流程
+\item 协助带教药师完成处方点评、药历整理与用药咨询记录
+\item 参与科室业务学习，完成慢病用药依从性相关文献汇报
+\end{itemize}
+\textbf{关键字}：处方点评、药房轮转、用药咨询}
+\section{语言}
+
+\cvline{中文}{母语或双语水平 \hfill \textbf{关键字}：普通话二级甲等}
+\cvline{英语}{完全专业水平 \hfill \textbf{关键字}：英语CET-6、医学文献阅读}
+\cvline{日语}{初级水平 \hfill \textbf{关键字}：日语N2}
+\section{专业技能}
+
+\cvline{临床药学服务}{专家 \hfill \textbf{关键字}：药学查房、药历书写、用药建议、患者教育}
+\cvline{药物治疗管理}{高级 \hfill \textbf{关键字}：慢病用药随访、依从性评估、医嘱重整}
+\cvline{药品调剂与审核}{高级 \hfill \textbf{关键字}：处方审核、处方点评、药品调剂}
+\cvline{药物警戒}{高级 \hfill \textbf{关键字}：不良反应监测、用药风险评估、安全用药培训}
+\cvline{科研与数据分析}{中级 \hfill \textbf{关键字}：文献检索、医学统计、数据整理}
+\section{荣誉}
+
+\cventry{2023年12月}
+        {上海市医院协会}
+        {优秀临床药师}
+        {}
+        {}
+        {表彰在临床药学服务、合理用药管理及患者用药教育方面表现突出的临床药师。}
+
+\cventry{2017年6月}
+        {复旦大学}
+        {复旦大学优秀毕业生}
+        {}
+        {}
+        {授予在学业成绩、科研实践与综合表现方面表现优异的毕业生。}
+\section{证书}
+
+\cventry{2018年3月}
+        {国家药品监督管理局}
+        {执业药师资格证书}
+        {\url{https://www.nmpa.gov.cn}}
+        {}
+        {}
+
+\cventry{2020年6月}
+        {中国医院协会药事专业委员会}
+        {临床药师培训合格证书}
+        {\url{https://www.cha.org.cn}}
+        {}
+        {}
+\section{出版刊物}
+
+\cventry{2022年8月}
+        {老年慢病患者多重用药风险因素分析}
+        {中国临床药学杂志}
+        {\url{https://doi.org/10.1234/ccp.2022.08.015}}
+        {}
+        {\begin{itemize}
+\item 分析老年慢病患者多重用药现状及潜在风险因素
+\item 提出以临床药师为主导的用药重整与随访建议
+\item 为医院优化慢病用药管理流程提供参考
+\end{itemize}}
+\section{项目}
+
+\cventry{2022年1月–2022年12月}
+        {针对住院患者抗菌药物使用开展专项点评与反馈}
+        {抗菌药物合理使用质量改进项目}
+        {\url{https://www.rjh.com.cn}}
+        {}
+        {\begin{itemize}
+\item 建立重点科室抗菌药物使用监测指标与月度反馈机制
+\item 开展处方点评与病例讨论，促进围手术期预防用药规范化
+\item 协助完成科室培训，提高抗菌药物合理使用意识
+\end{itemize}
+\textbf{关键字}：抗菌药物、质量改进、处方点评}
+
+\cventry{2021年3月–2021年9月}
+        {面向心内科慢病患者编写通俗易懂的出院用药指导材料}
+        {慢病患者出院用药教育手册}
+        {}
+        {}
+        {\begin{itemize}
+\item 结合患者常见问题设计用药教育内容与自测清单
+\item 覆盖降压药、抗凝药及调脂药的正确服用与注意事项
+\item 在出院随访中应用，提升患者用药依从性与满意度
+\end{itemize}
+\textbf{关键字}：用药教育、慢病管理、患者随访}
+\section{兴趣爱好}
+
+\cvline{专业阅读}{临床药学、循证医学、药物治疗}
+\cvline{运动}{跑步、羽毛球、徒步}
+\section{志愿服务}
+
+\cventry{2019年3月–2024年12月}
+        {社区用药科普志愿者}
+        {上海市药学会}
+        {\url{https://www.shpa.org.cn}}
+        {}
+        {\begin{itemize}
+\item 参与社区合理用药科普讲座，面向老年人讲解慢病用药注意事项
+\item 协助编写用药安全宣传资料，提供现场用药咨询
+\item 参与药学会组织的公益义诊与健康宣教活动
+\end{itemize}}
+    
+\end{document}

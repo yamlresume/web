@@ -1,0 +1,252 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for French language
+% ref:
+% - https://latex3.github.io/babel/guides/locale-french.html
+\usepackage[french]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+}{}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{Claire Moreau}{}
+\title{Comptable senior spécialisée en PME et fiscalité}
+\phone[mobile]{+33 4 72 10 45 89}
+\email{claire.moreau@exemple.fr}
+\homepage{https://www.clairemoreau-finance.fr}
+
+\address{14 rue de la Charité, Lyon, Auvergne-Rhône-Alpes, France, 69002}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/claire-moreau-finance}{@claire-moreau-finance} {} {} {} • {} {} {} 
+{\small \faMedium}\ \href{https://medium.com/@clairemoreau-finance}{@clairemoreau-finance}}
+
+\begin{document}
+
+\maketitle
+
+\section{Informations de base}
+
+\cvline{}{Comptable senior avec plus de 8 ans d'expérience en cabinet et en entreprise, spécialisée dans la tenue comptable, la fiscalité et le reporting financier des PME.
+%
+\begin{itemize}
+\item Maîtrise des cycles comptables de A à Z, des déclarations fiscales et des clôtures périodiques
+\item Expérience solide sur Sage 100, Cegid Loop, Pennylane et Excel avancé
+\item Approche rigoureuse, sens de l'organisation et goût du travail en équipe
+\end{itemize}}
+\section{Formation}
+
+\cventry{sept. 2014–juil. 2016}
+        {Master, Comptabilité, contrôle, audit, Score : Mention Bien}
+        {Université Jean Moulin Lyon 3}
+        {\url{https://www.univ-lyon3.fr/}}
+        {}
+        {\begin{itemize}
+\item Formation orientée vers la pratique comptable, le contrôle de gestion et l'audit
+\item Réalisation d'un mémoire professionnel sur la fiabilisation des clôtures mensuelles en PME
+\item Projet de fin d'études mené avec un cabinet régional sur l'optimisation des déclarations de TVA
+\end{itemize}
+\textbf{Cours} : Comptabilité approfondie, Fiscalité des entreprises, Contrôle de gestion, Audit financier, Droit des sociétés, Finance d'entreprise, Systèmes d'information comptable}
+
+\cventry{sept. 2011–juin 2013}
+        {Diplôme, Comptabilité et gestion, Score : Mention Très bien}
+        {Lycée La Martinière Duchère}
+        {}
+        {}
+        {\begin{itemize}
+\item Acquisition des fondamentaux de la comptabilité générale, de la gestion et du droit des affaires
+\item Stage de découverte en cabinet comptable de quatre semaines
+\end{itemize}}
+\section{Expérience professionnelle}
+
+\cventry{janv. 2021–Present}
+        {Comptable senior}
+        {Cabinet Rhône Expertise Comptable}
+        {\url{https://www.rhone-expertise.fr}}
+        {}
+        {\begin{itemize}
+\item Gère un portefeuille de 35 PME dans les secteurs du commerce, de l'industrie et des services
+\item Réalise les clôtures mensuelles et annuelles, les révisions comptables et les bilans
+\item Prépare et contrôle les déclarations de TVA, d'IS, de CFE et de CVAE
+\item Supervise deux assistants comptables et participe à leur montée en compétences
+\item Développe des tableaux de bord de suivi de trésorerie et de marge pour les clients
+\end{itemize}
+\textbf{Mots-clés} : PME, Clôtures, Fiscalité, Management, Sage 100, Reporting}
+
+\cventry{sept. 2017–déc. 2020}
+        {Comptable}
+        {Groupe Serinor}
+        {\url{https://www.groupe-serinor.fr}}
+        {}
+        {\begin{itemize}
+\item Tenue de la comptabilité générale et auxiliaire de trois sociétés du groupe
+\item Gestion des comptes fournisseurs et clients, lettrage et relances
+\item Réalisation des rapprochements bancaires et du suivi des immobilisations
+\item Participation aux clôtures trimestrielles et à la préparation des liasses fiscales
+\end{itemize}
+\textbf{Mots-clés} : Comptabilité générale, Fournisseurs, Clients, Rapprochements, TVA}
+
+\cventry{sept. 2016–août 2017}
+        {Assistant comptable}
+        {Cabinet Delmas \& Associés}
+        {\url{https://www.delmas-associes.fr}}
+        {}
+        {\begin{itemize}
+\item Saisie et contrôle des pièces comptables pour un portefeuille de TPE
+\item Préparation des déclarations de TVA et des échéances fiscales courantes
+\item Classement, archivage et assistance à la préparation des bilans
+\end{itemize}
+\textbf{Mots-clés} : Saisie, Lettrage, Déclarations, Dossiers clients}
+\section{Langues}
+
+\cvline{Français}{Niveau natif ou bilingue \hfill \textbf{Mots-clés} : Langue maternelle}
+\cvline{Anglais}{Niveau professionnel complet \hfill \textbf{Mots-clés} : TOEIC 920, Anglais professionnel}
+\cvline{Espagnol}{Niveau de travail limité \hfill \textbf{Mots-clés} : Conversation courante}
+\section{Compétences}
+
+\cvline{Comptabilité générale}{Expert \hfill \textbf{Mots-clés} : Saisie comptable, Lettrage, Rapprochement bancaire, Déclarations TVA, Bilan, Compte de résultat}
+\cvline{Fiscalité}{Avancé \hfill \textbf{Mots-clés} : TVA, Impôt sur les sociétés, CFE, CVAE, Liasses fiscales}
+\cvline{Contrôle de gestion}{Intermédiaire \hfill \textbf{Mots-clés} : Budgets, Reporting, Analyse des écarts, Tableaux de bord}
+\cvline{Logiciels comptables}{Avancé \hfill \textbf{Mots-clés} : Sage 100, Cegid Loop, Pennylane, Excel avancé, Power BI}
+\section{Récompenses}
+
+\cventry{juil. 2016}
+        {Université Jean Moulin Lyon 3}
+        {Prix du meilleur mémoire professionnel}
+        {}
+        {}
+        {Distinction décernée pour un mémoire sur la fiabilisation des clôtures mensuelles dans les PME, récompensant la rigueur méthodologique et la qualité des recommandations opérationnelles.}
+\section{Certificats}
+
+\cventry{mars 2020}
+        {Sage France}
+        {Certification Sage 100 Comptabilité}
+        {\url{https://www.sage.com/fr-fr/}}
+        {}
+        {}
+
+\cventry{févr. 2022}
+        {Isograd}
+        {Certification TOSA Excel avancé}
+        {\url{https://www.isograd.com}}
+        {}
+        {}
+
+\cventry{juil. 2014}
+        {Ministère de l'Enseignement supérieur}
+        {Diplôme de Comptabilité et de Gestion (DCG)}
+        {}
+        {}
+        {}
+\section{Projets}
+
+\cventry{mars 2022–juin 2022}
+        {Outil de suivi mensuel de la trésorerie pour un portefeuille de PME.}
+        {Tableau de bord de trésorerie PME}
+        {}
+        {}
+        {\begin{itemize}
+\item Conception d'un modèle Excel et Power BI consolidant les encaissements, décaissements et soldes bancaires
+\item Automatisation des alertes sur les tensions de trésorerie et les échéances fiscales
+\item Déploiement auprès de 12 clients et formation des équipes à l'utilisation du tableau de bord
+\end{itemize}
+\textbf{Mots-clés} : Trésorerie, Power BI, Excel, PME}
+
+\cventry{sept. 2021–déc. 2021}
+        {Automatisation du contrôle et de la préparation des déclarations de TVA.}
+        {Digitalisation des déclarations de TVA}
+        {}
+        {}
+        {\begin{itemize}
+\item Cartographie des flux de facturation et identification des points de contrôle critiques
+\item Mise en place d'un fichier de contrôle automatisé réduisant de 30 \% le temps de préparation
+\item Rédaction d'une procédure interne et formation des collaborateurs du cabinet
+\end{itemize}
+\textbf{Mots-clés} : TVA, Automatisation, Contrôle interne, Processus}
+\section{Centres d'intérêt}
+
+\cvline{Randonnée}{Alpes, Itinérance}
+\cvline{Lecture}{Économie, Biographies}
+\cvline{Bénévolat}{Accompagnement budgétaire}
+\section{Bénévolat}
+
+\cventry{sept. 2019–Present}
+        {Bénévole en accompagnement budgétaire}
+        {Association Finances Solidaires}
+        {\url{https://www.finances-solidaires.fr}}
+        {}
+        {\begin{itemize}
+\item Accompagne des ménages en difficulté dans la construction et le suivi de leur budget
+\item Anime des ateliers de sensibilisation à la gestion budgétaire et à la prévention du surendettement
+\item Contribue à la formation des nouveaux bénévoles de l'association
+\end{itemize}}
+    
+\end{document}

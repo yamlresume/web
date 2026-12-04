@@ -1,0 +1,250 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for Spanish language
+% \usepackage[spanish]{babel} has some conflicting issues with moderncv
+% so we have to use enable the following options to make it work
+%
+% ref:
+% - https://tex.stackexchange.com/a/140161/36007
+\usepackage[spanish,es-lcroman]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+}{}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{María Fernández Gómez}{}
+\title{Abogada Corporativa Senior | Especialista en Fusiones y Adquisiciones}
+\phone[mobile]{+34 612 345 678}
+\email{maria.fernandez@bufetefernandez.es}
+\homepage{https://www.mariafernandezabogada.com}
+
+\address{Calle de Serrano, 45, Madrid, Comunidad de Madrid, España, 28001}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/mariafernandezabogada}{@mariafernandezabogada} {} {} {} • {} {} {} 
+{\small \faTwitter}\ \href{https://twitter.com/mariaf\_abogada}{@mariaf\_abogada}}
+
+\begin{document}
+
+\maketitle
+
+\section{Información básica}
+
+\cvline{}{\begin{itemize}
+\item Abogada con más de 8 años de experiencia en derecho corporativo y mercantil.
+\item Especializada en fusiones y adquisiciones, contratos comerciales y gobierno corporativo.
+\item Sólida trayectoria asesorando a empresas nacionales e internacionales en operaciones complejas.
+\item Reconocida por su capacidad de negociación y enfoque estratégico.
+\end{itemize}}
+\section{Educación}
+
+\cventry{sept 2010–jun 2015}
+        {Licenciatura, Derecho, Puntuación: 8.5}
+        {Universidad Complutense de Madrid}
+        {\url{https://www.ucm.es}}
+        {}
+        {\begin{itemize}
+\item Formación integral en todas las ramas del derecho.
+\item Participación en moot courts y clínicas jurídicas.
+\item Matrícula de honor en Derecho Mercantil.
+\end{itemize}
+\textbf{Cursos}: Derecho Civil, Derecho Mercantil, Derecho Penal, Derecho Administrativo, Derecho Laboral, Derecho Fiscal}
+
+\cventry{sept 2015–jun 2016}
+        {Maestría, Derecho Corporativo, Puntuación: 9.0}
+        {IE Law School}
+        {\url{https://www.ie.edu/law-school}}
+        {}
+        {\begin{itemize}
+\item Especialización en operaciones de M\&A y derecho societario.
+\item Trabajo fin de máster sobre cláusulas de indemnización en contratos de compraventa.
+\end{itemize}
+\textbf{Cursos}: Fusiones y Adquisiciones, Contratos Internacionales, Gobierno Corporativo, Finanzas para Abogados}
+\section{Experiencia laboral}
+
+\cventry{ene 2020 hasta la fecha}
+        {Abogada Senior}
+        {Bufete Fernández \& Asociados}
+        {\url{https://www.bufetefernandez.es}}
+        {}
+        {\begin{itemize}
+\item Liderazgo de un equipo de 5 abogados en la gestión de operaciones de M\&A.
+\item Asesoramiento a clientes nacionales e internacionales en contratos comerciales.
+\item Supervisión de due diligence legal en transacciones de hasta 50 millones de euros.
+\item Desarrollo de estrategias de gobierno corporativo y cumplimiento normativo.
+\end{itemize}
+\textbf{Palabras clave}: Fusiones y adquisiciones, Contratos comerciales, Gobierno corporativo, Due diligence}
+
+\cventry{sept 2016–dic 2019}
+        {Abogada Asociada}
+        {LexCorp Abogados}
+        {\url{https://www.lexcorp.es}}
+        {}
+        {\begin{itemize}
+\item Redacción y negociación de contratos mercantiles y laborales.
+\item Asistencia en procedimientos de reestructuración empresarial.
+\item Colaboración en la defensa de clientes en litigios societarios.
+\item Gestión de relaciones con reguladores y administraciones públicas.
+\end{itemize}
+\textbf{Palabras clave}: Contratos mercantiles, Reestructuración, Litigios societarios, Negociación}
+
+\cventry{jun 2015–ago 2015}
+        {Pasante}
+        {Bufete Martínez \& Asociados}
+        {\url{https://www.martinezasociados.es}}
+        {}
+        {\begin{itemize}
+\item Apoyo en la preparación de documentos legales y escritos judiciales.
+\item Investigación jurídica y análisis de jurisprudencia.
+\item Asistencia en reuniones con clientes y audiencias.
+\end{itemize}
+\textbf{Palabras clave}: Investigación jurídica, Redacción legal, Jurisprudencia}
+\section{Idiomas}
+
+\cvline{Español}{Competencia nativa o bilingüe \hfill \textbf{Palabras clave}: Español nativo}
+\cvline{Inglés}{Competencia profesional plena \hfill \textbf{Palabras clave}: TOEFL 115, Inglés jurídico}
+\cvline{Francés}{Competencia limitada de trabajo \hfill \textbf{Palabras clave}: DELF B1}
+\section{Competencias}
+
+\cvline{Derecho Corporativo}{Experto \hfill \textbf{Palabras clave}: Fusiones y adquisiciones, Contratos, Gobierno corporativo, Derecho societario}
+\cvline{Derecho Laboral}{Avanzado \hfill \textbf{Palabras clave}: Negociación colectiva, Despidos, Contratos de trabajo}
+\cvline{Derecho Fiscal}{Intermedio \hfill \textbf{Palabras clave}: Impuesto de sociedades, IVA, Planificación fiscal}
+\cvline{Habilidades Blandas}{Experto \hfill \textbf{Palabras clave}: Negociación, Liderazgo, Comunicación, Resolución de conflictos}
+\cvline{Idiomas Jurídicos}{Avanzado \hfill \textbf{Palabras clave}: Inglés jurídico, Contratos internacionales}
+\section{Premios}
+
+\cventry{dic 2018}
+        {Ilustre Colegio de Abogados de Madrid}
+        {Premio a la Mejor Abogada Joven}
+        {}
+        {}
+        {Reconocimiento por la excelencia en la práctica del derecho corporativo.}
+
+\cventry{sept 2012}
+        {Universidad Complutense de Madrid}
+        {Beca de Excelencia Académica}
+        {}
+        {}
+        {Beca otorgada por méritos académicos sobresalientes.}
+\section{Certificados}
+
+\cventry{mar 2019}
+        {Ilustre Colegio de Abogados de Madrid}
+        {Certificado de Especialización en Derecho Corporativo}
+        {\url{https://www.icam.es/certificacion}}
+        {}
+        {}
+
+\cventry{jul 2020}
+        {IE Law School}
+        {Curso de Fusiones y Adquisiciones}
+        {\url{https://www.ie.edu/law-school/curso-ma}}
+        {}
+        {}
+\section{Publicaciones}
+
+\cventry{oct 2021}
+        {El impacto de la COVID-19 en las fusiones y adquisiciones en España}
+        {Revista de Derecho Mercantil}
+        {\url{https://www.revistaderechomercantil.com/articulo}}
+        {}
+        {Análisis de las cláusulas de fuerza mayor y su aplicación en operaciones de M\&A durante la pandemia.}
+\section{Proyectos}
+
+\cventry{ene 2021 hasta la fecha}
+        {Programa de asesoramiento legal gratuito para emprendedores}
+        {Asesoría Legal Pro Bono para Startups}
+        {\url{https://www.bufetefernandez.es/pro-bono}}
+        {}
+        {\begin{itemize}
+\item Asesoramiento a más de 20 startups en constitución, contratos y propiedad intelectual.
+\item Organización de talleres sobre aspectos legales para emprendedores.
+\item Coordinación con otros abogados voluntarios para ampliar el alcance del programa.
+\end{itemize}
+\textbf{Palabras clave}: Pro bono, Startups, Derecho corporativo}
+\section{Intereses}
+
+\cvline{Lectura}{Novela histórica, Ensayo jurídico}
+\cvline{Deporte}{Running, Yoga}
+\section{Voluntariado}
+
+\cventry{sept 2018 hasta la fecha}
+        {Voluntaria Jurídica}
+        {Fundación Legal Aid}
+        {\url{https://www.legalaid.org}}
+        {}
+        {\begin{itemize}
+\item Asistencia legal gratuita a personas en situación de vulnerabilidad.
+\item Colaboración en la redacción de demandas y recursos.
+\item Participación en jornadas de orientación legal comunitaria.
+\end{itemize}}
+    
+\end{document}

@@ -1,0 +1,244 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for Dutch language
+% ref:
+% - https://latex3.github.io/babel/guides/locale-dutch.html
+\usepackage[dutch]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+}{}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{Sanne de Vries}{}
+\title{Senior Corporate Recruiter}
+\phone[mobile]{+31 6 12345678}
+\email{sanne.devries@example.nl}
+\homepage{https://www.sannedevries.nl}
+
+\address{Keizersgracht 123, Amsterdam, Noord-Holland, Nederland, 1015 CJ}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/sannedevries}{@sannedevries} {} {} {} • {} {} {} 
+{\small \faTwitter}\ \href{https://twitter.com/sannedevries}{@sannedevries}}
+
+\begin{document}
+
+\maketitle
+
+\section{Basis Informatie}
+
+\cvline{}{\begin{itemize}
+\item Ervaren recruiter met 8+ jaar ervaring in het werven van talent voor tech- en finance-organisaties
+\item Sterk in het opbouwen van duurzame kandidatenrelaties en het verbeteren van de candidate experience
+\item Data-gedreven aanpak voor sourcing, selectie en employer branding
+\item Teamspeler met uitstekende communicatieve vaardigheden in Nederlands en Engels
+\end{itemize}}
+\section{Opleidingen}
+
+\cventry{sep 2014–jul 2016}
+        {Master, Arbeids- en Organisatiepsychologie, Score: 8.2}
+        {Universiteit van Amsterdam}
+        {\url{https://www.uva.nl}}
+        {}
+        {\begin{itemize}
+\item Gespecialiseerd in personeelsselectie, assessment en arbeidsmotivatie
+\item Onderzoek gedaan naar de invloed van employer branding op sollicitanten
+\item Scriptie bekroond met een 8,5
+\end{itemize}
+\textbf{Cursussen}: Personeelsselectie en Assessment, Arbeidsmotivatie en Prestaties, Organisatiecultuur en Verandering, Human Resource Management, Onderzoeksmethoden in de Psychologie}
+
+\cventry{sep 2010–jul 2014}
+        {Bachelor, Human Resource Management, Score: 7.8}
+        {Hogeschool van Amsterdam}
+        {\url{https://www.hva.nl}}
+        {}
+        {\begin{itemize}
+\item Basis gelegd voor recruitment en HR-processen
+\item Stage gelopen bij een recruitmentbureau in Amsterdam
+\end{itemize}
+\textbf{Cursussen}: Werving en Selectie, Arbeidsrecht, Organisatiegedrag, HR Analytics}
+\section{Werkervaring}
+
+\cventry{mrt 2021–Heden}
+        {Senior Corporate Recruiter}
+        {TalentPeak}
+        {\url{https://www.talentpeak.nl}}
+        {}
+        {\begin{itemize}
+\item Eindverantwoordelijk voor de werving van tech- en producttalent voor een scale-up met 200+ medewerkers
+\item Ontwikkelde een datagedreven sourcingstrategie die de time-to-hire met 30\% verlaagde
+\item Implementeerde een nieuw ATS en geautomatiseerde kandidatenworkflows
+\item Begeleidde en coachte een team van twee junior recruiters
+\item Verbeterde de candidate experience met een NPS van 8,5
+\end{itemize}
+\textbf{Trefwoorden}: Corporate Recruitment, Tech werving, Employer Branding, Data-analyse, Coaching}
+
+\cventry{sep 2017–feb 2021}
+        {Recruitment Consultant}
+        {Randstad}
+        {\url{https://www.randstad.nl}}
+        {}
+        {\begin{itemize}
+\item Wierf kandidaten voor finance- en IT-functies bij uiteenlopende opdrachtgevers
+\item Beheerde het volledige recruitmentproces van vacature-intake tot plaatsing
+\item Realiseerde een jaarlijkse omzetgroei van 15\% binnen het eigen portfolio
+\item Onderhield een actief netwerk van kandidaten en opdrachtgevers
+\end{itemize}
+\textbf{Trefwoorden}: Werving en Selectie, Finance, IT, Accountmanagement}
+
+\cventry{aug 2016–aug 2017}
+        {Junior Recruiter}
+        {YoungCapital}
+        {\url{https://www.youngcapital.nl}}
+        {}
+        {\begin{itemize}
+\item Wierf studenten en starters voor tijdelijke en vaste functies
+\item Verzorgde screening, interviews en referentiechecks
+\item Droeg bij aan de groei van het klantenbestand in de regio Amsterdam
+\end{itemize}
+\textbf{Trefwoorden}: Studentenwerving, Screening, Interviews}
+\section{Talen}
+
+\cvline{Nederlands}{Moedertaal of tweetalige vaardigheid \hfill \textbf{Trefwoorden}: Moedertaal}
+\cvline{Engels}{Volledige professionele vaardigheid \hfill \textbf{Trefwoorden}: TOEFL 110, IELTS 7.5}
+\cvline{Duits}{Beperkte werkvaardigheid \hfill \textbf{Trefwoorden}: B2}
+\cvline{Frans}{Elementaire vaardigheid \hfill \textbf{Trefwoorden}: A2}
+\section{Vaardigheden}
+
+\cvline{Recruitment}{Expert \hfill \textbf{Trefwoorden}: Sourcing, Interviewing, Assessment, Candidate Experience, Talent Pipeline}
+\cvline{Employer Branding}{Geavanceerd \hfill \textbf{Trefwoorden}: Campagnes, Social Media, Contentstrategie, EVP}
+\cvline{HR Analytics}{Geavanceerd \hfill \textbf{Trefwoorden}: ATS-rapportages, Data-analyse, KPI's, Excel, Power BI}
+\cvline{Tools}{Geavanceerd \hfill \textbf{Trefwoorden}: LinkedIn Recruiter, Greenhouse, Recruitee, Bullhorn, Hootsuite}
+\section{Onderscheidingen}
+
+\cventry{nov 2023}
+        {Recruitment Awards Nederland}
+        {Recruiter of the Year}
+        {}
+        {}
+        {\begin{itemize}
+\item Erkend voor innovatieve sourcingstrategie en uitzonderlijke candidate experience
+\end{itemize}}
+\section{Certificaten}
+
+\cventry{mei 2018}
+        {AIRS}
+        {Certified Internet Recruiter (CIR)}
+        {\url{https://www.airs.com}}
+        {}
+        {}
+
+\cventry{jan 2022}
+        {LinkedIn}
+        {LinkedIn Talent Insights}
+        {\url{https://www.linkedin.com}}
+        {}
+        {}
+\section{Publicaties}
+
+\cventry{mrt 2022}
+        {De kracht van datagedreven recruitment}
+        {HR Magazine Nederland}
+        {\url{https://www.hrmagazine.nl}}
+        {}
+        {\begin{itemize}
+\item Artikel over het gebruik van data om wervingsprocessen te optimaliseren
+\item Gepresenteerd op het HR Tech Congres 2022
+\end{itemize}}
+\section{Projecten}
+
+\cventry{jan 2023–jun 2023}
+        {Een real-time dashboard voor recruitment-KPI's}
+        {Recruitment Dashboard}
+        {\url{https://www.talentpeak.nl/dashboard}}
+        {}
+        {\begin{itemize}
+\item Ontwikkelde een dashboard om time-to-hire, cost-per-hire en kandidatensatisfactie te monitoren
+\item Gebruikt door het hele recruitmentteam en management
+\end{itemize}
+\textbf{Trefwoorden}: Dashboard, KPI's, Recruitment Analytics}
+\section{Interesses}
+
+\cvline{Sport}{Hardlopen, Yoga, Padel}
+\cvline{Reizen}{Wandelen, Stedentrips, Fotografie}
+\section{Vrijwilligerswerk}
+
+\cventry{jan 2019–Heden}
+        {Loopbaanmentor}
+        {Stichting Mentoren}
+        {\url{https://www.stichtingmentoren.nl}}
+        {}
+        {\begin{itemize}
+\item Begeleidde jongeren bij het vinden van een passende studie of baan
+\item Verzorgde workshops over solliciteren en cv-opbouw
+\end{itemize}}
+    
+\end{document}

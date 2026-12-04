@@ -1,0 +1,271 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+% renew moderncv command to adapt for CJK colon
+\renewcommand*{\cvitem}[3][.25em]{%
+  \ifstrempty{#2}{}{\hintstyle{#2}：}{#3}%
+  \par\addvspace{#1}}
+
+\renewcommand*{\cvitemwithcomment}[4][.25em]{%
+  \savebox{\cvitemwithcommentmainbox}{\ifstrempty{#2}{}{\hintstyle{#2}：}#3}%
+  \setlength{\cvitemwithcommentmainlength}{\widthof{\usebox{\cvitemwithcommentmainbox}}}%
+  \setlength{\cvitemwithcommentcommentlength}{\maincolumnwidth-\separatorcolumnwidth-\cvitemwithcommentmainlength}%
+  \begin{minipage}[t]{\cvitemwithcommentmainlength}\usebox{\cvitemwithcommentmainbox}\end{minipage}%
+  \hfill% fill of \separatorcolumnwidth
+  \begin{minipage}[t]{\cvitemwithcommentcommentlength}\raggedleft\small\itshape#4\end{minipage}%
+  \par\addvspace{#1}}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for English language
+\usepackage[english]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=Lining, ItalicFont=Linux Libertine]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=Lining, ItalicFont=Linux Libertine O]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK JP}{
+  \setCJKmainfont{Noto Serif CJK JP}
+}{}
+\IfFontExistsTF{Noto Sans CJK JP}{
+  \setCJKsansfont{Noto Sans CJK JP}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{高橋 圭介}{}
+\title{法人営業マネージャー | B2B SaaS事業成長}
+\phone[mobile]{+81 90-1234-5678}
+\email{keisuke.takahashi@example.jp}
+\homepage{https://www.keisuke-takahashi.jp}
+
+\address{日本、東京都、千代田区、東京都千代田区丸の内1-2-3、100-0005}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/keisuke-takahashi-sales}{@keisuke-takahashi-sales} {} {} {} • {} {} {} 
+{\small \faTwitter}\ \href{https://twitter.com/keisuke\_sales}{@keisuke\_sales}}
+
+\begin{document}
+
+\maketitle
+
+\section{基本情報}
+
+\cvline{}{\begin{itemize}
+\item B2B SaaS領域で12年以上の法人営業経験を持ち、直近6年は営業マネージャーとして組織をリード
+\item 新規開拓から大型商談、既存顧客深耕まで一貫した営業プロセスを設計し、チーム売上を3年で2.2倍に拡大
+\item データに基づくパイプライン管理とコーチングを重視し、若手営業の立ち上げと定着を支援
+\item 英語での商談・契約交渉が可能で、海外拠点やグローバル顧客との折衝経験も豊富
+\item 顧客課題の本質を捉えたソリューション提案と、現場を巻き込むリーダーシップに強み
+\end{itemize}}
+\section{学歴}
+
+\cventry{2005年4月～2009年3月}
+        {学士、商学部 商学科、成績：3.7/4.0}
+        {慶應義塾大学}
+        {\url{https://www.keio.ac.jp/}}
+        {}
+        {\begin{itemize}
+\item マーケティングと企業戦略を中心に履修し、顧客価値の創造と競争優位性について学ぶ
+\item ゼミではB2B企業の営業戦略に関する事例研究に取り組み、チームで成果発表を実施
+\item 海外提携校との合同プログラムに参加し、異文化環境でのコミュニケーション力を養う
+\end{itemize}
+\textbf{コース}：マーケティング論、消費者行動論、企業戦略論、財務会計、組織行動学、国際経営論}
+\section{職歴}
+
+\cventry{2019年4月～現在}
+        {営業本部 営業マネージャー}
+        {株式会社クラウドブリッジ}
+        {\url{https://www.cloudbridge.co.jp}}
+        {}
+        {\begin{itemize}
+\item エンタープライズ向けB2B SaaSの営業チームを統括し、年間売上目標120\%達成を3期連続で実現
+\item 営業プロセスの標準化とCRM活用を推進し、商談化率を18\%から27\%へ改善
+\item 新規開拓担当・インサイドセールス・カスタマーサクセス間の連携体制を構築し、顧客ライフサイクル全体の収益を拡大
+\item メンバー12名の採用・育成・評価を担当し、若手営業の早期戦力化を支援
+\item 大型商談では自らエグゼクティブスポンサーとして顧客経営層と折衝し、複数年契約の獲得をリード
+\end{itemize}
+\textbf{キーワード}：法人営業、チームマネジメント、収益成長、Salesforce、エンタープライズ}
+
+\cventry{2014年4月～2019年3月}
+        {シニアアカウントエグゼクティブ}
+        {株式会社日本ビジネスソリューションズ}
+        {\url{https://www.nbs-solutions.co.jp}}
+        {}
+        {\begin{itemize}
+\item 製造業・流通業向けに業務改善ソリューションを提案し、年間売上目標を5期連続で達成
+\item 新規顧客開拓と既存顧客のアップセルを両立し、担当ポートフォリオの売上を2.4倍に拡大
+\item 顧客の経営課題をヒアリングし、ROI試算を含む提案書を作成して意思決定層へのプレゼンテーションを実施
+\item 海外拠点との共同提案プロジェクトに参画し、英語での商談・契約交渉を担当
+\end{itemize}
+\textbf{キーワード}：ソリューション営業、新規開拓、アップセル、英語商談、ROI提案}
+
+\cventry{2009年4月～2014年3月}
+        {法人営業担当}
+        {株式会社東都商事}
+        {\url{https://www.toto-shoji.co.jp}}
+        {}
+        {\begin{itemize}
+\item 中小企業向けに事務機器・IT関連商材の法人営業を担当し、新規顧客を年間45社開拓
+\item テレアポから訪問、提案、クロージングまでの営業活動を一貫して実施
+\item 顧客データベースを整備し、定期的なフォローアップによるリピート受注率の向上に貢献
+\end{itemize}
+\textbf{キーワード}：新規開拓、テレアポ、法人営業、顧客管理}
+\section{言語}
+
+\cvline{日本語}{ネイティブ・母国語レベル \hfill \textbf{キーワード}：日本語、ビジネス文書}
+\cvline{英語}{完全な実務レベル \hfill \textbf{キーワード}：TOEIC 935、英語商談}
+\cvline{中国語}{限定的な実務レベル \hfill \textbf{キーワード}：日常会話}
+\section{スキル}
+
+\cvline{法人営業}{エキスパート \hfill \textbf{キーワード}：新規開拓、既存顧客深耕、ソリューション営業、大型商談、パイプライン管理}
+\cvline{営業マネジメント}{上級 \hfill \textbf{キーワード}：採用・育成、目標管理、コーチング、組織設計、予実管理}
+\cvline{データ分析・CRM}{上級 \hfill \textbf{キーワード}：Salesforce、Tableau、HubSpot、Excel、売上予測}
+\cvline{語学・折衝}{上級 \hfill \textbf{キーワード}：英語商談、海外顧客、契約交渉、プレゼンテーション}
+\section{受賞・表彰}
+
+\cventry{2023年2月}
+        {株式会社クラウドブリッジ}
+        {年間最優秀営業マネージャー}
+        {}
+        {}
+        {\begin{itemize}
+\item チーム売上目標の達成率とメンバー育成への貢献が評価され、全社表彰を受賞
+\item 前年比135\%の売上成長を実現し、顧客満足度調査でも部門トップの評価を獲得
+\end{itemize}}
+
+\cventry{2022年1月}
+        {株式会社クラウドブリッジ}
+        {プレジデントクラブ 2021}
+        {}
+        {}
+        {\begin{itemize}
+\item 年間を通じて卓越した営業成果を上げた上位5\%のメンバーとして選出
+\item 大型エンタープライズ案件の獲得と、新規開拓プロセスの改善への貢献が評価される
+\end{itemize}}
+\section{資格・免状}
+
+\cventry{2021年8月}
+        {Salesforce}
+        {Salesforce Certified Sales Cloud Consultant}
+        {\url{https://trailhead.salesforce.com/credentials/salescloudconsultant}}
+        {}
+        {}
+
+\cventry{2010年11月}
+        {日本商工会議所}
+        {日商簿記2級}
+        {\url{https://www.kentei.ne.jp/bookkeeping}}
+        {}
+        {}
+\section{出版・著作}
+
+\cventry{2023年6月}
+        {B2B営業におけるデータドリブンなパイプライン管理}
+        {販促会議}
+        {\url{https://www.hanbai-kaigi.jp/example-article}}
+        {}
+        {\begin{itemize}
+\item 営業組織の生産性向上に向けたCRMデータの活用方法を解説
+\item 商談ステージの定義と売上予測精度の改善事例を紹介
+\item 営業マネージャー向けの実践的な指標設計を提言
+\end{itemize}}
+\section{プロジェクト}
+
+\cventry{2022年1月～2022年12月}
+        {大手製造業向けに商談プロセスを標準化した社内改革プロジェクト}
+        {エンタープライズ営業プロセス改革}
+        {\url{https://www.cloudbridge.co.jp/case-study/enterprise-sales-transformation}}
+        {}
+        {\begin{itemize}
+\item 営業・マーケティング・カスタマーサクセスの役割を再定義し、商談ステージごとの責任とKPIを明確化
+\item CRMデータの入力品質を改善し、売上予測の精度を従来比20ポイント向上
+\item 営業担当向けの商談ガイドとテンプレートを整備し、チーム全体の提案品質を底上げ
+\end{itemize}
+\textbf{キーワード}：営業プロセス、CRM、売上予測、組織改革}
+
+\cventry{2020年4月～2021年3月}
+        {中小企業向けB2B SaaSの新規開拓手法を標準化したプロジェクト}
+        {新規開拓プレイブック策定}
+        {\url{https://www.cloudbridge.co.jp/case-study/sales-playbook}}
+        {}
+        {\begin{itemize}
+\item ターゲットセグメントの定義からアプローチ方法、商談トークまでをプレイブック化
+\item インサイドセールスとフィールドセールスの分業体制を設計し、商談化率を16\%向上
+\item 新人営業の立ち上がり期間を平均3か月短縮
+\end{itemize}
+\textbf{キーワード}：新規開拓、プレイブック、インサイドセールス、営業育成}
+\section{興味・関心}
+
+\cvline{ランニング}{フルマラソン、週末練習、大会出場}
+\cvline{読書}{経営書、行動経済学、歴史小説}
+\section{ボランティア活動}
+
+\cventry{2021年4月～現在}
+        {メンター}
+        {一般社団法人 次世代営業人材育成協会}
+        {\url{https://www.sales-education.or.jp/}}
+        {}
+        {\begin{itemize}
+\item 営業職を目指す学生や若手社会人に対して、商談ロールプレイとキャリア相談を実施
+\item 年4回の営業基礎講座に講師として参加し、実践的な提案スキルの指導を担当
+\item 若手営業コミュニティの運営を支援し、業界を越えた学び合いの場を創出
+\end{itemize}}
+    
+\end{document}

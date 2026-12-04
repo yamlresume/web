@@ -1,0 +1,235 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for Italian language
+% ref:
+% - https://latex3.github.io/babel/guides/locale-italian.html
+\usepackage[italian]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+}{}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{Giulia Bianchi}{}
+\title{Farmacista clinica e specialista in farmacovigilanza}
+\phone[mobile]{+39 02 555 7821}
+\email{giulia.bianchi@example.it}
+\homepage{https://www.giuliabianchi.it}
+
+\address{Via Alessandro Volta 42, Milano, Lombardia, Italia, 20154}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/giuliabianchi-farmacista}{@giuliabianchi-farmacista} {} {} {} • {} {} {} 
+{\small \faTwitter}\ \href{https://twitter.com/giuliabianchi\_f}{@giuliabianchi\_f}}
+
+\begin{document}
+
+\maketitle
+
+\section{Informazioni personali}
+
+\cvline{}{Farmacista con oltre otto anni di esperienza tra farmacia territoriale e reparto ospedaliero, specializzata nella gestione della terapia farmacologica e nella sicurezza del paziente.
+%
+\begin{itemize}
+\item Consulenza al paziente ed educazione sanitaria su terapie croniche e aderenza terapeutica
+\item Gestione di farmaci ad alto rischio, riconciliazione farmacologica e farmacovigilanza attiva
+\item Esperienza nella preparazione galenica, nel controllo qualità e nella gestione delle scorte
+\item Collaborazione con équipe mediche e infermieristiche per ottimizzare i percorsi terapeutici
+\end{itemize}}
+\section{Formazione}
+
+\cventry{set 2012–lug 2017}
+        {Laurea magistrale, Farmacia e Farmacia Industriale, Punteggio: 110/110 con lode}
+        {Università degli Studi di Milano}
+        {\url{https://www.unimi.it}}
+        {}
+        {\begin{itemize}
+\item Percorso incentrato sulla farmacologia clinica, la galenica e la sicurezza dei medicinali
+\item Tesi sperimentale sulla farmacovigilanza in ambito ospedaliero
+\item Tirocinio professionalizzante presso una farmacia territoriale e un reparto di medicina interna
+\end{itemize}
+\textbf{Corsi}: Farmacologia e Tossicologia, Chimica Farmaceutica, Tecnologia Farmaceutica, Farmacoterapia, Legislazione Farmaceutica, Biochimica Clinica}
+\section{Esperienza professionale}
+
+\cventry{mar 2021–Presente}
+        {Farmacista collaboratrice}
+        {Farmacia Santa Cecilia}
+        {\url{https://www.farmaciasantacecilia.it}}
+        {}
+        {\begin{itemize}
+\item Erogazione di consulenza farmaceutica personalizzata per pazienti affetti da patologie croniche
+\item Gestione della riconciliazione farmacologica e del monitoraggio dell'aderenza terapeutica
+\item Preparazione di formulazioni galeniche e controllo delle scorte secondo le normative vigenti
+\item Formazione del personale di banco su interazioni farmacologiche e corretta conservazione dei medicinali
+\end{itemize}
+\textbf{Parole chiave}: Consulenza al paziente, Aderenza terapeutica, Galenica, Farmacovigilanza}
+
+\cventry{gen 2018–feb 2021}
+        {Farmacista ospedaliera}
+        {Ospedale Civile di Monza}
+        {\url{https://www.ospedalemonza.it}}
+        {}
+        {\begin{itemize}
+\item Gestione della distribuzione dei farmaci in reparto e del magazzino ospedaliero
+\item Partecipazione a visite multidisciplinari per la revisione della terapia antibiotica
+\item Segnalazione e monitoraggio delle reazioni avverse tramite rete di farmacovigilanza
+\item Redazione di procedure interne per l'uso sicuro dei farmaci ad alto rischio
+\end{itemize}
+\textbf{Parole chiave}: Farmacia ospedaliera, Antibioticoterapia, Sicurezza del paziente, Reazioni avverse}
+\section{Lingue}
+
+\cvline{Italiano}{Madrelingua o bilingue \hfill \textbf{Parole chiave}: Madrelingua}
+\cvline{Inglese}{Competenza professionale completa \hfill \textbf{Parole chiave}: IELTS 7.5, Inglese scientifico}
+\cvline{Francese}{Competenza professionale limitata \hfill \textbf{Parole chiave}: Conversazione base}
+\section{Competenze}
+
+\cvline{Farmacia clinica}{Esperto \hfill \textbf{Parole chiave}: Farmacologia clinica, Terapia personalizzata, Riconciliazione, Aderenza terapeutica}
+\cvline{Farmacovigilanza}{Avanzato \hfill \textbf{Parole chiave}: Reazioni avverse, Segnalazioni ADR, Monitoraggio sicurezza, Gestione del rischio}
+\cvline{Galenica e laboratorio}{Avanzato \hfill \textbf{Parole chiave}: Preparazioni galeniche, Controllo qualità, Allestimento sterile, Conservazione farmaci}
+\cvline{Gestione e comunicazione}{Avanzato \hfill \textbf{Parole chiave}: Consulenza al paziente, Formazione personale, Gestione scorte, Procedure interne}
+\section{Premi}
+
+\cventry{ott 2017}
+        {Università degli Studi di Milano}
+        {Premio per la miglior tesi in farmacovigilanza}
+        {}
+        {}
+        {Riconoscimento assegnato per uno studio osservazionale sulle reazioni avverse in pazienti ospedalizzati.}
+\section{Certificazioni}
+
+\cventry{nov 2017}
+        {Ministero della Salute}
+        {Abilitazione all'esercizio della professione di farmacista}
+        {\url{https://www.salute.gov.it}}
+        {}
+        {}
+
+\cventry{giu 2020}
+        {Società Italiana di Farmacia Ospedaliera}
+        {Certificazione in farmacovigilanza avanzata}
+        {\url{https://www.sifo.it}}
+        {}
+        {}
+\section{Pubblicazioni}
+
+\cventry{mar 2019}
+        {Monitoraggio delle reazioni avverse in reparti di medicina interna}
+        {Giornale Italiano di Farmacia Clinica}
+        {\url{https://www.giornalefarmaciaclinica.it/articoli/monitoraggio-adr}}
+        {}
+        {\begin{itemize}
+\item Studio osservazionale retrospettivo su 320 pazienti ricoverati
+\item Analisi delle segnalazioni di reazioni avverse e proposta di un protocollo di monitoraggio
+\item Risultati presentati al congresso nazionale di farmacia ospedaliera
+\end{itemize}}
+\section{Progetti}
+
+\cventry{apr 2022–dic 2023}
+        {Programma di educazione sanitaria per pazienti con terapie croniche.}
+        {Progetto Aderenza Consapevole}
+        {\url{https://www.farmaciasantacecilia.it/progetti/aderenza}}
+        {}
+        {\begin{itemize}
+\item Realizzazione di incontri mensili dedicati all'uso corretto dei farmaci
+\item Distribuzione di materiale informativo e somministrazione di questionari di aderenza
+\item Riduzione del 18\% delle dimenticanze terapeutiche nel campione partecipante
+\end{itemize}
+\textbf{Parole chiave}: Educazione sanitaria, Aderenza, Malattie croniche}
+
+\cventry{feb 2020–nov 2020}
+        {Progetto pilota per la riconciliazione farmacologica all'ammissione.}
+        {Riconciliazione Farmacologica in Reparto}
+        {\url{https://www.ospedalemonza.it/progetti/riconciliazione}}
+        {}
+        {\begin{itemize}
+\item Confronto tra terapia domiciliare e prescrizioni ospedaliere per pazienti over 65
+\item Individuazione e correzione di discrepanze terapeutiche a rischio
+\item Stesura di una checklist condivisa con medici e infermieri
+\end{itemize}
+\textbf{Parole chiave}: Riconciliazione, Anziani, Sicurezza terapeutica}
+\section{Interessi}
+
+\cvline{Salute pubblica}{Educazione sanitaria, Prevenzione, Vaccinazioni}
+\cvline{Divulgazione scientifica}{Scrittura, Podcast, Formazione}
+\cvline{Tempo libero}{Trekking, Fotografia, Cucina}
+\section{Volontariato}
+
+\cventry{set 2015–giu 2017}
+        {Volontaria sanitaria}
+        {Croce Rossa Italiana - Comitato di Milano}
+        {\url{https://www.cri.it}}
+        {}
+        {\begin{itemize}
+\item Supporto a campagne di sensibilizzazione sulla prevenzione e sull'uso consapevole dei farmaci
+\item Assistenza durante giornate di screening e raccolta fondi
+\item Formazione di base su primo soccorso e comunicazione con il pubblico
+\end{itemize}}
+    
+\end{document}

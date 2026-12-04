@@ -1,0 +1,287 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+% renew moderncv command to adapt for CJK colon
+\renewcommand*{\cvitem}[3][.25em]{%
+  \ifstrempty{#2}{}{\hintstyle{#2}：}{#3}%
+  \par\addvspace{#1}}
+
+\renewcommand*{\cvitemwithcomment}[4][.25em]{%
+  \savebox{\cvitemwithcommentmainbox}{\ifstrempty{#2}{}{\hintstyle{#2}：}#3}%
+  \setlength{\cvitemwithcommentmainlength}{\widthof{\usebox{\cvitemwithcommentmainbox}}}%
+  \setlength{\cvitemwithcommentcommentlength}{\maincolumnwidth-\separatorcolumnwidth-\cvitemwithcommentmainlength}%
+  \begin{minipage}[t]{\cvitemwithcommentmainlength}\usebox{\cvitemwithcommentmainbox}\end{minipage}%
+  \hfill% fill of \separatorcolumnwidth
+  \begin{minipage}[t]{\cvitemwithcommentcommentlength}\raggedleft\small\itshape#4\end{minipage}%
+  \par\addvspace{#1}}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for English language
+\usepackage[english]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=Lining, ItalicFont=Linux Libertine]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=Lining, ItalicFont=Linux Libertine O]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+}{}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{张明远}{}
+\title{公司并购与商事争议解决律师}
+\phone[mobile]{+86 21 6888 1234}
+\email{zhangmingyuan@chengminglaw.com}
+\homepage{https://www.zhangmingyuanlaw.com}
+
+\address{中国，上海市，上海，上海市浦东新区世纪大道100号，200120}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/zhangmingyuan-law}{@zhangmingyuan-law} {} {} {} • {} {} {} 
+{\small \faWeixin}\ \href{https://weixin.qq.com/}{@zhangmingyuan\_law}}
+
+\begin{document}
+
+\maketitle
+
+\section{简介}
+
+\cvline{}{拥有十余年执业经验的公司并购与商事争议解决律师，长期为制造、能源、互联网及消费行业客户提供交易与合规法律服务，擅长在复杂商业目标与法律风险之间设计可落地的解决方案。
+%
+\begin{itemize}
+\item 主导多起跨境并购、私募融资及合资项目，覆盖尽职调查、交易结构设计、谈判与交割管理
+\item 代理重大商事诉讼与仲裁案件，注重证据组织、庭审策略与商业结果之间的平衡
+\item 在企业合规、数据治理和内部调查方面具有丰富经验，能够为管理层提供前瞻性建议
+\item 具备良好的团队管理与客户沟通能力，致力于以专业、审慎和高效的方式交付法律服务
+\end{itemize}}
+\section{教育背景}
+
+\cventry{2008年9月–2012年7月}
+        {学士，法学，成绩：3.8/4.0}
+        {华东政法大学}
+        {\url{https://www.ecupl.edu.cn/}}
+        {}
+        {\begin{itemize}
+\item 系统学习民商法、诉讼法与国际私法核心课程，奠定扎实的法学基础
+\item 参与模拟法庭与法律援助社团，提升法律检索、文书写作和口头表达能力
+\item 获校级奖学金及优秀学生干部称号
+\end{itemize}
+\textbf{课程}：民法总论、合同法、公司法、民事诉讼法、国际私法}
+
+\cventry{2012年9月–2015年7月}
+        {硕士，民商法学，成绩：3.9/4.0}
+        {复旦大学}
+        {\url{https://www.fudan.edu.cn/}}
+        {}
+        {\begin{itemize}
+\item 研究方向为公司治理与跨境交易法律问题，完成相关硕士学位论文
+\item 参与导师课题及法律诊所项目，积累合同审查与争议分析经验
+\item 在校园期刊发表法学研究短文，锻炼学术写作与逻辑论证能力
+\end{itemize}
+\textbf{课程}：商法专题、公司治理、证券法、比较合同法、法律研究方法}
+\section{工作经历}
+
+\cventry{2023年1月至今}
+        {合伙人律师}
+        {上海澄明律师事务所}
+        {\url{https://www.chengminglaw.com}}
+        {}
+        {\begin{itemize}
+\item 负责公司并购与商事争议解决业务线，统筹项目策略、客户关系与交付质量
+\item 主导跨境并购、合资设立及股权重组项目，协调境内外律师、税务与财务顾问
+\item 代理重大商事仲裁与诉讼案件，制定争议解决方案并参与核心庭审
+\item 参与律所业务管理与青年律师培养，推动团队专业化与知识沉淀
+\end{itemize}
+\textbf{关键字}：公司并购、跨境投资、商事仲裁、团队管理}
+
+\cventry{2019年1月–2022年12月}
+        {资深律师}
+        {上海澄明律师事务所}
+        {\url{https://www.chengminglaw.com}}
+        {}
+        {\begin{itemize}
+\item 独立负责并购交易的法律尽职调查、交易文件起草与谈判支持
+\item 为客户设计股权收购、增资扩股及退出安排，识别并提示关键法律风险
+\item 代理多起合同纠纷、公司控制权争议及投资仲裁案件，取得良好结果
+\item 参与企业合规体系建设，起草内部政策、开展培训并处理内部调查
+\end{itemize}
+\textbf{关键字}：尽职调查、交易文件、商事诉讼、企业合规}
+
+\cventry{2015年7月–2018年12月}
+        {律师}
+        {上海衡正律师事务所}
+        {\url{https://www.hengzhenglaw.com}}
+        {}
+        {\begin{itemize}
+\item 协助合伙人处理公司常年法律顾问事务，完成合同审查与法律意见书撰写
+\item 参与商事诉讼案件的事实梳理、证据整理、法律检索与庭审准备
+\item 为中小企业提供劳动用工、股权激励和日常经营合规咨询
+\item 在多个交易项目中承担协调与文件管理工作，保证项目按期推进
+\end{itemize}
+\textbf{关键字}：法律顾问、合同审查、争议解决、劳动合规}
+\section{语言}
+
+\cvline{中文}{母语或双语水平 \hfill \textbf{关键字}：普通话一级甲等、法律文书写作}
+\cvline{英语}{完全专业水平 \hfill \textbf{关键字}：雅思7.5、法律英语}
+\cvline{日语}{初级水平 \hfill \textbf{关键字}：JLPT N3}
+\section{专业技能}
+
+\cvline{公司并购}{专家 \hfill \textbf{关键字}：尽职调查、交易结构设计、并购协议、跨境投资}
+\cvline{商事争议解决}{高级 \hfill \textbf{关键字}：商事诉讼、仲裁、证据管理、庭审策略}
+\cvline{企业合规}{高级 \hfill \textbf{关键字}：数据合规、反商业贿赂、劳动合规、内部调查}
+\cvline{法律研究与写作}{高级 \hfill \textbf{关键字}：法律检索、法律意见书、合同审查、专业文章}
+\section{荣誉}
+
+\cventry{2022年12月}
+        {上海市律师协会}
+        {上海市优秀青年律师}
+        {}
+        {}
+        {表彰在专业能力、职业操守和社会责任方面表现突出的青年律师，评审重点关注复杂交易与争议解决领域的实务贡献。}
+
+\cventry{2021年11月}
+        {中国并购公会}
+        {年度最佳并购项目奖}
+        {}
+        {}
+        {因牵头完成一项跨境新能源并购交易而获奖，项目涉及多法域监管审批、交易谈判与交割管理。}
+\section{证书}
+
+\cventry{2015年9月}
+        {上海市司法局}
+        {中华人民共和国律师执业证}
+        {}
+        {}
+        {}
+
+\cventry{2021年6月}
+        {中国企业联合会}
+        {企业合规师（高级）}
+        {\url{https://www.cec1979.org.cn/}}
+        {}
+        {}
+\section{出版刊物}
+
+\cventry{2023年3月}
+        {跨境并购中的数据合规风险与应对}
+        {《中国律师》杂志}
+        {\url{https://www.acla.org.cn/}}
+        {}
+        {\begin{itemize}
+\item 分析跨境并购交易中数据跨境传输、隐私保护与网络安全审查的主要风险
+\item 结合实务案例提出交易文件条款设计、尽调清单和交割后整合建议
+\end{itemize}}
+
+\cventry{2021年11月}
+        {商事仲裁中的临时措施研究}
+        {《上海法学研究》}
+        {\url{https://www.shupl.edu.cn/}}
+        {}
+        {\begin{itemize}
+\item 比较主要仲裁规则下临时措施的类型、适用条件与执行路径
+\item 从代理律师视角提出申请策略、担保安排与证据准备建议
+\end{itemize}}
+\section{项目}
+
+\cventry{2022年3月–2022年11月}
+        {为境内新能源企业收购德国电池材料公司提供全程法律服务}
+        {新能源企业跨境并购项目}
+        {}
+        {}
+        {\begin{itemize}
+\item 牵头法律尽职调查，识别股权、环保、劳动及知识产权方面的关键风险
+\item 协调德国本地律师与税务顾问，参与交易结构设计和股份购买协议谈判
+\item 协助客户完成境外投资备案、反垄断申报及交割文件管理
+\end{itemize}
+\textbf{关键字}：跨境并购、德国投资、数据合规、反垄断申报}
+
+\cventry{2021年5月–2021年10月}
+        {为大型互联网平台搭建数据合规与隐私保护体系}
+        {互联网平台数据合规体系建设项目}
+        {}
+        {}
+        {\begin{itemize}
+\item 梳理平台业务场景与数据流，形成个人信息处理活动清单和风险地图
+\item 起草隐私政策、数据分类分级制度及供应商数据管理规范
+\item 开展管理层与业务团队培训，建立数据安全事件响应流程
+\end{itemize}
+\textbf{关键字}：数据合规、隐私保护、内部培训}
+\section{兴趣爱好}
+
+\cvline{马拉松}{长跑、体能训练}
+\cvline{阅读}{历史、传记、法律非虚构}
+\section{志愿服务}
+
+\cventry{2018年6月至今}
+        {公益法律咨询律师}
+        {上海市法律援助中心}
+        {\url{https://www.shflyz.gov.cn/}}
+        {}
+        {\begin{itemize}
+\item 定期参与公益法律咨询，为来访群众解答劳动、婚姻家庭及合同纠纷问题
+\item 为经济困难当事人提供法律文书指导和诉讼程序说明
+\item 参与社区普法讲座，提升居民对常见法律风险的识别能力
+\end{itemize}}
+    
+\end{document}

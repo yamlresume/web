@@ -1,0 +1,264 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+% renew moderncv command to adapt for CJK colon
+\renewcommand*{\cvitem}[3][.25em]{%
+  \ifstrempty{#2}{}{\hintstyle{#2}：}{#3}%
+  \par\addvspace{#1}}
+
+\renewcommand*{\cvitemwithcomment}[4][.25em]{%
+  \savebox{\cvitemwithcommentmainbox}{\ifstrempty{#2}{}{\hintstyle{#2}：}#3}%
+  \setlength{\cvitemwithcommentmainlength}{\widthof{\usebox{\cvitemwithcommentmainbox}}}%
+  \setlength{\cvitemwithcommentcommentlength}{\maincolumnwidth-\separatorcolumnwidth-\cvitemwithcommentmainlength}%
+  \begin{minipage}[t]{\cvitemwithcommentmainlength}\usebox{\cvitemwithcommentmainbox}\end{minipage}%
+  \hfill% fill of \separatorcolumnwidth
+  \begin{minipage}[t]{\cvitemwithcommentcommentlength}\raggedleft\small\itshape#4\end{minipage}%
+  \par\addvspace{#1}}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for English language
+\usepackage[english]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=Lining, ItalicFont=Linux Libertine]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=Lining, ItalicFont=Linux Libertine O]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+}{}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{陈志远}{}
+\title{供应链经理 | 10余年制造业供应链管理经验}
+\phone[mobile]{+86 138 1234 5678}
+\email{chen.zhiyuan@example.com}
+\homepage{https://chenzhiyuan.com}
+
+\address{中国，上海，上海，上海市浦东新区张江路88号，201203}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/chenzhiyuan}{@chenzhiyuan}}
+
+\begin{document}
+
+\maketitle
+
+\section{简介}
+
+\cvline{}{\begin{itemize}
+\item 拥有10余年制造业供应链管理经验，擅长端到端供应链优化与成本控制
+\item 精通采购、生产计划、仓储物流及供应商关系管理
+\item 主导过多个供应链数字化转型项目，实现库存周转率提升30\%
+\item 具备跨部门协调与团队领导能力，持有CSCP认证
+\item 熟练使用SAP、Oracle等ERP系统及数据分析工具
+\end{itemize}}
+\section{教育背景}
+
+\cventry{2010年9月–2014年6月}
+        {学士，物流工程，成绩：3.8/4.0}
+        {上海交通大学}
+        {\url{https://www.sjtu.edu.cn}}
+        {}
+        {\begin{itemize}
+\item 主修物流工程，系统学习供应链管理、运筹学、采购与仓储等核心课程
+\item 获校级优秀毕业生称号，GPA 3.8/4.0
+\item 参与全国大学生物流设计大赛获二等奖
+\end{itemize}
+\textbf{课程}：供应链管理、运筹学、采购管理、仓储与配送、生产计划与控制、物流信息系统、国际物流、数据分析}
+\section{工作经历}
+
+\cventry{2020年3月至今}
+        {供应链经理}
+        {上海智造科技有限公司}
+        {\url{https://www.zhizao-tech.com}}
+        {}
+        {\begin{itemize}
+\item 全面负责公司供应链战略规划与执行，管理年度采购金额超5亿元
+\item 优化供应商管理体系，引入绩效考核机制，供应商准时交付率提升至98\%
+\item 主导S\&OP流程落地，协调销售、生产、采购部门，月度计划达成率提升25\%
+\item 推动库存优化项目，库存周转率从4.2次提升至6.5次，释放资金占用约3000万元
+\item 带领15人供应链团队，建立人才培养与梯队建设机制
+\end{itemize}
+\textbf{关键字}：供应链战略、成本控制、供应商管理、数字化转型、团队领导}
+
+\cventry{2016年7月–2020年2月}
+        {供应链主管}
+        {苏州精密制造有限公司}
+        {\url{https://www.suzhou-precision.com}}
+        {}
+        {\begin{itemize}
+\item 负责生产计划与物料控制，制定月度/周度生产排程，确保订单准时交付
+\item 管理仓储与物流运作，优化仓库布局与配送路线，物流成本降低12\%
+\item 推动ERP系统升级与流程标准化，实现采购订单自动审批与库存实时可视
+\item 协调跨部门解决物料短缺问题，建立安全库存模型，缺料停线时间减少40\%
+\end{itemize}
+\textbf{关键字}：生产计划、物料控制、仓储管理、流程优化、跨部门协作}
+
+\cventry{2014年7月–2016年6月}
+        {采购专员}
+        {宁波华翔电子股份有限公司}
+        {\url{https://www.nbhuaxiang.com}}
+        {}
+        {\begin{itemize}
+\item 负责电子元器件采购，开发与评估供应商，年度采购成本降低8\%
+\item 执行采购谈判与合同管理，确保条款合规并降低供应风险
+\item 跟踪订单交付与库存状况，处理来料异常，保障生产连续性
+\item 参与供应商审核与绩效评估，建立合格供应商名录
+\end{itemize}
+\textbf{关键字}：采购谈判、供应商开发、合同管理、成本分析、订单管理}
+\section{语言}
+
+\cvline{中文}{母语或双语水平 \hfill \textbf{关键字}：普通话、商务写作}
+\cvline{英语}{完全专业水平 \hfill \textbf{关键字}：CET-6、TOEIC 900、商务谈判}
+\section{专业技能}
+
+\cvline{供应链管理}{专家 \hfill \textbf{关键字}：需求预测、库存优化、S\&OP、供应商管理、成本控制}
+\cvline{数据分析}{高级 \hfill \textbf{关键字}：Excel、SQL、Power BI、Python、Tableau}
+\cvline{ERP系统}{专家 \hfill \textbf{关键字}：SAP MM、SAP PP、Oracle SCM、WMS、TMS}
+\cvline{项目管理}{高级 \hfill \textbf{关键字}：PMP、敏捷、跨部门协作、风险管理}
+\section{荣誉}
+
+\cventry{2022年12月}
+        {上海智造科技有限公司}
+        {公司年度优秀员工}
+        {}
+        {}
+        {表彰在供应链数字化转型与成本优化方面的突出贡献，带领团队实现年度降本目标120\%。}
+
+\cventry{2013年11月}
+        {教育部高等学校物流类专业教学指导委员会}
+        {全国大学生物流设计大赛二等奖}
+        {}
+        {}
+        {参赛作品《基于物联网的智能仓储优化方案》获全国二等奖。}
+\section{证书}
+
+\cventry{2019年8月}
+        {ASCM}
+        {CSCP 供应链管理专业人士认证}
+        {\url{https://www.ascm.org}}
+        {}
+        {}
+
+\cventry{2017年5月}
+        {中国物流与采购联合会}
+        {高级采购师}
+        {}
+        {}
+        {}
+\section{出版刊物}
+
+\cventry{2021年6月}
+        {基于大数据的供应链需求预测模型研究}
+        {中国物流与采购}
+        {\url{https://www.chinawuliu.com.cn}}
+        {}
+        {\begin{itemize}
+\item 结合机器学习与时间序列方法，构建多因素需求预测模型
+\item 在某制造企业应用后，预测准确率提升18\%，库存成本降低15\%
+\item 探讨供应链数字化转型中的数据治理与组织协同问题
+\end{itemize}}
+\section{项目}
+
+\cventry{2021年3月–2022年12月}
+        {主导SAP S/4HANA与WMS系统集成，实现端到端可视化。}
+        {供应链数字化升级项目}
+        {}
+        {}
+        {\begin{itemize}
+\item 整合ERP、WMS、TMS系统，打通订单、库存、物流数据
+\item 建立供应链控制塔，实现异常预警与实时决策
+\item 项目上线后订单履约周期缩短20\%，库存准确率提升至99\%
+\end{itemize}
+\textbf{关键字}：数字化转型、SAP、可视化、库存优化}
+
+\cventry{2018年1月–2019年6月}
+        {搭建供应商门户，实现在线订单协同与绩效评估。}
+        {供应商协同平台}
+        {}
+        {}
+        {\begin{itemize}
+\item 设计供应商准入、订单确认、发货协同与绩效评分模块
+\item 实现与核心供应商的系统对接，订单处理效率提升50\%
+\item 建立供应商分级管理机制，优质供应商占比提升至70\%
+\end{itemize}
+\textbf{关键字}：供应商协同、门户平台、绩效评估、流程自动化}
+\section{兴趣爱好}
+
+\cvline{行业研究}{供应链趋势、数字化转型、精益管理、读书}
+\cvline{运动}{马拉松、游泳、骑行}
+\section{志愿服务}
+
+\cventry{2020年1月至今}
+        {青年专家志愿者}
+        {中国物流与采购联合会}
+        {\url{https://www.chinawuliu.com.cn}}
+        {}
+        {\begin{itemize}
+\item 参与供应链行业标准与白皮书的研讨和撰写
+\item 为中小企业提供供应链管理公益咨询与培训
+\item 组织行业沙龙，促进产学研交流与合作
+\end{itemize}}
+    
+\end{document}

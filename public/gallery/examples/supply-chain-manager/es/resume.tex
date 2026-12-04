@@ -1,0 +1,287 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for Spanish language
+% \usepackage[spanish]{babel} has some conflicting issues with moderncv
+% so we have to use enable the following options to make it work
+%
+% ref:
+% - https://tex.stackexchange.com/a/140161/36007
+\usepackage[spanish,es-lcroman]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+}{}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{Carlos Mendoza Rivera}{}
+\title{Gerente de Cadena de Suministro}
+\phone[mobile]{+34 612 345 678}
+\email{carlos.mendoza@example.com}
+\homepage{https://www.linkedin.com/in/carlosmendoza}
+
+\address{Calle de Alcalá 45, Madrid, Comunidad de Madrid, España, 28014}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/carlosmendoza}{@carlosmendoza} {} {} {} • {} {} {} 
+{\small \faTwitter}\ \href{https://twitter.com/carlosmendoza\_sc}{@carlosmendoza\_sc}}
+
+\begin{document}
+
+\maketitle
+
+\section{Información básica}
+
+\cvline{}{\begin{itemize}
+\item Gerente de cadena de suministro con más de 12 años de experiencia en la dirección y optimización de cadenas de suministro globales.
+\item Especializado en planificación de demanda, gestión de inventario, S\&OP y logística internacional.
+\item Liderazgo de equipos multidisciplinarios y gestión de proyectos de transformación digital.
+\item Conocimiento avanzado de SAP, Power BI y metodologías de mejora continua (Lean Six Sigma).
+\end{itemize}}
+\section{Educación}
+
+\cventry{sept 2010–jul 2012}
+        {Maestría, Ingeniería Industrial, Puntuación: 8.7/10}
+        {Universidad Politécnica de Madrid}
+        {\url{https://www.upm.es}}
+        {}
+        {\begin{itemize}
+\item Especialización en gestión de operaciones y logística empresarial
+\item Desarrollo de proyectos de optimización de cadenas de suministro
+\item Trabajo final sobre modelos de previsión de demanda
+\end{itemize}
+\textbf{Cursos}: Gestión de Operaciones, Logística y Transporte, Dirección de Producción, Análisis de Datos para la Empresa, Gestión de Calidad, Simulación de Sistemas Logísticos}
+
+\cventry{sept 2006–jun 2010}
+        {Licenciatura, Administración de Empresas, Puntuación: 8.2/10}
+        {Universidad de Sevilla}
+        {\url{https://www.us.es}}
+        {}
+        {\begin{itemize}
+\item Formación sólida en gestión empresarial y análisis financiero
+\item Participación en programas de intercambio internacional
+\end{itemize}
+\textbf{Cursos}: Dirección Financiera, Marketing, Contabilidad de Costes, Estadística Empresarial, Economía Internacional}
+\section{Experiencia laboral}
+
+\cventry{ene 2020 hasta la fecha}
+        {Gerente de Cadena de Suministro}
+        {Logística Global S.A.}
+        {\url{https://www.logisticaglobal.com}}
+        {}
+        {\begin{itemize}
+\item Dirección estratégica de la cadena de suministro para una operación con más de 200 empleados y 5 centros de distribución
+\item Implementación de un sistema S\&OP que redujo el stock obsoleto en un 25\% y mejoró el nivel de servicio al 98\%
+\item Liderazgo de equipos de compras, planificación, logística y atención al cliente
+\item Negociación de contratos con proveedores internacionales, logrando ahorros anuales superiores a 1,2 M€
+\item Despliegue de KPIs y dashboards para monitorización en tiempo real de la cadena de suministro
+\end{itemize}
+\textbf{Palabras clave}: S\&OP, Gestión de inventario, Negociación, KPIs, Liderazgo}
+
+\cventry{jun 2015–dic 2019}
+        {Coordinador de Cadena de Suministro}
+        {Distribuciones Ibéricas}
+        {\url{https://www.distribucionesibericas.com}}
+        {}
+        {\begin{itemize}
+\item Coordinación de la planificación de demanda y reposición para 3 almacenes regionales
+\item Rediseño del proceso de aprovisionamiento, reduciendo el lead time un 20\%
+\item Gestión de un equipo de 8 personas en las áreas de compras y logística
+\item Implementación de herramientas de previsión de demanda y análisis ABC
+\item Colaboración con producción y ventas para alinear capacidades y objetivos
+\end{itemize}
+\textbf{Palabras clave}: Planificación de demanda, Aprovisionamiento, Análisis ABC, Gestión de equipos}
+
+\cventry{sept 2012–may 2015}
+        {Analista de Compras}
+        {Suministros del Sur}
+        {\url{https://www.suministrosdelsur.com}}
+        {}
+        {\begin{itemize}
+\item Análisis de mercado y evaluación de proveedores para categorías de materias primas
+\item Gestión de órdenes de compra y seguimiento de entregas
+\item Desarrollo de informes de ahorro y cumplimiento de proveedores
+\item Participación en proyectos de reducción de costes y mejora de procesos
+\end{itemize}
+\textbf{Palabras clave}: Compras, Proveedores, Análisis de costes, Negociación}
+\section{Idiomas}
+
+\cvline{Español}{Competencia nativa o bilingüe \hfill \textbf{Palabras clave}: Español nativo}
+\cvline{Inglés}{Competencia profesional plena \hfill \textbf{Palabras clave}: TOEIC 950, Negociación internacional}
+\cvline{Francés}{Competencia limitada de trabajo \hfill \textbf{Palabras clave}: DELF B1}
+\section{Competencias}
+
+\cvline{Gestión de Cadena de Suministro}{Experto \hfill \textbf{Palabras clave}: Planificación de demanda, Gestión de inventario, S\&OP, Previsión, Análisis ABC}
+\cvline{Logística y Distribución}{Avanzado \hfill \textbf{Palabras clave}: Transporte internacional, Almacenamiento, Última milla, Incoterms, Gestión de almacenes}
+\cvline{Sistemas y Herramientas}{Avanzado \hfill \textbf{Palabras clave}: SAP MM/PP, Excel avanzado, Power BI, SQL, WMS}
+\cvline{Mejora Continua}{Avanzado \hfill \textbf{Palabras clave}: Lean Six Sigma, Kaizen, Gestión de proyectos, Cambio organizacional}
+\section{Premios}
+
+\cventry{nov 2022}
+        {Asociación Española de Logística}
+        {Premio a la Excelencia en Logística}
+        {}
+        {}
+        {Reconocimiento por la implementación de un modelo de cadena de suministro resiliente y sostenible en el sector retail.}
+
+\cventry{mar 2021}
+        {Logística Global S.A.}
+        {Mejor Proyecto de Optimización}
+        {}
+        {}
+        {Premio interno por la reducción de costes logísticos en un 15\% mediante la renegociación de rutas y consolidación de envíos.}
+\section{Certificados}
+
+\cventry{jul 2018}
+        {APICS}
+        {Certified Supply Chain Professional (CSCP)}
+        {\url{https://www.apics.org/certification/cscp}}
+        {}
+        {}
+
+\cventry{feb 2017}
+        {ASQ}
+        {Lean Six Sigma Green Belt}
+        {\url{https://asq.org/cert/lean-six-sigma-green-belt}}
+        {}
+        {}
+
+\cventry{sept 2022}
+        {SAP}
+        {SAP S/4HANA Supply Chain Planning}
+        {\url{https://www.sap.com/training-certification.html}}
+        {}
+        {}
+\section{Publicaciones}
+
+\cventry{may 2021}
+        {Optimización de la cadena de frío en la distribución alimentaria}
+        {Revista Logística y Transporte}
+        {\url{https://www.revistalogistica.com/articulo-cadena-frio}}
+        {}
+        {\begin{itemize}
+\item Artículo técnico sobre la implementación de sensores IoT y análisis predictivo para reducir mermas en la cadena de frío
+\item Caso de estudio en una cadena de supermercados con resultados de reducción del 30\% en pérdidas
+\end{itemize}}
+\section{Proyectos}
+
+\cventry{mar 2021–dic 2022}
+        {Proyecto de digitalización de procesos logísticos con IoT y analítica avanzada}
+        {Transformación digital de la cadena de suministro}
+        {\url{https://www.logisticaglobal.com/proyecto-digital}}
+        {}
+        {\begin{itemize}
+\item Implementación de sensores IoT en almacenes y flotas para seguimiento en tiempo real
+\item Desarrollo de un gemelo digital de la cadena de suministro para simulación de escenarios
+\item Integración de datos de ERP y WMS en una plataforma de analítica centralizada
+\item Resultados: mejora del 18\% en la precisión de inventario y reducción del 12\% en costes operativos
+\end{itemize}
+\textbf{Palabras clave}: IoT, Gemelo digital, Analítica, Digitalización}
+
+\cventry{ene 2019–nov 2019}
+        {Optimización de la red logística para reducir tiempos de entrega y costes}
+        {Rediseño de la red de distribución}
+        {}
+        {}
+        {\begin{itemize}
+\item Análisis de localización de centros de distribución y rutas de transporte
+\item Modelización con herramienta de optimización de redes
+\item Reducción del 15\% en costes de transporte y mejora del 20\% en tiempos de entrega
+\end{itemize}
+\textbf{Palabras clave}: Optimización de red, Transporte, Localización}
+\section{Intereses}
+
+\cvline{Logística sostenible}{Economía circular, Huella de carbono, Movilidad eléctrica}
+\cvline{Deporte}{Running, Ciclismo, Senderismo}
+\cvline{Lectura}{Historia, Ensayo, Novela negra}
+\section{Voluntariado}
+
+\cventry{ene 2021 hasta la fecha}
+        {Mentor en cadena de suministro}
+        {Fundación Logística Solidaria}
+        {\url{https://www.logisticasolidaria.org}}
+        {}
+        {\begin{itemize}
+\item Mentoría a emprendedores sociales en la optimización de sus cadenas de suministro
+\item Talleres sobre gestión de inventario y logística para pequeñas organizaciones
+\item Apoyo en la creación de planes de distribución para proyectos de ayuda humanitaria
+\end{itemize}}
+    
+
+\cventry{sept 2019–jun 2023}
+        {Ponente invitado}
+        {Universidad Politécnica de Madrid}
+        {\url{https://www.upm.es}}
+        {}
+        {\begin{itemize}
+\item Charlas sobre tendencias en cadena de suministro y transformación digital
+\item Participación en tribunales de trabajos fin de máster
+\end{itemize}}
+    
+\end{document}

@@ -1,0 +1,320 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+% renew moderncv command to adapt for CJK colon
+\renewcommand*{\cvitem}[3][.25em]{%
+  \ifstrempty{#2}{}{\hintstyle{#2}：}{#3}%
+  \par\addvspace{#1}}
+
+\renewcommand*{\cvitemwithcomment}[4][.25em]{%
+  \savebox{\cvitemwithcommentmainbox}{\ifstrempty{#2}{}{\hintstyle{#2}：}#3}%
+  \setlength{\cvitemwithcommentmainlength}{\widthof{\usebox{\cvitemwithcommentmainbox}}}%
+  \setlength{\cvitemwithcommentcommentlength}{\maincolumnwidth-\separatorcolumnwidth-\cvitemwithcommentmainlength}%
+  \begin{minipage}[t]{\cvitemwithcommentmainlength}\usebox{\cvitemwithcommentmainbox}\end{minipage}%
+  \hfill% fill of \separatorcolumnwidth
+  \begin{minipage}[t]{\cvitemwithcommentcommentlength}\raggedleft\small\itshape#4\end{minipage}%
+  \par\addvspace{#1}}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for English language
+\usepackage[english]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=Lining, ItalicFont=Linux Libertine]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=Lining, ItalicFont=Linux Libertine O]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK HK}{
+  \setCJKmainfont{Noto Serif CJK HK}
+}{
+\IfFontExistsTF{Noto Serif CJK TC}{
+  \setCJKmainfont{Noto Serif CJK TC}
+}{}}
+\IfFontExistsTF{Noto Sans CJK HK}{
+  \setCJKsansfont{Noto Sans CJK HK}
+}{
+\IfFontExistsTF{Noto Sans CJK TC}{
+  \setCJKsansfont{Noto Sans CJK TC}
+}{}}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{陳家豪}{}
+\title{資深土木工程師}
+\phone[mobile]{+852 9123 4567}
+\email{ka.ho.chan@example.com}
+\homepage{https://www.linkedin.com/in/kahochancivil}
+
+\address{中國香港，九龍，香港，香港九龍尖沙咀柯士甸道西1號}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/kahochancivil}{@kahochancivil}}
+
+\begin{document}
+
+\maketitle
+
+\section{簡介}
+
+\cvline{}{\begin{itemize}
+\item 超過八年土木工程經驗，專注於基礎建設及結構工程項目
+\item 精通結構分析與設計，熟悉香港建築物條例及相關法規
+\item 具備豐富的地盤監督及項目管理經驗，能有效協調跨部門團隊
+\item 擅長運用有限元素分析軟件進行結構評估及優化
+\item 致力於確保工程質量、安全及可持續發展
+\end{itemize}}
+\section{教育背景}
+
+\cventry{2016年9月–2018年7月}
+        {碩士，土木工程，成績：3.8}
+        {香港大學}
+        {\url{https://www.hku.hk}}
+        {}
+        {\begin{itemize}
+\item 主修結構工程及項目管理，成績優異
+\item 畢業論文研究高層建築的風荷載效應
+\item 獲香港工程師學會獎學金
+\end{itemize}
+\textbf{課程}：高等結構分析、地震工程、基礎工程設計、項目管理、可持續建築材料}
+
+\cventry{2012年9月–2016年7月}
+        {學士，土木及環境工程，成績：3.6}
+        {香港科技大學}
+        {\url{https://www.ust.hk}}
+        {}
+        {\begin{itemize}
+\item 紮實的土木工程基礎，多次獲得院長嘉許名單
+\item 參與交換生計劃，於英國劍橋大學修讀暑期課程
+\item 畢業設計項目獲得最佳項目獎
+\end{itemize}
+\textbf{課程}：結構力學、混凝土設計、鋼結構設計、土力學、工程測量、環境工程}
+\section{工作經歷}
+
+\cventry{2021年1月至今}
+        {高級土木工程師}
+        {金門建築有限公司}
+        {\url{https://www.gammonconstruction.com}}
+        {}
+        {\begin{itemize}
+\item 負責港珠澳大橋香港接線工程的結構設計及施工監督
+\item 領導團隊進行橋樑及隧道結構的有限元素分析
+\item 協調顧問公司、承建商及政府部門，確保工程符合合約要求
+\item 監督地盤安全及質量控制，實現零意外目標
+\item 管理工程預算及進度，按時完成關鍵里程碑
+\end{itemize}
+\textbf{關鍵字}：橋樑工程、結構分析、項目管理、安全監督}
+
+\cventry{2018年8月–2020年12月}
+        {土木工程師}
+        {俊和集團有限公司}
+        {\url{https://www.chunwo.com}}
+        {}
+        {\begin{itemize}
+\item 參與沙田至中環線鐵路項目的車站結構設計
+\item 使用SAP2000及ETABS進行結構建模及分析
+\item 編寫技術報告及施工圖則，協助審核承建商提交的文件
+\item 進行地盤視察，解決施工期間的技術問題
+\item 與屋宇署及路政署協調，確保符合法規要求
+\end{itemize}
+\textbf{關鍵字}：鐵路工程、結構設計、SAP2000、技術報告}
+
+\cventry{2016年7月–2018年7月}
+        {助理土木工程師}
+        {奧雅納工程顧問}
+        {\url{https://www.arup.com}}
+        {}
+        {\begin{itemize}
+\item 協助高層建築結構設計及分析
+\item 準備結構計算書及圖則，提交審批
+\item 參與啟德發展區的基礎設施規劃
+\item 學習香港建築物條例及相關設計指引
+\item 支援資深工程師進行現場勘測及測試
+\end{itemize}
+\textbf{關鍵字}：高層建築、結構計算、啟德發展、建築物條例}
+\section{語言}
+
+\cvline{中文}{母語或雙語水平 \hfill \textbf{關鍵字}：粵語、母語}
+\cvline{英語}{完全專業水平 \hfill \textbf{關鍵字}：IELTS 7.5、專業寫作}
+\cvline{普通話}{完全專業水平 \hfill \textbf{關鍵字}：流利溝通、普通話水平測試}
+\section{專業技能}
+
+\cvline{結構工程設計}{專家 \hfill \textbf{關鍵字}：SAP2000、ETABS、SAFE、AutoCAD、Revit}
+\cvline{項目管理}{高級 \hfill \textbf{關鍵字}：進度控制、成本預算、風險管理、合約管理、團隊領導}
+\cvline{地盤監督}{高級 \hfill \textbf{關鍵字}：質量控制、安全檢查、施工監督、環境管理}
+\cvline{結構分析}{專家 \hfill \textbf{關鍵字}：有限元素分析、風荷載、地震分析、鋼筋混凝土、鋼結構}
+\section{榮譽}
+
+\cventry{2017年11月}
+        {香港工程師學會}
+        {香港工程師學會獎學金}
+        {}
+        {}
+        {頒發予學業成績優異及具領導潛質的土木工程學生，每年全港僅五位得獎者。}
+
+\cventry{2018年7月}
+        {香港大學土木工程系}
+        {最佳畢業論文獎}
+        {}
+        {}
+        {論文題目為「高層建築風荷載效應之數值模擬」，獲系主任嘉許。}
+\section{證書}
+
+\cventry{2022年3月}
+        {英國工程委員會}
+        {特許工程師}
+        {\url{https://www.engc.org.uk}}
+        {}
+        {}
+
+\cventry{2021年6月}
+        {香港工程師學會}
+        {香港工程師學會會員}
+        {\url{https://www.hkie.org.hk}}
+        {}
+        {}
+
+\cventry{2020年9月}
+        {項目管理協會}
+        {項目管理專業人士 (PMP)}
+        {\url{https://www.pmi.org}}
+        {}
+        {}
+\section{出版刊物}
+
+\cventry{2018年12月}
+        {高層建築風荷載效應之數值模擬與優化}
+        {香港工程師學會學報}
+        {\url{https://www.hkie.org.hk/transactions}}
+        {}
+        {\begin{itemize}
+\item 探討高層建築在颱風荷載下的結構行為
+\item 提出基於有限元素分析的優化設計方法
+\item 獲引用於多個香港高層建築項目
+\end{itemize}}
+\section{引薦}
+
+\cventry{\emaillink[wklee@hku.hk]{wklee@hku.hk}}
+        {香港大學土木工程系教授}
+        {李偉強教授}
+        {+852 2859 1234}
+        {}
+        {陳家豪在碩士課程中表現卓越，對結構工程有深入理解，並展現出色的團隊合作及領導能力。}
+
+\cventry{\emaillink[mei.cheung@gammon.com]{mei.cheung@gammon.com}}
+        {金門建築項目總監}
+        {張美儀女士}
+        {+852 9876 5432}
+        {}
+        {陳家豪在港珠澳大橋項目中表現出色，能有效協調各方，確保工程質量及安全。}
+\section{項目}
+
+\cventry{2021年1月–2023年12月}
+        {全長約12公里的橋樑及隧道工程，連接香港口岸與珠海澳門}
+        {港珠澳大橋香港接線工程}
+        {\url{https://www.hzmb.org}}
+        {}
+        {\begin{itemize}
+\item 負責橋樑段結構設計及施工監督
+\item 協調跨部門團隊解決複雜地質問題
+\item 確保工程符合環保及安全標準
+\end{itemize}
+\textbf{關鍵字}：橋樑、隧道、跨海工程、施工管理}
+
+\cventry{2018年8月–2020年12月}
+        {香港鐵路延伸項目，包括多個地下車站及隧道}
+        {沙田至中環線鐵路項目}
+        {\url{https://www.mtr.com.hk}}
+        {}
+        {\begin{itemize}
+\item 參與車站結構設計及分析
+\item 使用ETABS進行三維結構建模
+\item 協助解決施工期間的技術挑戰
+\end{itemize}
+\textbf{關鍵字}：鐵路、車站結構、地下工程、ETABS}
+\section{興趣愛好}
+
+\cvline{攝影}{建築攝影、風景攝影、無人機航拍}
+\cvline{遠足}{香港山徑、地質考察}
+\cvline{閱讀}{工程歷史、科幻小說}
+\section{志願服務}
+
+\cventry{2019年9月–2021年8月}
+        {義務秘書}
+        {香港工程師學會青年會員組}
+        {\url{https://www.hkie.org.hk/yen}}
+        {}
+        {\begin{itemize}
+\item 籌辦工程師持續進修課程及技術研討會
+\item 組織社區義工服務，推廣工程知識
+\item 協助管理青年會員組的社交媒體及活動宣傳
+\end{itemize}}
+    
+
+\cventry{2015年1月–2019年12月}
+        {急救義工}
+        {香港紅十字會}
+        {\url{https://www.redcross.org.hk}}
+        {}
+        {\begin{itemize}
+\item 提供大型活動急救支援服務
+\item 參與急救訓練課程，考取急救證書
+\item 於社區推廣安全意識
+\end{itemize}}
+    
+\end{document}

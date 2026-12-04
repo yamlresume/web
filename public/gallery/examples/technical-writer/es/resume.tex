@@ -1,0 +1,295 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for Spanish language
+% \usepackage[spanish]{babel} has some conflicting issues with moderncv
+% so we have to use enable the following options to make it work
+%
+% ref:
+% - https://tex.stackexchange.com/a/140161/36007
+\usepackage[spanish,es-lcroman]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+}{}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{Lucía Ferrer Montalbán}{}
+\title{Redactora técnica senior especializada en software B2B}
+\phone[mobile]{+34 910 555 274}
+\email{lucia.ferrer@tecnotexto.es}
+\homepage{https://luciaferrer.es}
+
+\address{Calle de la Princesa 42, 3.º B, Madrid, Comunidad de Madrid, España, 28008}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/luciaferrer}{@luciaferrer} {} {} {} • {} {} {} 
+{\small \faGithub}\ \href{https://github.com/luciaferrer}{@luciaferrer} {} {} {} • {} {} {} 
+{\small \faStackOverflow}\ \href{https://stackoverflow.com/users/1845723/lucia-ferrer}{@lucia-ferrer}}
+
+\begin{document}
+
+\maketitle
+
+\section{Información básica}
+
+\cvline{}{Redactora técnica con más de ocho años de experiencia creando documentación clara, precisa y orientada a usuarios de productos software.
+%
+\begin{itemize}
+\item Especializada en documentación de API, manuales de usuario y guías de implementación para equipos de producto e ingeniería.
+\item Experiencia consolidada en flujos docs-as-code, revisión editorial y definición de guías de estilo.
+\item Capacidad demostrada para colaborar con desarrolladores, diseñadores y equipos de soporte en entornos ágiles.
+\item Enfoque práctico en la experiencia del lector, la accesibilidad y la mejora continua de la documentación.
+\end{itemize}}
+\section{Educación}
+
+\cventry{sept 2013–jul 2015}
+        {Maestría, Comunicación Técnica y Documentación Digital, Puntuación: 9.1/10}
+        {Universidad de Alcalá}
+        {\url{https://www.uah.es}}
+        {}
+        {\begin{itemize}
+\item Formación avanzada en arquitectura de información, redacción técnica y publicación multiplataforma.
+\item Trabajo final sobre documentación de API REST orientada a desarrolladores externos.
+\item Prácticas curriculares en un departamento de documentación de software empresarial.
+\end{itemize}
+\textbf{Cursos}: Documentación de API, Diseño de información, Edición técnica, Gestión de proyectos editoriales, Localización y traducción técnica, UX Writing}
+
+\cventry{sept 2009–jun 2013}
+        {Licenciatura, Filología Hispánica, Puntuación: 8.7/10}
+        {Universidad Complutense de Madrid}
+        {\url{https://www.ucm.es}}
+        {}
+        {\begin{itemize}
+\item Base sólida en redacción, análisis del discurso y corrección editorial.
+\item Participación en talleres de escritura profesional y revisión de textos técnicos.
+\end{itemize}
+\textbf{Cursos}: Lingüística aplicada, Gramática descriptiva, Literatura contemporánea, Edición y corrección de textos}
+\section{Experiencia laboral}
+
+\cventry{ene 2020 hasta la fecha}
+        {Redactora técnica senior}
+        {TecnoDocs Solutions}
+        {\url{https://www.tecnodocs.es}}
+        {}
+        {\begin{itemize}
+\item Lideré la estrategia de documentación de una suite de herramientas de analítica para clientes empresariales.
+\item Redacté y mantuve documentación de API REST, guías de integración y notas de versión para equipos de desarrollo.
+\item Implanté un flujo de trabajo docs-as-code con Markdown, Git y revisiones automatizadas en integración continua.
+\item Colaboré con ingeniería y producto para convertir especificaciones OpenAPI en documentación de referencia publicada.
+\item Definí guías de estilo y plantillas reutilizables, reduciendo el tiempo de revisión editorial en un 30 \%.
+\item Acompañé a dos redactoras junior en su incorporación y desarrollo profesional.
+\end{itemize}
+\textbf{Palabras clave}: Documentación de API, Guías de estilo, OpenAPI, Documentación como código, Mentoría}
+
+\cventry{mar 2017–dic 2019}
+        {Redactora técnica}
+        {Nube Clara Software}
+        {\url{https://www.nubeclara.es}}
+        {}
+        {\begin{itemize}
+\item Escribí manuales de usuario, guías de inicio rápido y artículos de base de conocimiento para una plataforma SaaS de gestión documental.
+\item Revisé y actualicé contenido heredado, eliminando duplicidades y mejorando la claridad de más de 200 artículos.
+\item Trabajé con soporte y éxito del cliente para identificar preguntas frecuentes y priorizar nuevas guías.
+\item Coordiné traducciones y adaptaciones de contenido para mercados de España y Latinoamérica.
+\item Participé en pruebas de usabilidad y traduje hallazgos en mejoras concretas para la documentación.
+\end{itemize}
+\textbf{Palabras clave}: Manuales de usuario, Base de conocimiento, MadCap Flare, Revisión editorial}
+
+\cventry{sept 2015–feb 2017}
+        {Redactora y editora técnica}
+        {Editorial Ágora}
+        {\url{https://www.editorialagora.es}}
+        {}
+        {\begin{itemize}
+\item Redacté contenidos técnicos y divulgativos sobre herramientas digitales, ofimática y seguridad informática.
+\item Edité manuscritos de autores especializados, asegurando coherencia terminológica y calidad editorial.
+\item Adapté contenidos impresos a formatos web y colaboré en la optimización SEO de artículos.
+\item Gestioné calendarios de publicación y coordiné revisiones con ilustradores y maquetadores.
+\end{itemize}
+\textbf{Palabras clave}: Edición técnica, Contenido web, SEO, Corrección}
+\section{Idiomas}
+
+\cvline{Español}{Competencia nativa o bilingüe \hfill \textbf{Palabras clave}: Nativo}
+\cvline{Inglés}{Competencia profesional plena \hfill \textbf{Palabras clave}: C1 certificado, Redacción técnica, Documentación de software}
+\cvline{Francés}{Competencia limitada de trabajo \hfill \textbf{Palabras clave}: B1}
+\section{Competencias}
+
+\cvline{Documentación técnica}{Experto \hfill \textbf{Palabras clave}: Documentación de API, Manuales de usuario, Guías de inicio rápido, Documentación de referencia, Base de conocimiento}
+\cvline{Herramientas de autoría}{Avanzado \hfill \textbf{Palabras clave}: MadCap Flare, Confluence, Markdown, Git, Sphinx}
+\cvline{Estándares y metodologías}{Avanzado \hfill \textbf{Palabras clave}: Documentación como código, OpenAPI, DITA, Ágil, Guías de estilo}
+\cvline{Tecnologías web}{Intermedio \hfill \textbf{Palabras clave}: HTML, CSS, YAML, JSON, Python básico}
+\section{Premios}
+
+\cventry{oct 2022}
+        {Asociación Española de Redactores Técnicos}
+        {Premio de Excelencia en Documentación Técnica}
+        {}
+        {}
+        {Reconocimiento a la estrategia de documentación de API desarrollada en TecnoDocs Solutions, valorada por su claridad, estructura y enfoque en la experiencia del desarrollador.}
+
+\cventry{jun 2015}
+        {Universidad de Alcalá}
+        {Mención honorífica en Comunicación Científica}
+        {}
+        {}
+        {Distinción otorgada al trabajo final del máster por la calidad de la investigación y la aplicación de principios de diseño de información.}
+\section{Certificados}
+
+\cventry{mar 2021}
+        {OpenAPI Initiative}
+        {Certificado Profesional en Documentación de API}
+        {\url{https://www.openapis.org/certification}}
+        {}
+        {}
+
+\cventry{jun 2020}
+        {CertiProf}
+        {Scrum Foundation Professional Certificate}
+        {\url{https://certiprof.com}}
+        {}
+        {}
+\section{Publicaciones}
+
+\cventry{may 2023}
+        {Guía práctica para documentar APIs REST}
+        {Editorial Técnica Ibérica}
+        {\url{https://www.editorialtecnica.es/guias/api-rest}}
+        {}
+        {\begin{itemize}
+\item Manual orientado a redactores técnicos y equipos de desarrollo que necesitan publicar documentación de API mantenible.
+\item Incluye plantillas, ejemplos de especificaciones OpenAPI y recomendaciones de revisión editorial.
+\end{itemize}}
+
+\cventry{sept 2021}
+        {El papel de la documentación en la adopción de software}
+        {Revista Comunicación y Tecnología}
+        {\url{https://www.comunicacionytecnologia.es/articulos/documentacion-adopcion-software}}
+        {}
+        {\begin{itemize}
+\item Artículo sobre cómo una documentación bien diseñada reduce la fricción en la adopción de productos digitales.
+\item Analiza casos prácticos de equipos de producto que mejoraron sus métricas de soporte tras reorganizar su documentación.
+\end{itemize}}
+\section{Proyectos}
+
+\cventry{ene 2022–nov 2022}
+        {Portal unificado de documentación para una plataforma de pagos.}
+        {Portal de documentación de PayFlow}
+        {\url{https://docs.payflow.es}}
+        {}
+        {\begin{itemize}
+\item Diseñé la arquitectura de información del portal y definí la navegación principal para desarrolladores y comercios.
+\item Redacté guías de integración, referencias de API y ejemplos de código para distintos lenguajes.
+\item Coordiné la migración de contenido heredado y establecí un proceso de revisión con ingeniería.
+\item Implanté métricas de uso y encuestas de satisfacción para priorizar mejoras continuas.
+\end{itemize}
+\textbf{Palabras clave}: Documentación de API, Portal de documentación, OpenAPI, PayFlow}
+
+\cventry{feb 2021–ago 2021}
+        {Conjunto de plantillas reutilizables para equipos de producto.}
+        {Kit de plantillas de documentación}
+        {\url{https://github.com/luciaferrer/plantillas-documentacion}}
+        {}
+        {\begin{itemize}
+\item Creé plantillas en Markdown para guías, tutoriales, notas de versión y documentación de referencia.
+\item Incluí listas de verificación editorial y criterios de accesibilidad para revisores.
+\item Documenté el uso del kit y lo presenté a equipos internos de producto y soporte.
+\end{itemize}
+\textbf{Palabras clave}: Plantillas, Reutilización, Guías de estilo, Equipos de producto}
+\section{Intereses}
+
+\cvline{Lectura}{Ensayo, Novela negra, Divulgación científica}
+\cvline{Senderismo}{Rutas de montaña, Fotografía de paisaje}
+\cvline{Idiomas}{Francés, Italiano básico}
+\section{Voluntariado}
+
+\cventry{sept 2021 hasta la fecha}
+        {Mentora y coordinadora de talleres}
+        {Red de Redactoras Técnicas de España}
+        {\url{https://www.redactorastecnicas.es}}
+        {}
+        {\begin{itemize}
+\item Acompaño a profesionales que inician su carrera en redacción técnica mediante sesiones de mentoría individual.
+\item Coordino talleres prácticos sobre documentación de API, guías de estilo y revisión editorial.
+\item Colaboro en la organización de encuentros profesionales y materiales formativos abiertos.
+\end{itemize}}
+    
+
+\cventry{ene 2018–dic 2020}
+        {Editora de documentación voluntaria}
+        {Fundación Código Abierto Educativo}
+        {\url{https://www.codigoabiertoeducativo.org}}
+        {}
+        {\begin{itemize}
+\item Revisé y edité guías de uso para proyectos educativos de código abierto.
+\item Estandaricé el tono y la estructura de los manuales de instalación y contribución.
+\item Ayudé a mantener la documentación actualizada junto a personas voluntarias de distintos países.
+\end{itemize}}
+    
+\end{document}

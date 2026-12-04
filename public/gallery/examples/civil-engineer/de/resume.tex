@@ -1,0 +1,244 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for German language
+% ref:
+% - https://latex3.github.io/babel/guides/locale-german.html
+\usepackage[ngerman]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+}{}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{Lena Hartmann}{}
+\title{Bauingenieurin für Tragwerksplanung und Infrastruktur}
+\phone[mobile]{+49 89 45782190}
+\email{lena.hartmann@hartmann-ingenieure.de}
+\homepage{https://www.hartmann-ingenieure.de}
+
+\address{Leopoldstraße 42, München, Bayern, Deutschland, 80802}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/lena-hartmann-bau}{@lena-hartmann-bau}}
+
+\begin{document}
+
+\maketitle
+
+\section{Basisinformationen}
+
+\cvline{}{Bauingenieurin mit über acht Jahren Erfahrung in der Tragwerksplanung, Infrastruktur und Bauüberwachung. Schwerpunkt auf Brücken, Verkehrsanlagen und nachhaltigen Bauweisen.
+%
+\begin{itemize}
+\item Tragwerksanalyse und Bemessung von Stahlbeton-, Stahl- und Verbundkonstruktionen
+\item Sicher in BIM-gestützter Planung, CAD und Projektabwicklung nach HOAI
+\item Erfahrung in der Zusammenarbeit mit Behörden, Bauherren und ausführenden Firmen
+\item Strukturierte, lösungsorientierte Arbeitsweise mit hohem Qualitätsanspruch
+\end{itemize}}
+\section{Ausbildung}
+
+\cventry{Okt. 2012–Sept. 2015}
+        {Master, Bauingenieurwesen, Punkte: 1,7}
+        {Technische Universität München}
+        {\url{https://www.tum.de}}
+        {}
+        {\begin{itemize}
+\item Vertiefung in Tragwerksplanung, Baustatik und Stahlbetonbau
+\item Masterarbeit zur Lebensdauer von Brückenbauwerken unter zyklischer Belastung
+\item Praktische Projektarbeit zur BIM-basierten Infrastrukturplanung
+\end{itemize}
+\textbf{Kurse}: Tragwerksplanung und Baustatik, Stahlbeton- und Spannbetonbau, Stahlbau und Verbundkonstruktionen, Geotechnik und Grundbau, Verkehrswegebau, Bauinformatik und BIM}
+
+\cventry{Okt. 2008–Sept. 2012}
+        {Bachelor, Bauingenieurwesen, Punkte: 2,1}
+        {Hochschule München}
+        {\url{https://www.hm.edu}}
+        {}
+        {\begin{itemize}
+\item Grundlagenausbildung in Konstruktion, Statik und Bauwirtschaft
+\item Bachelorarbeit zur Entwässerung kommunaler Verkehrsflächen
+\item Teilnahme an interdisziplinären Planungsprojekten
+\end{itemize}
+\textbf{Kurse}: Mechanik und Festigkeitslehre, Baukonstruktion, Vermessungskunde, Wasserbau und Hydrologie, Baubetrieb und Bauwirtschaft}
+\section{Berufserfahrung}
+
+\cventry{Jan. 2021–Heute}
+        {Senior Bauingenieurin Tragwerksplanung}
+        {Ingenieurbüro Hartmann \& Partner}
+        {\url{https://www.hartmann-ingenieure.de}}
+        {}
+        {\begin{itemize}
+\item Leitung der Tragwerksplanung für Brücken- und Ingenieurbauwerke
+\item Bemessung und Nachweisführung nach Eurocode für Stahlbeton- und Stahlkonstruktionen
+\item Koordination von BIM-Fachmodellen und Abstimmung mit Architekten und Fachplanern
+\item Überwachung von Kosten, Terminen und Qualitätsstandards in laufenden Projekten
+\end{itemize}
+\textbf{Schlüsselwörter}: Tragwerksplanung, Brückenbau, Eurocode, BIM}
+
+\cventry{März 2016–Dez. 2020}
+        {Bauingenieurin Infrastruktur}
+        {Münchner Infrastrukturplanung GmbH}
+        {\url{https://www.mip-planung.de}}
+        {}
+        {\begin{itemize}
+\item Entwurfs- und Ausführungsplanung für Straßen, Radwege und Entwässerungsanlagen
+\item Mitwirkung an Genehmigungsverfahren und Abstimmung mit Behörden und Leitungsträgern
+\item Erstellung von Leistungsverzeichnissen und Unterstützung der Bauüberwachung
+\item Präsentation von Planungsständen in Projekt- und Bürgerbeteiligungsterminen
+\end{itemize}
+\textbf{Schlüsselwörter}: Infrastruktur, Verkehrsanlagen, Entwässerung, HOAI}
+\section{Sprachen}
+
+\cvline{Deutsch}{Muttersprache oder zweisprachig \hfill \textbf{Schlüsselwörter}: Muttersprache}
+\cvline{Englisch}{Verhandlungssichere Kenntnisse \hfill \textbf{Schlüsselwörter}: TOEFL 112, Technisches Englisch}
+\cvline{Französisch}{Gute Kenntnisse \hfill \textbf{Schlüsselwörter}: DELF B1}
+\section{Fähigkeiten}
+
+\cvline{Tragwerksplanung}{Experte \hfill \textbf{Schlüsselwörter}: Stahlbetonbau, Stahlbau, Verbundbau, Baustatik, Eurocode}
+\cvline{Infrastrukturplanung}{Erfahren \hfill \textbf{Schlüsselwörter}: Brückenbau, Verkehrsanlagen, Straßenplanung, Entwässerung}
+\cvline{BIM und CAD}{Erfahren \hfill \textbf{Schlüsselwörter}: Revit, AutoCAD Civil 3D, Navisworks, BIM-Koordination}
+\cvline{Projektmanagement}{Erfahren \hfill \textbf{Schlüsselwörter}: HOAI, Bauüberwachung, Kostenkontrolle, Terminplanung}
+\section{Auszeichnungen}
+
+\cventry{Nov. 2015}
+        {Technische Universität München}
+        {Preis für herausragende Masterarbeit}
+        {}
+        {}
+        {Auszeichnung für die Untersuchung zur Lebensdauer von Brückenbauwerken unter zyklischer Belastung.}
+\section{Zertifikate}
+
+\cventry{Juni 2022}
+        {buildingSMART Deutschland}
+        {Zertifizierte BIM-Koordinatorin}
+        {\url{https://www.buildingsmart.de}}
+        {}
+        {}
+
+\cventry{Sept. 2020}
+        {Bayerische Ingenieurekammer-Bau}
+        {Fachplanerin für Brückeninstandsetzung}
+        {\url{https://www.bayika.de}}
+        {}
+        {}
+\section{Veröffentlichungen}
+
+\cventry{Apr. 2018}
+        {Lebensdauerbewertung von Brückenbauwerken unter zyklischer Belastung}
+        {Bautechnik – Zeitschrift für Bauwesen}
+        {\url{https://www.ernst-und-sohn.de/bautechnik}}
+        {}
+        {\begin{itemize}
+\item Untersuchung von Ermüdungserscheinungen an Stahlbetonbrücken
+\item Entwicklung eines Bewertungsrahmens für Instandhaltungsstrategien
+\end{itemize}}
+\section{Projekte}
+
+\cventry{März 2022–Okt. 2023}
+        {Instandsetzung und Verstärkung einer Straßenbrücke}
+        {Sanierung der Isarbrücke Süd}
+        {\url{https://www.hartmann-ingenieure.de/projekte/isarbruecke-sued}}
+        {}
+        {\begin{itemize}
+\item Tragwerksanalyse und Bemessung der verstärkten Überbaukonstruktion
+\item Koordination der BIM-Fachmodelle und Abstimmung mit den Fachplanern
+\item Begleitung der Bauausführung inklusive Qualitätssicherung
+\end{itemize}
+\textbf{Schlüsselwörter}: Brückenbau, Stahlbeton, BIM}
+
+\cventry{Apr. 2019–Dez. 2020}
+        {Planung einer durchgängigen Radwegverbindung}
+        {Radwegachse München Nord}
+        {\url{https://www.hartmann-ingenieure.de/projekte/radwegachse-muenchen-nord}}
+        {}
+        {\begin{itemize}
+\item Entwurfs- und Ausführungsplanung für 4,2 km Radweg
+\item Entwässerungsplanung und Abstimmung mit Leitungsträgern
+\item Bürgerbeteiligung und Präsentation im Stadtrat
+\end{itemize}
+\textbf{Schlüsselwörter}: Verkehrsplanung, Entwässerung, Bürgerbeteiligung}
+\section{Interessen}
+
+\cvline{Architektur}{Nachhaltiges Bauen, Stadtplanung, Baukultur}
+\cvline{Sport}{Bergwandern, Radfahren, Rudern}
+\section{Ehrenamtliche Tätigkeiten}
+
+\cventry{Sept. 2017–Dez. 2019}
+        {Projektmitarbeiterin Wasserbau}
+        {Ingenieure ohne Grenzen e.V.}
+        {\url{https://www.ingenieure-ohne-grenzen.org}}
+        {}
+        {\begin{itemize}
+\item Planung und Begleitung eines Brunnenbauprojekts in Tansania
+\item Schulung lokaler Partner zu Wartung und nachhaltiger Nutzung
+\item Erstellung von Entwurfsunterlagen und Kostenkalkulationen
+\end{itemize}}
+    
+\end{document}

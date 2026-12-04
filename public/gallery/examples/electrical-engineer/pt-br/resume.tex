@@ -1,0 +1,248 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for Brazilian Portuguese language
+% ref:
+% - https://latex3.github.io/babel/guides/locale-portuguese.html
+\usepackage[brazilian]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+}{}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{João Carlos Silva}{}
+\title{Engenheiro Eletricista | Sistemas de Potência e Automação}
+\phone[mobile]{+55 11 98765-4321}
+\email{joao.silva@voltgrid.com.br}
+\homepage{https://www.joaocarlossilva.eng.br}
+
+\address{Rua Professor Luciano Gualberto, 380, São Paulo, São Paulo, Brasil, 05508-900}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/joaocarlossilva-ee}{@joaocarlossilva-ee} {} {} {} • {} {} {} 
+{\small \faGithub}\ \href{https://github.com/joaosilva-ee}{@joaosilva-ee}}
+
+\begin{document}
+
+\maketitle
+
+\section{Informações Básicas}
+
+\cvline{}{Engenheiro eletricista com mais de 8 anos de experiência em projetos de sistemas de potência, automação industrial e eficiência energética. Atuação em concessionárias e indústria, com foco em confiabilidade operacional, normas regulatórias e integração de tecnologias digitais.
+%
+\begin{itemize}
+\item Especialista em estudos elétricos, proteção e coordenação de subestações de média e alta tensão
+\item Experiência com SCADA, IEC 61850, CLPs e redes industriais
+\item Gestão de equipes multidisciplinares e projetos CAPEX com foco em prazo, custo e segurança
+\item Inglês avançado para negociação técnica e documentação internacional
+\end{itemize}}
+\section{Formação}
+
+\cventry{mar. de 2012–dez. de 2016}
+        {Bacharelado, Engenharia Elétrica, Nota: 8,7/10}
+        {Universidade de São Paulo}
+        {\url{https://www.poli.usp.br}}
+        {}
+        {\begin{itemize}
+\item Formação com ênfase em sistemas de potência e automação industrial
+\item Desenvolvimento de projeto de conclusão sobre estabilidade de tensão em redes de distribuição
+\item Participação em laboratórios de proteção, medição e ensaios elétricos
+\end{itemize}
+\textbf{Cursos}: Circuitos Elétricos, Sistemas de Potência, Eletrônica de Potência, Máquinas Elétricas, Controle e Automação, Proteção de Sistemas Elétricos, Instalações Industriais, Qualidade de Energia}
+\section{Experiência Profissional}
+
+\cventry{jan. de 2021–Atual}
+        {Engenheiro Eletricista Sênior}
+        {VoltGrid Engenharia}
+        {\url{https://www.voltgrid.com.br}}
+        {}
+        {\begin{itemize}
+\item Liderança técnica em projetos de modernização de subestações de 69 kV e 138 kV, com entregas dentro do orçamento e cronograma
+\item Elaboração e revisão de estudos de curto-circuito, coordenação de proteção e seletividade
+\item Especificação de equipamentos primários, transformadores, painéis de proteção e sistemas de medição
+\item Interface com concessionárias, órgãos reguladores e fornecedores nacionais e internacionais
+\item Implantação de soluções digitais para monitoramento remoto e automação conforme IEC 61850
+\end{itemize}
+\textbf{Palavras-chave}: Subestações, Proteção elétrica, IEC 61850, Gestão de projetos}
+
+\cventry{fev. de 2017–dez. de 2020}
+        {Engenheiro de Automação}
+        {EletroServ Soluções Industriais}
+        {\url{https://www.eletroserv.com.br}}
+        {}
+        {\begin{itemize}
+\item Desenvolvimento de projetos de automação para linhas de produção nas áreas de alimentos e química
+\item Programação de CLPs Siemens e Allen-Bradley, além de interfaces supervisórias em SCADA
+\item Integração de redes Profibus, Profinet e Modbus TCP em ambientes industriais críticos
+\item Análise de falhas, diagnóstico de campo e treinamento de equipes de manutenção
+\item Redução de paradas não planejadas em 18\% por meio de monitoramento e planos de manutenção preditiva
+\end{itemize}
+\textbf{Palavras-chave}: Automação industrial, CLP, SCADA, Redes industriais}
+
+\cventry{jan. de 2016–jan. de 2017}
+        {Engenheiro Eletricista Júnior}
+        {Companhia Paulista de Energia}
+        {\url{https://www.cpe-energia.com.br}}
+        {}
+        {\begin{itemize}
+\item Apoio a estudos de planejamento da distribuição e análise de carregamento de alimentadores
+\item Levantamento de campo e atualização de cadastro técnico de redes de média tensão
+\item Participação em comissões de segurança e elaboração de relatórios técnicos regulatórios
+\end{itemize}
+\textbf{Palavras-chave}: Distribuição, Planejamento elétrico, Segurança}
+\section{Idiomas}
+
+\cvline{Português}{Nativo ou Bilíngue \hfill \textbf{Palavras-chave}: Fluente}
+\cvline{Inglês}{Proficiência Profissional Fluente \hfill \textbf{Palavras-chave}: TOEIC 910, Inglês técnico}
+\cvline{Espanhol}{Proficiência Profissional Limitada \hfill \textbf{Palavras-chave}: Espanhol técnico}
+\section{Competências}
+
+\cvline{Sistemas de Potência}{Especialista \hfill \textbf{Palavras-chave}: Estudos elétricos, Proteção e seletividade, Subestações, Qualidade de energia, Transformadores}
+\cvline{Automação e Controle}{Avançado \hfill \textbf{Palavras-chave}: CLP Siemens, CLP Allen-Bradley, SCADA, IEC 61850, Redes Profinet}
+\cvline{Ferramentas de Engenharia}{Avançado \hfill \textbf{Palavras-chave}: ETAP, MATLAB/Simulink, AutoCAD Electrical, Python}
+\cvline{Gestão e Normas}{Avançado \hfill \textbf{Palavras-chave}: Gestão de projetos, ABNT NBR 5410, NR-10, CAPEX, Segurança do trabalho}
+\section{Prêmios}
+
+\cventry{nov. de 2019}
+        {EletroServ Soluções Industriais}
+        {Prêmio de Inovação em Eficiência Energética}
+        {}
+        {}
+        {Reconhecimento por projeto de monitoramento energético que reduziu o consumo de uma planta industrial em 12\%.}
+\section{Certificados}
+
+\cventry{jun. de 2021}
+        {Instituto de Energia Solar}
+        {Certificação em Sistemas Fotovoltaicos}
+        {\url{https://www.ies.usp.br/certificacoes/fotovoltaico}}
+        {}
+        {}
+
+\cventry{set. de 2022}
+        {PMI}
+        {Project Management Professional (PMP)}
+        {\url{https://www.pmi.org/certifications/project-management-pmp}}
+        {}
+        {}
+\section{Publicações}
+
+\cventry{out. de 2020}
+        {Monitoramento Preditivo em Subestações com Sensores IoT}
+        {Revista Brasileira de Engenharia Elétrica}
+        {\url{https://www.rbee.org.br/artigos/monitoramento-preditivo-subestacoes}}
+        {}
+        {\begin{itemize}
+\item Artigo técnico sobre integração de sensores e análise de dados para manutenção preditiva
+\item Estudo de caso em subestação de 138 kV com redução de falhas e custos operacionais
+\end{itemize}}
+\section{Projetos}
+
+\cventry{mar. de 2021–dez. de 2022}
+        {Projeto de modernização de subestação de 138 kV}
+        {Modernização da Subestação Norte}
+        {\url{https://www.voltgrid.com.br/projetos/subestacao-norte}}
+        {}
+        {\begin{itemize}
+\item Substituição de painéis de proteção e controle por arquitetura digital IEC 61850
+\item Implantação de sistema de supervisão e aquisição de dados remoto
+\item Redução de 25\% no tempo de restabelecimento após ocorrências
+\item Coordenação de equipe de 12 profissionais e interface com concessionária
+\end{itemize}
+\textbf{Palavras-chave}: Subestação, IEC 61850, Proteção, Gestão de obras}
+
+\cventry{mai. de 2018–nov. de 2019}
+        {Plataforma de medição e análise de consumo energético}
+        {Sistema de Monitoramento de Energia Industrial}
+        {\url{https://www.eletroserv.com.br/cases/monitoramento-energia}}
+        {}
+        {\begin{itemize}
+\item Desenvolvimento de solução de medição com medidores inteligentes e gateway industrial
+\item Dashboards para acompanhamento de indicadores de consumo e demanda
+\item Identificação de oportunidades de economia e melhoria de fator de potência
+\end{itemize}
+\textbf{Palavras-chave}: Eficiência energética, Medição, IoT, Dashboards}
+\section{Interesses}
+
+\cvline{Energias Renováveis}{Solar fotovoltaica, Armazenamento de energia, Mobilidade elétrica}
+\cvline{Esportes}{Corrida, Ciclismo, Natação}
+\section{Voluntariado}
+
+\cventry{mar. de 2018–dez. de 2023}
+        {Mentor Técnico}
+        {IEEE Seção Sul Brasil}
+        {\url{https://www.ieee.org.br/secao-sul}}
+        {}
+        {\begin{itemize}
+\item Mentoria de estudantes de engenharia em projetos de sistemas de potência e automação
+\item Organização de workshops sobre normas técnicas, segurança e carreira
+\item Apoio à competição estudantil de eficiência energética
+\end{itemize}}
+    
+\end{document}

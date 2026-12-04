@@ -1,0 +1,233 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for English language
+\usepackage[english]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+}{}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{Elena Marquez}{}
+\title{Senior Technical Writer and Documentation Strategist}
+\phone[mobile]{(503) 555-0148}
+\email{elena@documentationcraft.com}
+\homepage{https://www.elenamarquez.com}
+
+\address{4821 Cedar Grove Avenue, Portland, Oregon, United States, 97205}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/elena-marquez-techwriter}{@elena-marquez-techwriter} {} {} {} • {} {} {} 
+{\small \faGithub}\ \href{https://github.com/elenamarquez-docs}{@elenamarquez-docs} {} {} {} • {} {} {} 
+{\small \faMedium}\ \href{https://medium.com/@elenamarquez}{@elenamarquez}}
+
+\begin{document}
+
+\maketitle
+
+\section{Basics}
+
+\cvline{}{\begin{itemize}
+\item Senior technical writer with 8+ years of experience creating clear, accurate, and scalable documentation for developer and enterprise audiences.
+\item Builds docs-as-code systems that integrate documentation into engineering workflows, release cycles, and CI/CD pipelines.
+\item Partners with product, engineering, support, and design teams to turn complex technical concepts into task-focused content.
+\item Experienced in API reference documentation, style guide development, content audits, information architecture, and documentation team leadership.
+\end{itemize}}
+\section{Education}
+
+\cventry{Sep 2012–Jun 2016}
+        {Bachelor, English and Technical Writing, Score: 3.9}
+        {Portland State University}
+        {\url{https://www.pdx.edu}}
+        {}
+        {\begin{itemize}
+\item Completed coursework in professional writing, information design, and usability research.
+\item Developed a capstone documentation set for a local open-source analytics project.
+\item Graduated with honors and received departmental recognition for excellence in technical communication.
+\end{itemize}
+\textbf{Courses}: Professional Writing and Editing, Information Design, Rhetoric of Science and Technology, Documentation Usability, Web Content Management, Research Methods for Writers}
+\section{Work}
+
+\cventry{Jan 2021–Present}
+        {Senior Technical Writer}
+        {Northstar Cloud Systems}
+        {\url{https://www.northstarcloud.com}}
+        {}
+        {\begin{itemize}
+\item Lead documentation for a cloud data platform used by developers, data engineers, and enterprise administrators.
+\item Designed and maintain a docs-as-code workflow using Markdown, Git, and automated linting in CI/CD pipelines.
+\item Built the company's first API reference style guide, reducing review cycles and improving consistency across 40+ endpoints.
+\item Partner with engineering and product teams to document new releases, breaking changes, migration paths, and security guidance.
+\item Mentor two junior writers and coordinate documentation reviews across product, support, and engineering.
+\end{itemize}
+\textbf{Keywords}: Docs-as-code, API reference, Content strategy, Team leadership}
+
+\cventry{Mar 2018–Dec 2020}
+        {Technical Writer}
+        {Helix Data Labs}
+        {\url{https://www.helixdatalabs.com}}
+        {}
+        {\begin{itemize}
+\item Wrote and maintained developer guides, tutorials, release notes, and troubleshooting content for a data integration platform.
+\item Reorganized the developer portal around user tasks, improving navigation and reducing support tickets related to setup.
+\item Collaborated with engineers to document REST APIs, SDKs, webhooks, and authentication workflows.
+\item Introduced content templates and editorial checklists that shortened draft review time by 30\%.
+\end{itemize}
+\textbf{Keywords}: Developer portal, Release notes, Knowledge base, Agile}
+
+\cventry{Jul 2016–Feb 2018}
+        {Junior Technical Writer}
+        {Cascade Software}
+        {\url{https://www.cascadesoftware.com}}
+        {}
+        {\begin{itemize}
+\item Produced user guides, help center articles, and onboarding materials for business-to-business software customers.
+\item Edited documentation for clarity, grammar, consistency, and plain-language compliance.
+\item Supported a CMS migration by auditing legacy content and rewriting high-traffic help articles.
+\item Worked with support teams to identify recurring customer issues and create targeted self-service content.
+\end{itemize}
+\textbf{Keywords}: User guides, Help center, Technical editing, CMS migration}
+\section{Languages}
+
+\cvline{English}{Native or Bilingual Proficiency \hfill \textbf{Keywords}: Editorial review, Technical editing, Localization review}
+\cvline{Spanish}{Limited Working Proficiency \hfill \textbf{Keywords}: Technical translation}
+\section{Skills}
+
+\cvline{Documentation Strategy}{Expert \hfill \textbf{Keywords}: Content architecture, Information architecture, Docs-as-code, Style guides, Content audits}
+\cvline{API Documentation}{Advanced \hfill \textbf{Keywords}: OpenAPI, Swagger, REST, GraphQL, JSON Schema}
+\cvline{Authoring and Publishing}{Advanced \hfill \textbf{Keywords}: Markdown, AsciiDoc, DITA, Git, Hugo}
+\cvline{UX Writing}{Intermediate \hfill \textbf{Keywords}: Microcopy, Content design, Usability testing, Plain language}
+\section{Awards}
+
+\cventry{May 2023}
+        {Society for Technical Communication}
+        {Excellence in Documentation Award}
+        {}
+        {}
+        {Recognized for leading a documentation modernization initiative that improved content consistency, reduced support escalations, and established a reusable docs-as-code framework.}
+\section{Certificates}
+
+\cventry{Oct 2019}
+        {Society for Technical Communication}
+        {Certified Professional Technical Communicator}
+        {\url{https://www.stc.org/certification}}
+        {}
+        {}
+\section{Publications}
+
+\cventry{Mar 2022}
+        {Writing for Developers - A Practical Guide to API Documentation}
+        {TechComm Quarterly}
+        {\url{https://www.techcommquarterly.com/articles/writing-for-developers}}
+        {}
+        {\begin{itemize}
+\item Discusses practical techniques for structuring API reference content around developer tasks.
+\item Covers examples, error handling, authentication, and versioning documentation.
+\item Offers guidance for integrating documentation reviews into engineering release cycles.
+\end{itemize}}
+\section{References}
+
+\cventry{\emaillink[priya.raman@northstarcloud.com]{priya.raman@northstarcloud.com}}
+        {Director of Product Experience}
+        {Priya Raman}
+        {(415) 555-0192}
+        {}
+        {Elena consistently raises the quality of documentation across product and engineering. She combines strong editorial judgment with a practical understanding of developer workflows, and she is trusted to lead complex documentation initiatives.}
+\section{Projects}
+
+\cventry{Feb 2021–Nov 2022}
+        {A community-driven style guide for REST and GraphQL API documentation.}
+        {OpenAPI Style Guide}
+        {\url{https://github.com/elenamarquez-docs/openapi-style-guide}}
+        {}
+        {\begin{itemize}
+\item Created a public style guide with conventions for endpoint descriptions, parameters, examples, and error responses.
+\item Added review checklists and linting rules to help teams apply the guidance consistently.
+\item Used the guide to train writers and engineers on writing clear, developer-friendly API reference content.
+\end{itemize}
+\textbf{Keywords}: OpenAPI, GraphQL, Documentation, Style Guide}
+\section{Interests}
+
+\cvline{Open Source Documentation}{OpenAPI, Write the Docs, Docs-as-code}
+\cvline{Outdoor Education}{Trail stewardship, Backpacking, Photography}
+\section{Volunteer}
+
+\cventry{Sep 2019–Jun 2023}
+        {Documentation Mentor and Workshop Lead}
+        {Write the Docs Portland}
+        {\url{https://www.writethedocs.org}}
+        {}
+        {\begin{itemize}
+\item Mentored early-career technical writers on portfolio development, editing, and documentation planning.
+\item Led workshops on docs-as-code workflows, API documentation, and plain-language editing.
+\item Helped organize community meetups and review sessions for local documentation professionals.
+\end{itemize}}
+    
+\end{document}

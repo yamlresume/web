@@ -1,0 +1,288 @@
+\documentclass[a4paper, serif, 10pt]{moderncv}
+
+%% moderncv
+% color and style
+\moderncvcolor{black}
+\moderncvstyle{banking}
+
+%% page layout/margins
+\usepackage[top=2.5cm, bottom=2.5cm, left=1.5cm, right=1.5cm]{geometry}
+
+\nopagenumbers{}
+
+%% Babel config for Spanish language
+% \usepackage[spanish]{babel} has some conflicting issues with moderncv
+% so we have to use enable the following options to make it work
+%
+% ref:
+% - https://tex.stackexchange.com/a/140161/36007
+\usepackage[spanish,es-lcroman]{babel}
+
+%% fontspec
+\usepackage{fontspec}
+
+\IfFontExistsTF{Linux Libertine}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine}
+}{}
+\IfFontExistsTF{Linux Libertine O}{
+  \setmainfont[Ligatures={TeX, Common}, Numbers=OldStyle]{Linux Libertine O}
+}{}
+
+%% CTeX
+% CJK support, used to show CJK characters in the resume
+%
+% - heading=false: disable ctex heading
+% - punct=kaiming: use kaiming punctuations styles for CJK
+% - scheme=plain: use plain scheme, do not override \normalsize font size
+% - space=auto: space settings for CJK characters
+%
+% CJK fonts are resolved per locale language, e.g. Noto Serif/Sans CJK JP
+% for Japanese resumes, with fallback to the next region if not installed
+%
+% ref:
+% - http://ctan.mirrorcatalogs.com/language/chinese/ctex/ctex.pdf
+\usepackage[UTF8, heading=false, punct=kaiming, scheme=plain, space=auto]{ctex}
+
+\IfFontExistsTF{Noto Serif CJK SC}{
+  \setCJKmainfont{Noto Serif CJK SC}
+}{}
+\IfFontExistsTF{Noto Sans CJK SC}{
+  \setCJKsansfont{Noto Sans CJK SC}
+}{}
+
+%% line spacing
+\usepackage{setspace}
+\setstretch{1.125}
+
+%% URL styling - use normal text instead of monospace
+\urlstyle{same}
+
+%% Patch \httplink and \httpslink to handle full URLs
+% The original moderncv macros always prepend http:// or https:// to URLs.
+% This causes issues when the URL already has a protocol (e.g., https://example.com)
+% resulting in malformed URLs like https://https://example.com.
+% This patch checks if the URL already contains "://" and uses it directly if so.
+% Note: We use \str_set:Nx (x-expansion) to expand macros like \@homepage first.
+\ExplSyntaxOn
+\str_new:N \g_yamlresume_url_str
+
+\RenewDocumentCommand{\httpslink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{https://#2} }
+}
+
+\RenewDocumentCommand{\httplink}{O{}m}{
+  \str_set:Nx \g_yamlresume_url_str {#2}
+  \str_if_in:NnTF \g_yamlresume_url_str {://}
+    { \url{#2} }
+    { \url{http://#2} }
+}
+\ExplSyntaxOff
+
+\name{Lucía Fernández Morales}{}
+\title{Farmacéutica Hospitalaria con enfoque en seguridad del paciente y optimización farmacoterapéutica}
+\phone[mobile]{+34 612 345 678}
+\email{lucia.fernandez@farmacia.es}
+\homepage{https://www.luciafernandezfarmacia.com}
+
+\address{Calle de la Farmacia 12, Madrid, Comunidad de Madrid, España, 28004}{}{}
+
+\extrainfo{{\small \faLinkedin}\ \href{https://www.linkedin.com/in/lucia-fernandez-farmacia}{@lucia-fernandez-farmacia} {} {} {} • {} {} {} 
+{\small \faTwitter}\ \href{https://twitter.com/luciafarmacia}{@luciafarmacia}}
+
+\begin{document}
+
+\maketitle
+
+\section{Información básica}
+
+\cvline{}{Farmacéutica colegiada con más de 5 años de experiencia en farmacia hospitalaria y comunitaria. Especializada en atención farmacéutica, conciliación de la medicación y farmacovigilancia, con un fuerte compromiso con la seguridad del paciente y la calidad asistencial.
+%
+\begin{itemize}
+\item Experiencia en unidades de hospitalización y consultas externas, realizando seguimiento farmacoterapéutico y educación sanitaria.
+\item Manejo de sistemas de información farmacéutica y herramientas de gestión de stock y cadena de frío.
+\item Participación en comités de infecciones, uso racional de antimicrobianos y programas de farmacovigilancia.
+\item Capacidad demostrada para trabajar en equipos multidisciplinares y formar a personal de enfermería y residentes.
+\end{itemize}}
+\section{Educación}
+
+\cventry{sept 2014–jun 2018}
+        {Licenciatura, Farmacia, Puntuación: 8.7/10}
+        {Universidad Complutense de Madrid}
+        {\url{https://www.ucm.es}}
+        {}
+        {\begin{itemize}
+\item Formación sólida en ciencias farmacéuticas y práctica clínica
+\item Prácticas tuteladas en farmacia comunitaria y hospitalaria
+\item Trabajo de fin de grado sobre adherencia terapéutica en pacientes crónicos
+\end{itemize}
+\textbf{Cursos}: Farmacología, Farmacia Clínica, Química Farmacéutica, Farmacognosia, Biofarmacia y Farmacocinética, Tecnología Farmacéutica, Microbiología, Salud Pública}
+
+\cventry{sept 2018–jul 2020}
+        {Maestría, Farmacia Hospitalaria, Puntuación: 9.1/10}
+        {Universidad de Barcelona}
+        {\url{https://www.ub.edu}}
+        {}
+        {\begin{itemize}
+\item Especialización en farmacia hospitalaria y uso racional del medicamento
+\item Rotaciones en unidades de hospitalización, farmacia oncológica y urgencias
+\item Proyecto fin de máster sobre conciliación de la medicación al alta
+\end{itemize}
+\textbf{Cursos}: Atención Farmacéutica, Farmacoeconomía, Farmacovigilancia, Gestión Farmacéutica, Investigación Clínica}
+\section{Experiencia laboral}
+
+\cventry{ene 2021 hasta la fecha}
+        {Farmacéutica Hospitalaria}
+        {Hospital Universitario La Paz}
+        {\url{https://www.comunidad.madrid/hospital/lapaz}}
+        {}
+        {\begin{itemize}
+\item Realizo seguimiento farmacoterapéutico de pacientes ingresados en unidades de medicina interna y cirugía.
+\item Participo en el programa de conciliación de la medicación al ingreso y al alta, reduciendo errores de medicación.
+\item Colaboro en el comité de infecciones y en la optimización del uso de antimicrobianos (PROA).
+\item Gestiono la farmacovigilancia y notificación de reacciones adversas a medicamentos.
+\item Imparto formación a personal de enfermería y residentes sobre administración segura de medicamentos.
+\end{itemize}
+\textbf{Palabras clave}: Atención Farmacéutica, Conciliación, Farmacovigilancia, Antimicrobianos}
+
+\cventry{jul 2018–dic 2020}
+        {Farmacéutica Adjunta}
+        {Farmacia Central}
+        {\url{https://www.farmaciacentral.es}}
+        {}
+        {\begin{itemize}
+\item Dispensación y consejo farmacéutico a pacientes ambulatorios.
+\item Seguimiento farmacoterapéutico en pacientes con patologías crónicas (hipertensión, diabetes, dislipidemias).
+\item Gestión de inventario, pedidos y control de caducidades.
+\item Elaboración de fórmulas magistrales y preparados dermatológicos.
+\item Participación en campañas de educación sanitaria y promoción de la salud.
+\end{itemize}
+\textbf{Palabras clave}: Dispensación, Consejo Farmacéutico, Gestión de Stock, Fórmulas Magistrales}
+\section{Idiomas}
+
+\cvline{Español}{Competencia nativa o bilingüe \hfill \textbf{Palabras clave}: Lengua materna}
+\cvline{Inglés}{Competencia profesional plena \hfill \textbf{Palabras clave}: TOEFL iBT 105, Certificado B2}
+\section{Competencias}
+
+\cvline{Atención Farmacéutica}{Experto \hfill \textbf{Palabras clave}: Seguimiento farmacoterapéutico, Conciliación de medicamentos, Educación sanitaria, Farmacovigilancia}
+\cvline{Gestión de Medicamentos}{Avanzado \hfill \textbf{Palabras clave}: Inventario, Cadena de frío, Compras y logística, Farmacoeconomía}
+\cvline{Sistemas de Información}{Intermedio \hfill \textbf{Palabras clave}: Farmatools, Silicon, Historia clínica electrónica}
+\cvline{Investigación Clínica}{Intermedio \hfill \textbf{Palabras clave}: Ensayos clínicos, Bioestadística, Farmacocinética}
+\section{Premios}
+
+\cventry{oct 2022}
+        {Sociedad Española de Farmacia Hospitalaria}
+        {Premio a la Mejor Comunicación Científica}
+        {}
+        {}
+        {Reconocimiento por el trabajo sobre el impacto de un programa de conciliación de la medicación en pacientes pluripatológicos.}
+
+\cventry{sept 2017}
+        {Universidad Complutense de Madrid}
+        {Beca de Excelencia Académica}
+        {}
+        {}
+        {Beca otorgada por el expediente académico destacado durante el grado.}
+\section{Certificados}
+
+\cventry{jun 2020}
+        {Ministerio de Sanidad}
+        {Especialista en Farmacia Hospitalaria}
+        {\url{https://www.sanidad.gob.es}}
+        {}
+        {}
+
+\cventry{mar 2021}
+        {AEMPS}
+        {Certificado de Buenas Prácticas Clínicas}
+        {\url{https://www.aemps.gob.es}}
+        {}
+        {}
+
+\cventry{nov 2022}
+        {Sociedad Española de Farmacia Hospitalaria}
+        {Curso de Farmacovigilancia Avanzada}
+        {\url{https://www.sefh.es}}
+        {}
+        {}
+\section{Publicaciones}
+
+\cventry{mar 2023}
+        {Optimización del uso de antibióticos en pacientes hospitalizados}
+        {Revista Española de Farmacia Hospitalaria}
+        {\url{https://www.revistafarmaciahospitalaria.es}}
+        {}
+        {\begin{itemize}
+\item Estudio retrospectivo sobre la implementación de un programa de optimización de antimicrobianos
+\item Reducción del 25\% en la duración media de tratamientos antibióticos
+\item Mejora en la adherencia a guías clínicas
+\end{itemize}}
+
+\cventry{sept 2022}
+        {Conciliación de la medicación al alta: revisión sistemática}
+        {Farmacia Hospitalaria}
+        {\url{https://www.farmaciahospitalaria.es}}
+        {}
+        {\begin{itemize}
+\item Revisión de la evidencia sobre programas de conciliación al alta
+\item Identificación de barreras y facilitadores para su implementación
+\item Recomendaciones para la práctica clínica
+\end{itemize}}
+\section{Proyectos}
+
+\cventry{feb 2021–dic 2023}
+        {Iniciativa multidisciplinar para reducir errores de medicación en transiciones asistenciales}
+        {Programa de Conciliación de la Medicación al Alta}
+        {\url{https://www.comunidad.madrid/hospital/lapaz/conciliacion}}
+        {}
+        {\begin{itemize}
+\item Diseño e implementación de un protocolo de conciliación al alta en un hospital terciario
+\item Formación de residentes y personal de enfermería
+\item Reducción del 30\% de discrepancias no justificadas en la medicación al alta
+\end{itemize}
+\textbf{Palabras clave}: Conciliación, Seguridad del Paciente, Transiciones Asistenciales}
+
+\cventry{mar 2022–jun 2022}
+        {Campaña de educación sanitaria dirigida a pacientes y profesionales}
+        {Campaña de Uso Racional de Antibióticos}
+        {}
+        {}
+        {\begin{itemize}
+\item Elaboración de material divulgativo sobre el uso adecuado de antibióticos
+\item Charlas informativas en centros de salud y farmacias comunitarias
+\item Evaluación de impacto mediante encuestas de conocimiento
+\end{itemize}
+\textbf{Palabras clave}: Educación Sanitaria, Antibióticos, Salud Pública}
+\section{Intereses}
+
+\cvline{Salud Pública}{Promoción de la salud, Prevención de enfermedades, Epidemiología}
+\cvline{Lectura Científica}{Farmacología, Innovación terapéutica}
+\cvline{Senderismo}{Montaña, Naturaleza}
+\cvline{Voluntariado}{Acción social, Cooperación}
+\section{Voluntariado}
+
+\cventry{sept 2019–dic 2022}
+        {Voluntaria en Programa de Salud Comunitaria}
+        {Farmacéuticos Sin Fronteras}
+        {\url{https://www.farmaceuticossinfronteras.org}}
+        {}
+        {\begin{itemize}
+\item Participación en campañas de educación sanitaria en comunidades vulnerables
+\item Apoyo en la dispensación de medicamentos esenciales
+\item Colaboración en la formación de agentes comunitarios de salud
+\end{itemize}}
+    
+
+\cventry{ene 2017–jun 2018}
+        {Voluntaria en Programa de Atención a Personas Mayores}
+        {Cruz Roja Española}
+        {\url{https://www.cruzroja.es}}
+        {}
+        {\begin{itemize}
+\item Acompañamiento y apoyo a personas mayores en situación de soledad
+\item Colaboración en talleres de hábitos saludables y adherencia terapéutica
+\end{itemize}}
+    
+\end{document}

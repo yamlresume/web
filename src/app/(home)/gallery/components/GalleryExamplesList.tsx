@@ -36,7 +36,7 @@ interface GalleryExamplesListProps {
   initialPage?: number
 }
 
-const PAGE_SIZE = 24
+const PAGE_SIZE = 30
 
 export function GalleryExamplesList({
   items,

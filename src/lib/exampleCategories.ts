@@ -10,13 +10,15 @@ export const exampleCategories: ExampleCategory[] = [
     id: 'engineering',
     title: 'Engineering',
     description:
-      'Software, infrastructure, security, quality, and mechanical engineering resumes that emphasize technical scope and measurable outcomes.',
+      'Software, infrastructure, security, quality, and civil, electrical, and mechanical engineering resumes that emphasize technical scope and measurable outcomes.',
     sampleIds: [
       'software-engineer',
       'ai-engineer',
       'cybersecurity-engineer',
       'data-engineer',
       'devops-engineer',
+      'civil-engineer',
+      'electrical-engineer',
       'mechanical-engineer',
       'qa-engineer',
     ],
@@ -37,19 +39,21 @@ export const exampleCategories: ExampleCategory[] = [
     id: 'design',
     title: 'Design',
     description:
-      'User experience resumes that balance research, design craft, collaboration, and evidence of product impact.',
-    sampleIds: ['ux-designer'],
+      'User experience and graphic design resumes that balance research, design craft, collaboration, and evidence of product impact.',
+    sampleIds: ['ux-designer', 'graphic-designer'],
   },
   {
     id: 'management',
     title: 'Management',
     description:
-      'Product, project, operations, and people leadership resumes that show ownership, alignment, and organizational results.',
+      'Product, project, operations, supply chain, and people leadership resumes that show ownership, alignment, and organizational results.',
     sampleIds: [
       'product-manager',
       'project-manager',
       'operations-manager',
+      'supply-chain-manager',
       'human-resources-manager',
+      'recruiter',
     ],
   },
   {
@@ -59,6 +63,7 @@ export const exampleCategories: ExampleCategory[] = [
       'Customer-facing resumes that highlight revenue, retention, market growth, and lasting client relationships.',
     sampleIds: [
       'account-executive',
+      'sales-manager',
       'marketing-manager',
       'customer-success-manager',
     ],
@@ -68,7 +73,21 @@ export const exampleCategories: ExampleCategory[] = [
     title: 'Healthcare',
     description:
       'Clinical resumes that present credentials, patient-care expertise, safety, and measurable contributions clearly.',
-    sampleIds: ['registered-nurse'],
+    sampleIds: ['registered-nurse', 'pharmacist'],
+  },
+  {
+    id: 'finance-legal',
+    title: 'Finance & Legal',
+    description:
+      'Accounting, finance, and legal resumes that emphasize analysis, compliance, advisory work, and measurable business impact.',
+    sampleIds: ['accountant', 'lawyer'],
+  },
+  {
+    id: 'writing',
+    title: 'Writing & Communications',
+    description:
+      'Technical writing and communications resumes that show clarity, documentation, and audience-focused delivery.',
+    sampleIds: ['technical-writer'],
   },
 ]
 
