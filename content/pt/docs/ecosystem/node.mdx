@@ -1,6 +1,6 @@
 ---
 title: "@yamlresume/node"
-description: Leia, valide, construa, monitore, gere e traduza arquivos YAMLResume a partir do Node.js.
+description: Leia, valide, construa, monitore, gere, importe e traduza arquivos YAMLResume a partir do Node.js.
 ---
 
 O [`@yamlresume/node`](https://www.npmjs.com/package/@yamlresume/node) fornece
@@ -47,7 +47,7 @@ if (result.validated === 'failed') {
   process.exit(1)
 }
 
-const { outputs } = await buildResumeFile('resume.yml', {
+const { outputs, failures } = await buildResumeFile('resume.yml', {
   output: 'dist',
 })
 
@@ -55,12 +55,15 @@ console.log(outputs)
 ```
 
 O `buildResumeFile` itera sobre o array `layouts` do currículo e devolve os
-caminhos de todos os ficheiros gerados. Dependendo dos motores configurados,
-estes podem incluir ficheiros DOCX, HTML, Markdown, LaTeX, Typst e PDF. A
-validação de esquema é informativa durante as construções: currículos
-inválidos produzem avisos no logger e a construção continua. Use primeiro o
-`readResumeFile`, como no exemplo acima, quando os erros de validação devem
-interromper o teu fluxo de trabalho.
+caminhos de todos os ficheiros gerados em `outputs`. Dependendo dos motores
+configurados, estes podem incluir ficheiros DOCX, HTML, Markdown, LaTeX, Typst
+e PDF. A construção é de melhor esforço: um layout que falha é recolhido em
+`failures` em vez de abortar a construção, pelo que uma máquina sem motor TeX
+ou Typst continua a produzir as saídas HTML, DOCX e Markdown. A validação de
+esquema é informativa durante as construções: currículos inválidos produzem
+avisos no logger e a construção continua. Use primeiro o `readResumeFile`, como
+no exemplo acima, quando os erros de validação devem interromper o teu fluxo de
+trabalho.
 
 ## Ler e validar ficheiros
 
@@ -125,11 +128,12 @@ vazio quando a fonte cumpre o esquema.
 ```ts
 import { buildResumeFile } from '@yamlresume/node'
 
-const { outputs } = await buildResumeFile('resume.yml', {
+const { outputs, failures } = await buildResumeFile('resume.yml', {
   pdf: true,
   validate: true,
   output: 'dist',
   timeout: 60,
+  engines: ['latex'],
 })
 ```
 
@@ -141,11 +145,46 @@ const { outputs } = await buildResumeFile('resume.yml', {
 | `validate` | `boolean` | `true` | Validar o currículo antes de construir |
 | `output` | `string` | Diretório de origem | Diretório para os ficheiros gerados |
 | `timeout` | `number` | `30` | Tempo limite do compilador de PDF em segundos; usa `0` para desativar |
+| `engines` | `BuildEngine[]` | Todos os configurados | Construir apenas os layouts que usam os motores indicados |
 | `logger` | `Logger` | `undefined` | Receber mensagens de progresso, aviso e erro |
 
 Se o currículo não tiver um bloco `layouts`, o YAMLResume usa os seus layouts
 padrão. Quando vários layouts usam o mesmo motor, os seus nomes de ficheiro de
 saída recebem um índice, como `resume.0.html` e `resume.1.html`.
+
+`engines` restringe a construção aos layouts que usam esses motores (`docx`,
+`html`, `latex`, `markdown` ou `typst`). Os nomes das saídas dependem apenas dos
+layouts que o currículo configura, nunca do filtro, pelo que uma construção
+parcial escreve os mesmos ficheiros que uma construção completa e nunca deixa
+uma cópia obsoleta com um segundo nome. Pedir um motor que o currículo não
+configura lança um [`YAMLResumeError`](#tratamento-de-erros) com o código
+`NO_MATCHING_LAYOUT`.
+
+### Falhas de construção
+
+Um layout que falha — por exemplo quando falta um compilador TeX ou Typst — não
+aborta a construção. Cada falha é recolhida em `failures` com o `engine` e o
+`error`, e os restantes layouts continuam a ser executados:
+
+```ts
+const { outputs, failures } = await buildResumeFile('resume.yml')
+
+for (const failure of failures) {
+  console.error(`${failure.engine}: ${failure.error}`)
+}
+```
+
+Usa o `logBuildFailures` para reportar as falhas recolhidas através de um
+logger. Ele registra cada layout falhado e um resumo de uma linha a indicar se
+os outros layouts foram escritos ou se nada foi produzido:
+
+```ts
+import { buildResumeFile, logBuildFailures } from '@yamlresume/node'
+
+const { outputs, failures } = await buildResumeFile('resume.yml')
+
+logBuildFailures(failures, outputs, logger)
+```
 
 <Callout title="Dependências de PDF">
   Construir fontes LaTeX ou Typst não requer um compilador externo. A geração
@@ -232,6 +271,29 @@ await generateResumeFile('resume.yml', 'Backend Engineer', 'en', {
 })
 ```
 
+### Importar um currículo
+
+O `importResumeFile` importa um currículo a partir de uma ou mais imagens PNG,
+JPEG, WebP ou GIF com um modelo com capacidade de visão. Passa um único caminho
+ou um array ordenado de caminhos para importar um currículo de várias páginas
+para um único ficheiro de saída:
+
+```ts
+import { importResumeFile } from '@yamlresume/node'
+
+await importResumeFile(
+  ['page-01.png', 'page-02.png', 'page-03.png'],
+  'resume.yml',
+  { language: 'en' }
+)
+```
+
+Cada imagem e a entrada combinada estão limitadas a 20 MiB, e a saída não pode
+já existir. A importação preserva o conteúdo de origem recuperável e registra um
+aviso quando o YAML gerado ainda tem problemas de esquema a rever. Usa as opções
+`withLayouts` e `withComments` para controlar o bloco de layouts padrão e os
+comentários YAML.
+
 ### Traduzir um currículo
 
 ```ts
@@ -248,11 +310,11 @@ await translateResumeFile(
 )
 ```
 
-O idioma de origem é lido de `locale.language`. A geração e a tradução
-validam os códigos de configuração regional e recusam-se a substituir um
-ficheiro de saída existente. As chaves de API dos fornecedores e os padrões de
-modelo usam as mesmas variáveis de ambiente que os
-[comandos `yamlresume ai`](/pt/docs/ai).
+O idioma de origem é lido de `locale.language`. A geração, a importação e a
+tradução validam os códigos de configuração regional, e os três fluxos de
+trabalho recusam-se a substituir um ficheiro de saída existente. As chaves de
+API dos fornecedores e os padrões de modelo usam as mesmas variáveis de
+ambiente que os [comandos `yamlresume ai`](/pt/docs/ai).
 
 ## Tratamento de erros
 
@@ -283,9 +345,11 @@ try {
 | `readResumeFile` | Ler e, opcionalmente, validar um currículo YAML, YML ou JSON |
 | `validateResume` | Validar uma string YAML em memória com erros posicionais |
 | `buildResumeFile` | Gerar todos os layouts configurados e PDFs opcionais |
+| `logBuildFailures` | Registar as falhas de construção recolhidas por layout e um resumo |
 | `watchResumeFile` | Construir inicialmente e reconstruir ao alterar o ficheiro |
 | `newResumeFile` | Criar um currículo a partir de um exemplo localizado curado |
 | `generateResumeFile` | Gerar e escrever um currículo com IA |
+| `importResumeFile` | Importar e escrever um currículo a partir de imagens com IA |
 | `translateResumeFile` | Traduzir e escrever um currículo existente com IA |
 | `LATEX_COMPILE_TIMEOUT` | Tempo limite padrão de compilação de LaTeX |
 | `TYPST_COMPILE_TIMEOUT` | Tempo limite padrão de compilação de Typst |

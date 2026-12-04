@@ -63,7 +63,7 @@ de dados. Veja como eles se comparam:
 | **GitHub Action**            | [GitHub Action oficial](https://github.com/yamlresume/action) para CI/CD                                                                   | Nenhuma (existem soluções da comunidade)                                                            |
 | **Homebrew**                 | [Fórmula Homebrew](https://formulae.brew.sh/formula/yamlresume) para instalação fácil no macOS e Linux                                     | Nenhuma (apenas instalação via pip)                                                                 |
 | **Playground Web**           | [Playground](/pt/playground) web interativo                                                                                                | Aplicativo web em [rendercv.com](https://rendercv.com)                                              |
-| **Integração com IA**        | [Geração](/pt/docs/ai/generate) e [tradução](/pt/docs/ai/translate) integradas via CLI e APIs                                           | [Skill de agente de IA](https://docs.rendercv.com/user_guide/how_to/use_the_ai_agent_skill) oficial |
+| **Integração com IA**        | [Geração](/pt/docs/ai/generate), [importação de imagens](/pt/docs/ai/import) e [tradução](/pt/docs/ai/translate) integradas via CLI e APIs                                           | [Skill de agente de IA](https://docs.rendercv.com/user_guide/how_to/use_the_ai_agent_skill) oficial |
 | **API Node.js**              | [`@yamlresume/node`](/pt/docs/ecosystem/node) para ler, validar, construir, observar, gerar e traduzir arquivos                        | Nenhuma                                                                                             |
 | **Saída Determinística**     | Sim                                                                                                                                        | Sim (byte por byte idêntica a partir da mesma entrada)                                              |
 
@@ -95,7 +95,11 @@ compilador do YAMLResume aceita arquivos JSON Resume diretamente, e o conversor
 [`json2yamlresume`](/pt/docs/ecosystem/json2yamlresume) lida com todas as seções
 padrão do JSON Resume. Isso significa que currículos YAMLResume são
 interoperáveis com o ecossistema mais amplo do JSON Resume—temas, registros,
-APIs e ferramentas de terceiros—sem adaptadores personalizados.
+APIs e ferramentas de terceiros—sem adaptadores personalizados. Se você já tem
+um ficheiro RenderCV, o conversor
+[`rendercv2yamlresume`](/pt/docs/ecosystem/rendercv2yamlresume) migra-o
+diretamente para o YAMLResume, mapeando seções, tipos de entrada e valores de
+forma livre para o schema fixo do YAMLResume.
 
 O RenderCV usa um **modelo de dicionário flexível** em que os títulos de seção
 são strings arbitrárias e cada seção contém uma lista de entradas. Você pode
@@ -427,6 +431,15 @@ O YAMLResume fornece:
 - **`yamlresume languages list`**: liste todos os idiomas suportados
 - **`yamlresume templates list`**: liste todos os templates disponíveis para
   cada motor
+- **`yamlresume ai generate`**: gere um currículo validado pelo schema com um
+  LLM
+- **`yamlresume ai import`**: importe um currículo a partir de uma ou mais
+  imagens com um modelo com capacidade de visão
+- **`yamlresume ai translate`**: traduza um currículo preservando a sua
+  estrutura e configuração de layout
+- **[`@yamlresume/node`](/pt/docs/ecosystem/node)**: reutilize os fluxos de
+  leitura, validação, construção, observação e ficheiros com IA em aplicações
+  Node.js
 
 O RenderCV fornece:
 
@@ -546,6 +559,10 @@ Cursor, Copilot e outros agentes de codificação de IA.
   contratação que precisam de um documento editável
 - Um modelo de dados estritamente validado e padronizado que garante
   consistência entre currículos, equipes e ferramentas
+- Um caminho de migração direto a partir do RenderCV com o conversor
+  [rendercv2yamlresume](/pt/docs/ecosystem/rendercv2yamlresume), além da
+  [importação de imagens com IA](/pt/docs/ai/import) para páginas de currículo
+  digitalizadas ou exportadas
 - Dados de seções fixas compatíveis com JSON Resume, fáceis de consultar em
   bancos de dados, consumir de APIs e trocar com outras ferramentas
 - Um rico ecossistema de ferramentas de distribuição: Docker, Homebrew, GitHub

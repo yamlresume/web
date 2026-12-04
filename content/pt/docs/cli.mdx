@@ -64,12 +64,13 @@ Mostrar versão do CLI do YAMLResume:
 
 ```console
 $ yamlresume -V
-0.18.0
+0.20.0
 ```
 
 ## AI
 
-Gere um novo currículo ou traduza um existente com um LLM:
+Gere um novo currículo, importe um a partir de imagens ou traduza um existente
+com um LLM:
 
 ```console
 $ yamlresume ai --help
@@ -82,13 +83,16 @@ Options:
 
 Commands:
   generate [options] <filename>         generate a new resume with AI
+  import [options] <paths...>           import a resume from one or more images
+                                        with AI
   translate [options] <input> <output>  translate a resume from one locale
                                         language to another with AI
   help [command]                        display help for command
 ```
 
-Consulte a [visão geral de IA](/pt/docs/ai), o [guia de geração](/pt/docs/ai/generate)
-e o [guia de tradução](/pt/docs/ai/translate) para configuração de provedores e
+Consulte a [visão geral de IA](/pt/docs/ai), o [guia de
+geração](/pt/docs/ai/generate), o [guia de importação](/pt/docs/ai/import) e o
+[guia de tradução](/pt/docs/ai/translate) para configuração de provedores e
 opções de comando.
 
 ## New
@@ -141,30 +145,40 @@ $ yamlresume new my-resume.yml --sample no-such-sample
 
 ℹ Available samples:
   - account-executive: Account Executive
+  - accountant: Accountant
   - ai-engineer: AI Engineer
   - business-analyst: Business Analyst
+  - civil-engineer: Civil Engineer
   - customer-success-manager: Customer Success Manager
   - cybersecurity-engineer: Cybersecurity Engineer
   - data-analyst: Data Analyst
   - data-engineer: Data Engineer
   - data-scientist: Data Scientist
   - devops-engineer: DevOps Engineer
+  - electrical-engineer: Electrical Engineer
   - financial-analyst: Financial Analyst
+  - graphic-designer: Graphic Designer
   - human-resources-manager: Human Resources Manager
+  - lawyer: Lawyer
   - marketing-manager: Marketing Manager
   - mechanical-engineer: Mechanical Engineer
   - operations-manager: Operations Manager
+  - pharmacist: Pharmacist
   - product-manager: Product Manager
   - project-manager: Project Manager
   - qa-engineer: QA Engineer
+  - recruiter: Recruiter
   - registered-nurse: Registered Nurse
+  - sales-manager: Sales Manager
   - software-engineer: Software Engineer
+  - supply-chain-manager: Supply Chain Manager
+  - technical-writer: Technical Writer
   - ux-designer: UX Designer
 ```
 
 ### `--language`
 
-Todos os 20 currículos de exemplo são traduzidos em 13 idiomas locais. Você pode
+Todos os 30 currículos de exemplo são traduzidos em 13 idiomas locais. Você pode
 usar a opção `--language` para criar um currículo a partir de um exemplo
 localizado, o que é bastante útil para escrever currículos em idiomas que não
 sejam o inglês:
@@ -176,7 +190,7 @@ $ yamlresume new my-resume.yml --sample software-engineer --language zh-hans
 
 ## Samples
 
-O YAMLResume acompanha 20 currículos de exemplo curados para posições comuns,
+O YAMLResume acompanha 30 currículos de exemplo curados para posições comuns,
 cada um traduzido em 13 idiomas locais (`de`, `en`, `es`, `fr`, `id`, `it`,
 `ja`, `nl`, `no`, `pt-br`, `zh-hans`, `zh-hant-hk`, `zh-hant-tw`). Liste todos
 eles com o subcomando `samples list`:
@@ -199,24 +213,34 @@ $ yamlresume samples list
 | ID                       | Position                 | Title                    | Category         |
 | ------------------------ | ------------------------ | ------------------------ | ---------------- |
 | account-executive        | account executive        | Account Executive        | Sales            |
+| accountant               | accountant               | Accountant               | Finance          |
 | ai-engineer              | ai engineer              | AI Engineer              | Engineering      |
 | business-analyst         | business analyst         | Business Analyst         | Business         |
+| civil-engineer           | civil engineer           | Civil Engineer           | Engineering      |
 | customer-success-manager | customer success manager | Customer Success Manager | Customer Success |
 | cybersecurity-engineer   | cybersecurity engineer   | Cybersecurity Engineer   | Engineering      |
 | data-analyst             | data analyst             | Data Analyst             | Data Analytics   |
 | data-engineer            | data engineer            | Data Engineer            | Engineering      |
 | data-scientist           | data scientist           | Data Scientist           | Data Science     |
 | devops-engineer          | devops engineer          | DevOps Engineer          | Engineering      |
+| electrical-engineer      | electrical engineer      | Electrical Engineer      | Engineering      |
 | financial-analyst        | financial analyst        | Financial Analyst        | Finance          |
+| graphic-designer         | graphic designer         | Graphic Designer         | Design           |
 | human-resources-manager  | human resources manager  | Human Resources Manager  | Human Resources  |
+| lawyer                   | lawyer                   | Lawyer                   | Legal            |
 | marketing-manager        | marketing manager        | Marketing Manager        | Marketing        |
 | mechanical-engineer      | mechanical engineer      | Mechanical Engineer      | Engineering      |
 | operations-manager       | operations manager       | Operations Manager       | Operations       |
+| pharmacist               | pharmacist               | Pharmacist               | Healthcare       |
 | product-manager          | product manager          | Product Manager          | Product          |
 | project-manager          | project manager          | Project Manager          | Management       |
 | qa-engineer              | qa engineer              | QA Engineer              | Engineering      |
+| recruiter                | recruiter                | Recruiter                | Human Resources  |
 | registered-nurse         | registered nurse         | Registered Nurse         | Healthcare       |
+| sales-manager            | sales manager            | Sales Manager            | Sales            |
 | software-engineer        | software engineer        | Software Engineer        | Engineering      |
+| supply-chain-manager     | supply chain manager     | Supply Chain Manager     | Operations       |
+| technical-writer         | technical writer         | Technical Writer         | Writing          |
 | ux-designer              | ux designer              | UX Designer              | Design           |
 ```
 
@@ -234,6 +258,12 @@ Quando ambos os motores de PDF estão configurados, as respetivas saídas usam
 nomes distintos: `resume.tex.pdf` para LaTeX e `resume.typ.pdf` para Typst. Com
 apenas um motor de PDF, a saída mantém o nome histórico `resume.pdf`.
 
+As construções são de melhor esforço: se um layout falhar — por exemplo quando
+falta um compilador LaTeX ou Typst — os restantes layouts continuam a ser
+executados. As falhas são reportadas depois de todos os outros layouts terem
+sido tentados, e o comando termina com código diferente de zero se algum layout
+falhou.
+
 ```console
 $ yamlresume build --help
 Usage: yamlresume build [options] <resume-path>
@@ -246,6 +276,8 @@ Arguments:
 Options:
   --no-pdf                 only generate source files (TeX/Typst) without PDF
   --no-validate            skip resume schema validation
+  -e, --engine <engine>    only build the given engine(s): docx, html, latex,
+                           markdown, typst
   -o, --output <dir>       output directory for generated files
   -t, --timeout <seconds>  timeout for LaTeX/Typst compilation in seconds
                            (default: 30, 0 to disable)
@@ -274,6 +306,27 @@ opção `--no-validate`.
 $ yamlresume build --no-validate my-resume.yml
 ```
 
+### `--engine`
+
+Se quiser construir apenas os layouts que usam motores específicos, use a opção
+`-e, --engine`. Os motores suportados são `docx`, `html`, `latex`, `markdown` e
+`typst`. A opção pode ser repetida e também aceita valores separados por
+vírgulas:
+
+```console
+$ yamlresume build -e latex my-resume.yml
+$ yamlresume build -e latex -e typst my-resume.yml
+$ yamlresume build -e latex,typst my-resume.yml
+```
+
+Um motor desconhecido é rejeitado com um erro que lista os motores suportados,
+e pedir um motor que nenhum dos layouts do currículo usa falha com um erro de
+"nenhum layout correspondente".
+
+A filtragem apenas omite layouts; nunca renomeia saídas. Uma construção
+filtrada escreve os mesmos nomes de ficheiro que uma construção completa, pelo
+que nunca deixa uma cópia obsoleta com um segundo nome.
+
 ### `--output`
 
 Se quiser especificar um diretório de saída personalizado para os ficheiros
@@ -295,11 +348,11 @@ $ yamlresume build --timeout 60 my-resume.yml
 
 ## Dev
 
-Construir um currículo de YAML para PDF em alterações de ficheiro. Aceita as mesmas
-opções que [`build`](#build) no entanto reconstruirá automaticamente o
-currículo quando o ficheiro YAML mudar (isto é, modo de vigilância). Isto seria
-muito conveniente para que possa pré-visualizar as alterações do seu currículo em
-tempo real.
+Monitorizar um currículo YAML e reconstruir todos os layouts configurados
+sempre que o ficheiro muda. Isto é conveniente para pré-visualizar as edições
+em tempo real. O `dev` suporta as opções de PDF, validação, motor, diretório de
+saída e tempo de espera do [`build`](#build); o tempo de espera é encaminhado
+para cada reconstrução.
 
 ```console
 $ yamlresume dev --help
@@ -308,13 +361,17 @@ Usage: yamlresume dev [options] <resume-path>
 build a resume on file changes (watch mode)
 
 Arguments:
-  resume-path         the resume file path
+  resume-path              the resume file path
 
 Options:
-  --no-pdf            only generate TeX file without PDF
-  --no-validate       skip resume schema validation
-  -o, --output <dir>  output directory for generated files
-  -h, --help          display help for command
+  --no-pdf                 only generate TeX file without PDF
+  --no-validate            skip resume schema validation
+  -e, --engine <engine>    only build the given engine(s): docx, html, latex,
+                           markdown, typst
+  -o, --output <dir>       output directory for generated files
+  -t, --timeout <seconds>  timeout for LaTeX/Typst compilation in seconds
+                           (default: 30, 0 to disable)
+  -h, --help               display help for command
 ```
 
 ## Validate

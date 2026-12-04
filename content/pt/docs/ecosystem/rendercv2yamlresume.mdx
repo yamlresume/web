@@ -1,0 +1,283 @@
+---
+title: rendercv2yamlresume
+description: "Converta um arquivo YAML do RenderCV existente para o formato YAMLResume com o rendercv2yamlresume, incluindo o mapeamento de seções, campos e vocabulário."
+---
+
+import { Tab, Tabs } from "fumadocs-ui/components/tabs";
+
+O [rendercv2yamlresume](https://yamlresume.dev/docs/ecosystem/rendercv2yamlresume)
+é uma [ferramenta de linha de
+comando](https://www.npmjs.com/package/rendercv2yamlresume) para converter um
+arquivo YAML do [RenderCV](https://rendercv.com/) para o formato
+[YAMLResume](https://yamlresume.dev/).
+
+O RenderCV e o YAMLResume compartilham a mesma ideia—um currículo é um arquivo de
+texto—mas modelam os dados de forma diferente. O RenderCV permite que cada
+título de seção seja uma string arbitrária e infere um tipo de entrada por seção,
+enquanto o YAMLResume tem um conjunto fixo de chaves de seção, nomes de campos
+estáveis e um vocabulário controlado para valores como `degree`. Esta ferramenta
+faz a ponte entre os dois.
+
+## Funcionalidades
+
+- **Mapeamento de seções**: `experience` → `work`, `selected_honors` → `awards`,
+  e os demais nomes usados pelos exemplos do próprio RenderCV
+- **Mapeamento de campos**: `company`/`position` → `name`/`position`, `journal`
+  → `publisher`, `label`/`details` → `name`/`keywords` de habilidades, e mais
+- **Mapeamento de vocabulário**: graus em formato livre (`PhD`, `BS`, `M.Sc.`) e
+  redes sociais (`X`, `StackOverflow`) são mapeados para as listas fixas do
+  YAMLResume
+- **Tratamento de datas**: intervalos `start_date`/`end_date` tornam-se
+  `startDate`/`endDate`, um único `date` torna-se o início do intervalo, e
+  `present` é descartado porque um `endDate` vazio já é renderizado como
+  "Present"
+- **Conversão de melhor esforço com um relatório**: tudo o que o YAMLResume não
+  consegue expressar é listado em vez de ser descartado silenciosamente
+- **Validação**: o resultado é verificado contra o próprio
+  [esquema](/pt/docs/compiler/schema) do YAMLResume antes de ser gravado
+
+## Instalação
+
+<Tabs groupId='package-manager' persist items={['npm', 'pnpm', 'yarn', 'bun']}>
+```console tab="npm"
+npm install -g rendercv2yamlresume
+```
+
+```console tab="pnpm"
+pnpm add -g rendercv2yamlresume
+```
+
+```console tab="yarn"
+yarn global add rendercv2yamlresume
+```
+
+```console tab="bun"
+bun add -g rendercv2yamlresume
+```
+
+</Tabs>
+
+## Uso
+
+```bash
+# Convert and write alongside the input file
+rendercv2yamlresume John_Doe_CV.yaml
+
+# Or choose the output path
+rendercv2yamlresume John_Doe_CV.yaml resume.yml
+
+# Write even if the result does not validate
+rendercv2yamlresume John_Doe_CV.yaml --force
+```
+
+Quando omite `output-file`, o resultado é escrito junto da entrada com a extensão
+`.yml`, pelo que `John_Doe_CV.yaml` passa a `John_Doe_CV.yml`. Uma entrada que já
+termina em `.yml` corresponde ao mesmo caminho, pelo que nesse caso indique um
+caminho de saída explícito — ou `--force` para sobrescrever a entrada.
+
+O comando termina com `0` em caso de sucesso e com `1` quando a entrada não pode
+ser lida, não tem um bloco `cv`, usa um idioma regional não suportado, produz um
+currículo que falha na validação ou sobrescreveria a entrada sem `--force`. O
+`--force` permite saída inválida e caminhos de entrada/saída idênticos, mas não
+idiomas regionais não suportados.
+
+| Código | Significado |
+| --- | --- |
+| `0` | Convertido e gravado (possivelmente com problemas relatados) |
+| `1` | Entrada ausente, não analisável, sem bloco `cv`, com idioma regional não suportado, que falhou na validação ou que sobrescreveria a entrada sem `--force` |
+
+## Exemplo
+
+Entrada:
+
+```yaml title="John_Doe_CV.yaml"
+cv:
+  name: John Doe
+  headline: Backend Engineer
+  email: john.doe@email.com
+  location: San Francisco, CA
+  social_networks:
+    - network: LinkedIn
+      username: rendercv
+  sections:
+    education:
+      - institution: Princeton University
+        area: Computer Science
+        degree: PhD
+        start_date: 2018-09
+        end_date: 2023-05
+    experience:
+      - company: Nexus AI
+        position: Co-Founder & CTO
+        start_date: 2023-06
+        end_date: present
+        highlights:
+          - Built foundation model infrastructure serving 2M+ monthly API requests
+    selected_honors:
+      - bullet: Forbes 30 Under 30 in Enterprise Technology (2024)
+```
+
+Saída:
+
+```yaml title="resume.yml"
+---
+content:
+  basics:
+    name: John Doe
+    headline: Backend Engineer
+    email: john.doe@email.com
+  location:
+    city: San Francisco
+    region: CA
+  profiles:
+    - network: LinkedIn
+      username: rendercv
+  education:
+    - institution: Princeton University
+      area: Computer Science
+      degree: Doctor
+      startDate: 2018-09
+      endDate: 2023-05
+  work:
+    - name: Nexus AI
+      position: Co-Founder & CTO
+      startDate: 2023-06
+      summary: '- Built foundation model infrastructure serving 2M+ monthly API requests'
+  awards:
+    - title: Forbes 30 Under 30 in Enterprise Technology
+      awarder: Unknown
+      date: '2024'
+```
+
+## Regras de conversão
+
+### Seções
+
+Os títulos de seção do RenderCV são arbitrários. Os títulos que correspondem a um
+alias conhecido são mapeados; qualquer outro é descartado e relatado.
+Sublinhados, espaços repetidos e caracteres Unicode de largura total são
+normalizados, de modo que `selected_honors` e `Selected Honors` funcionam.
+Títulos canônicos de seção de todos os idiomas regionais suportados pelo
+YAMLResume são reconhecidos automaticamente, além dos aliases em inglês abaixo.
+
+| Título no RenderCV | Chave no YAMLResume |
+| --- | --- |
+| `education`, `education_and_training` | `education` |
+| `experience`, `work`, `employment`, `professional_experience`, `work_experience` | `work` |
+| `projects`, `personal_projects` | `projects` |
+| `publications` | `publications` |
+| `skills`, `technical_skills` | `skills` |
+| `languages` | `languages` |
+| `interests` | `interests` |
+| `awards`, `honors`, `selected_honors`, `honors_and_awards` | `awards` |
+| `certificates`, `certifications` | `certificates` |
+| `volunteer`, `volunteer_experience` | `volunteer` |
+| `references` | `references` |
+
+Se dois títulos mapeiam para a mesma chave (por exemplo, tanto `experience` como
+`work`), as suas entradas são acrescentadas em vez de sobrescritas.
+
+### Entradas
+
+| Entrada no RenderCV | Comportamento |
+| --- | --- |
+| `ExperienceEntry` | → item de trabalho ou voluntariado; `company` → `name`/`organization`, `position` mantido |
+| `EducationEntry` | → item de educação; o grau é mapeado para a lista fixa |
+| `PublicationEntry` | → item de publicação; `title` → `name`, `journal` → `publisher` |
+| `NormalEntry` | → item de projeto ou certificado; um nome no formato `[Name](url)` é dividido em `name` + `url` |
+| `OneLineEntry` | → item de habilidade, idioma, interesse ou referência, conforme a seção |
+| `BulletEntry` / string | → item de prêmio numa seção de prêmios; caso contrário, é relatado |
+
+### Valores
+
+- **Graus** são mapeados sem distinção de maiúsculas/minúsculas nem de
+  pontuação: `PhD`, `Ph.D.`, `Doctorate` → `Doctor`; `BS`, `BSc`, `Bachelor of
+  Science` → `Bachelor`; `MSc`, `M.S.`, `MBA` → `Master`.
+- **Redes sociais** são comparadas com a lista do YAMLResume: `X` → `Twitter`,
+  `StackOverflow` → `Stack Overflow`. Redes sem equivalente (`ORCID`,
+  `ResearchGate`, `Mastodon`) são descartadas e relatadas.
+- **Idiomas regionais** mapeiam nomes do RenderCV (`english`,
+  `mandarin_chinese`) para códigos do YAMLResume (`en`, `zh-hans`). Se o
+  YAMLResume não suportar o idioma regional solicitado, a conversão para com um
+  aviso e nenhum arquivo de saída é gravado.
+- **Idiomas e fluência** são comparados sem distinção de maiúsculas/minúsculas
+  com as listas fixas do YAMLResume, com aliases como `Native` e `Fluent`.
+  Valores não suportados são descartados e relatados.
+- **Datas** passam inalteradas, exceto que `present` é descartado.
+- **Headline, e-mail, telefone e site** são copiados; se o RenderCV fornecer uma
+  lista para e-mail/telefone/site, o primeiro valor é usado e os restantes são
+  relatados.
+
+## Limitações
+
+Esta é uma ajuda de migração, não uma conversão de ida e volta sem perdas. Os
+dois modelos de dados não são equivalentes, e algumas informações não podem
+atravessar a fronteira. Nada é jamais descartado sem um relatório, e cada
+descarte nomeia o campo que o causou.
+
+**Não podem ser representados de forma alguma** — descartados com um relatório:
+
+- **Seções arbitrárias.** `patents`, `invited_talks`, `Things I Did` — qualquer
+  coisa sem equivalente no YAMLResume.
+- **Estilização por elemento.** Todo o bloco `design` do RenderCV: cores por
+  elemento, fontes, tamanhos, espaçamento, alinhamento do cabeçalho,
+  posicionamento da foto, estilos de título de seção e substituições de
+  templates Jinja2. O YAMLResume configura o layout por motor em `layouts[]`.
+- **`settings`.** `pdf_title`, `current_date`, `bold_keywords` e opções de
+  comando de renderização descrevem uma execução de renderização, não dados de
+  currículo.
+- **A foto de perfil.** O YAMLResume não tem campo de foto.
+- **Conexões de cabeçalho personalizadas.** `custom_connections` com os seus
+  ícones do Font Awesome não têm lugar no cabeçalho do YAMLResume.
+- **Locais das entradas.** O YAMLResume suporta uma localização no cabeçalho,
+  mas não tem campo de localização em itens de educação, trabalho, projeto ou
+  voluntariado.
+- **Matemática e comandos Typst.** `$inline math$` e `#emph[...]` dentro de
+  campos de texto sobrevivem como texto literal, não como saída composta.
+
+**Representados, mas com uma perda que você deve revisar** — relatada para cada
+caso:
+
+- **`OneLineEntry` → habilidades perde o nível de proficiência.** O YAMLResume
+  exige um nível, então o conversor grava `level: Intermediate`. Ajuste cada
+  entrada de habilidade.
+- **Marcadores simples → prêmios inventam um concedente.** O conversor grava
+  `awarder: Unknown` e lista cada prêmio para que você possa preenchê-lo.
+- **Certificados inventam um emissor.** Os certificados convertidos usam
+  `issuer: Unknown` e são relatados para revisão.
+- **`NormalEntry` → projetos exige uma data de início.** Uma entrada sem
+  `start_date` nem `date` é descartada e relatada.
+- **Destaques tornam-se marcadores Markdown dentro de `summary`.** O RenderCV
+  mantém `summary` e `highlights` separados; o YAMLResume tem um único campo de
+  rich text.
+- **`summary` tem um comprimento mínimo.** Entradas cujo resumo mesclado tem
+  menos de 16 caracteres são convertidas, mas relatadas para que você possa
+  expandi-las.
+- **O `publisher` de publicações é derivado.** O conversor usa `journal`, depois
+  a lista de autores e, por fim, `Unknown`. Os autores são descartados quando há
+  um journal disponível.
+- **Um único `date` torna-se um `startDate`.** O YAMLResume não tem campo de
+  data única, então uma entrada sem data de início passa a começar numa data em
+  vez de ficar sem posição definida.
+- **Graus em formato livre fora do vocabulário são descartados.**
+  `Habilitation`, `Licentiate` e similares não têm equivalente entre os sete
+  graus do YAMLResume. Adicione a entrada manualmente com um grau mapeado, como
+  `Doctor`.
+- **`location` é uma única string no RenderCV.** O conversor divide por
+  vírgulas, trata o último segmento como país quando corresponde à lista do
+  YAMLResume e, caso contrário, como região. Verifique o resultado.
+- **Vários valores de e-mail/telefone/site.** Apenas o primeiro valor é mantido,
+  e os valores descartados são relatados.
+
+**Não convertidos por design:**
+
+- `locale.phrases`, `month_names` e `month_abbreviations` do RenderCV. O
+  YAMLResume traz as suas próprias traduções para os idiomas regionais que
+  suporta; use o seu bloco `locale`.
+
+## Projetos relacionados
+
+- [YAMLResume](https://yamlresume.dev/) — currículo como código em YAML
+- [RenderCV](https://rendercv.com/) — escreva um CV em YAML, renderize um PDF em
+  Typst
+- [json2yamlresume](./json2yamlresume) — converta JSON Resume para YAMLResume
